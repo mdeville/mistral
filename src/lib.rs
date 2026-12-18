@@ -4,6 +4,7 @@
 //! [openapi-to-rust](https://github.com/gpu-cli/openapi-to-rust) from
 //! `openapi.yaml`; do not edit it by hand, regenerate instead.
 
+#[rustfmt::skip]
 #[allow(dead_code, clippy::all, rustdoc::all)]
 pub mod generated;
 
