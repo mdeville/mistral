@@ -1,0 +1,14 @@
+# OpenAPI Overlay 1.1 — corrections applied to the upstream Mistral spec at
+# generation time, so openapi.yaml itself stays a verbatim copy of
+# https://docs.mistral.ai/openapi.yaml.
+overlay: 1.1.0
+info:
+  title: Mistral spec fixes
+  version: 1.0.0
+actions:
+  # ChatCompletionResponse (and FIMCompletionResponse, which extends it) lists
+  # "data" as required, but no such property is defined and the API does not
+  # return it. Left as is, every chat completion response fails to deserialize.
+  - target: "$.components.schemas.ChatCompletionResponse.allOf[1].required[?(@ == 'data')]"
+    description: Drop the undefined "data" property from the required list.
+    remove: true

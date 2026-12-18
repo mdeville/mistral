@@ -1,0 +1,73 @@
+name: Update OpenAPI spec
+
+# Fetches the latest Mistral OpenAPI spec, regenerates the SDK and opens (or
+# updates) a pull request when anything changed.
+#
+# Requires the repository setting "Allow GitHub Actions to create and approve
+# pull requests" (Settings > Actions > General > Workflow permissions).
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-spec
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: cachix/install-nix-action@v32.1.1
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Fetch the spec and regenerate
+        run: nix develop --command generate-sdk --fetch
+
+      - name: Detect changes
+        id: diff
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # A spec change can break the hand-written tests and examples, or add a
+      # dependency to src/generated/REQUIRED_DEPS.toml that Cargo.toml lacks.
+      # The pull request is opened either way, with the outcome in its body.
+      - name: Build and test
+        id: test
+        if: steps.diff.outputs.changed == 'true'
+        continue-on-error: true
+        run: nix develop --command cargo test --all-targets
+
+      - name: Open pull request
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: automation/update-spec
+          delete-branch: true
+          commit-message: Regenerate SDK from the latest Mistral OpenAPI spec
+          title: Regenerate SDK from the latest Mistral OpenAPI spec
+          body: |
+            The spec at https://docs.mistral.ai/openapi.yaml changed. This
+            updates `openapi.yaml` and regenerates `src/generated` with
+            `generate-sdk --fetch`.
+
+            `cargo test --all-targets` on the regenerated code: **${{ steps.test.outcome }}**
+
+            Before merging, check that:
+            - `Cargo.toml` still matches `src/generated/REQUIRED_DEPS.toml`
+            - `overlays/fixes.overlay.yaml` still applies and is still needed
+
+            Checks do not run automatically on pull requests opened by this
+            workflow; close and reopen the pull request to trigger them.

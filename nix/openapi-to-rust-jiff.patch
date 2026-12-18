@@ -1,0 +1,82 @@
+--- a/src/type_mapping.rs
++++ b/src/type_mapping.rs
+@@ -106,6 +106,8 @@
+     TimeDate,
+     /// `time::Time` via the generated `time_time_format` codec.
+     TimeTime,
++    /// `jiff::Timestamp` / `jiff::civil::Date`.
++    Jiff,
+     Iso8601,
+     Uuid,
+     Bytes,
+@@ -135,6 +137,7 @@
+                 "parsing",
+                 "macros",
+             ]),
++            Self::Jiff => DepRequirement::new("jiff", "1").with_features(&["serde"]),
+             Self::Iso8601 => DepRequirement::new("iso8601", "0.6").with_features(&["serde"]),
+             Self::Uuid => DepRequirement::new("uuid", "1").with_features(&["serde"]),
+             Self::Bytes => DepRequirement::new("bytes", "1").with_features(&["serde"]),
+@@ -320,6 +323,9 @@
+     if uses("chrono::") {
+         dependencies.push(TypeFeature::Chrono.dep_requirement());
+     }
++    if uses("jiff::") {
++        dependencies.push(TypeFeature::Jiff.dep_requirement());
++    }
+     let uses_time = uses("time::OffsetDateTime") || uses("time::Date") || uses("time::Time");
+     if uses_time {
+         let feature = if uses("time::Date") || uses("time::Time") {
+@@ -546,6 +552,10 @@
+     /// `time::OffsetDateTime` / `Date`. JSON Schema `format: time` remains a
+     /// String because `time::Time` cannot represent its required offset.
+     Time,
++    /// `jiff::Timestamp` / `jiff::civil::Date`. Both use jiff's own serde
++    /// impls (RFC 3339 / ISO 8601), so no codec is needed. `format: time`
++    /// remains a String, as for the other strategies.
++    Jiff,
+ }
+ 
+ /// Strategy for `format: duration` (ISO 8601 durations).
+@@ -989,6 +999,10 @@
+                     TypeFeature::Time,
+                 )
+             }
++            DateStrategy::Jiff => {
++                self.record(TypeFeature::Jiff);
++                MappedType::with_feature("jiff::Timestamp", TypeFeature::Jiff)
++            }
+         }
+     }
+ 
+@@ -1009,6 +1023,10 @@
+                 // `time::serde::format_description!` (GH #25).
+                 MappedType::with_codec("time::Date", "time_date_format", TypeFeature::TimeDate)
+             }
++            DateStrategy::Jiff => {
++                self.record(TypeFeature::Jiff);
++                MappedType::with_feature("jiff::civil::Date", TypeFeature::Jiff)
++            }
+         }
+     }
+ 
+--- a/src/generator.rs
++++ b/src/generator.rs
+@@ -4782,6 +4782,8 @@
+                     | "chrono::NaiveTime"
+                     | "chrono::Duration"
+                     | "url::Url"
++                    | "jiff::Timestamp"
++                    | "jiff::civil::Date"
+                     | "time::OffsetDateTime"
+                     | "time::Date"
+                     | "time::Time"
+@@ -5545,6 +5547,8 @@
+             "chrono::DateTime<chrono::Utc>" => return "DateTime".to_string(),
+             "chrono::NaiveDate" => return "Date".to_string(),
+             "chrono::NaiveTime" => return "Time".to_string(),
++            "jiff::Timestamp" => return "DateTime".to_string(),
++            "jiff::civil::Date" => return "Date".to_string(),
+             "uuid::Uuid" => return "Uuid".to_string(),
+             "url::Url" => return "Url".to_string(),
+             "std::net::Ipv4Addr" => return "Ipv4".to_string(),

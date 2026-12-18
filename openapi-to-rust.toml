@@ -1,0 +1,34 @@
+# Configuration for https://github.com/gpu-cli/openapi-to-rust
+# Regenerate with: openapi-to-rust generate   (paths are relative to this file)
+
+[generator]
+spec_path = "openapi.yaml"
+output_dir = "src/generated"
+module_name = "mistral"
+# Spec corrections, applied in order before analysis.
+overlays = ["overlays/fixes.overlay.yaml"]
+
+[generator.types]
+# "jiff" comes from nix/openapi-to-rust-jiff.patch (not an upstream strategy):
+# date-time -> jiff::Timestamp, date -> jiff::civil::Date.
+date_time = "jiff"
+date = "jiff"
+
+[generator.builders]
+enabled = true
+threshold = 3
+
+[features]
+enable_async_client = true
+enable_sse_client = true
+
+[http_client]
+base_url = "https://api.mistral.ai"
+timeout_seconds = 120
+
+[http_client.retry]
+max_retries = 3
+
+[http_client.auth]
+type = "Bearer"
+header_name = "Authorization"
