@@ -27,6 +27,10 @@ let response = client
 [`examples/chat.rs`](examples/chat.rs) shows a buffered and a streamed chat
 completion: `MISTRAL_API_KEY=... cargo run --example chat`.
 
+Enums and tagged unions are open: a value the spec does not list yet
+deserializes to `Custom(String)` or `Unknown(serde_json::Value)` instead of
+failing, so match them with a wildcard arm.
+
 Dates and times are [jiff](https://docs.rs/jiff) types: `jiff::Timestamp` for
 `date-time`, `jiff::civil::Date` for `date`.
 
@@ -62,6 +66,6 @@ generator rewrites; update `Cargo.toml` when that file changes.
 
 - **Spec**: the `Update OpenAPI spec` workflow runs daily and opens a pull
   request when the upstream spec changes. Locally: `generate-sdk --fetch`.
-- **Generator**: bump `version`, `hash` and `cargoHash` of `openapi-to-rust`
-  in `flake.nix`, check that the jiff patch still applies, then `generate-sdk`.
+- **Generator**: bump `version`, `rev`, `hash` and `cargoHash` of
+  `openapi-to-rust` in `flake.nix`, check that the jiff patch still applies, then `generate-sdk`.
 - **Toolchain and nixpkgs**: `nix flake update`.

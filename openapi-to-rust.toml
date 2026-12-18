@@ -7,6 +7,10 @@ output_dir = "src/generated"
 module_name = "mistral"
 # Spec corrections, applied in order before analysis.
 overlays = ["overlays/fixes.overlay.yaml"]
+# Values the spec does not list yet must not fail deserialization: unknown
+# enum strings become `Custom(String)`, unknown union tags `Unknown(Value)`.
+extensible_enums = true
+extensible_unions = true
 
 [generator.types]
 # "jiff" comes from nix/openapi-to-rust-jiff.patch (not an upstream strategy):

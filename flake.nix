@@ -51,14 +51,19 @@
             # https://github.com/gpu-cli/openapi-to-rust — not packaged in nixpkgs.
             openapi-to-rust = pkgs.rustPlatform.buildRustPackage (finalAttrs: {
               pname = "openapi-to-rust";
-              version = "0.26.0";
+              # One commit past v0.26.0, for the global `extensible_enums`
+              # switch. Go back to a tagged release (fetchCrate) once one
+              # includes it.
+              version = "0.26.0-unstable-2026-12-04";
 
-              src = pkgs.fetchCrate {
-                inherit (finalAttrs) pname version;
-                hash = "sha256-6XUf/+qK1D+aNeHIJy4KcCEPTRouEHtAtWwDeP4swYY=";
+              src = pkgs.fetchFromGitHub {
+                owner = "gpu-cli";
+                repo = "openapi-to-rust";
+                rev = "76608eaea60160b0bb2a79cca364b13e8180cf5e";
+                hash = "sha256-5Wr2A6n2AprRTopXQYH59KepKhtaXhOjER0buTIzRIk=";
               };
 
-              cargoHash = "sha256-st5EYEime5o9kNGJ8KHmASUxA4aVMg8DVqQfdokCmLg=";
+              cargoHash = "sha256-FtS7UfEvh8NvH6LFaVrcZeKU3bMaF+SkfZ3Jqrdp/ic=";
 
               # Adds a `jiff` strategy for `format: date-time` / `date`
               # ([generator.types] in openapi-to-rust.toml); upstream only
@@ -70,7 +75,7 @@
               nativeBuildInputs = [ pkgs.pkg-config ];
               buildInputs = [ pkgs.aws-lc ];
 
-              # The test suite needs fixtures that are not shipped in the crate tarball.
+              # The test suite needs a git submodule and network access.
               doCheck = false;
 
               meta = {
