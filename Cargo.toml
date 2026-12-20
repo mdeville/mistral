@@ -6,6 +6,11 @@
 	rust-version = "1.88"
 	version = "0.1.0"
 
+# The doc comments are descriptions copied from the spec. rustdoc takes their
+# indented text for Rust examples, which do not compile.
+[lib]
+	doctest = false
+
 # Mirrors src/generated/REQUIRED_DEPS.toml, which openapi-to-rust rewrites on
 # every generation; update this list when that file changes.
 # base64 is deliberately one release ahead of the generator's "0.22".
