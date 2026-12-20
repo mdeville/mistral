@@ -37,7 +37,8 @@ Dates and times are [jiff](https://docs.rs/jiff) types: `jiff::Timestamp` for
 ## Development
 
 The tools come from the Nix dev shell, loaded by direnv (`direnv allow`) or
-with `nix develop`. It provides the stable Rust toolchain (from
+with `nix develop`. It provides the Rust toolchain pinned in
+`rust-toolchain.toml` (from
 [rust-overlay](https://github.com/oxalica/rust-overlay)), `openapi-to-rust`
 and `generate-sdk`.
 
@@ -68,4 +69,6 @@ generator rewrites; update `Cargo.toml` when that file changes.
   request when the upstream spec changes. Locally: `generate-sdk --fetch`.
 - **Generator**: bump `version`, `rev`, `hash` and `cargoHash` of
   `openapi-to-rust` in `flake.nix`, check that the jiff patch still applies, then `generate-sdk`.
-- **Toolchain and nixpkgs**: `nix flake update`.
+- **Toolchain**: bump `channel` in `rust-toolchain.toml`, then
+  `nix flake update rust-overlay` if the pinned overlay does not know that version yet.
+- **nixpkgs**: `nix flake update`.

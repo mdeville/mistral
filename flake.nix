@@ -32,14 +32,10 @@
           ...
         }:
         let
-          # Latest stable toolchain known to the pinned rust-overlay;
-          # bump it with `nix flake update rust-overlay`.
-          rustToolchain = pkgs.rust-bin.stable.latest.default.override {
-            extensions = [
-              "rust-src"
-              "rust-analyzer"
-            ];
-          };
+          # Version and components are pinned in rust-toolchain.toml, shared
+          # with rustup users. The pinned rust-overlay must know the version:
+          # run `nix flake update rust-overlay` after bumping it.
+          rustToolchain = pkgs.rust-bin.fromRustupToolchainFile ./rust-toolchain.toml;
         in
         {
           _module.args.pkgs = import inputs.nixpkgs {
