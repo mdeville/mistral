@@ -45,6 +45,8 @@ PREPOSITIONS = frozenset({"to", "from", "by", "for", "of", "in", "with"})
 
 # Path of the modules holding the generated code, as seen from facade.rs.
 GENERATED = "crate::generated"
+# Read by `Client::from_env`; the name the official Mistral SDKs use.
+API_KEY_VARIABLE = "MISTRAL_API_KEY"
 
 
 def fail(message):
@@ -448,6 +450,20 @@ def emit_rust(root, constructors, client_items):
         "#[derive(Clone, Default)]",
         "pub struct Client {",
         "    inner: HttpClient,",
+        "}",
+        "",
+        "impl Client {",
+        f"    /// Client authenticated with the API key in the `{API_KEY_VARIABLE}`",
+        "    /// environment variable, with the configuration of [`Client::new`].",
+        "    ///",
+        "    /// Fails if the variable is not set, is empty or is not Unicode.",
+        "    pub fn from_env() -> Result<Self, std::env::VarError> {",
+        f'        let api_key = std::env::var("{API_KEY_VARIABLE}")?;',
+        "        if api_key.is_empty() {",
+        "            return Err(std::env::VarError::NotPresent);",
+        "        }",
+        "        Ok(Self::new().with_api_key(api_key))",
+        "    }",
         "}",
         "",
         "impl From<HttpClient> for Client {",

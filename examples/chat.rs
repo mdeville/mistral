@@ -23,7 +23,7 @@ fn user(text: &str) -> ChatCompletionRequestMessagesItemUnion {
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let client = Client::new().with_api_key(std::env::var("MISTRAL_API_KEY")?);
+    let client = Client::from_env()?;
 
     // A plain method takes every parameter, optional ones as `Option`.
     let models = client.models().list(None::<&str>, None::<&str>).await?;

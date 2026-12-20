@@ -340,6 +340,20 @@ pub struct Client {
     inner: HttpClient,
 }
 
+impl Client {
+    /// Client authenticated with the API key in the `MISTRAL_API_KEY`
+    /// environment variable, with the configuration of [`Client::new`].
+    ///
+    /// Fails if the variable is not set, is empty or is not Unicode.
+    pub fn from_env() -> Result<Self, std::env::VarError> {
+        let api_key = std::env::var("MISTRAL_API_KEY")?;
+        if api_key.is_empty() {
+            return Err(std::env::VarError::NotPresent);
+        }
+        Ok(Self::new().with_api_key(api_key))
+    }
+}
+
 impl From<HttpClient> for Client {
     fn from(inner: HttpClient) -> Self {
         Self { inner }

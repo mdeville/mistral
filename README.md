@@ -14,7 +14,8 @@ use mistral_sdk::{
     ChatCompletionRequestMessagesItemUnion, Client, UserMessage, UserMessageContent,
 };
 
-let client = Client::new().with_api_key(std::env::var("MISTRAL_API_KEY")?);
+// Reads MISTRAL_API_KEY. Or: Client::new().with_api_key(key)
+let client = Client::from_env()?;
 
 let models = client.models().list(None::<&str>, None::<&str>).await?;
 
@@ -65,8 +66,10 @@ and `generate-sdk`.
 | --- | --- |
 | `generate-sdk` | Regenerate `src/generated` from `openapi.yaml` |
 | `generate-sdk --fetch` | Download the latest spec first |
-| `generate-sdk --check` | Fail if `src/generated` is stale |
+| `generate-sdk --check` | Fail if `src/generated` is stale, or if `Cargo.toml` does not mirror `REQUIRED_DEPS.toml` |
 | `cargo test` | Wire-format tests for the generated types, and tests of the grouped client |
+| `cargo check --target wasm32-unknown-unknown` | Check the wasm build |
+| `scripts/release.sh 0.2.0` | Set the version, run every check, commit and tag. Pushes and publishes nothing |
 
 ## Layout
 
@@ -77,12 +80,16 @@ and `generate-sdk`.
 | `openapi-to-rust.toml` | Generator configuration |
 | `facade.toml` | Method names of the grouped client, where the derived name reads badly |
 | `tools/generate_facade.py` | Generates the grouped client from the flat one |
+| `tools/check_deps.py` | Compares `Cargo.toml` with the dependencies the generated code needs |
+| `scripts/release.sh` | Prepares a release |
 | `src/generated/` | Generated code. Do not edit |
 | `nix/openapi-to-rust-jiff.patch` | Adds the `jiff` date strategy to the generator |
 | `flake.nix` | Packages the generator and defines the dev shell |
 
 `Cargo.toml` dependencies mirror `src/generated/REQUIRED_DEPS.toml`, which the
 generator rewrites; update `Cargo.toml` when that file changes.
+`generate-sdk --check` compares the two. A deliberate difference goes in
+`[package.metadata.required-deps]` of `Cargo.toml`.
 
 ## Grouped client
 
@@ -107,6 +114,13 @@ name in `facade.toml` to keep it.
 
 Native support in the generator is requested in
 [openapi-to-rust#136](https://github.com/gpu-cli/openapi-to-rust/issues/136).
+
+## Releasing
+
+`scripts/release.sh <version>`, on a clean `main`: it sets the version in
+`Cargo.toml`, runs the checks of the CI plus `cargo package`, commits and tags
+`v<version>`. It then prints the commands to push and to publish, which it
+does not run.
 
 ## Updating
 

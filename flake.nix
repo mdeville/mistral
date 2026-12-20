@@ -85,7 +85,8 @@
             # Regenerate src/generated from openapi.yaml. Run from the repo root.
             #   generate-sdk           regenerate from the vendored spec
             #   generate-sdk --fetch   refresh openapi.yaml from upstream first
-            #   generate-sdk --check   fail if src/generated is stale (for CI)
+            #   generate-sdk --check   fail if src/generated is stale, or if
+            #                          Cargo.toml lacks a dependency it needs (for CI)
             #
             # Two steps: openapi-to-rust writes the flat client and the types,
             # then tools/generate_facade.py groups the client methods by tag
@@ -144,6 +145,7 @@
                     exit 1
                   fi
                   echo "src/generated is up to date"
+                  python3 tools/check_deps.py
                 else
                   rm -rf src/generated
                   cp -r "$out" src/generated

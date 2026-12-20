@@ -25,6 +25,7 @@ jobs:
       - name: Flake
         run: nix flake check
 
+      # Also checks that Cargo.toml has the dependencies of the generated code.
       - name: Generated code is up to date
         run: nix develop --command generate-sdk --check
 
@@ -36,3 +37,6 @@ jobs:
 
       - name: Test
         run: nix develop --command cargo test --all-targets
+
+      - name: Build for wasm
+        run: nix develop --command cargo check --target wasm32-unknown-unknown

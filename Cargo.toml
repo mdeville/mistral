@@ -1,8 +1,11 @@
 [package]
 	description = "Rust SDK for the Mistral AI API, generated from its OpenAPI spec with openapi-to-rust"
 	edition = "2024"
+	# What a published crate contains: the sources, not the generation inputs.
+	include = ["/LICENSE", "/README.md", "/examples", "/src", "/tests"]
 	license = "MIT"
 	name = "mistral-sdk"
+	repository = "https://github.com/mdeville/mistral"
 	rust-version = "1.88"
 	version = "0.1.0"
 
@@ -11,9 +14,14 @@
 [lib]
 	doctest = false
 
+[package.metadata.required-deps]
+	# One release ahead of the generator's "0.22".
+	version-differs = ["base64"]
+
 # Mirrors src/generated/REQUIRED_DEPS.toml, which openapi-to-rust rewrites on
 # every generation; update this list when that file changes.
-# base64 is deliberately one release ahead of the generator's "0.22".
+# `generate-sdk --check` compares the two (tools/check_deps.py), with the
+# deliberate differences listed in [package.metadata.required-deps].
 [dependencies]
 	base64 = "0.23"
 	bytes = { version = "1", features = ["serde"] }

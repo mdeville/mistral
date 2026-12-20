@@ -2,3 +2,5 @@
 	channel = "1.100.1"
 	components = ["rustfmt", "clippy", "rust-src", "rust-analyzer"]
 	profile = "default"
+	# The generated client supports wasm; CI checks that it still builds there.
+	targets = ["wasm32-unknown-unknown"]
