@@ -2,37 +2,37 @@
 # Regenerate with: openapi-to-rust generate   (paths are relative to this file)
 
 [generator]
-spec_path = "openapi.yaml"
-output_dir = "src/generated"
-module_name = "mistral"
-# Spec corrections, applied in order before analysis.
-overlays = ["overlays/fixes.overlay.yaml"]
-# Values the spec does not list yet must not fail deserialization: unknown
-# enum strings become `Custom(String)`, unknown union tags `Unknown(Value)`.
-extensible_enums = true
-extensible_unions = true
+	module_name = "mistral"
+	output_dir = "src/generated"
+	spec_path = "openapi.yaml"
+	# Spec corrections, applied in order before analysis.
+	overlays = ["overlays/fixes.overlay.yaml"]
+	# Values the spec does not list yet must not fail deserialization: unknown
+	# enum strings become `Custom(String)`, unknown union tags `Unknown(Value)`.
+	extensible_enums = true
+	extensible_unions = true
 
-[generator.types]
-# "jiff" comes from nix/openapi-to-rust-jiff.patch (not an upstream strategy):
-# date-time -> jiff::Timestamp, date -> jiff::civil::Date.
-date_time = "jiff"
-date = "jiff"
+	[generator.types]
+		# "jiff" comes from nix/openapi-to-rust-jiff.patch (not an upstream strategy):
+		# date-time -> jiff::Timestamp, date -> jiff::civil::Date.
+		date = "jiff"
+		date_time = "jiff"
 
-[generator.builders]
-enabled = true
-threshold = 3
+	[generator.builders]
+		enabled = true
+		threshold = 3
 
 [features]
-enable_async_client = true
-enable_sse_client = true
+	enable_async_client = true
+	enable_sse_client = true
 
 [http_client]
-base_url = "https://api.mistral.ai"
-timeout_seconds = 120
+	base_url = "https://api.mistral.ai"
+	timeout_seconds = 120
 
-[http_client.retry]
-max_retries = 3
+	[http_client.retry]
+		max_retries = 3
 
-[http_client.auth]
-type = "Bearer"
-header_name = "Authorization"
+	[http_client.auth]
+		header_name = "Authorization"
+		type = "Bearer"

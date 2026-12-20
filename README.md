@@ -6,26 +6,45 @@ the [OpenAPI spec](https://docs.mistral.ai/openapi.yaml) with
 
 ## Usage
 
+Operations are grouped as in the API reference: `client.chat()`,
+`client.files()`, `client.beta().libraries().documents()`.
+
 ```rust
 use mistral_sdk::{
-    ChatCompletionRequestMessagesItemUnion, HttpClient, UserMessage, UserMessageContent,
+    ChatCompletionRequestMessagesItemUnion, Client, UserMessage, UserMessageContent,
 };
 
-let client = HttpClient::new().with_api_key(std::env::var("MISTRAL_API_KEY")?);
+let client = Client::new().with_api_key(std::env::var("MISTRAL_API_KEY")?);
+
+let models = client.models().list(None::<&str>, None::<&str>).await?;
+
 let response = client
-    .chat_completion_v1_chat_completions_post_builder(
+    .chat()
+    .complete_builder(
         vec![ChatCompletionRequestMessagesItemUnion::UserMessage(UserMessage {
             content: Some(UserMessageContent::String("Hello".into())),
             role: None,
         })],
         "mistral-small-latest".to_string(),
     )
+    .max_tokens(200)
     .send()
     .await?;
 ```
 
-[`examples/chat.rs`](examples/chat.rs) shows a buffered and a streamed chat
-completion: `MISTRAL_API_KEY=... cargo run --example chat`.
+An operation can have several methods:
+
+| Method | Use |
+| --- | --- |
+| `complete(request)` | Every parameter as an argument, optional ones as `Option` |
+| `complete_builder(required..)` | Optional parameters as setters, then `.send()` |
+| `complete_sse(request)`, `complete_sse_builder(required..)` | Streamed response, as server-sent events |
+| `download_binary_stream(..)` | Binary response as a stream of chunks, instead of buffered |
+
+[`src/generated/FACADE_METHODS.md`](src/generated/FACADE_METHODS.md) lists
+every call with its HTTP request.
+[`examples/chat.rs`](examples/chat.rs) lists the models, then runs a buffered
+and a streamed chat completion: `MISTRAL_API_KEY=... cargo run --example chat`.
 
 Enums and tagged unions are open: a value the spec does not list yet
 deserializes to `Custom(String)` or `Unknown(serde_json::Value)` instead of
@@ -47,7 +66,7 @@ and `generate-sdk`.
 | `generate-sdk` | Regenerate `src/generated` from `openapi.yaml` |
 | `generate-sdk --fetch` | Download the latest spec first |
 | `generate-sdk --check` | Fail if `src/generated` is stale |
-| `cargo test` | Wire-format tests for the generated types |
+| `cargo test` | Wire-format tests for the generated types, and tests of the grouped client |
 
 ## Layout
 
@@ -56,12 +75,38 @@ and `generate-sdk`.
 | `openapi.yaml` | Verbatim copy of the upstream spec |
 | `overlays/fixes.overlay.yaml` | Corrections to the spec, applied at generation time |
 | `openapi-to-rust.toml` | Generator configuration |
+| `facade.toml` | Method names of the grouped client, where the derived name reads badly |
+| `tools/generate_facade.py` | Generates the grouped client from the flat one |
 | `src/generated/` | Generated code. Do not edit |
 | `nix/openapi-to-rust-jiff.patch` | Adds the `jiff` date strategy to the generator |
 | `flake.nix` | Packages the generator and defines the dev shell |
 
 `Cargo.toml` dependencies mirror `src/generated/REQUIRED_DEPS.toml`, which the
 generator rewrites; update `Cargo.toml` when that file changes.
+
+## Grouped client
+
+openapi-to-rust puts every operation on one `HttpClient`, as a method named
+after its operationId (`files_api_routes_list_files`). `generate-sdk` then runs
+`tools/generate_facade.py`, which writes `src/generated/facade.rs`: `Client`
+and one `...Api` struct per tag, whose methods call the flat ones.
+`Client::http()` returns the flat client, also exported as
+`mistral_sdk::generated::HttpClient`.
+
+- **Group**: the operation's tag, split on dots. `beta.libraries.documents`
+  gives `client.beta().libraries().documents()`.
+- **Method name**: derived from the operationId, by dropping what repeats the
+  path and the group. Operations whose names would clash inside a group keep a
+  longer name, down to the full operationId.
+- **Override**: `operationId = "name"` in `facade.toml`, for the names the
+  derivation gets wrong.
+
+A spec update can rename a derived method, which breaks callers. The diff of
+`src/generated/FACADE_METHODS.md` shows it as one changed line; pin the old
+name in `facade.toml` to keep it.
+
+Native support in the generator is requested in
+[openapi-to-rust#136](https://github.com/gpu-cli/openapi-to-rust/issues/136).
 
 ## Updating
 

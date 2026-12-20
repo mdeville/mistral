@@ -1,0 +1,44 @@
+# Method names of the grouped client (src/generated/facade.rs), where the
+# name derived from the operationId reads badly.
+#
+#   operationId = "method_name"
+#
+# The group comes from the operation's tag and cannot be changed here. Every
+# other operation gets a derived name: see src/generated/FACADE_METHODS.md for
+# the result and tools/generate_facade.py for the rules.
+
+[methods]
+	# The operationId only repeats the group: client.chat().chat_completion().
+	agents_completion_v1_agents_completions_post = "complete"
+	audio_api_v1_transcriptions_post = "complete"
+	audio_api_v1_transcriptions_post_stream = "stream"
+	chat_classifications_v1_chat_classifications_post = "classify_chat"
+	chat_completion_v1_chat_completions_post = "complete"
+	chat_moderations_v1_chat_moderations_post = "moderate_chat"
+	classifications_v1_classifications_post = "classify"
+	detections_v1_watermarking_detect_post = "detect"
+	embeddings_v1_embeddings_post = "create"
+	fim_completion_v1_fim_completions_post = "complete"
+	moderations_v1_moderations_post = "moderate"
+	ocr_v1_ocr_post = "process"
+	schedule_workflow_v1_workflows_schedules_post = "schedule"
+	search_index_v1_context_search_indexes__index_name__search_post = "search"
+	speech_v1_audio_speech_post = "complete"
+
+	# Named after a backend service rather than the resource.
+	billing_api_public_get_budget = "get_budget"
+	billing_api_public_get_my_spending_limits = "get_my_spending_limits"
+	billing_api_public_get_subscription = "get_subscription"
+	jobs_api_routes_fine_tuning_archive_fine_tuned_model = "archive"
+	jobs_api_routes_fine_tuning_unarchive_fine_tuned_model = "unarchive"
+	jobs_api_routes_fine_tuning_update_fine_tuned_model = "update"
+	libraries_share_create_v1 = "update_or_create"
+	libraries_share_delete_v1 = "delete"
+	libraries_share_list_v1 = "list"
+
+	# Other leftovers.
+	generate_managed_index_summary_post_v1_context_search_indexes__index_name__summary_field__language__post = "generate_managed_summary"
+	get_stream_events_v1_workflows_events_stream_get = "stream"
+	get_workflow_events_v1_workflows_events_list_get = "list"
+	users_api_admin_user_groups_assign_users_to_group = "assign_users"
+	users_api_admin_user_groups_remove_users_from_group = "remove_users"

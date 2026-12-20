@@ -86,23 +86,69 @@
             #   generate-sdk           regenerate from the vendored spec
             #   generate-sdk --fetch   refresh openapi.yaml from upstream first
             #   generate-sdk --check   fail if src/generated is stale (for CI)
+            #
+            # Two steps: openapi-to-rust writes the flat client and the types,
+            # then tools/generate_facade.py groups the client methods by tag
+            # (facade.rs), with the method names of facade.toml.
             generate-sdk = pkgs.writeShellApplication {
               name = "generate-sdk";
               runtimeInputs = [
                 config.packages.openapi-to-rust
                 pkgs.curl
+                pkgs.python3
+                # rustfmt, for the facade.
+                rustToolchain
               ];
               text = ''
                 if [ ! -f openapi-to-rust.toml ]; then
                   echo "generate-sdk: run from the repository root (openapi-to-rust.toml not found)" >&2
                   exit 1
                 fi
-                if [ "''${1:-}" = "--fetch" ]; then
-                  shift
-                  curl --fail --silent --show-error --location \
-                    --output openapi.yaml https://docs.mistral.ai/openapi.yaml
+                check=false
+                for arg in "$@"; do
+                  case "$arg" in
+                    --fetch)
+                      curl --fail --silent --show-error --location \
+                        --output openapi.yaml https://docs.mistral.ai/openapi.yaml
+                      ;;
+                    --check) check=true ;;
+                    *)
+                      echo "generate-sdk: unknown argument $arg" >&2
+                      exit 2
+                      ;;
+                  esac
+                done
+
+                # Generate in a scratch copy. The facade step reads two large
+                # JSON files that openapi-to-rust can only write next to its
+                # output, and they are not part of the SDK.
+                work=$(mktemp -d)
+                trap 'rm -rf "$work"' EXIT
+                cp -r openapi.yaml openapi-to-rust.toml overlays "$work"
+                (
+                  cd "$work"
+                  openapi-to-rust generate --config openapi-to-rust.toml --quiet \
+                    --bindings-metadata bindings.json --effective-spec effective-spec.json
+                )
+                # output_dir of openapi-to-rust.toml.
+                out="$work/src/generated"
+                python3 tools/generate_facade.py \
+                  --spec "$out/effective-spec.json" --bindings "$out/bindings.json" \
+                  --names facade.toml \
+                  --out "$out/facade.rs" --methods "$out/FACADE_METHODS.md"
+                rm "$out/bindings.json" "$out/effective-spec.json"
+
+                if [ "$check" = true ]; then
+                  if ! diff --recursive --brief "$out" src/generated; then
+                    echo "generate-sdk: src/generated is stale, run generate-sdk" >&2
+                    exit 1
+                  fi
+                  echo "src/generated is up to date"
+                else
+                  rm -rf src/generated
+                  cp -r "$out" src/generated
+                  echo "Generated src/generated"
                 fi
-                exec openapi-to-rust generate --config openapi-to-rust.toml "$@"
               '';
             };
 

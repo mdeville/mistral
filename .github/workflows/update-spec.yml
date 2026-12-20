@@ -68,6 +68,8 @@ jobs:
             Before merging, check that:
             - `Cargo.toml` still matches `src/generated/REQUIRED_DEPS.toml`
             - `overlays/fixes.overlay.yaml` still applies and is still needed
+            - `src/generated/FACADE_METHODS.md` has no renamed method: a changed
+              line there is a breaking change, pin the old name in `facade.toml`
 
             Checks do not run automatically on pull requests opened by this
             workflow; close and reopen the pull request to trigger them.
