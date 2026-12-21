@@ -2,7 +2,7 @@
 
 [![crates.io](https://img.shields.io/crates/v/mistral-rs.svg)](https://crates.io/crates/mistral-rs)
 [![docs.rs](https://img.shields.io/docsrs/mistral-rs)](https://docs.rs/mistral-rs)
-[![CI](https://github.com/mdeville/mistral-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/mdeville/mistral-rs/actions/workflows/ci.yml)
+[![CI](https://github.com/mdeville/mistral-rs/actions/workflows/release.yml/badge.svg)](https://github.com/mdeville/mistral-rs/actions/workflows/release.yml)
 [![MSRV](https://img.shields.io/crates/msrv/mistral-rs)](Cargo.toml)
 [![License: MIT](https://img.shields.io/crates/l/mistral-rs)](LICENSE)
 
@@ -115,9 +115,7 @@ and `generate-sdk`.
 | `generate-sdk --check` | Fail if `src/generated` is stale, or if `Cargo.toml` does not mirror `REQUIRED_DEPS.toml` |
 | `cargo test` | Wire-format tests for the generated types, the examples of the spec, and tests of the grouped client |
 | `cargo check --target wasm32-unknown-unknown` | Check the wasm build |
-| `cargo xtask check-api` | Fail if a call of the last release is gone and the version is not a breaking bump |
 | `cargo test -p xtask` | Tests of the generators |
-| `cargo xtask release-prepare 0.3.0` | Set the version and date the changelog, for the commit that releases. Commits and publishes nothing |
 
 ## Layout
 
@@ -131,6 +129,7 @@ and `generate-sdk`.
 | `xtask/` | The generators and checks, a crate of the workspace that is not published. `cargo xtask --help` lists them |
 | `src/generated/` | Generated code. Do not edit |
 | `nix/openapi-to-rust-jiff.patch` | Adds the `jiff` date strategy to the generator |
+| `release-plz.toml` | Configuration of release-plz, which makes the releases |
 | `flake.nix` | Packages the generator and defines the dev shell |
 
 `Cargo.toml` dependencies mirror `src/generated/REQUIRED_DEPS.toml`, which the
@@ -156,11 +155,10 @@ after its operationId (`files_api_routes_list_files`). `generate-sdk` then runs
   derivation gets wrong.
 
 A spec update can rename or remove a derived method, which breaks callers.
-`cargo xtask check-api`, run by the CI, compares
-`src/generated/FACADE_METHODS.md` with the one of the last release tag and
-fails when a call is gone. Either pin
-the old name in `facade.toml`, or accept the break by making the version in
-`Cargo.toml` a breaking bump (`0.1.x` to `0.2.0`).
+The diff of `src/generated/FACADE_METHODS.md` shows it, one line per call.
+Either pin the old name in `facade.toml`, or accept the break: the release
+pull request then proposes a breaking version (`0.2.x` to `0.3.0`), see
+[Releasing](#releasing).
 
 - **Pagination**: a list operation gets a `*_paginated` method when its
   signature shows one of three conventions: a `cursor` or `page_token`
@@ -185,22 +183,22 @@ Native support in the generator is requested in
 
 ## Releasing
 
-Changes that users will notice go under `Unreleased` in
-[`CHANGELOG.md`](CHANGELOG.md) as they are made.
+Releases are made by [release-plz](https://release-plz.dev), from the
+`Release` workflow, on every push to `main`:
 
-A release is a commit on `main` whose version in `Cargo.toml` has no
-`v<version>` tag yet. To make one:
+1. It opens or updates a release pull request, with the next version in
+   `Cargo.toml` and `Cargo.lock` and the new section of
+   [`CHANGELOG.md`](CHANGELOG.md), written from the commits since the last
+   release. [cargo-semver-checks](https://github.com/obi1kenobi/cargo-semver-checks)
+   compares the public API with the last release: a break makes the next
+   version a breaking one (`0.2.x` to `0.3.0`), anything else a patch.
+2. Merging that pull request releases: once the checks of the CI pass on
+   `main`, the workflow publishes the crate to crates.io, tags the commit
+   `v<version>` and creates the GitHub release.
 
-1. Run the `Release pull request` workflow with the version. It runs
-   `cargo xtask release-prepare <version>`, which sets the version in
-   `Cargo.toml` and `Cargo.lock` and turns `Unreleased` into the section of
-   that version, and opens a pull request with the result.
-2. Merge the pull request. The `Release` workflow runs the checks of the CI on
-   the merged commit, publishes the crate to crates.io, tags the commit and
-   creates the GitHub release from the changelog section.
-
-The same commit can be made by hand: run `cargo xtask release-prepare
-<version>`, commit and push to `main`.
+The changelog entries are the commit titles, so write them for users of the
+crate. Edit the pull request branch to reword an entry or to choose another
+version.
 
 Publishing uses crates.io
 [trusted publishing](https://crates.io/docs/trusted-publishing), so the
@@ -208,9 +206,6 @@ repository holds no token. The crate must list this repository as a trusted
 publisher, with the workflow `release.yml` and the environment `release`.
 Required reviewers on that environment make each publication wait for an
 approval.
-
-If the `Release` workflow fails, fix the cause and run it again from the
-Actions tab: it skips what is already done.
 
 ## Updating
 

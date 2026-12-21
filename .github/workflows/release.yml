@@ -1,124 +1,82 @@
 name: Release
 
-# A commit on main whose Cargo.toml has a version without a `v<version>` tag
-# is a release. This runs the checks of the CI on it, publishes the crate,
-# then tags the commit and creates the GitHub release from its section of
-# CHANGELOG.md.
+# Releases are made by release-plz (https://release-plz.dev), configured in
+# release-plz.toml. On every push to main:
 #
-# Such a commit comes from `cargo xtask release-prepare <version>`, usually
-# through the pull request of the "Release pull request" workflow.
+# - `release-pr` opens or updates the release pull request: the next version
+#   in Cargo.toml and Cargo.lock, and CHANGELOG.md written from the commits
+#   since the last release. cargo-semver-checks tells it whether the public
+#   API broke, which decides the version.
+# - `release` publishes the version of Cargo.toml when crates.io does not have
+#   it, which is the case once the release pull request is merged. It tags the
+#   commit and creates the GitHub release. It runs after the checks of the CI.
 #
-# Requires a trusted publisher for the crate on crates.io (Settings > Trusted
-# Publishing): this repository, workflow `release.yml`, environment `release`.
-# No token is stored. Adding required reviewers to the `release` environment
-# (Settings > Environments) makes every publication wait for an approval.
+# Requires:
+# - a trusted publisher for the crate on crates.io (Settings > Trusted
+#   Publishing): this repository, workflow `release.yml`, environment
+#   `release`. No token is stored. Required reviewers on the `release`
+#   environment (Settings > Environments) make each publication wait for an
+#   approval.
+# - the repository setting "Allow GitHub Actions to create and approve pull
+#   requests" (Settings > Actions > General > Workflow permissions).
 
 on:
   push:
     branches: [main]
-    paths: [Cargo.toml]
-  workflow_dispatch:
 
 permissions:
   contents: read
 
-# Releases are never cancelled, and never run two at a time.
-concurrency:
-  group: release
-  cancel-in-progress: false
-
 jobs:
-  detect:
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    outputs:
-      crate: ${{ steps.package.outputs.crate }}
-      version: ${{ steps.package.outputs.version }}
-      release: ${{ steps.tag.outputs.release }}
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Read the package
-        id: package
-        run: |
-          python3 - >> "$GITHUB_OUTPUT" <<'PYTHON'
-          import tomllib
-          with open("Cargo.toml", "rb") as file:
-              package = tomllib.load(file)["package"]
-          print(f"crate={package['name']}")
-          print(f"version={package['version']}")
-          PYTHON
-
-      - name: Look for the tag
-        id: tag
-        env:
-          VERSION: ${{ steps.package.outputs.version }}
-        run: |
-          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" >/dev/null; then
-            echo "v$VERSION is already released"
-            echo "release=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "v$VERSION is to be released"
-            echo "release=true" >> "$GITHUB_OUTPUT"
-          fi
-
   check:
-    needs: detect
-    if: needs.detect.outputs.release == 'true'
     uses: ./.github/workflows/ci.yml
 
-  publish:
-    needs: [detect, check]
+  release:
+    needs: check
     runs-on: ubuntu-latest
     environment: release
     permissions:
       # The tag and the GitHub release.
       contents: write
+      pull-requests: read
       # The identity crates.io trusts.
       id-token: write
-    env:
-      CRATE: ${{ needs.detect.outputs.crate }}
-      VERSION: ${{ needs.detect.outputs.version }}
     steps:
       - uses: actions/checkout@v7
-
-      - uses: cachix/install-nix-action@v32.1.1
         with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+          persist-credentials: false
 
-      # A version cannot be published twice. When a run failed after
-      # publishing, running it again goes on with the tag and the release.
-      - name: Look for the version on crates.io
-        id: registry
-        run: |
-          # Path of a crate in the index: its first two letters, the next two.
-          index="https://index.crates.io/${CRATE:0:2}/${CRATE:2:2}/$CRATE"
-          if curl --fail --silent --show-error "$index" | grep --quiet "\"vers\":\"$VERSION\""; then
-            echo "$CRATE $VERSION is already on crates.io"
-            echo "published=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "published=false" >> "$GITHUB_OUTPUT"
-          fi
+      # The one pinned in rust-toolchain.toml.
+      - name: Install the Rust toolchain
+        run: rustup toolchain install
 
-      - name: Authenticate to crates.io
-        id: auth
-        if: steps.registry.outputs.published == 'false'
-        uses: rust-lang/crates-io-auth-action@v1.0.6
-
-      - name: Publish
-        if: steps.registry.outputs.published == 'false'
-        run: nix develop --command cargo publish
+      - uses: release-plz/action@v0.5
+        with:
+          command: release
         env:
-          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Tag and create the GitHub release
-        run: |
-          nix develop --command cargo xtask release-notes "$VERSION" > "$RUNNER_TEMP/notes.md"
-          prerelease=()
-          if [[ $VERSION == *-* ]]; then
-            prerelease=(--prerelease)
-          fi
-          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" \
-            --notes-file "$RUNNER_TEMP/notes.md" "${prerelease[@]}"
+  release-pr:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    # One at a time, the latest last: each run rewrites the pull request.
+    concurrency:
+      group: release-pr-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install the Rust toolchain
+        run: rustup toolchain install
+
+      - uses: release-plz/action@v0.5
+        with:
+          command: release-pr
         env:
-          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

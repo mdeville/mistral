@@ -1,29 +1,25 @@
 name: CI
 
+# Pushes to main are checked by the Release workflow, which calls this one
+# before it publishes anything.
 on:
-  push:
-    branches: [main]
   pull_request:
-  # By the Release workflow, on the commit it is about to publish.
   workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
-  # The name is the one of the calling workflow when there is one, so that a
-  # release and the push that starts it do not cancel each other.
+  # The name is the one of the calling workflow when there is one.
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Not on main: a cancelled run would skip the release that follows it.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          # The release tags, for `cargo xtask check-api`.
-          fetch-depth: 0
 
       - uses: cachix/install-nix-action@v32.1.1
         with:
@@ -35,9 +31,6 @@ jobs:
       # Also checks that Cargo.toml has the dependencies of the generated code.
       - name: Generated code is up to date
         run: nix develop --command generate-sdk --check
-
-      - name: No call of the last release is gone
-        run: nix develop --command cargo xtask check-api
 
       - name: Format
         run: nix develop --command cargo fmt --all --check

@@ -8,8 +8,6 @@
 [dependencies]
 	anyhow = "1"
 	clap = { version = "4", features = ["derive"] }
-	# Today, for the changelog.
-	jiff = "1"
 	prettyplease = "0.3"
 	proc-macro2 = "1"
 	quote = "1"
@@ -20,5 +18,3 @@
 	serde_yaml_ng = "0.10"
 	syn = { version = "3", features = ["extra-traits", "full", "visit", "visit-mut"] }
 	toml = "1"
-	# Sets the version without touching the rest of the manifest.
-	toml_edit = "0.25"
