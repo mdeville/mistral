@@ -248,6 +248,39 @@ fn page_stream<'a, T, E>(
     Box::pin(pages)
 }
 
+/// Stream of the events of a streamed response, decoded, returned by the
+/// `*_stream` and `*_events` methods. Use it with
+/// `futures_util::StreamExt` or `TryStreamExt`.
+pub type EventStream<T> =
+    crate::generated::sse::BoxSseStream<Result<T, crate::generated::sse::StreamingError>>;
+
+/// Decodes the `data` of each event. Leaves out what carries none: the
+/// `[DONE]` that ends a stream, pings and empty events.
+fn typed_events<T>(
+    events: crate::generated::sse::BoxSseStream<
+        Result<crate::generated::sse::SseEvent<String>, crate::generated::sse::StreamingError>,
+    >,
+) -> EventStream<T>
+where
+    T: serde::de::DeserializeOwned + Send + 'static,
+{
+    use futures_util::StreamExt;
+    Box::pin(events.filter_map(|event| {
+        let decoded = match event {
+            Ok(event) => {
+                let data = event.data.trim();
+                if data.is_empty() || data == "[DONE]" || event.event == "ping" {
+                    None
+                } else {
+                    Some(serde_json::from_str(data).map_err(Into::into))
+                }
+            }
+            Err(error) => Some(Err(error)),
+        };
+        std::future::ready(decoded)
+    }))
+}
+
 /// The reqwest client of the constructors that do not take one.
 ///
 /// Panics if it cannot be initialized, as `reqwest::Client::new` does.
@@ -944,6 +977,24 @@ impl<'a> AudioTranscriptionsApi<'a> {
     pub fn stream_builder(self, model: String) -> AudioApiV1TranscriptionsPostStreamBuilder<'a> {
         self.client
             .audio_api_v1_transcriptions_post_stream_builder(model)
+    }
+
+    /// Create Streaming Transcription (SSE)
+    ///
+    /// The response as a stream of typed events: the `data` of each event, decoded. Sets `stream` in the request. The stream ends with the response; an event that cannot be decoded is an error in it. The builder of [`Self::stream_sse_builder`] does the same with `.send_typed()`.
+    ///
+    /// `POST /v1/audio/transcriptions#stream`, operation `audio_api_v1_transcriptions_post_stream`. Calls [`HttpClient::audio_api_v1_transcriptions_post_stream_sse`], which gives the raw events.
+    pub async fn stream_events(
+        self,
+        request: AudioTranscriptionRequestStream,
+    ) -> Result<EventStream<TranscriptionStreamEventsData>, ApiOpError<serde_json::Value>> {
+        let mut request = request;
+        request.stream = Some(true);
+        Ok(typed_events(
+            self.client
+                .audio_api_v1_transcriptions_post_stream_sse(request)
+                .await?,
+        ))
     }
 
     /// Create Streaming Transcription (SSE)
@@ -4768,6 +4819,28 @@ impl<'a> BetaConversationsApi<'a> {
 
     /// Append new entries to an existing conversation.
     ///
+    /// The response as a stream of typed events: the `data` of each event, decoded. Sets `stream` in the request. The stream ends with the response; an event that cannot be decoded is an error in it. The builder of [`Self::append_stream_sse_builder`] does the same with `.send_typed()`.
+    ///
+    /// `POST /v1/conversations/{conversation_id}#stream`, operation `agents_api_v1_conversations_append_stream`. Calls [`HttpClient::agents_api_v1_conversations_append_stream_sse`], which gives the raw events.
+    pub async fn append_stream_events(
+        self,
+        conversation_id: impl AsRef<str>,
+        request: ConversationAppendStreamRequest,
+    ) -> Result<
+        EventStream<ConversationEventsData>,
+        ApiOpError<AgentsApiV1ConversationsAppendStreamApiError>,
+    > {
+        let mut request = request;
+        request.stream = Some(true);
+        Ok(typed_events(
+            self.client
+                .agents_api_v1_conversations_append_stream_sse(conversation_id, request)
+                .await?,
+        ))
+    }
+
+    /// Append new entries to an existing conversation.
+    ///
     /// Run completion on the history of the conversation and the user entries. Return the new created entries.
     ///
     /// `POST /v1/conversations/{conversation_id}#stream`, operation `agents_api_v1_conversations_append_stream`. Calls [`HttpClient::agents_api_v1_conversations_append_stream_sse`].
@@ -4978,6 +5051,28 @@ impl<'a> BetaConversationsApi<'a> {
 
     /// Restart a conversation starting from a given entry.
     ///
+    /// The response as a stream of typed events: the `data` of each event, decoded. Sets `stream` in the request. The stream ends with the response; an event that cannot be decoded is an error in it. The builder of [`Self::restart_stream_sse_builder`] does the same with `.send_typed()`.
+    ///
+    /// `POST /v1/conversations/{conversation_id}/restart#stream`, operation `agents_api_v1_conversations_restart_stream`. Calls [`HttpClient::agents_api_v1_conversations_restart_stream_sse`], which gives the raw events.
+    pub async fn restart_stream_events(
+        self,
+        conversation_id: impl AsRef<str>,
+        request: ConversationRestartStreamRequest,
+    ) -> Result<
+        EventStream<ConversationEventsData>,
+        ApiOpError<AgentsApiV1ConversationsRestartStreamApiError>,
+    > {
+        let mut request = request;
+        request.stream = Some(true);
+        Ok(typed_events(
+            self.client
+                .agents_api_v1_conversations_restart_stream_sse(conversation_id, request)
+                .await?,
+        ))
+    }
+
+    /// Restart a conversation starting from a given entry.
+    ///
     /// Given a conversation_id and an id, recreate a conversation from this point and run completion. A new conversation is returned with the new entries returned.
     ///
     /// `POST /v1/conversations/{conversation_id}/restart#stream`, operation `agents_api_v1_conversations_restart_stream`. Calls [`HttpClient::agents_api_v1_conversations_restart_stream_sse`].
@@ -5063,6 +5158,27 @@ impl<'a> BetaConversationsApi<'a> {
     ) -> AgentsApiV1ConversationsStartStreamBuilder<'a> {
         self.client
             .agents_api_v1_conversations_start_stream_builder(inputs)
+    }
+
+    /// Create a conversation and append entries to it.
+    ///
+    /// The response as a stream of typed events: the `data` of each event, decoded. Sets `stream` in the request. The stream ends with the response; an event that cannot be decoded is an error in it. The builder of [`Self::start_stream_sse_builder`] does the same with `.send_typed()`.
+    ///
+    /// `POST /v1/conversations#stream`, operation `agents_api_v1_conversations_start_stream`. Calls [`HttpClient::agents_api_v1_conversations_start_stream_sse`], which gives the raw events.
+    pub async fn start_stream_events(
+        self,
+        request: ConversationStreamRequest,
+    ) -> Result<
+        EventStream<ConversationEventsData>,
+        ApiOpError<AgentsApiV1ConversationsStartStreamApiError>,
+    > {
+        let mut request = request;
+        request.stream = Some(true);
+        Ok(typed_events(
+            self.client
+                .agents_api_v1_conversations_start_stream_sse(request)
+                .await?,
+        ))
     }
 
     /// Create a conversation and append entries to it.
@@ -7780,6 +7896,22 @@ impl<'a> ChatApi<'a> {
     ) -> ChatCompletionSseBuilder<'a> {
         self.client.chat_completion_sse_builder(messages, model)
     }
+
+    /// Chat Completion
+    ///
+    /// The response as a stream of typed events: the `data` of each event, decoded. Sets `stream` in the request. The stream ends with the response; an event that cannot be decoded is an error in it. The builder of [`Self::complete_sse_builder`] does the same with `.send_typed()`.
+    ///
+    /// `POST /v1/chat/completions`, operation `chat_completion`. Calls [`HttpClient::chat_completion_sse`], which gives the raw events.
+    pub async fn complete_stream(
+        self,
+        request: ChatCompletionRequest,
+    ) -> Result<EventStream<CompletionChunk>, ApiOpError<ChatCompletionApiError>> {
+        let mut request = request;
+        request.stream = Some(true);
+        Ok(typed_events(
+            self.client.chat_completion_sse(request).await?,
+        ))
+    }
 }
 
 /// `client.classifiers()`. Classifiers API.
@@ -8325,6 +8457,20 @@ impl<'a> FimApi<'a> {
     ) -> FimCompletionSseBuilder<'a> {
         self.client.fim_completion_sse_builder(model, prompt)
     }
+
+    /// Fim Completion
+    ///
+    /// The response as a stream of typed events: the `data` of each event, decoded. Sets `stream` in the request. The stream ends with the response; an event that cannot be decoded is an error in it. The builder of [`Self::complete_sse_builder`] does the same with `.send_typed()`.
+    ///
+    /// `POST /v1/fim/completions`, operation `fim_completion`. Calls [`HttpClient::fim_completion_sse`], which gives the raw events.
+    pub async fn complete_stream(
+        self,
+        request: FIMCompletionRequest,
+    ) -> Result<EventStream<CompletionChunk>, ApiOpError<FimCompletionApiError>> {
+        let mut request = request;
+        request.stream = Some(true);
+        Ok(typed_events(self.client.fim_completion_sse(request).await?))
+    }
 }
 
 /// `client.models()`. Model Management API
@@ -8613,6 +8759,22 @@ impl<'a> ResponsesApi<'a> {
         model: String,
     ) -> CreateResponseSseBuilder<'a> {
         self.client.create_response_sse_builder(input, model)
+    }
+
+    /// Create Response
+    ///
+    /// The response as a stream of typed events: the `data` of each event, decoded. Sets `stream` in the request. The stream ends with the response; an event that cannot be decoded is an error in it. The builder of [`Self::create_sse_builder`] does the same with `.send_typed()`.
+    ///
+    /// `POST /v1/responses`, operation `create_response`. Calls [`HttpClient::create_response_sse`], which gives the raw events.
+    pub async fn create_stream(
+        self,
+        request: CreateResponseRequest,
+    ) -> Result<EventStream<ResponsesStreamFrameData>, ApiOpError<serde_json::Value>> {
+        let mut request = request;
+        request.stream = Some(true);
+        Ok(typed_events(
+            self.client.create_response_sse(request).await?,
+        ))
     }
 }
 
@@ -10800,5 +10962,77 @@ impl<'a> WorkflowsSchedulesApi<'a> {
         request: WorkflowScheduleUpdateRequest,
     ) -> Result<WorkflowScheduleResponse, ApiOpError<UpdateScheduleApiError>> {
         self.client.update_schedule(schedule_id, request).await
+    }
+}
+
+impl<'a> AgentsApiV1ConversationsAppendStreamSseBuilder<'a> {
+    /// Sets `stream`, sends the request and gives the response as a stream of typed events: the `data` of each event, decoded. [`Self::send`] gives the raw events.
+    pub async fn send_typed(
+        self,
+    ) -> Result<
+        EventStream<ConversationEventsData>,
+        ApiOpError<AgentsApiV1ConversationsAppendStreamApiError>,
+    > {
+        Ok(typed_events(self.stream(true).send().await?))
+    }
+}
+
+impl<'a> AgentsApiV1ConversationsRestartStreamSseBuilder<'a> {
+    /// Sets `stream`, sends the request and gives the response as a stream of typed events: the `data` of each event, decoded. [`Self::send`] gives the raw events.
+    pub async fn send_typed(
+        self,
+    ) -> Result<
+        EventStream<ConversationEventsData>,
+        ApiOpError<AgentsApiV1ConversationsRestartStreamApiError>,
+    > {
+        Ok(typed_events(self.stream(true).send().await?))
+    }
+}
+
+impl<'a> AgentsApiV1ConversationsStartStreamSseBuilder<'a> {
+    /// Sets `stream`, sends the request and gives the response as a stream of typed events: the `data` of each event, decoded. [`Self::send`] gives the raw events.
+    pub async fn send_typed(
+        self,
+    ) -> Result<
+        EventStream<ConversationEventsData>,
+        ApiOpError<AgentsApiV1ConversationsStartStreamApiError>,
+    > {
+        Ok(typed_events(self.stream(true).send().await?))
+    }
+}
+
+impl<'a> AudioApiV1TranscriptionsPostStreamSseBuilder<'a> {
+    /// Sets `stream`, sends the request and gives the response as a stream of typed events: the `data` of each event, decoded. [`Self::send`] gives the raw events.
+    pub async fn send_typed(
+        self,
+    ) -> Result<EventStream<TranscriptionStreamEventsData>, ApiOpError<serde_json::Value>> {
+        Ok(typed_events(self.stream(true).send().await?))
+    }
+}
+
+impl<'a> ChatCompletionSseBuilder<'a> {
+    /// Sets `stream`, sends the request and gives the response as a stream of typed events: the `data` of each event, decoded. [`Self::send`] gives the raw events.
+    pub async fn send_typed(
+        self,
+    ) -> Result<EventStream<CompletionChunk>, ApiOpError<ChatCompletionApiError>> {
+        Ok(typed_events(self.stream(true).send().await?))
+    }
+}
+
+impl<'a> CreateResponseSseBuilder<'a> {
+    /// Sets `stream`, sends the request and gives the response as a stream of typed events: the `data` of each event, decoded. [`Self::send`] gives the raw events.
+    pub async fn send_typed(
+        self,
+    ) -> Result<EventStream<ResponsesStreamFrameData>, ApiOpError<serde_json::Value>> {
+        Ok(typed_events(self.stream(true).send().await?))
+    }
+}
+
+impl<'a> FimCompletionSseBuilder<'a> {
+    /// Sets `stream`, sends the request and gives the response as a stream of typed events: the `data` of each event, decoded. [`Self::send`] gives the raw events.
+    pub async fn send_typed(
+        self,
+    ) -> Result<EventStream<CompletionChunk>, ApiOpError<FimCompletionApiError>> {
+        Ok(typed_events(self.stream(true).send().await?))
     }
 }

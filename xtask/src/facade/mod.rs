@@ -4,6 +4,7 @@
 //! operationId. This second generation step groups them by OpenAPI tag, so
 //! `client.files_api_routes_list_files(..)` becomes `client.files().list(..)`.
 
+mod events;
 mod naming;
 mod pagination;
 
@@ -82,6 +83,22 @@ pub struct Operation {
     deprecation: String,
     /// Query parameter -> default value in the spec.
     query_defaults: HashMap<String, Value>,
+    /// The schema of the events of a streamed response, if the spec names it.
+    event_schema: Option<String>,
+}
+
+/// The name of the schema of a `text/event-stream` response of an operation.
+fn event_schema(operation: &Value) -> Option<String> {
+    operation
+        .get("responses")?
+        .as_object()?
+        .iter()
+        .filter(|(status, _)| status.starts_with('2'))
+        .find_map(|(_, response)| {
+            let schema = response.pointer("/content/text~1event-stream/schema/$ref")?;
+            let name = schema.as_str()?.strip_prefix("#/components/schemas/")?;
+            Some(name.to_owned())
+        })
 }
 
 fn load_operations(spec: &Value) -> Result<Vec<Operation>> {
@@ -132,6 +149,7 @@ fn load_operations(spec: &Value) -> Result<Vec<Operation>> {
                     .unwrap_or(false),
                 deprecation: spec::text(operation, "x-speakeasy-deprecation-message").to_owned(),
                 query_defaults,
+                event_schema: event_schema(operation),
             });
         }
     }
@@ -151,6 +169,8 @@ struct Generated {
     taken: BTreeSet<String>,
     /// The types of the `types` module.
     shapes: HashMap<String, Shape>,
+    /// Request builder -> its methods, with their signatures.
+    builders: HashMap<String, HashMap<String, String>>,
 }
 
 fn load_bindings(bindings: Bindings) -> Result<Generated> {
@@ -172,13 +192,19 @@ fn load_bindings(bindings: Bindings) -> Result<Generated> {
             }
             continue;
         }
-        let Some((module, name)) = symbol
-            .path
-            .split_once("::")
-            .filter(|(_, name)| !name.contains("::"))
-        else {
+        let Some((module, name)) = symbol.path.split_once("::") else {
             continue;
         };
+        if let Some((owner, method)) = name.split_once("::") {
+            if let ("client", Some(signature)) = (module, &symbol.signature) {
+                generated
+                    .builders
+                    .entry(owner.to_owned())
+                    .or_default()
+                    .insert(method.to_owned(), signature.rust.clone());
+            }
+            continue;
+        }
         if module == "client" || module == "types" {
             generated.taken.insert(name.to_owned());
         }
@@ -235,6 +261,8 @@ pub struct FacadeMethod<'a> {
     method: &'a ClientMethod,
     /// For a `*_paginated` method, which calls `method` once per page.
     pagination: Option<Plan>,
+    /// For a typed streaming method, which decodes the events of `method`.
+    events: Option<events::Plan>,
 }
 
 impl<'a> Group<'a> {
@@ -325,6 +353,18 @@ struct Variant<'a> {
     suffix: String,
     method: &'a ClientMethod,
     pagination: Option<Plan>,
+    events: Option<events::Plan>,
+}
+
+impl Variant<'_> {
+    /// The name of the method, for an operation called `base` in its group.
+    fn name(&self, base: &str) -> String {
+        if self.events.is_some() {
+            events::name(base)
+        } else {
+            format!("{base}{}", self.suffix)
+        }
+    }
 }
 
 fn variants<'a>(operation: &Operation, generated: &'a Generated) -> Result<Vec<Variant<'a>>> {
@@ -354,7 +394,18 @@ fn variants<'a>(operation: &Operation, generated: &'a Generated) -> Result<Vec<V
             suffix: suffix.to_owned(),
             method,
             pagination: None,
+            events: None,
         });
+        if suffix == events::RAW_SUFFIX
+            && let Some(plan) = events::plan(operation, method, &generated.shapes)?
+        {
+            found.push(Variant {
+                suffix: suffix.to_owned(),
+                method,
+                pagination: None,
+                events: Some(plan),
+            });
+        }
         if method.name == base
             && let Some(plan) = pagination::plan(operation, method, &generated.shapes)?
         {
@@ -362,6 +413,7 @@ fn variants<'a>(operation: &Operation, generated: &'a Generated) -> Result<Vec<V
                 suffix: pagination::SUFFIX.to_owned(),
                 method,
                 pagination: Some(plan),
+                events: None,
             });
         }
     }
@@ -384,7 +436,7 @@ fn name_methods<'a>(
         operations[index]
             .1
             .iter()
-            .map(|variant| format!("{name}{}", variant.suffix))
+            .map(|variant| variant.name(name))
             .collect::<BTreeSet<_>>()
     };
 
@@ -456,18 +508,13 @@ fn name_methods<'a>(
     }
 
     for (index, (operation, variants)) in operations.into_iter().enumerate() {
-        for Variant {
-            suffix,
-            method,
-            pagination,
-        } in variants
-        {
-            let name = format!("{}{suffix}", chosen[&index]);
+        for variant in variants {
             group.methods.push(FacadeMethod {
-                name,
+                name: variant.name(&chosen[&index]),
                 operation,
-                method,
-                pagination,
+                method: variant.method,
+                pagination: variant.pagination,
+                events: variant.events,
             });
         }
     }
@@ -512,6 +559,9 @@ fn group_signature(name: &str, method: &ClientMethod) -> Result<syn::Signature> 
 fn emit_method(facade: &FacadeMethod) -> Result<TokenStream> {
     if let Some(plan) = &facade.pagination {
         return pagination::emit(facade, plan);
+    }
+    if let Some(plan) = &facade.events {
+        return events::emit(facade, plan);
     }
     let FacadeMethod {
         name,
@@ -693,6 +743,19 @@ Fails if the variable is not set, is empty or is not Unicode."
     let connect_timeout = Literal::u64_unsuffixed(CONNECT_TIMEOUT_SECONDS);
     let read_timeout = Literal::u64_unsuffixed(read_timeout);
 
+    // An operation can be in several groups; its builder is extended once.
+    let mut terminals = BTreeMap::new();
+    for group in root.walk() {
+        for facade in &group.methods {
+            if let Some(plan) = &facade.events
+                && let Some((builder, terminal)) = events::terminal(facade, plan, generated)?
+            {
+                terminals.insert(builder, terminal);
+            }
+        }
+    }
+    let terminals = rust::spaced(terminals.into_values());
+
     let mut groups = TokenStream::new();
     for group in root.walk() {
         let mut text = format!("`{}`.", group.call());
@@ -779,6 +842,45 @@ Fails if the variable is not set, is empty or is not Unicode."
         }
 
         #blank
+        /// Stream of the events of a streamed response, decoded, returned by the
+        /// `*_stream` and `*_events` methods. Use it with
+        /// `futures_util::StreamExt` or `TryStreamExt`.
+        pub type EventStream<T> = crate::generated::sse::BoxSseStream<
+            Result<T, crate::generated::sse::StreamingError>,
+        >;
+
+        #blank
+        /// Decodes the `data` of each event. Leaves out what carries none: the
+        /// `[DONE]` that ends a stream, pings and empty events.
+        fn typed_events<T>(
+            events: crate::generated::sse::BoxSseStream<
+                Result<
+                    crate::generated::sse::SseEvent<String>,
+                    crate::generated::sse::StreamingError,
+                >,
+            >,
+        ) -> EventStream<T>
+        where
+            T: serde::de::DeserializeOwned + Send + 'static,
+        {
+            use futures_util::StreamExt;
+            Box::pin(events.filter_map(|event| {
+                let decoded = match event {
+                    Ok(event) => {
+                        let data = event.data.trim();
+                        if data.is_empty() || data == "[DONE]" || event.event == "ping" {
+                            None
+                        } else {
+                            Some(serde_json::from_str(data).map_err(Into::into))
+                        }
+                    }
+                    Err(error) => Some(Err(error)),
+                };
+                std::future::ready(decoded)
+            }))
+        }
+
+        #blank
         /// The reqwest client of the constructors that do not take one.
         ///
         /// Panics if it cannot be initialized, as `reqwest::Client::new` does.
@@ -837,6 +939,8 @@ Fails if the variable is not set, is empty or is not Unicode."
         }
 
         #groups
+
+        #terminals
     })
 }
 
@@ -908,7 +1012,7 @@ pub fn run(arguments: Arguments) -> Result<()> {
     let mut root = build_groups(&spec, &operations)?;
 
     let mut used_overrides = BTreeSet::new();
-    let mut structs = BTreeSet::from(["Client".to_owned(), "PageStream".to_owned()]);
+    let mut structs = BTreeSet::from(["Client", "EventStream", "PageStream"].map(str::to_owned));
     root.try_for_each_mut(&mut |group| {
         ensure!(
             structs.insert(group.struct_name()),

@@ -6,19 +6,22 @@
 //! MISTRAL_API_KEY=... cargo run --example chat
 //! ```
 
-use futures_util::StreamExt;
+use futures_util::TryStreamExt;
 use mistral_rs::{
-    AssistantMessageContent, ChatCompletionRequestMessagesItemUnion, Client, CompletionChunk,
-    DeltaMessageContent, ModelListDataItemUnion, UserMessage, UserMessageContent,
+    AssistantMessageContent, ChatCompletionRequestMessagesItemUnion, Client, DeltaMessageContent,
+    ModelListDataItemUnion, UserMessage,
 };
 
 const MODEL: &str = "mistral-small-latest";
 
+// A union converts from the type of each of its variants: the content from a
+// `&str`, the message of the request from a `UserMessage`.
 fn user(text: &str) -> ChatCompletionRequestMessagesItemUnion {
-    ChatCompletionRequestMessagesItemUnion::UserMessage(UserMessage {
-        content: Some(UserMessageContent::String(text.to_string())),
+    UserMessage {
+        content: Some(text.into()),
         role: None,
-    })
+    }
+    .into()
 }
 
 #[tokio::main]
@@ -62,22 +65,18 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     }
 
-    // The `_sse` methods stream: server-sent events carrying `CompletionChunk` JSON, ended by "[DONE]".
-    let mut events = client
+    // Streamed: `send_typed` asks for a stream and decodes its events, here
+    // into `CompletionChunk`s. `client.chat().complete_stream(request)` does
+    // the same from a `ChatCompletionRequest`.
+    let mut chunks = client
         .chat()
         .complete_sse_builder(
             vec![user("Now describe one of them in a sentence.")],
             MODEL.to_string(),
         )
-        .stream(true)
-        .send()
+        .send_typed()
         .await?;
-    while let Some(event) = events.next().await {
-        let event = event?;
-        if event.data == "[DONE]" {
-            break;
-        }
-        let chunk: CompletionChunk = serde_json::from_str(&event.data)?;
+    while let Some(chunk) = chunks.try_next().await? {
         for choice in chunk.choices {
             if let Some(Some(DeltaMessageContent::String(text))) = choice.delta.content {
                 print!("{text}");

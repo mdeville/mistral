@@ -6,6 +6,7 @@
 
 mod bindings;
 mod check_deps;
+mod conversions;
 mod example_tests;
 mod facade;
 mod operation_ids;
@@ -29,6 +30,8 @@ enum Command {
     OperationIds(operation_ids::Arguments),
     /// Generate the grouped client facade (src/generated/facade.rs)
     Facade(facade::Arguments),
+    /// Generate the conversions into the unions (src/generated/conversions.rs)
+    Conversions(conversions::Arguments),
     /// Generate the tests that deserialize the examples of the spec
     ExampleTests(example_tests::Arguments),
     /// Check that Cargo.toml mirrors src/generated/REQUIRED_DEPS.toml
@@ -39,6 +42,7 @@ fn main() -> ExitCode {
     let (name, result) = match Xtask::parse().command {
         Command::OperationIds(arguments) => ("operation-ids", operation_ids::run(arguments)),
         Command::Facade(arguments) => ("facade", facade::run(arguments)),
+        Command::Conversions(arguments) => ("conversions", conversions::run(arguments)),
         Command::ExampleTests(arguments) => ("example-tests", example_tests::run(arguments)),
         Command::CheckDeps(arguments) => ("check-deps", check_deps::run(arguments)),
     };
