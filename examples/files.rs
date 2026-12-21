@@ -39,23 +39,21 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .search(NAME)
         .page_size(10)
         .send();
-    let mut found = 0;
+    let mut found = Vec::new();
     while let Some(page) = pages.try_next().await? {
-        found += page
-            .data
-            .iter()
-            .filter(|file| file.filename == NAME)
-            .count();
+        let named = page.data.into_iter().filter(|file| file.filename == NAME);
+        found.extend(named.map(|file| file.id.to_string()));
     }
-    println!("{found} file(s) called {NAME}");
+    println!("{} file(s) called {NAME}", found.len());
 
+    // Not always the bytes that were sent: the API rewrites a batch file.
     let content = files.download(&id).await?;
     println!("downloaded {} bytes", content.len());
-    if content != CONTENT.as_bytes() {
-        return Err("the downloaded file is not the uploaded one".into());
-    }
 
-    let deleted = files.delete(&id).await?;
-    println!("deleted: {}", deleted.deleted);
+    // Also the files an interrupted run of this example left behind.
+    for id in found {
+        let deleted = files.delete(&id).await?;
+        println!("deleted {}: {}", deleted.id, deleted.deleted);
+    }
     Ok(())
 }
