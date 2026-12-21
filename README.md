@@ -117,7 +117,7 @@ and `generate-sdk`.
 | `cargo check --target wasm32-unknown-unknown` | Check the wasm build |
 | `cargo xtask check-api` | Fail if a call of the last release is gone and the version is not a breaking bump |
 | `cargo test -p xtask` | Tests of the generators |
-| `scripts/release.sh 0.2.0` | Set the version, run every check, commit and tag. Pushes and publishes nothing |
+| `cargo xtask release-prepare 0.3.0` | Set the version and date the changelog, for the commit that releases. Commits and publishes nothing |
 
 ## Layout
 
@@ -129,7 +129,6 @@ and `generate-sdk`.
 | `openapi-to-rust.toml` | Generator configuration |
 | `facade.toml` | Method names of the grouped client, where the derived name reads badly, and the spec examples left out of the tests |
 | `xtask/` | The generators and checks, a crate of the workspace that is not published. `cargo xtask --help` lists them |
-| `scripts/release.sh` | Prepares a release |
 | `src/generated/` | Generated code. Do not edit |
 | `nix/openapi-to-rust-jiff.patch` | Adds the `jiff` date strategy to the generator |
 | `flake.nix` | Packages the generator and defines the dev shell |
@@ -189,10 +188,29 @@ Native support in the generator is requested in
 Changes that users will notice go under `Unreleased` in
 [`CHANGELOG.md`](CHANGELOG.md) as they are made.
 
-`scripts/release.sh <version>`, on a clean `main`: it sets the version in
-`Cargo.toml`, turns `Unreleased` into the section of that version, runs the
-checks of the CI plus `cargo package`, commits and tags `v<version>`. It then
-prints the commands to push and to publish, which it does not run.
+A release is a commit on `main` whose version in `Cargo.toml` has no
+`v<version>` tag yet. To make one:
+
+1. Run the `Release pull request` workflow with the version. It runs
+   `cargo xtask release-prepare <version>`, which sets the version in
+   `Cargo.toml` and `Cargo.lock` and turns `Unreleased` into the section of
+   that version, and opens a pull request with the result.
+2. Merge the pull request. The `Release` workflow runs the checks of the CI on
+   the merged commit, publishes the crate to crates.io, tags the commit and
+   creates the GitHub release from the changelog section.
+
+The same commit can be made by hand: run `cargo xtask release-prepare
+<version>`, commit and push to `main`.
+
+Publishing uses crates.io
+[trusted publishing](https://crates.io/docs/trusted-publishing), so the
+repository holds no token. The crate must list this repository as a trusted
+publisher, with the workflow `release.yml` and the environment `release`.
+Required reviewers on that environment make each publication wait for an
+approval.
+
+If the `Release` workflow fails, fix the cause and run it again from the
+Actions tab: it skips what is already done.
 
 ## Updating
 

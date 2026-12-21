@@ -1,5 +1,5 @@
 //! The generators and checks of the SDK, run by `generate-sdk` (flake.nix),
-//! the CI and `scripts/release.sh`: `cargo xtask <command>`.
+//! the CI and the release workflows: `cargo xtask <command>`.
 //!
 //! Paths are relative to the current directory, which is the repository root
 //! in all of these.
@@ -10,6 +10,7 @@ mod check_deps;
 mod example_tests;
 mod facade;
 mod operation_ids;
+mod release;
 mod rust;
 mod spec;
 
@@ -36,6 +37,10 @@ enum Command {
     CheckApi,
     /// Check that Cargo.toml mirrors src/generated/REQUIRED_DEPS.toml
     CheckDeps(check_deps::Arguments),
+    /// Set the version and date the changelog, for the commit that releases
+    ReleasePrepare(release::PrepareArguments),
+    /// Print the changelog section of a release
+    ReleaseNotes(release::NotesArguments),
 }
 
 fn main() -> ExitCode {
@@ -45,6 +50,8 @@ fn main() -> ExitCode {
         Command::ExampleTests(arguments) => ("example-tests", example_tests::run(arguments)),
         Command::CheckApi => ("check-api", check_api::run()),
         Command::CheckDeps(arguments) => ("check-deps", check_deps::run(arguments)),
+        Command::ReleasePrepare(arguments) => ("release-prepare", release::prepare(arguments)),
+        Command::ReleaseNotes(arguments) => ("release-notes", release::print_notes(arguments)),
     };
     match result {
         Ok(()) => ExitCode::SUCCESS,

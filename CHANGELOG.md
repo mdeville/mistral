@@ -3,8 +3,8 @@
 Changes that matter to users of the crate. Updates of the Mistral spec are
 summarized, not listed: `src/generated/FACADE_METHODS.md` has every call.
 
-`scripts/release.sh` turns the `Unreleased` section into the section of the
-release.
+`cargo xtask release-prepare` turns the `Unreleased` section into the section
+of the release, which becomes the notes of the GitHub release.
 
 ## Unreleased
 
