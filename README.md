@@ -2,7 +2,7 @@
 
 [![crates.io](https://img.shields.io/crates/v/mistral-rs.svg)](https://crates.io/crates/mistral-rs)
 [![docs.rs](https://img.shields.io/docsrs/mistral-rs)](https://docs.rs/mistral-rs)
-[![CI](https://github.com/mdeville/mistral/actions/workflows/ci.yml/badge.svg)](https://github.com/mdeville/mistral/actions/workflows/ci.yml)
+[![CI](https://github.com/mdeville/mistral-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/mdeville/mistral-rs/actions/workflows/ci.yml)
 [![MSRV](https://img.shields.io/crates/msrv/mistral-rs)](Cargo.toml)
 [![License: MIT](https://img.shields.io/crates/l/mistral-rs)](LICENSE)
 
