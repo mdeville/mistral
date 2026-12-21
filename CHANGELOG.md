@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2](https://github.com/mdeville/mistral-rs/compare/v0.2.1...v0.2.2) - 2026-12-21
+
+### Other
+
+- Add builders for the paginated list methods ([#14](https://github.com/mdeville/mistral-rs/pull/14))
+- Add typed streaming methods and conversions into unions ([#13](https://github.com/mdeville/mistral-rs/pull/13))
+- Show the README as the front page of the documentation ([#12](https://github.com/mdeville/mistral-rs/pull/12))
+- Audit the dependencies with cargo-deny ([#8](https://github.com/mdeville/mistral-rs/pull/8))
+- Keep the lock files and the actions up to date with Renovate ([#6](https://github.com/mdeville/mistral-rs/pull/6))
+
 ## [0.2.1](https://github.com/mdeville/mistral-rs/compare/v0.2.0...v0.2.1) - 2026-12-21
 
 ### Other
