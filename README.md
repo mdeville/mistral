@@ -49,7 +49,7 @@ An operation can have several methods:
 | `complete_stream(request)`, `complete_sse_builder(required..)` then `.send_typed()` | Streamed response, as a stream of typed events |
 | `complete_sse(request)`, `complete_sse_builder(required..)` then `.send()` | Streamed response, as raw server-sent events |
 | `download_binary_stream(..)` | Binary response as a stream of chunks, instead of buffered |
-| `list_paginated(..)` | Every page of a list operation, as a stream |
+| `list_paginated(..)`, `list_paginated_builder(required..)` then `.send()` | Every page of a list operation, as a stream |
 
 [`src/generated/FACADE_METHODS.md`](https://github.com/mdeville/mistral-rs/blob/main/src/generated/FACADE_METHODS.md) lists
 every call with its HTTP request.
@@ -85,15 +85,13 @@ Examples, run with `MISTRAL_API_KEY=... cargo run --example <name>`:
 | [`ocr`](https://github.com/mdeville/mistral-rs/blob/main/examples/ocr.rs) | Extracting the text of a PDF given by URL |
 
 A `*_paginated` method takes the arguments of the plain one and requests the
-following pages as the stream is polled:
+following pages as the stream is polled. Where the plain method has a
+`*_builder`, the paginated one has a `*_paginated_builder`:
 
 ```rust
 use futures_util::TryStreamExt;
 
-let mut pages = client.files().list_paginated(
-    None, Some(100), None,
-    None::<&str>, None::<&str>, None::<&str>, None::<&str>, None::<&str>,
-);
+let mut pages = client.files().list_paginated_builder().page_size(100).send();
 while let Some(page) = pages.try_next().await? {
     for file in page.data {
         println!("{}", file.filename);

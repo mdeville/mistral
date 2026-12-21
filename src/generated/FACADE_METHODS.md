@@ -50,6 +50,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.audio().voices().v2_list` | `GET /v2/audio/voices` | `audio_v2_voices_list` |
 | `client.audio().voices().v2_list_builder` | `GET /v2/audio/voices` | `audio_v2_voices_list` |
 | `client.audio().voices().v2_list_paginated` | `GET /v2/audio/voices` | `audio_v2_voices_list` |
+| `client.audio().voices().v2_list_paginated_builder` | `GET /v2/audio/voices` | `audio_v2_voices_list` |
 | `client.batch().cancel_job` | `POST /v1/batch/jobs/{job_id}/cancel` | `jobs_api_routes_batch_cancel_batch_job` |
 | `client.batch().create_job` | `POST /v1/batch/jobs` | `jobs_api_routes_batch_create_batch_job` |
 | `client.batch().create_job_builder` | `POST /v1/batch/jobs` | `jobs_api_routes_batch_create_batch_job` |
@@ -58,6 +59,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.batch().get_jobs` | `GET /v1/batch/jobs` | `jobs_api_routes_batch_get_batch_jobs` |
 | `client.batch().get_jobs_builder` | `GET /v1/batch/jobs` | `jobs_api_routes_batch_get_batch_jobs` |
 | `client.batch().get_jobs_paginated` | `GET /v1/batch/jobs` | `jobs_api_routes_batch_get_batch_jobs` |
+| `client.batch().get_jobs_paginated_builder` | `GET /v1/batch/jobs` | `jobs_api_routes_batch_get_batch_jobs` |
 | `client.beta().admin().api_keys().create` | `POST /v1/admin/api-keys` | `users_api_admin_api_keys_create_api_key` |
 | `client.beta().admin().api_keys().delete` | `DELETE /v1/admin/api-keys/{key_id}` | `users_api_admin_api_keys_delete_api_key` |
 | `client.beta().admin().api_keys().list` | `GET /v1/admin/api-keys` | `users_api_admin_api_keys_get_api_keys` |
@@ -89,6 +91,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.beta().admin().billing().list_spending_limits` | `GET /v1/admin/spending-limits` | `admin_list_spending_limits` |
 | `client.beta().admin().billing().list_spending_limits_builder` | `GET /v1/admin/spending-limits` | `admin_list_spending_limits` |
 | `client.beta().admin().billing().list_spending_limits_paginated` | `GET /v1/admin/spending-limits` | `admin_list_spending_limits` |
+| `client.beta().admin().billing().list_spending_limits_paginated_builder` | `GET /v1/admin/spending-limits` | `admin_list_spending_limits` |
 | `client.beta().admin().billing().query_usage` | `POST /v1/admin/usage/query` | `users_api_admin_usage_query_usage` |
 | `client.beta().admin().billing().query_usage_builder` | `POST /v1/admin/usage/query` | `users_api_admin_usage_query_usage` |
 | `client.beta().admin().billing().update_spend_limits` | `POST /v1/admin/spend-limit` | `users_api_admin_spend_limits_update_spend_limits` |
@@ -108,6 +111,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.beta().admin().user_groups().list` | `GET /v1/admin/user-groups` | `users_api_admin_user_groups_get_user_groups` |
 | `client.beta().admin().user_groups().list_builder` | `GET /v1/admin/user-groups` | `users_api_admin_user_groups_get_user_groups` |
 | `client.beta().admin().user_groups().list_paginated` | `GET /v1/admin/user-groups` | `users_api_admin_user_groups_get_user_groups` |
+| `client.beta().admin().user_groups().list_paginated_builder` | `GET /v1/admin/user-groups` | `users_api_admin_user_groups_get_user_groups` |
 | `client.beta().admin().user_groups().provision_to_workspace` | `POST /v1/admin/user-groups/provision-workspace` | `users_api_admin_user_groups_provision_group_to_workspace` |
 | `client.beta().admin().user_groups().remove_from_workspace` | `DELETE /v1/admin/user-groups/{group_uuid}/workspaces/{workspace_uuid}` | `users_admin_user_groups_remove_group_from_workspace` |
 | `client.beta().admin().user_groups().remove_users` | `DELETE /v1/admin/user-groups/{group_uuid}/members` | `users_api_admin_user_groups_remove_users_from_group` |
@@ -131,6 +135,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.beta().admin().users().list` | `GET /v1/admin/users` | `users_api_admin_users_get_users` |
 | `client.beta().admin().users().list_builder` | `GET /v1/admin/users` | `users_api_admin_users_get_users` |
 | `client.beta().admin().users().list_paginated` | `GET /v1/admin/users` | `users_api_admin_users_get_users` |
+| `client.beta().admin().users().list_paginated_builder` | `GET /v1/admin/users` | `users_api_admin_users_get_users` |
 | `client.beta().admin().users().reactivate` | `POST /v1/admin/users/{user_id}/reactivate` | `users_api_admin_users_reactivate_user` |
 | `client.beta().admin().users().update` | `PATCH /v1/admin/users/{user_id}` | `users_api_admin_users_update_user` |
 | `client.beta().admin().users().update_builder` | `PATCH /v1/admin/users/{user_id}` | `users_api_admin_users_update_user` |
@@ -146,6 +151,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.beta().admin().workspaces().list` | `GET /v1/admin/workspaces` | `users_api_admin_workspaces_get_workspaces` |
 | `client.beta().admin().workspaces().list_builder` | `GET /v1/admin/workspaces` | `users_api_admin_workspaces_get_workspaces` |
 | `client.beta().admin().workspaces().list_paginated` | `GET /v1/admin/workspaces` | `users_api_admin_workspaces_get_workspaces` |
+| `client.beta().admin().workspaces().list_paginated_builder` | `GET /v1/admin/workspaces` | `users_api_admin_workspaces_get_workspaces` |
 | `client.beta().admin().workspaces().list_users` | `GET /v1/admin/workspaces/{workspace_uuid}/users` | `users_api_admin_workspaces_list_workspace_users` |
 | `client.beta().admin().workspaces().list_users_paginated` | `GET /v1/admin/workspaces/{workspace_uuid}/users` | `users_api_admin_workspaces_list_workspace_users` |
 | `client.beta().admin().workspaces().remove_users` | `DELETE /v1/admin/workspaces/{workspace_uuid}/remove-users` | `users_api_admin_workspaces_remove_users_workspaces` |
@@ -162,7 +168,9 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.beta().agents().list_pages` | `GET /v1/agents/pages` | `agents_api_v1_agents_list_pages` |
 | `client.beta().agents().list_pages_builder` | `GET /v1/agents/pages` | `agents_api_v1_agents_list_pages` |
 | `client.beta().agents().list_pages_paginated` | `GET /v1/agents/pages` | `agents_api_v1_agents_list_pages` |
+| `client.beta().agents().list_pages_paginated_builder` | `GET /v1/agents/pages` | `agents_api_v1_agents_list_pages` |
 | `client.beta().agents().list_paginated` | `GET /v1/agents` | `agents_api_v1_agents_list` |
+| `client.beta().agents().list_paginated_builder` | `GET /v1/agents` | `agents_api_v1_agents_list` |
 | `client.beta().agents().list_version_aliases` | `GET /v1/agents/{agent_id}/aliases` | `agents_api_v1_agents_list_version_aliases` |
 | `client.beta().agents().list_versions` | `GET /v1/agents/{agent_id}/versions` | `agents_api_v1_agents_list_versions` |
 | `client.beta().agents().list_versions_paginated` | `GET /v1/agents/{agent_id}/versions` | `agents_api_v1_agents_list_versions` |
@@ -209,6 +217,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.beta().context().search_indexes().list` | `GET /v1/context/search-indexes` | `list_indexes` |
 | `client.beta().context().search_indexes().list_builder` | `GET /v1/context/search-indexes` | `list_indexes` |
 | `client.beta().context().search_indexes().list_paginated` | `GET /v1/context/search-indexes` | `list_indexes` |
+| `client.beta().context().search_indexes().list_paginated_builder` | `GET /v1/context/search-indexes` | `list_indexes` |
 | `client.beta().context().search_indexes().navigate` | `POST /v1/context/search-indexes/{index_name}/navigate` | `navigate_index` |
 | `client.beta().context().search_indexes().read` | `POST /v1/context/search-indexes/{index_name}/read` | `read_index` |
 | `client.beta().context().search_indexes().read_builder` | `POST /v1/context/search-indexes/{index_name}/read` | `read_index` |
@@ -249,6 +258,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.beta().libraries().list` | `GET /v1/libraries` | `libraries_list_v1` |
 | `client.beta().libraries().list_builder` | `GET /v1/libraries` | `libraries_list_v1` |
 | `client.beta().libraries().list_paginated` | `GET /v1/libraries` | `libraries_list_v1` |
+| `client.beta().libraries().list_paginated_builder` | `GET /v1/libraries` | `libraries_list_v1` |
 | `client.beta().libraries().patch` | `PATCH /v1/libraries/{library_id}` | `libraries_patch_v1` |
 | `client.beta().libraries().update` | `PUT /v1/libraries/{library_id}` | `libraries_update_v1` |
 | `client.beta().libraries().accesses().delete` | `DELETE /v1/libraries/{library_id}/share` | `libraries_share_delete_v1` |
@@ -263,6 +273,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.beta().libraries().documents().list` | `GET /v1/libraries/{library_id}/documents` | `libraries_documents_list_v1` |
 | `client.beta().libraries().documents().list_builder` | `GET /v1/libraries/{library_id}/documents` | `libraries_documents_list_v1` |
 | `client.beta().libraries().documents().list_paginated` | `GET /v1/libraries/{library_id}/documents` | `libraries_documents_list_v1` |
+| `client.beta().libraries().documents().list_paginated_builder` | `GET /v1/libraries/{library_id}/documents` | `libraries_documents_list_v1` |
 | `client.beta().libraries().documents().patch` | `PATCH /v1/libraries/{library_id}/documents/{document_id}` | `libraries_documents_patch_v1` |
 | `client.beta().libraries().documents().reprocess` | `POST /v1/libraries/{library_id}/documents/{document_id}/reprocess` | `libraries_documents_reprocess_v1` |
 | `client.beta().libraries().documents().update` | `PUT /v1/libraries/{library_id}/documents/{document_id}` | `libraries_documents_update_v1` |
@@ -362,6 +373,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.beta().prompts().list` | `GET /v2/prompts` | `prompts_list` |
 | `client.beta().prompts().list_builder` | `GET /v2/prompts` | `prompts_list` |
 | `client.beta().prompts().list_paginated` | `GET /v2/prompts` | `prompts_list` |
+| `client.beta().prompts().list_paginated_builder` | `GET /v2/prompts` | `prompts_list` |
 | `client.beta().prompts().list_versions` | `GET /v2/prompts/{prompt_id}/versions` | `prompts_list_versions` |
 | `client.beta().prompts().update` | `PATCH /v2/prompts/{prompt_id}` | `prompts_update` |
 | `client.beta().prompts().update_builder` | `PATCH /v2/prompts/{prompt_id}` | `prompts_update` |
@@ -389,6 +401,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.beta().skills().list` | `GET /v2/skills` | `skills_list` |
 | `client.beta().skills().list_builder` | `GET /v2/skills` | `skills_list` |
 | `client.beta().skills().list_paginated` | `GET /v2/skills` | `skills_list` |
+| `client.beta().skills().list_paginated_builder` | `GET /v2/skills` | `skills_list` |
 | `client.beta().skills().list_versions` | `GET /v2/skills/{skill_id}/versions` | `skills_list_versions` |
 | `client.beta().skills().update` | `PATCH /v2/skills/{skill_id}` | `skills_update` |
 | `client.beta().skills().update_version_metadata` | `PATCH /v2/skills/{skill_id}/versions/{version}` | `skills_update_version_metadata` |
@@ -425,6 +438,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.events().list` | `GET /v1/workflows/events/list` | `get_workflow_events` |
 | `client.events().list_builder` | `GET /v1/workflows/events/list` | `get_workflow_events` |
 | `client.events().list_paginated` | `GET /v1/workflows/events/list` | `get_workflow_events` |
+| `client.events().list_paginated_builder` | `GET /v1/workflows/events/list` | `get_workflow_events` |
 | `client.events().stream` | `GET /v1/workflows/events/stream` | `get_stream_events` |
 | `client.events().stream_builder` | `GET /v1/workflows/events/stream` | `get_stream_events` |
 | `client.events().stream_sse` | `GET /v1/workflows/events/stream` | `get_stream_events` |
@@ -436,6 +450,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.files().list` | `GET /v1/files` | `files_api_routes_list_files` |
 | `client.files().list_builder` | `GET /v1/files` | `files_api_routes_list_files` |
 | `client.files().list_paginated` | `GET /v1/files` | `files_api_routes_list_files` |
+| `client.files().list_paginated_builder` | `GET /v1/files` | `files_api_routes_list_files` |
 | `client.files().retrieve` | `GET /v1/files/{file_id}` | `files_api_routes_retrieve_file` |
 | `client.files().upload` | `POST /v1/files` | `files_api_routes_upload_file` |
 | `client.fim().complete` | `POST /v1/fim/completions` | `fim_completion` |
@@ -473,9 +488,11 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.workflows().get_registrations` | `GET /v1/workflows/registrations` | `get_workflow_registrations` |
 | `client.workflows().get_registrations_builder` | `GET /v1/workflows/registrations` | `get_workflow_registrations` |
 | `client.workflows().get_registrations_paginated` | `GET /v1/workflows/registrations` | `get_workflow_registrations` |
+| `client.workflows().get_registrations_paginated_builder` | `GET /v1/workflows/registrations` | `get_workflow_registrations` |
 | `client.workflows().list` | `GET /v1/workflows` | `get_workflows` |
 | `client.workflows().list_builder` | `GET /v1/workflows` | `get_workflows` |
 | `client.workflows().list_paginated` | `GET /v1/workflows` | `get_workflows` |
+| `client.workflows().list_paginated_builder` | `GET /v1/workflows` | `get_workflows` |
 | `client.workflows().unarchive` | `PUT /v1/workflows/{workflow_identifier}/unarchive` | `unarchive_workflow` |
 | `client.workflows().update` | `PUT /v1/workflows/{workflow_identifier}` | `update_workflow` |
 | `client.workflows().update_builder` | `PUT /v1/workflows/{workflow_identifier}` | `update_workflow` |
@@ -487,9 +504,11 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.workflows().deployments().get_logs` | `GET /v1/workflows/deployments/{name}/logs` | `get_deployment_logs` |
 | `client.workflows().deployments().get_logs_builder` | `GET /v1/workflows/deployments/{name}/logs` | `get_deployment_logs` |
 | `client.workflows().deployments().get_logs_paginated` | `GET /v1/workflows/deployments/{name}/logs` | `get_deployment_logs` |
+| `client.workflows().deployments().get_logs_paginated_builder` | `GET /v1/workflows/deployments/{name}/logs` | `get_deployment_logs` |
 | `client.workflows().deployments().list` | `GET /v1/workflows/deployments` | `list_deployments` |
 | `client.workflows().deployments().list_builder` | `GET /v1/workflows/deployments` | `list_deployments` |
 | `client.workflows().deployments().list_paginated` | `GET /v1/workflows/deployments` | `list_deployments` |
+| `client.workflows().deployments().list_paginated_builder` | `GET /v1/workflows/deployments` | `list_deployments` |
 | `client.workflows().deployments().list_workers` | `GET /v1/workflows/deployments/{name}/workers` | `list_deployment_workers` |
 | `client.workflows().deployments().list_workers_paginated` | `GET /v1/workflows/deployments/{name}/workers` | `list_deployment_workers` |
 | `client.workflows().deployments().restart` | `POST /v1/workflows/deployments/{name}/restart` | `restart_deployment` |
@@ -504,6 +523,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.workflows().events().list` | `GET /v1/workflows/events/list` | `get_workflow_events` |
 | `client.workflows().events().list_builder` | `GET /v1/workflows/events/list` | `get_workflow_events` |
 | `client.workflows().events().list_paginated` | `GET /v1/workflows/events/list` | `get_workflow_events` |
+| `client.workflows().events().list_paginated_builder` | `GET /v1/workflows/events/list` | `get_workflow_events` |
 | `client.workflows().events().stream` | `GET /v1/workflows/events/stream` | `get_stream_events` |
 | `client.workflows().events().stream_builder` | `GET /v1/workflows/events/stream` | `get_stream_events` |
 | `client.workflows().events().stream_sse` | `GET /v1/workflows/events/stream` | `get_stream_events` |
@@ -516,6 +536,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.workflows().executions().get_logs` | `GET /v1/workflows/executions/{execution_id}/logs` | `get_workflow_execution_logs` |
 | `client.workflows().executions().get_logs_builder` | `GET /v1/workflows/executions/{execution_id}/logs` | `get_workflow_execution_logs` |
 | `client.workflows().executions().get_logs_paginated` | `GET /v1/workflows/executions/{execution_id}/logs` | `get_workflow_execution_logs` |
+| `client.workflows().executions().get_logs_paginated_builder` | `GET /v1/workflows/executions/{execution_id}/logs` | `get_workflow_execution_logs` |
 | `client.workflows().executions().get_trace_events` | `GET /v1/workflows/executions/{execution_id}/trace/events` | `get_workflow_execution_trace_events` |
 | `client.workflows().executions().get_trace_info` | `GET /v1/workflows/executions/{execution_id}/trace/info` | `get_workflow_execution_trace_info` |
 | `client.workflows().executions().get_trace_otel` | `GET /v1/workflows/executions/{execution_id}/trace/otel` | `get_workflow_execution_trace_otel` |
@@ -537,12 +558,14 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.workflows().runs().list` | `GET /v1/workflows/runs` | `list_runs` |
 | `client.workflows().runs().list_builder` | `GET /v1/workflows/runs` | `list_runs` |
 | `client.workflows().runs().list_paginated` | `GET /v1/workflows/runs` | `list_runs` |
+| `client.workflows().runs().list_paginated_builder` | `GET /v1/workflows/runs` | `list_runs` |
 | `client.workflows().runs().stream_history` | `GET /v1/workflows/runs/{run_id}/history/stream` | `stream_run_history` |
 | `client.workflows().runs().stream_history_sse` | `GET /v1/workflows/runs/{run_id}/history/stream` | `stream_run_history` |
 | `client.workflows().schedules().get` | `GET /v1/workflows/schedules/{schedule_id}` | `get_schedule` |
 | `client.workflows().schedules().list` | `GET /v1/workflows/schedules` | `get_schedules` |
 | `client.workflows().schedules().list_builder` | `GET /v1/workflows/schedules` | `get_schedules` |
 | `client.workflows().schedules().list_paginated` | `GET /v1/workflows/schedules` | `get_schedules` |
+| `client.workflows().schedules().list_paginated_builder` | `GET /v1/workflows/schedules` | `get_schedules` |
 | `client.workflows().schedules().pause` | `POST /v1/workflows/schedules/{schedule_id}/pause` | `pause_schedule` |
 | `client.workflows().schedules().resume` | `POST /v1/workflows/schedules/{schedule_id}/resume` | `resume_schedule` |
 | `client.workflows().schedules().schedule` | `POST /v1/workflows/schedules` | `schedule_workflow` |

@@ -79,6 +79,33 @@ async fn page_number_stops_at_the_first_empty_page() {
 }
 
 #[tokio::test]
+async fn builder_sends_the_same_requests() {
+    let first: &'static str = Box::leak(
+        format!(r#"{{"data": [{FILE}], "object": "list", "total": 1}}"#).into_boxed_str(),
+    );
+    let (client, server) = serve(vec![first, r#"{"data": [], "object": "list", "total": 1}"#]);
+
+    let pages: Vec<_> = client
+        .files()
+        .list_paginated_builder()
+        .page_size(1)
+        .search("a")
+        .send()
+        .try_collect()
+        .await
+        .unwrap();
+
+    assert_eq!(pages.len(), 1);
+    assert_eq!(
+        server.join().unwrap(),
+        [
+            "GET /v1/files?page=0&page_size=1&search=a HTTP/1.1",
+            "GET /v1/files?page=1&page_size=1&search=a HTTP/1.1",
+        ]
+    );
+}
+
+#[tokio::test]
 async fn token_is_followed_until_there_is_none() {
     let (client, server) = serve(vec![
         r#"{"workflows": [], "next_cursor": "second"}"#,
