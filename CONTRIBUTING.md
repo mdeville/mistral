@@ -97,9 +97,13 @@ Releases are made by [release-plz](https://release-plz.dev), from the
    `main`, the workflow publishes the crate to crates.io, tags the commit
    `v<version>` and creates the GitHub release.
 
-The changelog entries are the commit titles, so write them for users of the
-crate. Edit the pull request branch to reword an entry or to choose another
-version.
+The changelog entries are the titles of the pull requests, so write them for
+users of the crate. A title is a
+[conventional commit](https://www.conventionalcommits.org), which the
+`Pull request title` workflow checks: `feat: ..` goes under Added, `fix: ..`
+under Fixed, and `build`, `chore`, `ci` and `test` are left out of the
+changelog. Edit the pull request branch to reword an entry or to choose
+another version.
 
 Publishing uses crates.io
 [trusted publishing](https://crates.io/docs/trusted-publishing), so the
