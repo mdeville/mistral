@@ -1,0 +1,20 @@
+[package]
+	description = "Code generation and release checks of mistral-rs: `cargo xtask --help`"
+	edition = "2024"
+	name = "xtask"
+	publish = false
+	version = "0.0.0"
+
+[dependencies]
+	anyhow = "1"
+	clap = { version = "4", features = ["derive"] }
+	prettyplease = "0.3"
+	proc-macro2 = "1"
+	quote = "1"
+	serde = { version = "1", features = ["derive"] }
+	# The examples of the spec are printed as the spec has them: keys in the
+	# same order, numbers with every digit.
+	serde_json = { version = "1", features = ["float_roundtrip", "preserve_order"] }
+	serde_yaml_ng = "0.10"
+	syn = { version = "3", features = ["extra-traits", "full", "visit", "visit-mut"] }
+	toml = "1"

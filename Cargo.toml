@@ -12,6 +12,10 @@
 	rust-version = "1.88"
 	version = "0.2.0"
 
+# The generators and checks behind `generate-sdk` and the CI: `cargo xtask`.
+[workspace]
+	members = ["xtask"]
+
 # The doc comments are descriptions copied from the spec. rustdoc takes their
 # indented text for Rust examples, which do not compile.
 [lib]
@@ -23,7 +27,7 @@
 
 # Mirrors src/generated/REQUIRED_DEPS.toml, which openapi-to-rust rewrites on
 # every generation; update this list when that file changes.
-# `generate-sdk --check` compares the two (tools/check_deps.py), with the
+# `generate-sdk --check` compares the two (`cargo xtask check-deps`), with the
 # deliberate differences listed in [package.metadata.required-deps].
 [dependencies]
 	base64 = "0.23"

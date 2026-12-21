@@ -28,7 +28,7 @@
 
 [http_client]
 	base_url = "https://api.mistral.ai"
-	# openapi-to-rust does not use this. tools/generate_facade.py does: `Client`
+	# openapi-to-rust does not use this. `cargo xtask facade` does: `Client`
 	# gives up on a response that sends nothing for that long.
 	timeout_seconds = 120
 

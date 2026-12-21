@@ -88,20 +88,21 @@
             #   generate-sdk --check   fail if src/generated is stale, or if
             #                          Cargo.toml lacks a dependency it needs (for CI)
             #
-            # Three steps: tools/generate_operation_ids.py writes the overlay
-            # that shortens FastAPI operationIds, openapi-to-rust writes the flat
-            # client and the types, then tools/generate_facade.py groups the
-            # client methods by tag (facade.rs), with the method names of
-            # facade.toml. tools/generate_example_tests.py adds the tests of
-            # the examples of the spec (spec_examples.rs).
+            # Three steps: `cargo xtask operation-ids` writes the overlay that
+            # shortens FastAPI operationIds, openapi-to-rust writes the flat
+            # client and the types, then `cargo xtask facade` groups the client
+            # methods by tag (facade.rs), with the method names of facade.toml.
+            # `cargo xtask example-tests` adds the tests of the examples of the
+            # spec (spec_examples.rs). The xtask crate is built on first use.
             generate-sdk = pkgs.writeShellApplication {
               name = "generate-sdk";
               runtimeInputs = [
                 config.packages.openapi-to-rust
                 pkgs.curl
-                (pkgs.python3.withPackages (ps: [ ps.pyyaml ]))
-                # rustfmt, for the facade.
+                # cargo, to build and run xtask, and rustfmt, which it calls.
                 rustToolchain
+                # The linker of xtask, when run outside the dev shell.
+                pkgs.stdenv.cc
               ];
               text = ''
                 if [ ! -f openapi-to-rust.toml ]; then
@@ -131,7 +132,7 @@
                 cp -r openapi.yaml openapi-to-rust.toml overlays "$work"
                 # An overlay too, but derived from the spec.
                 operation_ids=overlays/operation-ids.overlay.yaml
-                python3 tools/generate_operation_ids.py \
+                cargo xtask operation-ids \
                   --spec openapi.yaml --out "$work/$operation_ids"
                 (
                   cd "$work"
@@ -140,11 +141,11 @@
                 )
                 # output_dir of openapi-to-rust.toml.
                 out="$work/src/generated"
-                python3 tools/generate_facade.py \
+                cargo xtask facade \
                   --spec "$out/effective-spec.json" --bindings "$out/bindings.json" \
                   --names facade.toml --config openapi-to-rust.toml \
                   --out "$out/facade.rs" --methods "$out/FACADE_METHODS.md"
-                python3 tools/generate_example_tests.py \
+                cargo xtask example-tests \
                   --spec "$out/effective-spec.json" --bindings "$out/bindings.json" \
                   --names facade.toml --out "$out/spec_examples.rs"
                 rm "$out/bindings.json" "$out/effective-spec.json"
@@ -156,7 +157,7 @@
                     exit 1
                   fi
                   echo "src/generated is up to date"
-                  python3 tools/check_deps.py
+                  cargo xtask check-deps
                 else
                   cp "$work/$operation_ids" "$operation_ids"
                   rm -rf src/generated
@@ -174,8 +175,6 @@
               rustToolchain
               config.packages.openapi-to-rust
               config.packages.generate-sdk
-              # For tools/check_api.py and tools/check_deps.py.
-              pkgs.python3
             ];
           };
 

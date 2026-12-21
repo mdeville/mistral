@@ -115,7 +115,8 @@ and `generate-sdk`.
 | `generate-sdk --check` | Fail if `src/generated` is stale, or if `Cargo.toml` does not mirror `REQUIRED_DEPS.toml` |
 | `cargo test` | Wire-format tests for the generated types, the examples of the spec, and tests of the grouped client |
 | `cargo check --target wasm32-unknown-unknown` | Check the wasm build |
-| `python3 tools/check_api.py` | Fail if a call of the last release is gone and the version is not a breaking bump |
+| `cargo xtask check-api` | Fail if a call of the last release is gone and the version is not a breaking bump |
+| `cargo test -p xtask` | Tests of the generators |
 | `scripts/release.sh 0.2.0` | Set the version, run every check, commit and tag. Pushes and publishes nothing |
 
 ## Layout
@@ -127,11 +128,7 @@ and `generate-sdk`.
 | `overlays/operation-ids.overlay.yaml` | Generated. Shortens the operationIds that have FastAPI's default form |
 | `openapi-to-rust.toml` | Generator configuration |
 | `facade.toml` | Method names of the grouped client, where the derived name reads badly, and the spec examples left out of the tests |
-| `tools/generate_operation_ids.py` | Generates `overlays/operation-ids.overlay.yaml` from the spec |
-| `tools/generate_facade.py` | Generates the grouped client from the flat one |
-| `tools/generate_example_tests.py` | Generates the tests that deserialize the examples of the spec |
-| `tools/check_api.py` | Fails when a call of the last release is gone |
-| `tools/check_deps.py` | Compares `Cargo.toml` with the dependencies the generated code needs |
+| `xtask/` | The generators and checks, a crate of the workspace that is not published. `cargo xtask --help` lists them |
 | `scripts/release.sh` | Prepares a release |
 | `src/generated/` | Generated code. Do not edit |
 | `nix/openapi-to-rust-jiff.patch` | Adds the `jiff` date strategy to the generator |
@@ -146,8 +143,8 @@ generator rewrites; update `Cargo.toml` when that file changes.
 
 openapi-to-rust puts every operation on one `HttpClient`, as a method named
 after its operationId (`files_api_routes_list_files`). `generate-sdk` then runs
-`tools/generate_facade.py`, which writes `src/generated/facade.rs`: `Client`
-and one `...Api` struct per tag, whose methods call the flat ones.
+`cargo xtask facade`, which writes `src/generated/facade.rs`: `Client` and one
+`...Api` struct per tag, whose methods call the flat ones.
 `Client::http()` returns the flat client, also exported as
 `mistral_rs::generated::HttpClient`.
 
@@ -160,8 +157,9 @@ and one `...Api` struct per tag, whose methods call the flat ones.
   derivation gets wrong.
 
 A spec update can rename or remove a derived method, which breaks callers.
-`tools/check_api.py`, run by the CI, compares `src/generated/FACADE_METHODS.md`
-with the one of the last release tag and fails when a call is gone. Either pin
+`cargo xtask check-api`, run by the CI, compares
+`src/generated/FACADE_METHODS.md` with the one of the last release tag and
+fails when a call is gone. Either pin
 the old name in `facade.toml`, or accept the break by making the version in
 `Cargo.toml` a breaking bump (`0.1.x` to `0.2.0`).
 
@@ -171,9 +169,9 @@ the old name in `facade.toml`, or accept the break by making the version in
   parameter with a default, or `offset` and `limit`. The last two also need a
   response with exactly one list.
 - **Type names**: openapi-to-rust names parameter and error enums after the
-  operationId. `tools/generate_operation_ids.py` writes an overlay that
-  reduces FastAPI's `{function}_{path}_{method}` to `{function}`, unless that
-  is not unique.
+  operationId. `cargo xtask operation-ids` writes an overlay that reduces
+  FastAPI's `{function}_{path}_{method}` to `{function}`, unless that is not
+  unique.
 
 ## Spec examples
 

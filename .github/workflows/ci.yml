@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # The release tags, for tools/check_api.py.
+          # The release tags, for `cargo xtask check-api`.
           fetch-depth: 0
 
       - uses: cachix/install-nix-action@v32.1.1
@@ -33,16 +33,21 @@ jobs:
         run: nix develop --command generate-sdk --check
 
       - name: No call of the last release is gone
-        run: nix develop --command python3 tools/check_api.py
+        run: nix develop --command cargo xtask check-api
 
       - name: Format
-        run: nix develop --command cargo fmt --check
+        run: nix develop --command cargo fmt --all --check
 
       - name: Clippy
-        run: nix develop --command cargo clippy --all-targets -- -D warnings
+        run: nix develop --command cargo clippy --workspace --all-targets -- -D warnings
 
       - name: Test
         run: nix develop --command cargo test --all-targets
+
+      # Apart from the SDK: built together, the SDK would get the serde_json
+      # features xtask asks for.
+      - name: Test the generators
+        run: nix develop --command cargo test --package xtask
 
       - name: Build for wasm
         run: nix develop --command cargo check --target wasm32-unknown-unknown

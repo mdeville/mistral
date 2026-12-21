@@ -61,10 +61,11 @@ fi
 
 generate-sdk --check
 # Fails if a call of the last release is gone and $version is not a breaking bump.
-python3 tools/check_api.py
-cargo fmt --check
-cargo clippy --all-targets -- -D warnings
+cargo xtask check-api
+cargo fmt --all --check
+cargo clippy --workspace --all-targets -- -D warnings
 cargo test
+cargo test --quiet --package xtask
 cargo check --quiet --target wasm32-unknown-unknown
 # Builds the crate from the packaged files, as crates.io would receive them.
 cargo package --allow-dirty --quiet

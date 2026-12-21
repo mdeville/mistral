@@ -9,8 +9,8 @@
 //!   [openapi-to-rust](https://github.com/gpu-cli/openapi-to-rust). Its
 //!   [`HttpClient`](generated::HttpClient) has every operation as one flat
 //!   method named after the operationId.
-//! - [`Client`] and the `...Api` groups come from `tools/generate_facade.py`
-//!   and delegate to that flat client.
+//! - [`Client`] and the `...Api` groups come from `cargo xtask facade` and
+//!   delegate to that flat client.
 
 #[rustfmt::skip]
 #[allow(dead_code, clippy::all, rustdoc::all)]

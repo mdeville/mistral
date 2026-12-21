@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # The release tags, for tools/check_api.py.
+          # The release tags, for `cargo xtask check-api`.
           fetch-depth: 0
 
       - uses: cachix/install-nix-action@v32.1.1
@@ -57,7 +57,7 @@ jobs:
         id: api
         if: steps.diff.outputs.changed == 'true'
         continue-on-error: true
-        run: nix develop --command python3 tools/check_api.py
+        run: nix develop --command cargo xtask check-api
 
       - name: Open pull request
         if: steps.diff.outputs.changed == 'true'
@@ -74,14 +74,14 @@ jobs:
 
             `cargo test --all-targets` on the regenerated code: **${{ steps.test.outcome }}**
 
-            `tools/check_api.py`, which fails when a call of the last release
-            is gone: **${{ steps.api.outcome }}**
+            `cargo xtask check-api`, which fails when a call of the last
+            release is gone: **${{ steps.api.outcome }}**
 
             Before merging, check that:
             - `Cargo.toml` still matches `src/generated/REQUIRED_DEPS.toml`
               (`generate-sdk --check` fails otherwise)
             - `overlays/fixes.overlay.yaml` still applies and is still needed
-            - if `tools/check_api.py` failed, the old names are pinned in
+            - if `cargo xtask check-api` failed, the old names are pinned in
               `facade.toml`, or the version in `Cargo.toml` is a breaking bump
             - `CHANGELOG.md` mentions what users of the crate will notice
 

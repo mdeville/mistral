@@ -8,7 +8,7 @@
 #
 # The group comes from the operation's tag and cannot be changed here. Every
 # other operation gets a derived name: see src/generated/FACADE_METHODS.md for
-# the result and tools/generate_facade.py for the rules.
+# the result and xtask/src/facade/naming.rs for the rules.
 
 [methods]
 	# The operationId only repeats the group: client.chat().chat_completion().
@@ -51,7 +51,7 @@
 #
 #   "{request|response}.{operationId}.{example name}" = "what is wrong"
 #
-# tools/generate_example_tests.py fails on an entry that matches no example.
+# `cargo xtask example-tests` fails on an entry that matches no example.
 [spec_examples.skip]
 	"response.agents_completion.userExample" = "usage.prompt_audio_seconds is {}, not an integer"
 	"response.embeddings.userExample" = "no id"
