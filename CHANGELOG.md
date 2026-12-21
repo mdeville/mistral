@@ -1,14 +1,13 @@
 # Changelog
 
-Changes that matter to users of the crate. Updates of the Mistral spec are
-summarized, not listed: `src/generated/FACADE_METHODS.md` has every call.
+All notable changes to this project will be documented in this file.
 
-`scripts/release.sh` turns the `Unreleased` section into the section of the
-release.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## [Unreleased]
 
-## 0.2.0 - 2026-12-21
+## [0.2.0] - 2026-12-21
 
 ### Added
 
@@ -31,7 +30,7 @@ release.
   a response that sends nothing for 120 seconds. There was no timeout before.
   Pass a `reqwest::Client` to `Client::with_client` for other limits.
 
-## 0.1.0 - 2026-12-21
+## [0.1.0] - 2026-12-21
 
 First release.
 

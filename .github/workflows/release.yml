@@ -1,0 +1,82 @@
+name: Release
+
+# Releases are made by release-plz (https://release-plz.dev), configured in
+# release-plz.toml. On every push to main:
+#
+# - `release-pr` opens or updates the release pull request: the next version
+#   in Cargo.toml and Cargo.lock, and CHANGELOG.md written from the commits
+#   since the last release. cargo-semver-checks tells it whether the public
+#   API broke, which decides the version.
+# - `release` publishes the version of Cargo.toml when crates.io does not have
+#   it, which is the case once the release pull request is merged. It tags the
+#   commit and creates the GitHub release. It runs after the checks of the CI.
+#
+# Requires:
+# - a trusted publisher for the crate on crates.io (Settings > Trusted
+#   Publishing): this repository, workflow `release.yml`, environment
+#   `release`. No token is stored. Required reviewers on the `release`
+#   environment (Settings > Environments) make each publication wait for an
+#   approval.
+# - the repository setting "Allow GitHub Actions to create and approve pull
+#   requests" (Settings > Actions > General > Workflow permissions).
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: check
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      # The tag and the GitHub release.
+      contents: write
+      pull-requests: read
+      # The identity crates.io trusts.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # The one pinned in rust-toolchain.toml.
+      - name: Install the Rust toolchain
+        run: rustup toolchain install
+
+      - uses: release-plz/action@v0.5
+        with:
+          command: release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  release-pr:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    # One at a time, the latest last: each run rewrites the pull request.
+    concurrency:
+      group: release-pr-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install the Rust toolchain
+        run: rustup toolchain install
+
+      - uses: release-plz/action@v0.5
+        with:
+          command: release-pr
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
