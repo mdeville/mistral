@@ -130,6 +130,7 @@ and `generate-sdk`.
 | `src/generated/` | Generated code. Do not edit |
 | `nix/openapi-to-rust-jiff.patch` | Adds the `jiff` date strategy to the generator |
 | `release-plz.toml` | Configuration of release-plz, which makes the releases |
+| `deny.toml` | Configuration of cargo-deny: the `Audit` workflow checks the dependencies for advisories and licenses every day |
 | `flake.nix` | Packages the generator and defines the dev shell |
 
 `Cargo.toml` dependencies mirror `src/generated/REQUIRED_DEPS.toml`, which the
