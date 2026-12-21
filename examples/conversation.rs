@@ -38,7 +38,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             ConversationEventsData::Done(done) => {
                 println!();
-                eprintln!("{:?} tokens", done.usage.total_tokens);
+                eprintln!("{} tokens", done.usage.total_tokens.unwrap_or_default());
             }
             ConversationEventsData::Error(error) => {
                 return Err(format!("{error:?}").into());
