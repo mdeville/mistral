@@ -178,6 +178,14 @@
             ];
           };
 
+          # The oldest toolchain the crate supports, to check that it still
+          # builds with it: `nix develop .#msrv --command cargo check`.
+          devShells.msrv = pkgs.mkShell {
+            packages = [
+              pkgs.rust-bin.stable."${(pkgs.lib.importTOML ./Cargo.toml).package.rust-version}.0".minimal
+            ];
+          };
+
           formatter = pkgs.nixfmt;
         };
     };

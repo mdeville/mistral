@@ -48,3 +48,8 @@ jobs:
 
       - name: Build for wasm
         run: nix develop --command cargo check --target wasm32-unknown-unknown
+
+      # With the toolchain of `rust-version` in Cargo.toml, not the pinned one.
+      # The SDK alone: xtask is not published.
+      - name: Build with the minimum Rust version
+        run: nix develop .#msrv --command cargo check

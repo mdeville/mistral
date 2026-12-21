@@ -44,15 +44,6 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # A spec change can break the hand-written tests and examples, or add a
-      # dependency to src/generated/REQUIRED_DEPS.toml that Cargo.toml lacks.
-      # The pull request is opened either way, with the outcome in its body.
-      - name: Build and test
-        id: test
-        if: steps.diff.outputs.changed == 'true'
-        continue-on-error: true
-        run: nix develop --command cargo test --all-targets
-
       - name: Authenticate as the GitHub App
         id: app
         if: steps.diff.outputs.changed == 'true'
@@ -75,7 +66,8 @@ jobs:
             updates `openapi.yaml` and regenerates `src/generated` with
             `generate-sdk --fetch`.
 
-            `cargo test --all-targets` on the regenerated code: **${{ steps.test.outcome }}**
+            A spec change can break the hand-written tests and examples: the
+            CI of this pull request tells.
 
             Before merging, check that:
             - `Cargo.toml` still matches `src/generated/REQUIRED_DEPS.toml`
