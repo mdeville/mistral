@@ -18,8 +18,8 @@ name: Release
 #   environment (Settings > Environments) make each publication wait for an
 #   approval.
 # - the GitHub App of the repository, which opens the release pull request so
-#   that the CI runs on it: the App ID in the variable APP_ID and a private key
-#   in the secret APP_PRIVATE_KEY. The app is installed on this repository
+#   that the CI runs on it: its Client ID in the variable APP_CLIENT_ID and
+#   one of its private keys in the secret APP_PRIVATE_KEY. The app is installed on this repository
 #   with the permissions Contents and Pull requests, read and write.
 
 on:
@@ -78,7 +78,7 @@ jobs:
         id: app
         uses: actions/create-github-app-token@v3
         with:
-          app-id: ${{ vars.APP_ID }}
+          client-id: ${{ vars.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
 
       - uses: release-plz/action@v0.5
