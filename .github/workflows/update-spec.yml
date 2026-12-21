@@ -3,8 +3,11 @@ name: Update OpenAPI spec
 # Fetches the latest Mistral OpenAPI spec, regenerates the SDK and opens (or
 # updates) a pull request when anything changed.
 #
-# Requires the repository setting "Allow GitHub Actions to create and approve
-# pull requests" (Settings > Actions > General > Workflow permissions).
+# The pull request is opened as the GitHub App of the repository, so that the
+# CI runs on it: it does not on a pull request opened with the token of the
+# workflow. Requires the App ID in the variable APP_ID and a private key of the
+# app in the secret APP_PRIVATE_KEY. The app is installed on this repository
+# with the permissions Contents and Pull requests, read and write.
 
 on:
   schedule:
@@ -12,8 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: update-spec
@@ -50,10 +52,19 @@ jobs:
         continue-on-error: true
         run: nix develop --command cargo test --all-targets
 
+      - name: Authenticate as the GitHub App
+        id: app
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+
       - name: Open pull request
         if: steps.diff.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@v8
         with:
+          token: ${{ steps.app.outputs.token }}
           branch: automation/update-spec
           delete-branch: true
           commit-message: Regenerate SDK from the latest Mistral OpenAPI spec
@@ -76,6 +87,3 @@ jobs:
             The title of this pull request becomes an entry of the changelog.
             Once it is merged, the release pull request shows the next
             version: a breaking one when the public API broke.
-
-            Checks do not run automatically on pull requests opened by this
-            workflow; close and reopen the pull request to trigger them.
