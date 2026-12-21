@@ -1,0 +1,40 @@
+name: Smoke test
+
+# Runs the examples against the real API. The other tests only know the spec,
+# and the API does not always follow it.
+#
+# Requires an API key in the secret MISTRAL_API_KEY. Not run on pull requests:
+# those of a fork cannot read the secret, and each run costs a few requests.
+
+on:
+  schedule:
+    - cron: "11 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smoke
+  cancel-in-progress: true
+
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    env:
+      MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: cachix/install-nix-action@v32.1.1
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: API key is set
+        run: test -n "$MISTRAL_API_KEY"
+
+      - name: Chat
+        run: nix develop --command cargo run --example chat
+
+      - name: OCR
+        run: nix develop --command cargo run --example ocr -- https://arxiv.org/pdf/2201.04234
