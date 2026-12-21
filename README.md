@@ -215,4 +215,7 @@ approval.
   `openapi-to-rust` in `flake.nix`, check that the jiff patch still applies, then `generate-sdk`.
 - **Toolchain**: bump `channel` in `rust-toolchain.toml`, then
   `nix flake update rust-overlay` if the pinned overlay does not know that version yet.
-- **nixpkgs**: `nix flake update`.
+- **Lock files and actions**: Renovate (`.github/renovate.json5`) opens a pull
+  request a week that refreshes `Cargo.lock` and `flake.lock`, and others for
+  the GitHub Actions and the dependencies of `xtask`. Locally: `cargo update`
+  and `nix flake update`.
