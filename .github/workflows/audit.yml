@@ -1,0 +1,30 @@
+name: Audit
+
+# Checks the dependencies with cargo-deny (deny.toml): security advisories and
+# yanked versions, licenses, and where the crates come from.
+#
+# Every day, because an advisory is published long after the code it is about
+# was merged. Apart from the CI for the same reason: a new advisory must not
+# block an unrelated pull request or a release.
+
+on:
+  schedule:
+    - cron: "43 5 * * *"
+  pull_request:
+    paths:
+      - "**/Cargo.toml"
+      - Cargo.lock
+      - deny.toml
+      - .github/workflows/audit.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deny:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: EmbarkStudios/cargo-deny-action@v2

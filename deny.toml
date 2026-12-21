@@ -1,0 +1,27 @@
+# cargo-deny, run by the Audit workflow: `cargo deny check`.
+
+[advisories]
+	# Also the yanked versions of Cargo.lock.
+	yanked = "deny"
+
+[licenses]
+	# Permissive licenses only, which a crate under MIT can depend on. A new
+	# dependency with another license fails the check until it is listed here.
+	allow = [
+		"Apache-2.0",
+		"BSD-3-Clause",
+		# The root certificates of webpki-roots.
+		"CDLA-Permissive-2.0",
+		"ISC",
+		"MIT",
+		# The Unicode tables of icu, for the domain names of `url`.
+		"Unicode-3.0",
+	]
+
+[bans]
+	# Two versions of a crate cost build time, nothing else.
+	multiple-versions = "allow"
+
+[sources]
+	unknown-git = "deny"
+	unknown-registry = "deny"
