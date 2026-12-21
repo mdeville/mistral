@@ -9,7 +9,7 @@
 	name = "mistral-rs"
 	readme = "README.md"
 	repository = "https://github.com/mdeville/mistral-rs"
-	rust-version = "1.88"
+	rust-version = "1.89"
 	version = "0.2.0"
 
 # The generators and checks behind `generate-sdk` and the CI: `cargo xtask`.
