@@ -9,6 +9,8 @@
 		// can publish the crate.
 		"helpers:pinGitHubActionDigests",
 	],
+	// Titles as the Pull request title workflow wants them: `chore(deps): ..`.
+	semanticCommits: "enabled",
 	// One pull request a week that refreshes Cargo.lock and flake.lock.
 	lockFileMaintenance: { enabled: true },
 	// In beta, so off by default. For flake.lock.

@@ -6,6 +6,20 @@
 	git_release_name = "v{{ version }}"
 	git_tag_name = "v{{ version }}"
 
+# The sections of CHANGELOG.md, from the type of each commit title. The
+# defaults of release-plz, except that what does not reach the users of the
+# crate is left out.
+[changelog]
+	commit_parsers = [
+		{ message = "^feat", group = "added" },
+		{ message = "^changed", group = "changed" },
+		{ message = "^deprecated", group = "deprecated" },
+		{ message = "^fix", group = "fixed" },
+		{ message = "^security", group = "security" },
+		{ message = "^(build|chore|ci|test)", skip = true },
+		{ message = "^.*", group = "other" },
+	]
+
 # The generators: not a crate to publish.
 [[package]]
 	name = "xtask"

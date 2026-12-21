@@ -59,8 +59,8 @@ jobs:
           token: ${{ steps.app.outputs.token }}
           branch: automation/update-spec
           delete-branch: true
-          commit-message: Regenerate SDK from the latest Mistral OpenAPI spec
-          title: Regenerate SDK from the latest Mistral OpenAPI spec
+          commit-message: "feat: regenerate the SDK from the latest Mistral OpenAPI spec"
+          title: "feat: regenerate the SDK from the latest Mistral OpenAPI spec"
           body: |
             The spec at https://docs.mistral.ai/openapi.yaml changed. This
             updates `openapi.yaml` and regenerates `src/generated` with
@@ -77,6 +77,7 @@ jobs:
               `src/generated/FACADE_METHODS.md` has one line per call, and
               `facade.toml` pins a name
 
-            The title of this pull request becomes an entry of the changelog.
+            The title of this pull request becomes an entry of the changelog,
+            under Added: say there what the update brings, if it is known.
             Once it is merged, the release pull request shows the next
             version: a breaking one when the public API broke.
