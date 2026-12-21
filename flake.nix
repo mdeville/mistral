@@ -13,6 +13,13 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # The sources of the generator, built below. An input, so that
+    # `nix flake update` moves it with the others.
+    openapi-to-rust = {
+      url = "github:gpu-cli/openapi-to-rust";
+      flake = false;
+    };
   };
 
   outputs =
@@ -45,21 +52,15 @@
 
           packages = {
             # https://github.com/gpu-cli/openapi-to-rust — not packaged in nixpkgs.
-            openapi-to-rust = pkgs.rustPlatform.buildRustPackage (finalAttrs: {
+            openapi-to-rust = pkgs.rustPlatform.buildRustPackage {
               pname = "openapi-to-rust";
-              # One commit past v0.26.0, for the global `extensible_enums`
-              # switch. Go back to a tagged release (fetchCrate) once one
-              # includes it.
-              version = "0.26.0-unstable-2026-12-04";
+              # The main branch, as flake.lock pins it.
+              version = "0-unstable-${inputs.openapi-to-rust.lastModifiedDate}";
 
-              src = pkgs.fetchFromGitHub {
-                owner = "gpu-cli";
-                repo = "openapi-to-rust";
-                rev = "76608eaea60160b0bb2a79cca364b13e8180cf5e";
-                hash = "sha256-5Wr2A6n2AprRTopXQYH59KepKhtaXhOjER0buTIzRIk=";
-              };
+              src = inputs.openapi-to-rust;
 
-              cargoHash = "sha256-FtS7UfEvh8NvH6LFaVrcZeKU3bMaF+SkfZ3Jqrdp/ic=";
+              # No hash to keep in step with the sources.
+              cargoLock.lockFile = "${inputs.openapi-to-rust}/Cargo.lock";
 
               # Adds a `jiff` strategy for `format: date-time` / `date`
               # ([generator.types] in openapi-to-rust.toml); upstream only
@@ -80,7 +81,7 @@
                 license = pkgs.lib.licenses.mit;
                 mainProgram = "openapi-to-rust";
               };
-            });
+            };
 
             # Regenerate src/generated from openapi.yaml. Run from the repo root.
             #   generate-sdk           regenerate from the vendored spec
