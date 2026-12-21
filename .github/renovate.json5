@@ -1,0 +1,33 @@
+// Renovate keeps the lock files, the GitHub Actions and the dependencies of
+// xtask up to date. Needs the Renovate app on this repository:
+// https://github.com/apps/renovate
+{
+	$schema: "https://docs.renovatebot.com/renovate-schema.json",
+	extends: [
+		"config:recommended",
+		// A tag can be moved to other code, a commit cannot: the release job
+		// can publish the crate.
+		"helpers:pinGitHubActionDigests",
+	],
+	// One pull request a week that refreshes Cargo.lock and flake.lock.
+	lockFileMaintenance: { enabled: true },
+	// In beta, so off by default. For flake.lock.
+	nix: { enabled: true },
+	packageRules: [
+		{
+			// The dependencies of the SDK mirror src/generated/REQUIRED_DEPS.toml,
+			// which the generator writes: their versions change with it, not here.
+			// Cargo.lock still follows them, with the weekly refresh.
+			description: "Leave the dependencies of the SDK to the generator",
+			matchManagers: ["cargo"],
+			matchFileNames: ["Cargo.toml"],
+			enabled: false,
+		},
+		{
+			// nixpkgs-unstable moves every day. The weekly refresh is enough.
+			description: "Update the flake inputs with the lock file only",
+			matchManagers: ["nix"],
+			enabled: false,
+		},
+	],
+}
