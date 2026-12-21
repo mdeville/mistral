@@ -1,6 +1,6 @@
 //! `format: date-time` and `format: date` fields are jiff types on the wire.
 
-use mistral_sdk::{ScheduleRecentExecution, VibeUserPromptsStat};
+use mistral_rs::{ScheduleRecentExecution, VibeUserPromptsStat};
 
 #[test]
 fn date_time_round_trips_as_jiff_timestamp() {

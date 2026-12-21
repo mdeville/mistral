@@ -7,7 +7,7 @@
 //! ```
 
 use futures_util::StreamExt;
-use mistral_sdk::{
+use mistral_rs::{
     AssistantMessageContent, ChatCompletionRequestMessagesItemUnion, Client, CompletionChunk,
     DeltaMessageContent, ModelListDataItemUnion, UserMessage, UserMessageContent,
 };

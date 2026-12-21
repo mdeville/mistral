@@ -1,5 +1,5 @@
 {
-  description = "Mistral AI Rust SDK, generated from the OpenAPI spec with openapi-to-rust";
+  description = "Unofficial Mistral AI Rust SDK, generated from the OpenAPI spec with openapi-to-rust";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

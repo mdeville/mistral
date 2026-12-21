@@ -1,8 +1,19 @@
-# mistral-sdk
+# mistral-rs
 
-Rust SDK for the [Mistral AI API](https://docs.mistral.ai/api/), generated from
-the [OpenAPI spec](https://docs.mistral.ai/openapi.yaml) with
-[openapi-to-rust](https://github.com/gpu-cli/openapi-to-rust).
+[![crates.io](https://img.shields.io/crates/v/mistral-rs.svg)](https://crates.io/crates/mistral-rs)
+[![docs.rs](https://img.shields.io/docsrs/mistral-rs)](https://docs.rs/mistral-rs)
+[![CI](https://github.com/mdeville/mistral/actions/workflows/ci.yml/badge.svg)](https://github.com/mdeville/mistral/actions/workflows/ci.yml)
+[![MSRV](https://img.shields.io/crates/msrv/mistral-rs)](Cargo.toml)
+[![License: MIT](https://img.shields.io/crates/l/mistral-rs)](LICENSE)
+
+Unofficial Rust SDK for the [Mistral AI API](https://docs.mistral.ai/api/),
+generated from the [OpenAPI spec](https://docs.mistral.ai/openapi.yaml) with
+[openapi-to-rust](https://github.com/gpu-cli/openapi-to-rust). This project is
+not affiliated with or endorsed by Mistral AI.
+
+```sh
+cargo add mistral-rs
+```
 
 ## Usage
 
@@ -10,7 +21,7 @@ Operations are grouped as in the API reference: `client.chat()`,
 `client.files()`, `client.beta().libraries().documents()`.
 
 ```rust
-use mistral_sdk::{
+use mistral_rs::{
     ChatCompletionRequestMessagesItemUnion, Client, UserMessage, UserMessageContent,
 };
 
@@ -98,7 +109,7 @@ after its operationId (`files_api_routes_list_files`). `generate-sdk` then runs
 `tools/generate_facade.py`, which writes `src/generated/facade.rs`: `Client`
 and one `...Api` struct per tag, whose methods call the flat ones.
 `Client::http()` returns the flat client, also exported as
-`mistral_sdk::generated::HttpClient`.
+`mistral_rs::generated::HttpClient`.
 
 - **Group**: the operation's tag, split on dots. `beta.libraries.documents`
   gives `client.beta().libraries().documents()`.

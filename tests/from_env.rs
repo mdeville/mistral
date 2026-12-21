@@ -7,7 +7,7 @@ use std::env::VarError;
 use std::io::{Read, Write};
 use std::net::TcpListener;
 
-use mistral_sdk::Client;
+use mistral_rs::Client;
 
 #[tokio::test]
 async fn from_env_reads_the_api_key() {

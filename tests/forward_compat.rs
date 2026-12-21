@@ -1,6 +1,6 @@
 //! Values the spec does not list yet are preserved instead of rejected.
 
-use mistral_sdk::{ChatCompletionChoiceFinishReason, ContentChunk};
+use mistral_rs::{ChatCompletionChoiceFinishReason, ContentChunk};
 
 #[test]
 fn unknown_enum_value_becomes_custom() {

@@ -1,10 +1,13 @@
 [package]
-	description = "Rust SDK for the Mistral AI API, generated from its OpenAPI spec with openapi-to-rust"
+	categories = ["api-bindings", "web-programming::http-client"]
+	description = "Unofficial Rust SDK for the Mistral AI API, generated from its OpenAPI spec"
 	edition = "2024"
 	# What a published crate contains: the sources, not the generation inputs.
 	include = ["/LICENSE", "/README.md", "/examples", "/src", "/tests"]
+	keywords = ["ai", "api", "llm", "mistral", "sdk"]
 	license = "MIT"
-	name = "mistral-sdk"
+	name = "mistral-rs"
+	readme = "README.md"
 	repository = "https://github.com/mdeville/mistral"
 	rust-version = "1.88"
 	version = "0.1.0"

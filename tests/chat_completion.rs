@@ -1,6 +1,6 @@
 //! Wire-format checks for the generated chat completion types.
 
-use mistral_sdk::{
+use mistral_rs::{
     AssistantMessageContent, ChatCompletionRequest, ChatCompletionRequestMessagesItemUnion,
     ChatCompletionResponse, UserMessage, UserMessageContent,
 };

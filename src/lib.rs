@@ -1,4 +1,4 @@
-//! Rust SDK for the [Mistral AI API](https://docs.mistral.ai/api/).
+//! Unofficial Rust SDK for the [Mistral AI API](https://docs.mistral.ai/api/).
 //!
 //! [`Client`] groups the operations as the API reference does:
 //! `client.files().list(..)`, `client.beta().agents().get(..)`.

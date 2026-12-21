@@ -3,9 +3,7 @@
 use std::io::{Read, Write};
 use std::net::TcpListener;
 
-use mistral_sdk::{
-    ChatCompletionRequestMessagesItemUnion, Client, UserMessage, UserMessageContent,
-};
+use mistral_rs::{ChatCompletionRequestMessagesItemUnion, Client, UserMessage, UserMessageContent};
 
 /// Answers one HTTP request with `body` and returns the request head.
 fn serve_once(body: &'static str) -> (String, std::thread::JoinHandle<String>) {

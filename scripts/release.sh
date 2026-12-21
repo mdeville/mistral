@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Prepare a release: set the version, run every check, commit and tag.
+# With the version Cargo.toml already has, only check and tag.
 #
 #   scripts/release.sh 0.2.0
 #
@@ -36,12 +37,8 @@ if git rev-parse --quiet --verify "refs/tags/$tag" >/dev/null; then
   echo "release: tag $tag already exists" >&2
   exit 1
 fi
-# `cargo pkgid` prints path+file:///...#mistral-sdk@0.1.0
+# `cargo pkgid` prints path+file:///...#mistral-rs@0.1.0
 current=$(cargo pkgid --offline | sed 's/.*[#@]//')
-if [ "$current" = "$version" ]; then
-  echo "release: Cargo.toml is already at $version" >&2
-  exit 1
-fi
 
 # Until the commit is made, a failure puts the two files back.
 restore() {
@@ -50,7 +47,8 @@ restore() {
 }
 trap restore ERR
 
-# The first `version` key of the manifest is the package's.
+# The first `version` key of the manifest is the package's. Nothing changes
+# when Cargo.toml is already at that version, as for the first release.
 sed -i -E "0,/^([[:space:]]*version[[:space:]]*=[[:space:]]*)\"[^\"]*\"/s//\1\"$version\"/" Cargo.toml
 # Writes the new version to Cargo.lock.
 cargo check --quiet
@@ -63,7 +61,9 @@ cargo check --quiet --target wasm32-unknown-unknown
 # Builds the crate from the packaged files, as crates.io would receive them.
 cargo package --allow-dirty --quiet
 
-git commit --quiet --message "Release $tag" -- Cargo.toml Cargo.lock
+if [ "$current" != "$version" ]; then
+  git commit --quiet --message "Release $tag" -- Cargo.toml Cargo.lock
+fi
 trap - ERR
 git tag --annotate "$tag" --message "Release $tag"
 
