@@ -27,6 +27,21 @@ fn request_serializes_to_the_documented_shape() {
 }
 
 #[test]
+fn a_union_converts_from_the_type_of_a_variant() {
+    let message = UserMessage {
+        // From `&str`, for the variant that is a `String`.
+        content: Some("Hello".into()),
+        role: None,
+    };
+    let message: ChatCompletionRequestMessagesItemUnion = message.into();
+
+    assert_eq!(
+        serde_json::to_value(&message).unwrap(),
+        serde_json::json!({ "role": "user", "content": "Hello" })
+    );
+}
+
+#[test]
 fn response_deserializes_without_a_data_field() {
     let body = serde_json::json!({
         "id": "cmpl-e5cc70bb28c444948073e77776eb30ef",

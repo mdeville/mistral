@@ -34,6 +34,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.audio().transcriptions().complete_builder` | `POST /v1/audio/transcriptions` | `audio_api_v1_transcriptions_post` |
 | `client.audio().transcriptions().stream` | `POST /v1/audio/transcriptions#stream` | `audio_api_v1_transcriptions_post_stream` |
 | `client.audio().transcriptions().stream_builder` | `POST /v1/audio/transcriptions#stream` | `audio_api_v1_transcriptions_post_stream` |
+| `client.audio().transcriptions().stream_events` | `POST /v1/audio/transcriptions#stream` | `audio_api_v1_transcriptions_post_stream` |
 | `client.audio().transcriptions().stream_sse` | `POST /v1/audio/transcriptions#stream` | `audio_api_v1_transcriptions_post_stream` |
 | `client.audio().transcriptions().stream_sse_builder` | `POST /v1/audio/transcriptions#stream` | `audio_api_v1_transcriptions_post_stream` |
 | `client.audio().voices().create` | `POST /v1/audio/voices` | `create_voice` |
@@ -219,6 +220,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.beta().conversations().append_builder` | `POST /v1/conversations/{conversation_id}` | `agents_api_v1_conversations_append` |
 | `client.beta().conversations().append_stream` | `POST /v1/conversations/{conversation_id}#stream` | `agents_api_v1_conversations_append_stream` |
 | `client.beta().conversations().append_stream_builder` | `POST /v1/conversations/{conversation_id}#stream` | `agents_api_v1_conversations_append_stream` |
+| `client.beta().conversations().append_stream_events` | `POST /v1/conversations/{conversation_id}#stream` | `agents_api_v1_conversations_append_stream` |
 | `client.beta().conversations().append_stream_sse` | `POST /v1/conversations/{conversation_id}#stream` | `agents_api_v1_conversations_append_stream` |
 | `client.beta().conversations().append_stream_sse_builder` | `POST /v1/conversations/{conversation_id}#stream` | `agents_api_v1_conversations_append_stream` |
 | `client.beta().conversations().delete` | `DELETE /v1/conversations/{conversation_id}` | `agents_api_v1_conversations_delete` |
@@ -231,12 +233,14 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.beta().conversations().restart_builder` | `POST /v1/conversations/{conversation_id}/restart` | `agents_api_v1_conversations_restart` |
 | `client.beta().conversations().restart_stream` | `POST /v1/conversations/{conversation_id}/restart#stream` | `agents_api_v1_conversations_restart_stream` |
 | `client.beta().conversations().restart_stream_builder` | `POST /v1/conversations/{conversation_id}/restart#stream` | `agents_api_v1_conversations_restart_stream` |
+| `client.beta().conversations().restart_stream_events` | `POST /v1/conversations/{conversation_id}/restart#stream` | `agents_api_v1_conversations_restart_stream` |
 | `client.beta().conversations().restart_stream_sse` | `POST /v1/conversations/{conversation_id}/restart#stream` | `agents_api_v1_conversations_restart_stream` |
 | `client.beta().conversations().restart_stream_sse_builder` | `POST /v1/conversations/{conversation_id}/restart#stream` | `agents_api_v1_conversations_restart_stream` |
 | `client.beta().conversations().start` | `POST /v1/conversations` | `agents_api_v1_conversations_start` |
 | `client.beta().conversations().start_builder` | `POST /v1/conversations` | `agents_api_v1_conversations_start` |
 | `client.beta().conversations().start_stream` | `POST /v1/conversations#stream` | `agents_api_v1_conversations_start_stream` |
 | `client.beta().conversations().start_stream_builder` | `POST /v1/conversations#stream` | `agents_api_v1_conversations_start_stream` |
+| `client.beta().conversations().start_stream_events` | `POST /v1/conversations#stream` | `agents_api_v1_conversations_start_stream` |
 | `client.beta().conversations().start_stream_sse` | `POST /v1/conversations#stream` | `agents_api_v1_conversations_start_stream` |
 | `client.beta().conversations().start_stream_sse_builder` | `POST /v1/conversations#stream` | `agents_api_v1_conversations_start_stream` |
 | `client.beta().libraries().create` | `POST /v1/libraries` | `libraries_create_v1` |
@@ -411,6 +415,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.chat().complete_builder` | `POST /v1/chat/completions` | `chat_completion` |
 | `client.chat().complete_sse` | `POST /v1/chat/completions` | `chat_completion` |
 | `client.chat().complete_sse_builder` | `POST /v1/chat/completions` | `chat_completion` |
+| `client.chat().complete_stream` | `POST /v1/chat/completions` | `chat_completion` |
 | `client.classifiers().classify` | `POST /v1/classifications` | `classifications` |
 | `client.classifiers().classify_chat` | `POST /v1/chat/classifications` | `chat_classifications` |
 | `client.classifiers().moderate` | `POST /v1/moderations` | `moderations` |
@@ -437,6 +442,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.fim().complete_builder` | `POST /v1/fim/completions` | `fim_completion` |
 | `client.fim().complete_sse` | `POST /v1/fim/completions` | `fim_completion` |
 | `client.fim().complete_sse_builder` | `POST /v1/fim/completions` | `fim_completion` |
+| `client.fim().complete_stream` | `POST /v1/fim/completions` | `fim_completion` |
 | `client.models().archive` | `POST /v1/fine_tuning/models/{model_id}/archive` | `jobs_api_routes_fine_tuning_archive_fine_tuned_model` |
 | `client.models().delete` | `DELETE /v1/models/{model_id}` | `delete_model` |
 | `client.models().list` | `GET /v1/models` | `list_models` |
@@ -452,6 +458,7 @@ method, set `operationId = "name"` under `[methods]` in `facade.toml`.
 | `client.responses().create_builder` | `POST /v1/responses` | `create_response` |
 | `client.responses().create_sse` | `POST /v1/responses` | `create_response` |
 | `client.responses().create_sse_builder` | `POST /v1/responses` | `create_response` |
+| `client.responses().create_stream` | `POST /v1/responses` | `create_response` |
 | `client.watermarking().detect` | `POST /v1/watermarking/detect` | `detections` |
 | `client.workflows().add_tags` | `POST /v1/workflows/{workflow_identifier}/tags` | `add_workflow_tags` |
 | `client.workflows().archive` | `PUT /v1/workflows/{workflow_identifier}/archive` | `archive_workflow` |

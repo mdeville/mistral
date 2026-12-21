@@ -92,8 +92,10 @@
             # shortens FastAPI operationIds, openapi-to-rust writes the flat
             # client and the types, then `cargo xtask facade` groups the client
             # methods by tag (facade.rs), with the method names of facade.toml.
-            # `cargo xtask example-tests` adds the tests of the examples of the
-            # spec (spec_examples.rs). The xtask crate is built on first use.
+            # `cargo xtask conversions` adds the `From` conversions into the
+            # unions (conversions.rs), and `cargo xtask example-tests` the tests
+            # of the examples of the spec (spec_examples.rs). The xtask crate
+            # is built on first use.
             generate-sdk = pkgs.writeShellApplication {
               name = "generate-sdk";
               runtimeInputs = [
@@ -145,6 +147,8 @@
                   --spec "$out/effective-spec.json" --bindings "$out/bindings.json" \
                   --names facade.toml --config openapi-to-rust.toml \
                   --out "$out/facade.rs" --methods "$out/FACADE_METHODS.md"
+                cargo xtask conversions \
+                  --bindings "$out/bindings.json" --out "$out/conversions.rs"
                 cargo xtask example-tests \
                   --spec "$out/effective-spec.json" --bindings "$out/bindings.json" \
                   --names facade.toml --out "$out/spec_examples.rs"

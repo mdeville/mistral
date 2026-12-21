@@ -21,9 +21,7 @@ Operations are grouped as in the API reference: `client.chat()`,
 `client.files()`, `client.beta().libraries().documents()`.
 
 ```rust
-use mistral_rs::{
-    ChatCompletionRequestMessagesItemUnion, Client, UserMessage, UserMessageContent,
-};
+use mistral_rs::{Client, UserMessage};
 
 // Reads MISTRAL_API_KEY. Or: Client::new().with_api_key(key)
 let client = Client::from_env()?;
@@ -33,10 +31,8 @@ let models = client.models().list(None::<&str>, None::<&str>).await?;
 let response = client
     .chat()
     .complete_builder(
-        vec![ChatCompletionRequestMessagesItemUnion::UserMessage(UserMessage {
-            content: Some(UserMessageContent::String("Hello".into())),
-            role: None,
-        })],
+        // `.into()` converts into a union from the type of one of its variants.
+        vec![UserMessage { content: Some("Hello".into()), role: None }.into()],
         "mistral-small-latest".to_string(),
     )
     .max_tokens(200)
@@ -50,12 +46,36 @@ An operation can have several methods:
 | --- | --- |
 | `complete(request)` | Every parameter as an argument, optional ones as `Option` |
 | `complete_builder(required..)` | Optional parameters as setters, then `.send()` |
-| `complete_sse(request)`, `complete_sse_builder(required..)` | Streamed response, as server-sent events |
+| `complete_stream(request)`, `complete_sse_builder(required..)` then `.send_typed()` | Streamed response, as a stream of typed events |
+| `complete_sse(request)`, `complete_sse_builder(required..)` then `.send()` | Streamed response, as raw server-sent events |
 | `download_binary_stream(..)` | Binary response as a stream of chunks, instead of buffered |
 | `list_paginated(..)` | Every page of a list operation, as a stream |
 
 [`src/generated/FACADE_METHODS.md`](src/generated/FACADE_METHODS.md) lists
 every call with its HTTP request.
+
+A `*_stream` method sets `stream` in the request and decodes the events, here
+into `CompletionChunk`s. `send_typed()` does the same at the end of a
+`*_sse_builder`, where `send()` gives the raw events:
+
+```rust
+use futures_util::TryStreamExt;
+
+let mut chunks = client
+    .chat()
+    .complete_sse_builder(messages, "mistral-small-latest".to_string())
+    .max_tokens(200)
+    .send_typed()
+    .await?;
+while let Some(chunk) = chunks.try_next().await? {
+    // chunk.choices[..].delta.content
+}
+```
+
+It exists where the spec names the type of the events: chat and FIM
+completions, conversations, transcriptions and responses. It is called
+`*_events` when the name of the operation already ends in `stream`:
+`client.beta().conversations().start_stream_events(..)`.
 
 Examples, run with `MISTRAL_API_KEY=... cargo run --example <name>`:
 
@@ -96,6 +116,10 @@ retries are on.
 Enums and tagged unions are open: a value the spec does not list yet
 deserializes to `Custom(String)` or `Unknown(serde_json::Value)` instead of
 failing, so match them with a wildcard arm.
+
+A union converts from the type of each of its variants, so `value.into()`
+replaces `Union::Variant(value)`, and from `&str` when a variant is a
+`String`. There is no conversion from a type that two variants share.
 
 Dates and times are [jiff](https://docs.rs/jiff) types: `jiff::Timestamp` for
 `date-time`, `jiff::civil::Date` for `date`.
