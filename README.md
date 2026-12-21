@@ -52,11 +52,46 @@ An operation can have several methods:
 | `complete_builder(required..)` | Optional parameters as setters, then `.send()` |
 | `complete_sse(request)`, `complete_sse_builder(required..)` | Streamed response, as server-sent events |
 | `download_binary_stream(..)` | Binary response as a stream of chunks, instead of buffered |
+| `list_paginated(..)` | Every page of a list operation, as a stream |
 
 [`src/generated/FACADE_METHODS.md`](src/generated/FACADE_METHODS.md) lists
 every call with its HTTP request.
-[`examples/chat.rs`](examples/chat.rs) lists the models, then runs a buffered
-and a streamed chat completion: `MISTRAL_API_KEY=... cargo run --example chat`.
+
+Examples, run with `MISTRAL_API_KEY=... cargo run --example <name>`:
+
+| Example | Shows |
+| --- | --- |
+| [`chat`](examples/chat.rs) | Listing the models, then a buffered and a streamed chat completion |
+| [`ocr`](examples/ocr.rs) | Extracting the text of a PDF given by URL |
+
+A `*_paginated` method takes the arguments of the plain one and requests the
+following pages as the stream is polled:
+
+```rust
+use futures_util::TryStreamExt;
+
+let mut pages = client.files().list_paginated(
+    None, Some(100), None,
+    None::<&str>, None::<&str>, None::<&str>, None::<&str>, None::<&str>,
+);
+while let Some(page) = pages.try_next().await? {
+    for file in page.data {
+        println!("{}", file.filename);
+    }
+}
+```
+
+It exists where the way to the next page can be read from the spec: a
+`next_cursor` or `next_page_token` in the response, a `page` number, or an
+`offset`. With a page number or an offset, the stream stops at the first empty
+page, so it sends one request more than there are pages.
+
+`Client::new()` and `Client::from_env()` give up on a connection that takes
+more than 10 seconds to establish and on a response that sends nothing for 120
+seconds; pass your own `reqwest::Client` to `Client::with_client` for other
+limits. Requests are not retried unless `Client::with_config` gets a
+`RetryConfig`, and multipart requests such as `files().upload(..)` fail when
+retries are on.
 
 Enums and tagged unions are open: a value the spec does not list yet
 deserializes to `Custom(String)` or `Unknown(serde_json::Value)` instead of
@@ -78,8 +113,9 @@ and `generate-sdk`.
 | `generate-sdk` | Regenerate `src/generated` from `openapi.yaml` |
 | `generate-sdk --fetch` | Download the latest spec first |
 | `generate-sdk --check` | Fail if `src/generated` is stale, or if `Cargo.toml` does not mirror `REQUIRED_DEPS.toml` |
-| `cargo test` | Wire-format tests for the generated types, and tests of the grouped client |
+| `cargo test` | Wire-format tests for the generated types, the examples of the spec, and tests of the grouped client |
 | `cargo check --target wasm32-unknown-unknown` | Check the wasm build |
+| `python3 tools/check_api.py` | Fail if a call of the last release is gone and the version is not a breaking bump |
 | `scripts/release.sh 0.2.0` | Set the version, run every check, commit and tag. Pushes and publishes nothing |
 
 ## Layout
@@ -88,9 +124,13 @@ and `generate-sdk`.
 | --- | --- |
 | `openapi.yaml` | Verbatim copy of the upstream spec |
 | `overlays/fixes.overlay.yaml` | Corrections to the spec, applied at generation time |
+| `overlays/operation-ids.overlay.yaml` | Generated. Shortens the operationIds that have FastAPI's default form |
 | `openapi-to-rust.toml` | Generator configuration |
-| `facade.toml` | Method names of the grouped client, where the derived name reads badly |
+| `facade.toml` | Method names of the grouped client, where the derived name reads badly, and the spec examples left out of the tests |
+| `tools/generate_operation_ids.py` | Generates `overlays/operation-ids.overlay.yaml` from the spec |
 | `tools/generate_facade.py` | Generates the grouped client from the flat one |
+| `tools/generate_example_tests.py` | Generates the tests that deserialize the examples of the spec |
+| `tools/check_api.py` | Fails when a call of the last release is gone |
 | `tools/check_deps.py` | Compares `Cargo.toml` with the dependencies the generated code needs |
 | `scripts/release.sh` | Prepares a release |
 | `src/generated/` | Generated code. Do not edit |
@@ -119,19 +159,42 @@ and one `...Api` struct per tag, whose methods call the flat ones.
 - **Override**: `operationId = "name"` in `facade.toml`, for the names the
   derivation gets wrong.
 
-A spec update can rename a derived method, which breaks callers. The diff of
-`src/generated/FACADE_METHODS.md` shows it as one changed line; pin the old
-name in `facade.toml` to keep it.
+A spec update can rename or remove a derived method, which breaks callers.
+`tools/check_api.py`, run by the CI, compares `src/generated/FACADE_METHODS.md`
+with the one of the last release tag and fails when a call is gone. Either pin
+the old name in `facade.toml`, or accept the break by making the version in
+`Cargo.toml` a breaking bump (`0.1.x` to `0.2.0`).
+
+- **Pagination**: a list operation gets a `*_paginated` method when its
+  signature shows one of three conventions: a `cursor` or `page_token`
+  parameter with a `next_cursor` or `next_page_token` response field, a `page`
+  parameter with a default, or `offset` and `limit`. The last two also need a
+  response with exactly one list.
+- **Type names**: openapi-to-rust names parameter and error enums after the
+  operationId. `tools/generate_operation_ids.py` writes an overlay that
+  reduces FastAPI's `{function}_{path}_{method}` to `{function}`, unless that
+  is not unique.
+
+## Spec examples
+
+`src/generated/spec_examples.rs` has one test per example body of the spec: it
+must deserialize into the type the client uses for that body. An example that
+contradicts its own schema is listed, with the reason, under
+`[spec_examples.skip]` in `facade.toml`; that list is the only part to
+maintain.
 
 Native support in the generator is requested in
 [openapi-to-rust#136](https://github.com/gpu-cli/openapi-to-rust/issues/136).
 
 ## Releasing
 
+Changes that users will notice go under `Unreleased` in
+[`CHANGELOG.md`](CHANGELOG.md) as they are made.
+
 `scripts/release.sh <version>`, on a clean `main`: it sets the version in
-`Cargo.toml`, runs the checks of the CI plus `cargo package`, commits and tags
-`v<version>`. It then prints the commands to push and to publish, which it
-does not run.
+`Cargo.toml`, turns `Unreleased` into the section of that version, runs the
+checks of the CI plus `cargo package`, commits and tags `v<version>`. It then
+prints the commands to push and to publish, which it does not run.
 
 ## Updating
 

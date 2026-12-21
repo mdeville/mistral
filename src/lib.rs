@@ -25,3 +25,8 @@ mod facade;
 pub use facade::*;
 pub use generated::sse;
 pub use generated::types::*;
+
+#[cfg(test)]
+#[rustfmt::skip]
+#[path = "generated/spec_examples.rs"]
+mod spec_examples;

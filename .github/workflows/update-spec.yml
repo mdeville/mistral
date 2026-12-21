@@ -24,6 +24,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The release tags, for tools/check_api.py.
+          fetch-depth: 0
 
       - uses: cachix/install-nix-action@v32.1.1
         with:
@@ -50,6 +53,12 @@ jobs:
         continue-on-error: true
         run: nix develop --command cargo test --all-targets
 
+      - name: Compare the calls with the last release
+        id: api
+        if: steps.diff.outputs.changed == 'true'
+        continue-on-error: true
+        run: nix develop --command python3 tools/check_api.py
+
       - name: Open pull request
         if: steps.diff.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@v8
@@ -65,12 +74,16 @@ jobs:
 
             `cargo test --all-targets` on the regenerated code: **${{ steps.test.outcome }}**
 
+            `tools/check_api.py`, which fails when a call of the last release
+            is gone: **${{ steps.api.outcome }}**
+
             Before merging, check that:
             - `Cargo.toml` still matches `src/generated/REQUIRED_DEPS.toml`
               (`generate-sdk --check` fails otherwise)
             - `overlays/fixes.overlay.yaml` still applies and is still needed
-            - `src/generated/FACADE_METHODS.md` has no renamed method: a changed
-              line there is a breaking change, pin the old name in `facade.toml`
+            - if `tools/check_api.py` failed, the old names are pinned in
+              `facade.toml`, or the version in `Cargo.toml` is a breaking bump
+            - `CHANGELOG.md` mentions what users of the crate will notice
 
             Checks do not run automatically on pull requests opened by this
             workflow; close and reopen the pull request to trigger them.

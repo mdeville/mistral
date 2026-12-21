@@ -528,7 +528,7 @@ impl AsRef<str> for ConnectorUpdateCredentialsConsumerScope {
 }
 ///Allowed values for the `language` path parameter.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
-pub enum GenerateManagedIndexSummaryPostV1ContextSearchIndexesIndexNameSummaryFieldLanguagePostLanguage {
+pub enum GenerateManagedIndexSummaryPostLanguage {
     #[serde(rename = "en")]
     En,
     #[serde(rename = "fr")]
@@ -548,7 +548,7 @@ pub enum GenerateManagedIndexSummaryPostV1ContextSearchIndexesIndexNameSummaryFi
     #[serde(rename = "nl")]
     Nl,
 }
-impl GenerateManagedIndexSummaryPostV1ContextSearchIndexesIndexNameSummaryFieldLanguagePostLanguage {
+impl GenerateManagedIndexSummaryPostLanguage {
     pub fn as_str(&self) -> &'static str {
         match self {
             Self::En => "en",
@@ -563,14 +563,12 @@ impl GenerateManagedIndexSummaryPostV1ContextSearchIndexesIndexNameSummaryFieldL
         }
     }
 }
-impl std::fmt::Display
-for GenerateManagedIndexSummaryPostV1ContextSearchIndexesIndexNameSummaryFieldLanguagePostLanguage {
+impl std::fmt::Display for GenerateManagedIndexSummaryPostLanguage {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
 }
-impl AsRef<str>
-for GenerateManagedIndexSummaryPostV1ContextSearchIndexesIndexNameSummaryFieldLanguagePostLanguage {
+impl AsRef<str> for GenerateManagedIndexSummaryPostLanguage {
     fn as_ref(&self) -> &str {
         self.as_str()
     }
@@ -603,7 +601,7 @@ impl AsRef<str> for GetDeploymentLogsOrder {
 }
 ///Allowed values for the `language` path parameter.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
-pub enum GetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguageGetLanguage {
+pub enum GetManagedIndexSummaryLanguage {
     #[serde(rename = "en")]
     En,
     #[serde(rename = "fr")]
@@ -623,7 +621,7 @@ pub enum GetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLangua
     #[serde(rename = "nl")]
     Nl,
 }
-impl GetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguageGetLanguage {
+impl GetManagedIndexSummaryLanguage {
     pub fn as_str(&self) -> &'static str {
         match self {
             Self::En => "en",
@@ -638,21 +636,19 @@ impl GetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguageGe
         }
     }
 }
-impl std::fmt::Display
-for GetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguageGetLanguage {
+impl std::fmt::Display for GetManagedIndexSummaryLanguage {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
 }
-impl AsRef<str>
-for GetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguageGetLanguage {
+impl AsRef<str> for GetManagedIndexSummaryLanguage {
     fn as_ref(&self) -> &str {
         self.as_str()
     }
 }
 ///Allowed values for the `scope` query parameter.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
-pub enum GetStreamEventsV1WorkflowsEventsStreamGetScope {
+pub enum GetStreamEventsScope {
     #[serde(rename = "activity")]
     Activity,
     #[serde(rename = "workflow")]
@@ -660,7 +656,7 @@ pub enum GetStreamEventsV1WorkflowsEventsStreamGetScope {
     #[serde(rename = "*")]
     Value,
 }
-impl GetStreamEventsV1WorkflowsEventsStreamGetScope {
+impl GetStreamEventsScope {
     pub fn as_str(&self) -> &'static str {
         match self {
             Self::Activity => "activity",
@@ -669,12 +665,12 @@ impl GetStreamEventsV1WorkflowsEventsStreamGetScope {
         }
     }
 }
-impl std::fmt::Display for GetStreamEventsV1WorkflowsEventsStreamGetScope {
+impl std::fmt::Display for GetStreamEventsScope {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
 }
-impl AsRef<str> for GetStreamEventsV1WorkflowsEventsStreamGetScope {
+impl AsRef<str> for GetStreamEventsScope {
     fn as_ref(&self) -> &str {
         self.as_str()
     }
@@ -707,13 +703,13 @@ impl AsRef<str> for GetWorkflowExecutionLogsOrder {
 }
 ///Allowed values for the `order` query parameter.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
-pub enum GetWorkflowsV1WorkflowsGetOrder {
+pub enum GetWorkflowsOrder {
     #[serde(rename = "asc")]
     Asc,
     #[serde(rename = "desc")]
     Desc,
 }
-impl GetWorkflowsV1WorkflowsGetOrder {
+impl GetWorkflowsOrder {
     pub fn as_str(&self) -> &'static str {
         match self {
             Self::Asc => "asc",
@@ -721,12 +717,12 @@ impl GetWorkflowsV1WorkflowsGetOrder {
         }
     }
 }
-impl std::fmt::Display for GetWorkflowsV1WorkflowsGetOrder {
+impl std::fmt::Display for GetWorkflowsOrder {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
 }
-impl AsRef<str> for GetWorkflowsV1WorkflowsGetOrder {
+impl AsRef<str> for GetWorkflowsOrder {
     fn as_ref(&self) -> &str {
         self.as_str()
     }
@@ -759,13 +755,13 @@ impl AsRef<str> for JobsApiRoutesBatchGetBatchJobsOrderBy {
 }
 ///Allowed values for the `order` query parameter.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
-pub enum ListDeploymentsV1WorkflowsDeploymentsGetOrder {
+pub enum ListDeploymentsOrder {
     #[serde(rename = "asc")]
     Asc,
     #[serde(rename = "desc")]
     Desc,
 }
-impl ListDeploymentsV1WorkflowsDeploymentsGetOrder {
+impl ListDeploymentsOrder {
     pub fn as_str(&self) -> &'static str {
         match self {
             Self::Asc => "asc",
@@ -773,25 +769,25 @@ impl ListDeploymentsV1WorkflowsDeploymentsGetOrder {
         }
     }
 }
-impl std::fmt::Display for ListDeploymentsV1WorkflowsDeploymentsGetOrder {
+impl std::fmt::Display for ListDeploymentsOrder {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
 }
-impl AsRef<str> for ListDeploymentsV1WorkflowsDeploymentsGetOrder {
+impl AsRef<str> for ListDeploymentsOrder {
     fn as_ref(&self) -> &str {
         self.as_str()
     }
 }
 ///Allowed values for the `order` query parameter.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
-pub enum ListRunsV1WorkflowsRunsGetOrder {
+pub enum ListRunsOrder {
     #[serde(rename = "asc")]
     Asc,
     #[serde(rename = "desc")]
     Desc,
 }
-impl ListRunsV1WorkflowsRunsGetOrder {
+impl ListRunsOrder {
     pub fn as_str(&self) -> &'static str {
         match self {
             Self::Asc => "asc",
@@ -799,19 +795,19 @@ impl ListRunsV1WorkflowsRunsGetOrder {
         }
     }
 }
-impl std::fmt::Display for ListRunsV1WorkflowsRunsGetOrder {
+impl std::fmt::Display for ListRunsOrder {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
 }
-impl AsRef<str> for ListRunsV1WorkflowsRunsGetOrder {
+impl AsRef<str> for ListRunsOrder {
     fn as_ref(&self) -> &str {
         self.as_str()
     }
 }
 ///Allowed values for the `type` query parameter.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
-pub enum ListVoicesV1AudioVoicesGetType {
+pub enum ListVoicesType {
     #[serde(rename = "all")]
     All,
     #[serde(rename = "custom")]
@@ -819,7 +815,7 @@ pub enum ListVoicesV1AudioVoicesGetType {
     #[serde(rename = "preset")]
     Preset,
 }
-impl ListVoicesV1AudioVoicesGetType {
+impl ListVoicesType {
     pub fn as_str(&self) -> &'static str {
         match self {
             Self::All => "all",
@@ -828,19 +824,19 @@ impl ListVoicesV1AudioVoicesGetType {
         }
     }
 }
-impl std::fmt::Display for ListVoicesV1AudioVoicesGetType {
+impl std::fmt::Display for ListVoicesType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
 }
-impl AsRef<str> for ListVoicesV1AudioVoicesGetType {
+impl AsRef<str> for ListVoicesType {
     fn as_ref(&self) -> &str {
         self.as_str()
     }
 }
 ///Allowed values for the `language` path parameter.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
-pub enum SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutLanguage {
+pub enum SetManagedIndexSummaryLanguage {
     #[serde(rename = "en")]
     En,
     #[serde(rename = "fr")]
@@ -860,7 +856,7 @@ pub enum SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLangua
     #[serde(rename = "nl")]
     Nl,
 }
-impl SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutLanguage {
+impl SetManagedIndexSummaryLanguage {
     pub fn as_str(&self) -> &'static str {
         match self {
             Self::En => "en",
@@ -875,26 +871,24 @@ impl SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePu
         }
     }
 }
-impl std::fmt::Display
-for SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutLanguage {
+impl std::fmt::Display for SetManagedIndexSummaryLanguage {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
 }
-impl AsRef<str>
-for SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutLanguage {
+impl AsRef<str> for SetManagedIndexSummaryLanguage {
     fn as_ref(&self) -> &str {
         self.as_str()
     }
 }
-///Typed error responses for `activate_trigger_v1_triggers__trigger_id__activate_post`. One variant per declared non-2xx response.
+///Typed error responses for `activate_trigger`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ActivateTriggerV1TriggersTriggerIdActivatePostApiError {
+pub enum ActivateTriggerApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `add_workflow_tags_v1_workflows__workflow_identifier__tags_post`. One variant per declared non-2xx response.
+///Typed error responses for `add_workflow_tags`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum AddWorkflowTagsV1WorkflowsWorkflowIdentifierTagsPostApiError {
+pub enum AddWorkflowTagsApiError {
     Status422(HTTPValidationError),
 }
 ///Typed error responses for `admin_create_spending_limit`. One variant per declared non-2xx response.
@@ -1120,41 +1114,41 @@ pub enum AgentsApiV1ConversationsStartApiError {
 pub enum AgentsApiV1ConversationsStartStreamApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `agents_completion_v1_agents_completions_post`. One variant per declared non-2xx response.
+///Typed error responses for `agents_completion`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum AgentsCompletionV1AgentsCompletionsPostApiError {
+pub enum AgentsCompletionApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `aggregate_span_evaluations_v1_observability_spans_evaluations_aggregate_post`. One variant per declared non-2xx response.
+///Typed error responses for `aggregate_span_evaluations`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum AggregateSpanEvaluationsV1ObservabilitySpansEvaluationsAggregatePostApiError {
+pub enum AggregateSpanEvaluationsApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `aggregate_spans_v1_observability_spans_aggregate_post`. One variant per declared non-2xx response.
+///Typed error responses for `aggregate_spans`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum AggregateSpansV1ObservabilitySpansAggregatePostApiError {
+pub enum AggregateSpansApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `aggregate_traces_v1_observability_traces_aggregate_post`. One variant per declared non-2xx response.
+///Typed error responses for `aggregate_traces`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum AggregateTracesV1ObservabilityTracesAggregatePostApiError {
+pub enum AggregateTracesApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `archive_workflow_v1_workflows__workflow_identifier__archive_put`. One variant per declared non-2xx response.
+///Typed error responses for `archive_workflow`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ArchiveWorkflowV1WorkflowsWorkflowIdentifierArchivePutApiError {
+pub enum ArchiveWorkflowApiError {
     Status422(HTTPValidationError),
 }
 ///Typed error responses for `audio_v1_sessions_close`. One variant per declared non-2xx response.
@@ -1167,54 +1161,54 @@ pub enum AudioV1SessionsCloseApiError {
 pub enum AudioV2VoicesListApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `batch_cancel_workflow_executions_v1_workflows_executions_cancel_post`. One variant per declared non-2xx response.
+///Typed error responses for `batch_cancel_workflow_executions`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum BatchCancelWorkflowExecutionsV1WorkflowsExecutionsCancelPostApiError {
+pub enum BatchCancelWorkflowExecutionsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `batch_terminate_workflow_executions_v1_workflows_executions_terminate_post`. One variant per declared non-2xx response.
+///Typed error responses for `batch_terminate_workflow_executions`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum BatchTerminateWorkflowExecutionsV1WorkflowsExecutionsTerminatePostApiError {
+pub enum BatchTerminateWorkflowExecutionsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `bulk_archive_workflows_v1_workflows_archive_put`. One variant per declared non-2xx response.
+///Typed error responses for `bulk_archive_workflows`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum BulkArchiveWorkflowsV1WorkflowsArchivePutApiError {
+pub enum BulkArchiveWorkflowsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `bulk_unarchive_workflows_v1_workflows_unarchive_put`. One variant per declared non-2xx response.
+///Typed error responses for `bulk_unarchive_workflows`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum BulkUnarchiveWorkflowsV1WorkflowsUnarchivePutApiError {
+pub enum BulkUnarchiveWorkflowsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `cancel_workflow_execution_v1_workflows_executions__execution_id__cancel_post`. One variant per declared non-2xx response.
+///Typed error responses for `cancel_workflow_execution`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum CancelWorkflowExecutionV1WorkflowsExecutionsExecutionIdCancelPostApiError {
+pub enum CancelWorkflowExecutionApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `chat_classifications_v1_chat_classifications_post`. One variant per declared non-2xx response.
+///Typed error responses for `chat_classifications`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ChatClassificationsV1ChatClassificationsPostApiError {
+pub enum ChatClassificationsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `chat_completion_v1_chat_completions_post`. One variant per declared non-2xx response.
+///Typed error responses for `chat_completion`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ChatCompletionV1ChatCompletionsPostApiError {
+pub enum ChatCompletionApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `chat_moderations_v1_chat_moderations_post`. One variant per declared non-2xx response.
+///Typed error responses for `chat_moderations`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ChatModerationsV1ChatModerationsPostApiError {
+pub enum ChatModerationsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `classifications_v1_classifications_post`. One variant per declared non-2xx response.
+///Typed error responses for `classifications`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ClassificationsV1ClassificationsPostApiError {
+pub enum ClassificationsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `compute_filtered_run_statistics_v2_v1_observability_evaluation_runs_v2__run_id__statistics_compute_post`. One variant per declared non-2xx response.
+///Typed error responses for `compute_filtered_run_statistics_v2`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostApiError {
+pub enum ComputeFilteredRunStatisticsV2ApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
@@ -1335,335 +1329,338 @@ pub enum ConnectorUpdateV1ApiError {
     Status400(ConnectorErrorResponse),
     Status422(HTTPValidationError),
 }
-///Typed error responses for `create_agent_v1_audio_agents_post`. One variant per declared non-2xx response.
+///Typed error responses for `create_agent`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum CreateAgentV1AudioAgentsPostApiError {
+pub enum CreateAgentApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `create_client_session_v1_client_sessions_post`. One variant per declared non-2xx response.
+///Typed error responses for `create_client_session`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum CreateClientSessionV1ClientSessionsPostApiError {
+pub enum CreateClientSessionApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `create_dataset_record_v1_observability_datasets__dataset_id__records_post`. One variant per declared non-2xx response.
+///Typed error responses for `create_dataset`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum CreateDatasetRecordV1ObservabilityDatasetsDatasetIdRecordsPostApiError {
+pub enum CreateDatasetApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `create_dataset_records_v1_observability_datasets__dataset_id__records_bulk_post`. One variant per declared non-2xx response.
+///Typed error responses for `create_dataset_record`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum CreateDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsBulkPostApiError {
+pub enum CreateDatasetRecordApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `create_dataset_v1_observability_datasets_post`. One variant per declared non-2xx response.
+///Typed error responses for `create_dataset_records`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum CreateDatasetV1ObservabilityDatasetsPostApiError {
+pub enum CreateDatasetRecordsApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `create_deployment_archive_v1_workflows_deployments_archives_post`. One variant per declared non-2xx response.
+///Typed error responses for `create_deployment`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum CreateDeploymentArchiveV1WorkflowsDeploymentsArchivesPostApiError {
+pub enum CreateDeploymentApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `create_deployment_v1_workflows_deployments_post`. One variant per declared non-2xx response.
+///Typed error responses for `create_deployment_archive`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum CreateDeploymentV1WorkflowsDeploymentsPostApiError {
+pub enum CreateDeploymentArchiveApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `create_index_v1_context_search_indexes_post`. One variant per declared non-2xx response.
+///Typed error responses for `create_index`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum CreateIndexV1ContextSearchIndexesPostApiError {
+pub enum CreateIndexApiError {
     Status409(IndexRefusedResponse),
-    Status422(CreateIndexV1ContextSearchIndexesPostResponse422),
+    Status422(CreateIndexResponse422),
 }
-///Typed error responses for `create_pipeline_v1_observability_pipelines_post`. One variant per declared non-2xx response.
+///Typed error responses for `create_pipeline`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum CreatePipelineV1ObservabilityPipelinesPostApiError {
+pub enum CreatePipelineApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `create_scorer_v1_observability_scorers_post`. One variant per declared non-2xx response.
+///Typed error responses for `create_scorer`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum CreateScorerV1ObservabilityScorersPostApiError {
+pub enum CreateScorerApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `create_service_account_v1_service_accounts_post`. One variant per declared non-2xx response.
+///Typed error responses for `create_service_account`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum CreateServiceAccountV1ServiceAccountsPostApiError {
+pub enum CreateServiceAccountApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `create_session_v1_audio_sessions_post`. One variant per declared non-2xx response.
+///Typed error responses for `create_session`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum CreateSessionV1AudioSessionsPostApiError {
+pub enum CreateSessionApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `create_trigger_v1_triggers_post`. One variant per declared non-2xx response.
+///Typed error responses for `create_trigger`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum CreateTriggerV1TriggersPostApiError {
+pub enum CreateTriggerApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `create_voice_v1_audio_voices_post`. One variant per declared non-2xx response.
+///Typed error responses for `create_voice`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum CreateVoiceV1AudioVoicesPostApiError {
+pub enum CreateVoiceApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `create_webhook_v1_webhooks_post`. One variant per declared non-2xx response.
+///Typed error responses for `create_webhook`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum CreateWebhookV1WebhooksPostApiError {
+pub enum CreateWebhookApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `deactivate_trigger_v1_triggers__trigger_id__deactivate_post`. One variant per declared non-2xx response.
+///Typed error responses for `deactivate_trigger`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum DeactivateTriggerV1TriggersTriggerIdDeactivatePostApiError {
+pub enum DeactivateTriggerApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `delete_agent_v1_audio_agents__agent_id__delete`. One variant per declared non-2xx response.
+///Typed error responses for `delete_agent`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum DeleteAgentV1AudioAgentsAgentIdDeleteApiError {
+pub enum DeleteAgentApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `delete_dataset_record_v1_observability_dataset_records__dataset_record_id__delete`. One variant per declared non-2xx response.
+///Typed error responses for `delete_dataset`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum DeleteDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdDeleteApiError {
+pub enum DeleteDatasetApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `delete_dataset_records_v1_observability_dataset_records_bulk_delete_post`. One variant per declared non-2xx response.
+///Typed error responses for `delete_dataset_record`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum DeleteDatasetRecordsV1ObservabilityDatasetRecordsBulkDeletePostApiError {
+pub enum DeleteDatasetRecordApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `delete_dataset_v1_observability_datasets__dataset_id__delete`. One variant per declared non-2xx response.
+///Typed error responses for `delete_dataset_records`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum DeleteDatasetV1ObservabilityDatasetsDatasetIdDeleteApiError {
+pub enum DeleteDatasetRecordsApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `delete_deployment_v1_workflows_deployments__name__delete`. One variant per declared non-2xx response.
+///Typed error responses for `delete_deployment`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum DeleteDeploymentV1WorkflowsDeploymentsNameDeleteApiError {
+pub enum DeleteDeploymentApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `delete_documents_by_filter_v1_context_search_indexes__index_name__documents_delete_post`. One variant per declared non-2xx response.
+///Typed error responses for `delete_documents`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostApiError {
-    Status400(
-        DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse400,
-    ),
+pub enum DeleteDocumentsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `delete_documents_v1_context_search_indexes__index_name__documents_delete`. One variant per declared non-2xx response.
+///Typed error responses for `delete_documents_by_filter`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum DeleteDocumentsV1ContextSearchIndexesIndexNameDocumentsDeleteApiError {
+pub enum DeleteDocumentsByFilterApiError {
+    Status400(DeleteDocumentsByFilterResponse400),
     Status422(HTTPValidationError),
 }
-///Typed error responses for `delete_index_v1_context_search_indexes__index_name__delete`. One variant per declared non-2xx response.
+///Typed error responses for `delete_index`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum DeleteIndexV1ContextSearchIndexesIndexNameDeleteApiError {
+pub enum DeleteIndexApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `delete_model_v1_models__model_id__delete`. One variant per declared non-2xx response.
+///Typed error responses for `delete_model`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum DeleteModelV1ModelsModelIdDeleteApiError {
+pub enum DeleteModelApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `delete_pipeline_v1_observability_pipelines__pipeline_id__delete`. One variant per declared non-2xx response.
+///Typed error responses for `delete_pipeline`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum DeletePipelineV1ObservabilityPipelinesPipelineIdDeleteApiError {
+pub enum DeletePipelineApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `delete_scorer_v1_observability_scorers__scorer_slug__delete`. One variant per declared non-2xx response.
+///Typed error responses for `delete_scorer`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum DeleteScorerV1ObservabilityScorersScorerSlugDeleteApiError {
+pub enum DeleteScorerApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `delete_service_account_v1_service_accounts__service_account_id__delete`. One variant per declared non-2xx response.
+///Typed error responses for `delete_service_account`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum DeleteServiceAccountV1ServiceAccountsServiceAccountIdDeleteApiError {
+pub enum DeleteServiceAccountApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `delete_session_v1_audio_sessions__session_id__delete`. One variant per declared non-2xx response.
+///Typed error responses for `delete_session`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum DeleteSessionV1AudioSessionsSessionIdDeleteApiError {
+pub enum DeleteSessionApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `delete_trigger_v1_triggers__trigger_id__delete`. One variant per declared non-2xx response.
+///Typed error responses for `delete_trigger`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum DeleteTriggerV1TriggersTriggerIdDeleteApiError {
+pub enum DeleteTriggerApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `delete_voice_v1_audio_voices__voice_id__delete`. One variant per declared non-2xx response.
+///Typed error responses for `delete_voice`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum DeleteVoiceV1AudioVoicesVoiceIdDeleteApiError {
+pub enum DeleteVoiceApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `delete_webhook_v1_webhooks__webhook_id__delete`. One variant per declared non-2xx response.
+///Typed error responses for `delete_webhook`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum DeleteWebhookV1WebhooksWebhookIdDeleteApiError {
+pub enum DeleteWebhookApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `edit_scorer_v1_observability_scorers__scorer_slug__patch`. One variant per declared non-2xx response.
+///Typed error responses for `edit_scorer`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum EditScorerV1ObservabilityScorersScorerSlugPatchApiError {
+pub enum EditScorerApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `embeddings_v1_embeddings_post`. One variant per declared non-2xx response.
+///Typed error responses for `embeddings`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum EmbeddingsV1EmbeddingsPostApiError {
+pub enum EmbeddingsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `execute_workflow_registration_v1_workflows_registrations__workflow_registration_id__execute_post`. One variant per declared non-2xx response.
+///Typed error responses for `execute_workflow`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostApiError {
+pub enum ExecuteWorkflowApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `execute_workflow_v1_workflows__workflow_identifier__execute_post`. One variant per declared non-2xx response.
+///Typed error responses for `execute_workflow_registration`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostApiError {
+pub enum ExecuteWorkflowRegistrationApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `export_dataset_to_jsonl_v1_observability_datasets__dataset_id__exports_to_jsonl_get`. One variant per declared non-2xx response.
+///Typed error responses for `export_dataset_to_jsonl`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ExportDatasetToJsonlV1ObservabilityDatasetsDatasetIdExportsToJsonlGetApiError {
+pub enum ExportDatasetToJsonlApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `fim_completion_v1_fim_completions_post`. One variant per declared non-2xx response.
+///Typed error responses for `fim_completion`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum FimCompletionV1FimCompletionsPostApiError {
+pub enum FimCompletionApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `generate_managed_index_summary_post_v1_context_search_indexes__index_name__summary_field__language__post`. One variant per declared non-2xx response.
+///Typed error responses for `generate_managed_index_summary_post`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GenerateManagedIndexSummaryPostV1ContextSearchIndexesIndexNameSummaryFieldLanguagePostApiError {
+pub enum GenerateManagedIndexSummaryPostApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_agent_v1_audio_agents__agent_id__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_agent`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetAgentV1AudioAgentsAgentIdGetApiError {
+pub enum GetAgentApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_by_agent_stats_v1_admin_analytics_vibe_work_usage_by_agent_stats`. One variant per declared non-2xx response.
+///Typed error responses for `get_by_agent_stats`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetByAgentStatsV1AdminAnalyticsVibeWorkUsageByAgentStatsApiError {
+pub enum GetByAgentStatsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_by_time_stats_v1_admin_analytics_vibe_work_usage_by_time_stats`. One variant per declared non-2xx response.
+///Typed error responses for `get_by_time_stats`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetByTimeStatsV1AdminAnalyticsVibeWorkUsageByTimeStatsApiError {
+pub enum GetByTimeStatsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_by_user_stats_v1_admin_analytics_vibe_work_usage_by_user_stats`. One variant per declared non-2xx response.
+///Typed error responses for `get_by_user_stats`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetByUserStatsV1AdminAnalyticsVibeWorkUsageByUserStatsApiError {
+pub enum GetByUserStatsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_chunk_index_v1_context_search_indexes__index_name__chunks__chunk_id__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_chunk_index`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetChunkIndexV1ContextSearchIndexesIndexNameChunksChunkIdGetApiError {
+pub enum GetChunkIndexApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_dataset_by_id_v1_observability_datasets__dataset_id__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_dataset_by_id`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetDatasetByIdV1ObservabilityDatasetsDatasetIdGetApiError {
+pub enum GetDatasetByIdApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `get_dataset_import_task_v1_observability_datasets__dataset_id__tasks__task_id__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_dataset_import_task`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGetApiError {
+pub enum GetDatasetImportTaskApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `get_dataset_import_tasks_v1_observability_datasets__dataset_id__tasks_get`. One variant per declared non-2xx response.
+///Typed error responses for `get_dataset_import_tasks`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetDatasetImportTasksV1ObservabilityDatasetsDatasetIdTasksGetApiError {
+pub enum GetDatasetImportTasksApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `get_dataset_record_v1_observability_dataset_records__dataset_record_id__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_dataset_record`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdGetApiError {
+pub enum GetDatasetRecordApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `get_dataset_records_v1_observability_datasets__dataset_id__records_get`. One variant per declared non-2xx response.
+///Typed error responses for `get_dataset_records`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetApiError {
+pub enum GetDatasetRecordsApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `get_datasets_v1_observability_datasets_get`. One variant per declared non-2xx response.
+///Typed error responses for `get_datasets`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetDatasetsV1ObservabilityDatasetsGetApiError {
+pub enum GetDatasetsApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `get_deployment_archive_v1_workflows_deployments__name__archive_get`. One variant per declared non-2xx response.
+///Typed error responses for `get_deployment`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetDeploymentArchiveV1WorkflowsDeploymentsNameArchiveGetApiError {
+pub enum GetDeploymentApiError {
+    Status422(HTTPValidationError),
+}
+///Typed error responses for `get_deployment_archive`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum GetDeploymentArchiveApiError {
     Status422(HTTPValidationError),
 }
 ///Typed error responses for `get_deployment_logs`. One variant per declared non-2xx response.
@@ -1671,310 +1668,315 @@ pub enum GetDeploymentArchiveV1WorkflowsDeploymentsNameArchiveGetApiError {
 pub enum GetDeploymentLogsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_deployment_v1_workflows_deployments__name__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_evaluation_run_record_v2`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetDeploymentV1WorkflowsDeploymentsNameGetApiError {
+pub enum GetEvaluationRunRecordV2ApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
+}
+///Typed error responses for `get_evaluation_run_v2`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum GetEvaluationRunV2ApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
+}
+///Typed error responses for `get_evaluation_v2`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum GetEvaluationV2ApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
+}
+///Typed error responses for `get_index`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum GetIndexApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_evaluation_run_record_v2_v1_observability_evaluation_runs_v2__run_id__records__record_id__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_log_field_options`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetEvaluationRunRecordV2V1ObservabilityEvaluationRunsV2RunIdRecordsRecordIdGetApiError {
+pub enum GetLogFieldOptionsApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `get_evaluation_run_v2_v1_observability_evaluation_runs_v2__run_id__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_log_fields`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetApiError {
+pub enum GetLogFieldsApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `get_evaluation_v2_v1_observability_evaluations_v2__evaluation_slug__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_managed_index_summary`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetEvaluationV2V1ObservabilityEvaluationsV2EvaluationSlugGetApiError {
-    Status400(ObservabilityError),
-    Status404(ObservabilityError),
-    Status408(ObservabilityError),
-    Status409(ObservabilityError),
-    Status422(ObservabilityError),
-}
-///Typed error responses for `get_index_v1_context_search_indexes__index_name__get`. One variant per declared non-2xx response.
-#[derive(Debug, Clone)]
-pub enum GetIndexV1ContextSearchIndexesIndexNameGetApiError {
+pub enum GetManagedIndexSummaryApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_log_field_options_v1_observability_logs_fields__field_name__options_get`. One variant per declared non-2xx response.
+///Typed error responses for `get_optimization`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetLogFieldOptionsV1ObservabilityLogsFieldsFieldNameOptionsGetApiError {
+pub enum GetOptimizationApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `get_log_fields_v1_observability_logs_fields_get`. One variant per declared non-2xx response.
+///Typed error responses for `get_organization_stats`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetLogFieldsV1ObservabilityLogsFieldsGetApiError {
-    Status400(ObservabilityError),
-    Status404(ObservabilityError),
-    Status408(ObservabilityError),
-    Status409(ObservabilityError),
-    Status422(ObservabilityError),
-}
-///Typed error responses for `get_managed_index_summary_v1_context_search_indexes__index_name__summary_field__language__get`. One variant per declared non-2xx response.
-#[derive(Debug, Clone)]
-pub enum GetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguageGetApiError {
+pub enum GetOrganizationStatsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_optimization_v1_observability_optimizations__optimization_id__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_pipeline`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetOptimizationV1ObservabilityOptimizationsOptimizationIdGetApiError {
+pub enum GetPipelineApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `get_organization_stats_v1_admin_analytics_vibe_code_usage_by_organization`. One variant per declared non-2xx response.
+///Typed error responses for `get_pipeline_result_fields`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetOrganizationStatsV1AdminAnalyticsVibeCodeUsageByOrganizationApiError {
+pub enum GetPipelineResultFieldsApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
+}
+///Typed error responses for `get_project`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum GetProjectApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
+}
+///Typed error responses for `get_project_evaluations_v2`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum GetProjectEvaluationsV2ApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
+}
+///Typed error responses for `get_projects`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum GetProjectsApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
+}
+///Typed error responses for `get_run`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum GetRunApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_pipeline_result_fields_v1_observability_pipelines__pipeline_id__results_fields_get`. One variant per declared non-2xx response.
+///Typed error responses for `get_run_history`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetPipelineResultFieldsV1ObservabilityPipelinesPipelineIdResultsFieldsGetApiError {
-    Status400(ObservabilityError),
-    Status404(ObservabilityError),
-    Status408(ObservabilityError),
-    Status409(ObservabilityError),
-    Status422(ObservabilityError),
-}
-///Typed error responses for `get_pipeline_v1_observability_pipelines__pipeline_id__get`. One variant per declared non-2xx response.
-#[derive(Debug, Clone)]
-pub enum GetPipelineV1ObservabilityPipelinesPipelineIdGetApiError {
-    Status400(ObservabilityError),
-    Status404(ObservabilityError),
-    Status408(ObservabilityError),
-    Status409(ObservabilityError),
-    Status422(ObservabilityError),
-}
-///Typed error responses for `get_project_evaluations_v2_v1_observability_projects__project_slug__evaluations_v2_get`. One variant per declared non-2xx response.
-#[derive(Debug, Clone)]
-pub enum GetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2GetApiError {
-    Status400(ObservabilityError),
-    Status404(ObservabilityError),
-    Status408(ObservabilityError),
-    Status409(ObservabilityError),
-    Status422(ObservabilityError),
-}
-///Typed error responses for `get_project_v1_observability_projects__project_slug__get`. One variant per declared non-2xx response.
-#[derive(Debug, Clone)]
-pub enum GetProjectV1ObservabilityProjectsProjectSlugGetApiError {
-    Status400(ObservabilityError),
-    Status404(ObservabilityError),
-    Status408(ObservabilityError),
-    Status409(ObservabilityError),
-    Status422(ObservabilityError),
-}
-///Typed error responses for `get_projects_v1_observability_projects_get`. One variant per declared non-2xx response.
-#[derive(Debug, Clone)]
-pub enum GetProjectsV1ObservabilityProjectsGetApiError {
-    Status400(ObservabilityError),
-    Status404(ObservabilityError),
-    Status408(ObservabilityError),
-    Status409(ObservabilityError),
-    Status422(ObservabilityError),
-}
-///Typed error responses for `get_run_history_v1_workflows_runs__run_id__history_get`. One variant per declared non-2xx response.
-#[derive(Debug, Clone)]
-pub enum GetRunHistoryV1WorkflowsRunsRunIdHistoryGetApiError {
+pub enum GetRunHistoryApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_run_v1_workflows_runs__run_id__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_schedule`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetRunV1WorkflowsRunsRunIdGetApiError {
+pub enum GetScheduleApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_schedule_v1_workflows_schedules__schedule_id__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_schedules`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetScheduleV1WorkflowsSchedulesScheduleIdGetApiError {
+pub enum GetSchedulesApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_schedules_v1_workflows_schedules_get`. One variant per declared non-2xx response.
+///Typed error responses for `get_scorer`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetSchedulesV1WorkflowsSchedulesGetApiError {
+pub enum GetScorerApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
+}
+///Typed error responses for `get_scorer_template`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum GetScorerTemplateApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
+}
+///Typed error responses for `get_scorer_version`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum GetScorerVersionApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
+}
+///Typed error responses for `get_service_account`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum GetServiceAccountApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_scorer_template_v1_observability_scorer_templates__slug__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_session`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetApiError {
-    Status400(ObservabilityError),
-    Status404(ObservabilityError),
-    Status408(ObservabilityError),
-    Status409(ObservabilityError),
-    Status422(ObservabilityError),
-}
-///Typed error responses for `get_scorer_v1_observability_scorers__scorer_slug__get`. One variant per declared non-2xx response.
-#[derive(Debug, Clone)]
-pub enum GetScorerV1ObservabilityScorersScorerSlugGetApiError {
-    Status400(ObservabilityError),
-    Status404(ObservabilityError),
-    Status408(ObservabilityError),
-    Status409(ObservabilityError),
-    Status422(ObservabilityError),
-}
-///Typed error responses for `get_scorer_version_v1_observability_scorers__scorer_slug__versions__version__get`. One variant per declared non-2xx response.
-#[derive(Debug, Clone)]
-pub enum GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetApiError {
-    Status400(ObservabilityError),
-    Status404(ObservabilityError),
-    Status408(ObservabilityError),
-    Status409(ObservabilityError),
-    Status422(ObservabilityError),
-}
-///Typed error responses for `get_service_account_v1_service_accounts__service_account_id__get`. One variant per declared non-2xx response.
-#[derive(Debug, Clone)]
-pub enum GetServiceAccountV1ServiceAccountsServiceAccountIdGetApiError {
+pub enum GetSessionApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_session_v1_audio_sessions__session_id__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_single_evaluation_run_statistics_v2`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetSessionV1AudioSessionsSessionIdGetApiError {
+pub enum GetSingleEvaluationRunStatisticsV2ApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
+}
+///Typed error responses for `get_span_by_id`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum GetSpanByIdApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
+}
+///Typed error responses for `get_span_evaluation_field_options`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum GetSpanEvaluationFieldOptionsApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
+}
+///Typed error responses for `get_span_evaluation_fields`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum GetSpanEvaluationFieldsApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
+}
+///Typed error responses for `get_span_field_options`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum GetSpanFieldOptionsApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
+}
+///Typed error responses for `get_span_fields`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum GetSpanFieldsApiError {
+    Status400(ObservabilityError),
+    Status404(ObservabilityError),
+    Status408(ObservabilityError),
+    Status409(ObservabilityError),
+    Status422(ObservabilityError),
+}
+///Typed error responses for `get_stream_events`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum GetStreamEventsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_single_evaluation_run_statistics_v2_v1_observability_evaluation_runs_v2__run_id__statistics_get`. One variant per declared non-2xx response.
+///Typed error responses for `get_trace_by_id`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetSingleEvaluationRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsGetApiError {
+pub enum GetTraceByIdApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `get_span_by_id_v1_observability_traces__trace_id__spans__span_id__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_trace_field_options`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetSpanByIdV1ObservabilityTracesTraceIdSpansSpanIdGetApiError {
+pub enum GetTraceFieldOptionsApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `get_span_evaluation_field_options_v1_observability_spans_evaluations_fields__field_name__options_get`. One variant per declared non-2xx response.
+///Typed error responses for `get_trace_fields`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetSpanEvaluationFieldOptionsV1ObservabilitySpansEvaluationsFieldsFieldNameOptionsGetApiError {
+pub enum GetTraceFieldsApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `get_span_evaluation_fields_v1_observability_spans_evaluations_fields_get`. One variant per declared non-2xx response.
+///Typed error responses for `get_trace_spans`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetSpanEvaluationFieldsV1ObservabilitySpansEvaluationsFieldsGetApiError {
+pub enum GetTraceSpansApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `get_span_field_options_v1_observability_spans_fields__field_name__options_get`. One variant per declared non-2xx response.
+///Typed error responses for `get_trigger`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetSpanFieldOptionsV1ObservabilitySpansFieldsFieldNameOptionsGetApiError {
-    Status400(ObservabilityError),
-    Status404(ObservabilityError),
-    Status408(ObservabilityError),
-    Status409(ObservabilityError),
-    Status422(ObservabilityError),
-}
-///Typed error responses for `get_span_fields_v1_observability_spans_fields_get`. One variant per declared non-2xx response.
-#[derive(Debug, Clone)]
-pub enum GetSpanFieldsV1ObservabilitySpansFieldsGetApiError {
-    Status400(ObservabilityError),
-    Status404(ObservabilityError),
-    Status408(ObservabilityError),
-    Status409(ObservabilityError),
-    Status422(ObservabilityError),
-}
-///Typed error responses for `get_stream_events_v1_workflows_events_stream_get`. One variant per declared non-2xx response.
-#[derive(Debug, Clone)]
-pub enum GetStreamEventsV1WorkflowsEventsStreamGetApiError {
+pub enum GetTriggerApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_trace_by_id_v1_observability_traces__trace_id__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_voice`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetTraceByIdV1ObservabilityTracesTraceIdGetApiError {
-    Status400(ObservabilityError),
-    Status404(ObservabilityError),
-    Status408(ObservabilityError),
-    Status409(ObservabilityError),
-    Status422(ObservabilityError),
-}
-///Typed error responses for `get_trace_field_options_v1_observability_traces_fields__field_name__options_get`. One variant per declared non-2xx response.
-#[derive(Debug, Clone)]
-pub enum GetTraceFieldOptionsV1ObservabilityTracesFieldsFieldNameOptionsGetApiError {
-    Status400(ObservabilityError),
-    Status404(ObservabilityError),
-    Status408(ObservabilityError),
-    Status409(ObservabilityError),
-    Status422(ObservabilityError),
-}
-///Typed error responses for `get_trace_fields_v1_observability_traces_fields_get`. One variant per declared non-2xx response.
-#[derive(Debug, Clone)]
-pub enum GetTraceFieldsV1ObservabilityTracesFieldsGetApiError {
-    Status400(ObservabilityError),
-    Status404(ObservabilityError),
-    Status408(ObservabilityError),
-    Status409(ObservabilityError),
-    Status422(ObservabilityError),
-}
-///Typed error responses for `get_trace_spans_v1_observability_traces__trace_id__spans_get`. One variant per declared non-2xx response.
-#[derive(Debug, Clone)]
-pub enum GetTraceSpansV1ObservabilityTracesTraceIdSpansGetApiError {
-    Status400(ObservabilityError),
-    Status404(ObservabilityError),
-    Status408(ObservabilityError),
-    Status409(ObservabilityError),
-    Status422(ObservabilityError),
-}
-///Typed error responses for `get_trigger_v1_triggers__trigger_id__get`. One variant per declared non-2xx response.
-#[derive(Debug, Clone)]
-pub enum GetTriggerV1TriggersTriggerIdGetApiError {
+pub enum GetVoiceApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_voice_sample_audio_v1_audio_voices__voice_id__sample_get`. One variant per declared non-2xx response.
+///Typed error responses for `get_voice_sample_audio`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetVoiceSampleAudioV1AudioVoicesVoiceIdSampleGetApiError {
+pub enum GetVoiceSampleAudioApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_voice_v1_audio_voices__voice_id__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_webhook`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetVoiceV1AudioVoicesVoiceIdGetApiError {
+pub enum GetWebhookApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_webhook_signing_secret_v1_webhooks__webhook_id__signing_secret_get`. One variant per declared non-2xx response.
+///Typed error responses for `get_webhook_signing_secret`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetWebhookSigningSecretV1WebhooksWebhookIdSigningSecretGetApiError {
+pub enum GetWebhookSigningSecretApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_webhook_v1_webhooks__webhook_id__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_workflow`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetWebhookV1WebhooksWebhookIdGetApiError {
+pub enum GetWorkflowApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_workflow_events_v1_workflows_events_list_get`. One variant per declared non-2xx response.
+///Typed error responses for `get_workflow_events`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetWorkflowEventsV1WorkflowsEventsListGetApiError {
+pub enum GetWorkflowEventsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_workflow_execution_history_v1_workflows_executions__execution_id__history_get`. One variant per declared non-2xx response.
+///Typed error responses for `get_workflow_execution`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetWorkflowExecutionHistoryV1WorkflowsExecutionsExecutionIdHistoryGetApiError {
+pub enum GetWorkflowExecutionApiError {
+    Status422(HTTPValidationError),
+}
+///Typed error responses for `get_workflow_execution_history`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum GetWorkflowExecutionHistoryApiError {
     Status422(HTTPValidationError),
 }
 ///Typed error responses for `get_workflow_execution_logs`. One variant per declared non-2xx response.
@@ -2002,49 +2004,39 @@ pub enum GetWorkflowExecutionTraceOtelApiError {
 pub enum GetWorkflowExecutionTraceSummaryApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_workflow_execution_v1_workflows_executions__execution_id__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_workflow_metrics`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetWorkflowExecutionV1WorkflowsExecutionsExecutionIdGetApiError {
+pub enum GetWorkflowMetricsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_workflow_metrics_v1_workflows__workflow_name__metrics_get`. One variant per declared non-2xx response.
+///Typed error responses for `get_workflow_registration`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetWorkflowMetricsV1WorkflowsWorkflowNameMetricsGetApiError {
+pub enum GetWorkflowRegistrationApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_workflow_registration_v1_workflows_registrations__workflow_registration_id__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_workflow_registrations`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdGetApiError {
+pub enum GetWorkflowRegistrationsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_workflow_registrations_v1_workflows_registrations_get`. One variant per declared non-2xx response.
+///Typed error responses for `get_workflows`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetWorkflowRegistrationsV1WorkflowsRegistrationsGetApiError {
+pub enum GetWorkflowsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_workflow_v1_workflows__workflow_identifier__get`. One variant per declared non-2xx response.
+///Typed error responses for `get_workspace_stats`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetWorkflowV1WorkflowsWorkflowIdentifierGetApiError {
+pub enum GetWorkspaceStatsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_workflows_v1_workflows_get`. One variant per declared non-2xx response.
+///Typed error responses for `grep_index`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetWorkflowsV1WorkflowsGetApiError {
+pub enum GrepIndexApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `get_workspace_stats_v1_admin_analytics_vibe_code_usage_by_workspace`. One variant per declared non-2xx response.
+///Typed error responses for `ingest_documents`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum GetWorkspaceStatsV1AdminAnalyticsVibeCodeUsageByWorkspaceApiError {
-    Status422(HTTPValidationError),
-}
-///Typed error responses for `grep_index_v1_context_search_indexes__index_name__grep_post`. One variant per declared non-2xx response.
-#[derive(Debug, Clone)]
-pub enum GrepIndexV1ContextSearchIndexesIndexNameGrepPostApiError {
-    Status422(HTTPValidationError),
-}
-///Typed error responses for `ingest_documents_v1_context_search_indexes__index_name__documents_post`. One variant per declared non-2xx response.
-#[derive(Debug, Clone)]
-pub enum IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostApiError {
+pub enum IngestDocumentsApiError {
     Status422(HTTPValidationError),
 }
 ///Typed error responses for `libraries_create_v1`. One variant per declared non-2xx response.
@@ -2147,328 +2139,333 @@ pub enum LibrariesShareListV1ApiError {
 pub enum LibrariesUpdateV1ApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `list_agent_sessions_v1_audio_agents__agent_id__sessions_get`. One variant per declared non-2xx response.
+///Typed error responses for `list_agent_sessions`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ListAgentSessionsV1AudioAgentsAgentIdSessionsGetApiError {
+pub enum ListAgentSessionsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `list_agent_versions_v1_audio_agents__agent_id__versions_get`. One variant per declared non-2xx response.
+///Typed error responses for `list_agent_versions`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ListAgentVersionsV1AudioAgentsAgentIdVersionsGetApiError {
+pub enum ListAgentVersionsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `list_agents_v1_audio_agents_get`. One variant per declared non-2xx response.
+///Typed error responses for `list_agents`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ListAgentsV1AudioAgentsGetApiError {
+pub enum ListAgentsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `list_assignable_service_account_roles_v1_service_accounts_assignable_roles_get`. One variant per declared non-2xx response.
+///Typed error responses for `list_assignable_service_account_roles`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ListAssignableServiceAccountRolesV1ServiceAccountsAssignableRolesGetApiError {
+pub enum ListAssignableServiceAccountRolesApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `list_deployment_workers_v1_workflows_deployments__name__workers_get`. One variant per declared non-2xx response.
+///Typed error responses for `list_deployment_workers`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ListDeploymentWorkersV1WorkflowsDeploymentsNameWorkersGetApiError {
+pub enum ListDeploymentWorkersApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `list_deployments_v1_workflows_deployments_get`. One variant per declared non-2xx response.
+///Typed error responses for `list_deployments`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ListDeploymentsV1WorkflowsDeploymentsGetApiError {
+pub enum ListDeploymentsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `list_indexes_v1_context_search_indexes_get`. One variant per declared non-2xx response.
+///Typed error responses for `list_indexes`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ListIndexesV1ContextSearchIndexesGetApiError {
+pub enum ListIndexesApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `list_models_v1_models_get`. One variant per declared non-2xx response.
+///Typed error responses for `list_models`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ListModelsV1ModelsGetApiError {
+pub enum ListModelsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `list_optimization_trials_v1_observability_optimizations__optimization_id__trials_get`. One variant per declared non-2xx response.
+///Typed error responses for `list_optimization_trials`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ListOptimizationTrialsV1ObservabilityOptimizationsOptimizationIdTrialsGetApiError {
+pub enum ListOptimizationTrialsApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `list_optimizations_v1_observability_optimizations_get`. One variant per declared non-2xx response.
+///Typed error responses for `list_optimizations`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ListOptimizationsV1ObservabilityOptimizationsGetApiError {
+pub enum ListOptimizationsApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `list_pipelines_v1_observability_pipelines_get`. One variant per declared non-2xx response.
+///Typed error responses for `list_pipelines`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ListPipelinesV1ObservabilityPipelinesGetApiError {
+pub enum ListPipelinesApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `list_runs_v1_workflows_runs_get`. One variant per declared non-2xx response.
+///Typed error responses for `list_runs`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ListRunsV1WorkflowsRunsGetApiError {
+pub enum ListRunsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `list_scorer_templates_v1_observability_scorer_templates_get`. One variant per declared non-2xx response.
+///Typed error responses for `list_scorer_templates`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ListScorerTemplatesV1ObservabilityScorerTemplatesGetApiError {
+pub enum ListScorerTemplatesApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `list_scorers_v1_observability_scorers_get`. One variant per declared non-2xx response.
+///Typed error responses for `list_scorers`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ListScorersV1ObservabilityScorersGetApiError {
+pub enum ListScorersApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `list_service_account_roles_v1_service_accounts__service_account_id__roles_get`. One variant per declared non-2xx response.
+///Typed error responses for `list_service_account_roles`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ListServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGetApiError {
+pub enum ListServiceAccountRolesApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `list_service_accounts_v1_service_accounts_get`. One variant per declared non-2xx response.
+///Typed error responses for `list_service_accounts`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ListServiceAccountsV1ServiceAccountsGetApiError {
+pub enum ListServiceAccountsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `list_trigger_events_v1_triggers__trigger_id__events_get`. One variant per declared non-2xx response.
+///Typed error responses for `list_trigger_events`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ListTriggerEventsV1TriggersTriggerIdEventsGetApiError {
+pub enum ListTriggerEventsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `list_triggers_v1_triggers_get`. One variant per declared non-2xx response.
+///Typed error responses for `list_triggers`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ListTriggersV1TriggersGetApiError {
+pub enum ListTriggersApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `list_voices_v1_audio_voices_get`. One variant per declared non-2xx response.
+///Typed error responses for `list_voices`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ListVoicesV1AudioVoicesGetApiError {
+pub enum ListVoicesApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `moderations_v1_moderations_post`. One variant per declared non-2xx response.
+///Typed error responses for `moderations`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ModerationsV1ModerationsPostApiError {
+pub enum ModerationsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `navigate_index_v1_context_search_indexes__index_name__navigate_post`. One variant per declared non-2xx response.
+///Typed error responses for `navigate_index`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum NavigateIndexV1ContextSearchIndexesIndexNameNavigatePostApiError {
+pub enum NavigateIndexApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `ocr_v1_ocr_post`. One variant per declared non-2xx response.
+///Typed error responses for `ocr`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum OcrV1OcrPostApiError {
+pub enum OcrApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `pause_schedule_v1_workflows_schedules__schedule_id__pause_post`. One variant per declared non-2xx response.
+///Typed error responses for `pause_schedule`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum PauseScheduleV1WorkflowsSchedulesScheduleIdPausePostApiError {
+pub enum PauseScheduleApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `post_dataset_records_from_dataset_v1_observability_datasets__dataset_id__imports_from_dataset_post`. One variant per declared non-2xx response.
+///Typed error responses for `post_dataset_records_from_dataset`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum PostDatasetRecordsFromDatasetV1ObservabilityDatasetsDatasetIdImportsFromDatasetPostApiError {
+pub enum PostDatasetRecordsFromDatasetApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `post_dataset_records_from_file_v1_observability_datasets__dataset_id__imports_from_file_post`. One variant per declared non-2xx response.
+///Typed error responses for `post_dataset_records_from_file`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum PostDatasetRecordsFromFileV1ObservabilityDatasetsDatasetIdImportsFromFilePostApiError {
+pub enum PostDatasetRecordsFromFileApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `post_dataset_records_from_spans_v1_observability_datasets__dataset_id__imports_from_spans_post`. One variant per declared non-2xx response.
+///Typed error responses for `post_dataset_records_from_spans`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum PostDatasetRecordsFromSpansV1ObservabilityDatasetsDatasetIdImportsFromSpansPostApiError {
+pub enum PostDatasetRecordsFromSpansApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `query_workflow_execution_v1_workflows_executions__execution_id__queries_post`. One variant per declared non-2xx response.
+///Typed error responses for `query_workflow_execution`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum QueryWorkflowExecutionV1WorkflowsExecutionsExecutionIdQueriesPostApiError {
+pub enum QueryWorkflowExecutionApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `read_index_v1_context_search_indexes__index_name__read_post`. One variant per declared non-2xx response.
+///Typed error responses for `read_index`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ReadIndexV1ContextSearchIndexesIndexNameReadPostApiError {
+pub enum ReadIndexApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `register_config_v1_rag_ingestion_pipeline_configurations_put`. One variant per declared non-2xx response.
+///Typed error responses for `register_config`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum RegisterConfigV1RagIngestionPipelineConfigurationsPutApiError {
+pub enum RegisterConfigApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `reset_workflow_v1_workflows_executions__execution_id__reset_post`. One variant per declared non-2xx response.
+///Typed error responses for `reset_workflow`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ResetWorkflowV1WorkflowsExecutionsExecutionIdResetPostApiError {
+pub enum ResetWorkflowApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `restart_deployment_v1_workflows_deployments__name__restart_post`. One variant per declared non-2xx response.
+///Typed error responses for `restart_deployment`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum RestartDeploymentV1WorkflowsDeploymentsNameRestartPostApiError {
+pub enum RestartDeploymentApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `resume_schedule_v1_workflows_schedules__schedule_id__resume_post`. One variant per declared non-2xx response.
+///Typed error responses for `resume_schedule`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ResumeScheduleV1WorkflowsSchedulesScheduleIdResumePostApiError {
+pub enum ResumeScheduleApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `resume_service_account_v1_service_accounts__service_account_id__resume_post`. One variant per declared non-2xx response.
+///Typed error responses for `resume_service_account`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostApiError {
+pub enum ResumeServiceAccountApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `retrieve_model_v1_models__model_id__get`. One variant per declared non-2xx response.
+///Typed error responses for `retrieve_model`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum RetrieveModelV1ModelsModelIdGetApiError {
+pub enum RetrieveModelApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `schedule_workflow_v1_workflows_schedules_post`. One variant per declared non-2xx response.
+///Typed error responses for `schedule_workflow`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum ScheduleWorkflowV1WorkflowsSchedulesPostApiError {
+pub enum ScheduleWorkflowApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `search_all_evaluation_runs_v2_v1_observability_evaluation_runs_v2_search_post`. One variant per declared non-2xx response.
+///Typed error responses for `search_all_evaluation_runs_v2`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostApiError {
+pub enum SearchAllEvaluationRunsV2ApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `search_evaluation_run_records_v2_v1_observability_evaluation_runs_v2__run_id__records_search_post`. One variant per declared non-2xx response.
+///Typed error responses for `search_evaluation_run_records_v2`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostApiError {
+pub enum SearchEvaluationRunRecordsV2ApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `search_evaluation_runs_v2_v1_observability_evaluations_v2__evaluation_slug__runs_search_post`. One variant per declared non-2xx response.
+///Typed error responses for `search_evaluation_runs_v2`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostApiError {
+pub enum SearchEvaluationRunsV2ApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `search_index_v1_context_search_indexes__index_name__search_post`. One variant per declared non-2xx response.
+///Typed error responses for `search_index`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum SearchIndexV1ContextSearchIndexesIndexNameSearchPostApiError {
-    Status400(SearchIndexV1ContextSearchIndexesIndexNameSearchPostResponse400),
+pub enum SearchIndexApiError {
+    Status400(SearchIndexResponse400),
     Status422(HTTPValidationError),
 }
-///Typed error responses for `search_latest_span_evaluations_v1_observability_spans_evaluations_search_latest_post`. One variant per declared non-2xx response.
+///Typed error responses for `search_latest_span_evaluations`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum SearchLatestSpanEvaluationsV1ObservabilitySpansEvaluationsSearchLatestPostApiError {
+pub enum SearchLatestSpanEvaluationsApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `search_logs_v1_observability_logs_search_post`. One variant per declared non-2xx response.
+///Typed error responses for `search_logs`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum SearchLogsV1ObservabilityLogsSearchPostApiError {
+pub enum SearchLogsApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `search_pipeline_results_v1_observability_pipeline_results_search_post`. One variant per declared non-2xx response.
+///Typed error responses for `search_pipeline_results`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostApiError {
+pub enum SearchPipelineResultsApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `search_span_evaluations_v1_observability_spans_evaluations_search_post`. One variant per declared non-2xx response.
+///Typed error responses for `search_span_evaluations`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostApiError {
+pub enum SearchSpanEvaluationsApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `search_spans_v1_observability_spans_search_post`. One variant per declared non-2xx response.
+///Typed error responses for `search_spans`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum SearchSpansV1ObservabilitySpansSearchPostApiError {
+pub enum SearchSpansApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `search_traces_v1_observability_traces_search_post`. One variant per declared non-2xx response.
+///Typed error responses for `search_traces`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum SearchTracesV1ObservabilityTracesSearchPostApiError {
+pub enum SearchTracesApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `set_managed_index_summary_v1_context_search_indexes__index_name__summary_field__language__put`. One variant per declared non-2xx response.
+///Typed error responses for `set_managed_index_summary`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutApiError {
+pub enum SetManagedIndexSummaryApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `set_service_account_roles_v1_service_accounts__service_account_id__roles_put`. One variant per declared non-2xx response.
+///Typed error responses for `set_service_account_roles`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPutApiError {
+pub enum SetServiceAccountRolesApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `signal_workflow_execution_v1_workflows_executions__execution_id__signals_post`. One variant per declared non-2xx response.
+///Typed error responses for `signal_workflow_execution`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum SignalWorkflowExecutionV1WorkflowsExecutionsExecutionIdSignalsPostApiError {
+pub enum SignalWorkflowExecutionApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `speech_v1_audio_speech_post`. One variant per declared non-2xx response.
+///Typed error responses for `speech`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum SpeechV1AudioSpeechPostApiError {
+pub enum SpeechApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `start_deployment_v1_workflows_deployments__name__start_post`. One variant per declared non-2xx response.
+///Typed error responses for `start_deployment`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum StartDeploymentV1WorkflowsDeploymentsNameStartPostApiError {
+pub enum StartDeploymentApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `stop_deployment_v1_workflows_deployments__name__stop_post`. One variant per declared non-2xx response.
+///Typed error responses for `stop_deployment`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum StopDeploymentV1WorkflowsDeploymentsNameStopPostApiError {
+pub enum StopDeploymentApiError {
+    Status422(HTTPValidationError),
+}
+///Typed error responses for `stream`. One variant per declared non-2xx response.
+#[derive(Debug, Clone)]
+pub enum StreamApiError {
     Status422(HTTPValidationError),
 }
 ///Typed error responses for `stream_deployment_logs`. One variant per declared non-2xx response.
@@ -2481,128 +2478,121 @@ pub enum StreamDeploymentLogsApiError {
 pub enum StreamRunHistoryApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `stream_v1_workflows_executions__execution_id__stream_get`. One variant per declared non-2xx response.
-#[derive(Debug, Clone)]
-pub enum StreamV1WorkflowsExecutionsExecutionIdStreamGetApiError {
-    Status422(HTTPValidationError),
-}
 ///Typed error responses for `stream_workflow_execution_logs`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
 pub enum StreamWorkflowExecutionLogsApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `suspend_service_account_v1_service_accounts__service_account_id__suspend_post`. One variant per declared non-2xx response.
+///Typed error responses for `suspend_service_account`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostApiError {
+pub enum SuspendServiceAccountApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `terminate_workflow_execution_v1_workflows_executions__execution_id__terminate_post`. One variant per declared non-2xx response.
+///Typed error responses for `terminate_workflow_execution`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum TerminateWorkflowExecutionV1WorkflowsExecutionsExecutionIdTerminatePostApiError {
+pub enum TerminateWorkflowExecutionApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `trigger_schedule_v1_workflows_schedules__schedule_id__trigger_post`. One variant per declared non-2xx response.
+///Typed error responses for `trigger_schedule`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum TriggerScheduleV1WorkflowsSchedulesScheduleIdTriggerPostApiError {
+pub enum TriggerScheduleApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `unarchive_workflow_v1_workflows__workflow_identifier__unarchive_put`. One variant per declared non-2xx response.
+///Typed error responses for `unarchive_workflow`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum UnarchiveWorkflowV1WorkflowsWorkflowIdentifierUnarchivePutApiError {
+pub enum UnarchiveWorkflowApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `unschedule_workflow_v1_workflows_schedules__schedule_id__delete`. One variant per declared non-2xx response.
+///Typed error responses for `unschedule_workflow`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum UnscheduleWorkflowV1WorkflowsSchedulesScheduleIdDeleteApiError {
+pub enum UnscheduleWorkflowApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `update_agent_v1_audio_agents__agent_id__put`. One variant per declared non-2xx response.
+///Typed error responses for `update_agent`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum UpdateAgentV1AudioAgentsAgentIdPutApiError {
+pub enum UpdateAgentApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `update_dataset_record_payload_v1_observability_dataset_records__dataset_record_id__payload_put`. One variant per declared non-2xx response.
+///Typed error responses for `update_dataset`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum UpdateDatasetRecordPayloadV1ObservabilityDatasetRecordsDatasetRecordIdPayloadPutApiError {
+pub enum UpdateDatasetApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `update_dataset_record_properties_v1_observability_dataset_records__dataset_record_id__properties_put`. One variant per declared non-2xx response.
+///Typed error responses for `update_dataset_record_payload`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum UpdateDatasetRecordPropertiesV1ObservabilityDatasetRecordsDatasetRecordIdPropertiesPutApiError {
+pub enum UpdateDatasetRecordPayloadApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `update_dataset_v1_observability_datasets__dataset_id__patch`. One variant per declared non-2xx response.
+///Typed error responses for `update_dataset_record_properties`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum UpdateDatasetV1ObservabilityDatasetsDatasetIdPatchApiError {
+pub enum UpdateDatasetRecordPropertiesApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `update_deployment_v1_workflows_deployments__name__patch`. One variant per declared non-2xx response.
+///Typed error responses for `update_deployment`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum UpdateDeploymentV1WorkflowsDeploymentsNamePatchApiError {
+pub enum UpdateDeploymentApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `update_document_v1_context_search_indexes__index_name__documents__document_id__patch`. One variant per declared non-2xx response.
+///Typed error responses for `update_document`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchApiError {
-    Status404(
-        UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse404,
-    ),
+pub enum UpdateDocumentApiError {
+    Status404(UpdateDocumentResponse404),
     Status422(HTTPValidationError),
 }
-///Typed error responses for `update_pipeline_v1_observability_pipelines__pipeline_id__put`. One variant per declared non-2xx response.
+///Typed error responses for `update_pipeline`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum UpdatePipelineV1ObservabilityPipelinesPipelineIdPutApiError {
+pub enum UpdatePipelineApiError {
     Status400(ObservabilityError),
     Status404(ObservabilityError),
     Status408(ObservabilityError),
     Status409(ObservabilityError),
     Status422(ObservabilityError),
 }
-///Typed error responses for `update_run_info_v1_rag_ingestion_pipeline_configurations__id__run_info_put`. One variant per declared non-2xx response.
+///Typed error responses for `update_run_info`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum UpdateRunInfoV1RagIngestionPipelineConfigurationsIdRunInfoPutApiError {
+pub enum UpdateRunInfoApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `update_schedule_v1_workflows_schedules__schedule_id__patch`. One variant per declared non-2xx response.
+///Typed error responses for `update_schedule`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum UpdateScheduleV1WorkflowsSchedulesScheduleIdPatchApiError {
+pub enum UpdateScheduleApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `update_service_account_v1_service_accounts__service_account_id__patch`. One variant per declared non-2xx response.
+///Typed error responses for `update_service_account`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatchApiError {
+pub enum UpdateServiceAccountApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `update_session_v1_audio_sessions__session_id__patch`. One variant per declared non-2xx response.
+///Typed error responses for `update_session`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum UpdateSessionV1AudioSessionsSessionIdPatchApiError {
+pub enum UpdateSessionApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `update_voice_v1_audio_voices__voice_id__patch`. One variant per declared non-2xx response.
+///Typed error responses for `update_voice`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum UpdateVoiceV1AudioVoicesVoiceIdPatchApiError {
+pub enum UpdateVoiceApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `update_workflow_execution_v1_workflows_executions__execution_id__updates_post`. One variant per declared non-2xx response.
+///Typed error responses for `update_workflow`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum UpdateWorkflowExecutionV1WorkflowsExecutionsExecutionIdUpdatesPostApiError {
+pub enum UpdateWorkflowApiError {
     Status422(HTTPValidationError),
 }
-///Typed error responses for `update_workflow_v1_workflows__workflow_identifier__put`. One variant per declared non-2xx response.
+///Typed error responses for `update_workflow_execution`. One variant per declared non-2xx response.
 #[derive(Debug, Clone)]
-pub enum UpdateWorkflowV1WorkflowsWorkflowIdentifierPutApiError {
+pub enum UpdateWorkflowExecutionApiError {
     Status422(HTTPValidationError),
 }
 ///Typed error responses for `users_admin_user_groups_get_group_workspace_assignments`. One variant per declared non-2xx response.
@@ -5126,16 +5116,13 @@ impl<'a> AgentsApiV1ConversationsStartStreamSseBuilder<'a> {
         self.client.agents_api_v1_conversations_start_stream_sse(self.request).await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "agents_completion_v1_agents_completions_post",
-    "`."
-)]
+#[doc = concat!("Additive request builder for `", "agents_completion", "`.")]
 #[must_use]
-pub struct AgentsCompletionV1AgentsCompletionsPostBuilder<'a> {
+pub struct AgentsCompletionBuilder<'a> {
     client: &'a HttpClient,
     request: AgentsCompletionRequest,
 }
-impl<'a> AgentsCompletionV1AgentsCompletionsPostBuilder<'a> {
+impl<'a> AgentsCompletionBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: AgentsCompletionRequest) -> Self {
@@ -5621,29 +5608,19 @@ impl<'a> AgentsCompletionV1AgentsCompletionsPostBuilder<'a> {
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        ChatCompletionResponse,
-        ApiOpError<AgentsCompletionV1AgentsCompletionsPostApiError>,
-    > {
-        self.client.agents_completion_v1_agents_completions_post(self.request).await
+    ) -> Result<ChatCompletionResponse, ApiOpError<AgentsCompletionApiError>> {
+        self.client.agents_completion(self.request).await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `",
-    "aggregate_span_evaluations_v1_observability_spans_evaluations_aggregate_post", "`."
-)]
+#[doc = concat!("Additive request builder for `", "aggregate_span_evaluations", "`.")]
 #[must_use]
-pub struct AggregateSpanEvaluationsV1ObservabilitySpansEvaluationsAggregatePostBuilder<
-    'a,
-> {
+pub struct AggregateSpanEvaluationsBuilder<'a> {
     client: &'a HttpClient,
     from: Option<String>,
     to: Option<String>,
     request: AggregationRequest,
 }
-impl<
-    'a,
-> AggregateSpanEvaluationsV1ObservabilitySpansEvaluationsAggregatePostBuilder<'a> {
+impl<'a> AggregateSpanEvaluationsBuilder<'a> {
     #[doc = concat!("Set the optional `", "from", "` operation parameter.")]
     #[must_use]
     pub fn from(mut self, from: impl Into<String>) -> Self {
@@ -5743,33 +5720,19 @@ impl<
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        Aggregation,
-        ApiOpError<
-            AggregateSpanEvaluationsV1ObservabilitySpansEvaluationsAggregatePostApiError,
-        >,
-    > {
-        self.client
-            .aggregate_span_evaluations_v1_observability_spans_evaluations_aggregate_post(
-                self.from,
-                self.to,
-                self.request,
-            )
-            .await
+    ) -> Result<Aggregation, ApiOpError<AggregateSpanEvaluationsApiError>> {
+        self.client.aggregate_span_evaluations(self.from, self.to, self.request).await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `",
-    "aggregate_spans_v1_observability_spans_aggregate_post", "`."
-)]
+#[doc = concat!("Additive request builder for `", "aggregate_spans", "`.")]
 #[must_use]
-pub struct AggregateSpansV1ObservabilitySpansAggregatePostBuilder<'a> {
+pub struct AggregateSpansBuilder<'a> {
     client: &'a HttpClient,
     from: Option<String>,
     to: Option<String>,
     request: AggregationRequest,
 }
-impl<'a> AggregateSpansV1ObservabilitySpansAggregatePostBuilder<'a> {
+impl<'a> AggregateSpansBuilder<'a> {
     #[doc = concat!("Set the optional `", "from", "` operation parameter.")]
     #[must_use]
     pub fn from(mut self, from: impl Into<String>) -> Self {
@@ -5867,33 +5830,19 @@ impl<'a> AggregateSpansV1ObservabilitySpansAggregatePostBuilder<'a> {
         self
     }
     /// Send the request through the existing flat operation method.
-    pub async fn send(
-        self,
-    ) -> Result<
-        Aggregation,
-        ApiOpError<AggregateSpansV1ObservabilitySpansAggregatePostApiError>,
-    > {
-        self.client
-            .aggregate_spans_v1_observability_spans_aggregate_post(
-                self.from,
-                self.to,
-                self.request,
-            )
-            .await
+    pub async fn send(self) -> Result<Aggregation, ApiOpError<AggregateSpansApiError>> {
+        self.client.aggregate_spans(self.from, self.to, self.request).await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `",
-    "aggregate_traces_v1_observability_traces_aggregate_post", "`."
-)]
+#[doc = concat!("Additive request builder for `", "aggregate_traces", "`.")]
 #[must_use]
-pub struct AggregateTracesV1ObservabilityTracesAggregatePostBuilder<'a> {
+pub struct AggregateTracesBuilder<'a> {
     client: &'a HttpClient,
     from: Option<String>,
     to: Option<String>,
     request: AggregationRequest,
 }
-impl<'a> AggregateTracesV1ObservabilityTracesAggregatePostBuilder<'a> {
+impl<'a> AggregateTracesBuilder<'a> {
     #[doc = concat!("Set the optional `", "from", "` operation parameter.")]
     #[must_use]
     pub fn from(mut self, from: impl Into<String>) -> Self {
@@ -5991,19 +5940,8 @@ impl<'a> AggregateTracesV1ObservabilityTracesAggregatePostBuilder<'a> {
         self
     }
     /// Send the request through the existing flat operation method.
-    pub async fn send(
-        self,
-    ) -> Result<
-        Aggregation,
-        ApiOpError<AggregateTracesV1ObservabilityTracesAggregatePostApiError>,
-    > {
-        self.client
-            .aggregate_traces_v1_observability_traces_aggregate_post(
-                self.from,
-                self.to,
-                self.request,
-            )
-            .await
+    pub async fn send(self) -> Result<Aggregation, ApiOpError<AggregateTracesApiError>> {
+        self.client.aggregate_traces(self.from, self.to, self.request).await
     }
 }
 #[doc = concat!(
@@ -6575,15 +6513,13 @@ impl<'a> AudioV2VoicesListBuilder<'a> {
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "chat_completion_v1_chat_completions_post", "`."
-)]
+#[doc = concat!("Additive request builder for `", "chat_completion", "`.")]
 #[must_use]
-pub struct ChatCompletionV1ChatCompletionsPostBuilder<'a> {
+pub struct ChatCompletionBuilder<'a> {
     client: &'a HttpClient,
     request: ChatCompletionRequest,
 }
-impl<'a> ChatCompletionV1ChatCompletionsPostBuilder<'a> {
+impl<'a> ChatCompletionBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: ChatCompletionRequest) -> Self {
@@ -7138,22 +7074,17 @@ impl<'a> ChatCompletionV1ChatCompletionsPostBuilder<'a> {
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        ChatCompletionResponse,
-        ApiOpError<ChatCompletionV1ChatCompletionsPostApiError>,
-    > {
-        self.client.chat_completion_v1_chat_completions_post(self.request).await
+    ) -> Result<ChatCompletionResponse, ApiOpError<ChatCompletionApiError>> {
+        self.client.chat_completion(self.request).await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "chat_completion_v1_chat_completions_post", "`."
-)]
+#[doc = concat!("Additive request builder for `", "chat_completion", "`.")]
 #[must_use]
-pub struct ChatCompletionV1ChatCompletionsPostSseBuilder<'a> {
+pub struct ChatCompletionSseBuilder<'a> {
     client: &'a HttpClient,
     request: ChatCompletionRequest,
 }
-impl<'a> ChatCompletionV1ChatCompletionsPostSseBuilder<'a> {
+impl<'a> ChatCompletionSseBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: ChatCompletionRequest) -> Self {
@@ -7712,37 +7643,24 @@ impl<'a> ChatCompletionV1ChatCompletionsPostSseBuilder<'a> {
         super::sse::BoxSseStream<
             Result<super::sse::SseEvent<String>, super::sse::StreamingError>,
         >,
-        ApiOpError<ChatCompletionV1ChatCompletionsPostApiError>,
+        ApiOpError<ChatCompletionApiError>,
     > {
-        self.client.chat_completion_v1_chat_completions_post_sse(self.request).await
+        self.client.chat_completion_sse(self.request).await
     }
 }
 #[doc = concat!(
-    "Additive request builder for `",
-    "compute_filtered_run_statistics_v2_v1_observability_evaluation_runs_v2__run_id__statistics_compute_post",
-    "`."
+    "Additive request builder for `", "compute_filtered_run_statistics_v2", "`."
 )]
 #[must_use]
-pub struct ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostBuilder<
-    'a,
-> {
+pub struct ComputeFilteredRunStatisticsV2Builder<'a> {
     client: &'a HttpClient,
     run_id: String,
-    request: Option<
-        ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostRequest,
-    >,
+    request: Option<ComputeFilteredRunStatisticsV2Request>,
 }
-impl<
-    'a,
-> ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostBuilder<
-    'a,
-> {
+impl<'a> ComputeFilteredRunStatisticsV2Builder<'a> {
     /// Replace the complete request body.
     #[must_use]
-    pub fn request(
-        mut self,
-        request: ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostRequest,
-    ) -> Self {
+    pub fn request(mut self, request: ComputeFilteredRunStatisticsV2Request) -> Self {
         self.request = Some(request);
         self
     }
@@ -7883,16 +7801,9 @@ impl<
         self,
     ) -> Result<
         RunStatisticsResponse,
-        ApiOpError<
-            ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostApiError,
-        >,
+        ApiOpError<ComputeFilteredRunStatisticsV2ApiError>,
     > {
-        self.client
-            .compute_filtered_run_statistics_v2_v1_observability_evaluation_runs_v2_run_id_statistics_compute_post(
-                self.run_id,
-                self.request,
-            )
-            .await
+        self.client.compute_filtered_run_statistics_v2(self.run_id, self.request).await
     }
 }
 #[doc = concat!("Additive request builder for `", "connector_get_auth_url_v1", "`.")]
@@ -8005,16 +7916,13 @@ impl<'a> ConnectorListToolsV1Builder<'a> {
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `",
-    "count_input_tokens_v1_responses_input_tokens_post", "`."
-)]
+#[doc = concat!("Additive request builder for `", "count_input_tokens", "`.")]
 #[must_use]
-pub struct CountInputTokensV1ResponsesInputTokensPostBuilder<'a> {
+pub struct CountInputTokensBuilder<'a> {
     client: &'a HttpClient,
     request: CountResponseInputTokensRequest,
 }
-impl<'a> CountInputTokensV1ResponsesInputTokensPostBuilder<'a> {
+impl<'a> CountInputTokensBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: CountResponseInputTokensRequest) -> Self {
@@ -8145,18 +8053,16 @@ impl<'a> CountInputTokensV1ResponsesInputTokensPostBuilder<'a> {
     pub async fn send(
         self,
     ) -> Result<CountResponseInputTokensResponse, ApiOpError<serde_json::Value>> {
-        self.client.count_input_tokens_v1_responses_input_tokens_post(self.request).await
+        self.client.count_input_tokens(self.request).await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "create_response_v1_responses_post", "`."
-)]
+#[doc = concat!("Additive request builder for `", "create_response", "`.")]
 #[must_use]
-pub struct CreateResponseV1ResponsesPostBuilder<'a> {
+pub struct CreateResponseBuilder<'a> {
     client: &'a HttpClient,
     request: CreateResponseRequest,
 }
-impl<'a> CreateResponseV1ResponsesPostBuilder<'a> {
+impl<'a> CreateResponseBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: CreateResponseRequest) -> Self {
@@ -8471,18 +8377,16 @@ impl<'a> CreateResponseV1ResponsesPostBuilder<'a> {
     pub async fn send(
         self,
     ) -> Result<CreateResponseResponse, ApiOpError<serde_json::Value>> {
-        self.client.create_response_v1_responses_post(self.request).await
+        self.client.create_response(self.request).await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "create_response_v1_responses_post", "`."
-)]
+#[doc = concat!("Additive request builder for `", "create_response", "`.")]
 #[must_use]
-pub struct CreateResponseV1ResponsesPostSseBuilder<'a> {
+pub struct CreateResponseSseBuilder<'a> {
     client: &'a HttpClient,
     request: CreateResponseRequest,
 }
-impl<'a> CreateResponseV1ResponsesPostSseBuilder<'a> {
+impl<'a> CreateResponseSseBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: CreateResponseRequest) -> Self {
@@ -8802,18 +8706,16 @@ impl<'a> CreateResponseV1ResponsesPostSseBuilder<'a> {
         >,
         ApiOpError<serde_json::Value>,
     > {
-        self.client.create_response_v1_responses_post_sse(self.request).await
+        self.client.create_response_sse(self.request).await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "create_session_v1_audio_sessions_post", "`."
-)]
+#[doc = concat!("Additive request builder for `", "create_session", "`.")]
 #[must_use]
-pub struct CreateSessionV1AudioSessionsPostBuilder<'a> {
+pub struct CreateSessionBuilder<'a> {
     client: &'a HttpClient,
     request: AudioSessionCreateRequest,
 }
-impl<'a> CreateSessionV1AudioSessionsPostBuilder<'a> {
+impl<'a> CreateSessionBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: AudioSessionCreateRequest) -> Self {
@@ -8979,22 +8881,17 @@ impl<'a> CreateSessionV1AudioSessionsPostBuilder<'a> {
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        AudioSessionCreateResponse,
-        ApiOpError<CreateSessionV1AudioSessionsPostApiError>,
-    > {
-        self.client.create_session_v1_audio_sessions_post(self.request).await
+    ) -> Result<AudioSessionCreateResponse, ApiOpError<CreateSessionApiError>> {
+        self.client.create_session(self.request).await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "create_voice_v1_audio_voices_post", "`."
-)]
+#[doc = concat!("Additive request builder for `", "create_voice", "`.")]
 #[must_use]
-pub struct CreateVoiceV1AudioVoicesPostBuilder<'a> {
+pub struct CreateVoiceBuilder<'a> {
     client: &'a HttpClient,
     request: VoiceCreateRequest,
 }
-impl<'a> CreateVoiceV1AudioVoicesPostBuilder<'a> {
+impl<'a> CreateVoiceBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: VoiceCreateRequest) -> Self {
@@ -9163,21 +9060,17 @@ impl<'a> CreateVoiceV1AudioVoicesPostBuilder<'a> {
         self
     }
     /// Send the request through the existing flat operation method.
-    pub async fn send(
-        self,
-    ) -> Result<VoiceResponse, ApiOpError<CreateVoiceV1AudioVoicesPostApiError>> {
-        self.client.create_voice_v1_audio_voices_post(self.request).await
+    pub async fn send(self) -> Result<VoiceResponse, ApiOpError<CreateVoiceApiError>> {
+        self.client.create_voice(self.request).await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "create_webhook_v1_webhooks_post", "`."
-)]
+#[doc = concat!("Additive request builder for `", "create_webhook", "`.")]
 #[must_use]
-pub struct CreateWebhookV1WebhooksPostBuilder<'a> {
+pub struct CreateWebhookBuilder2<'a> {
     client: &'a HttpClient,
     request: CreateWebhook,
 }
-impl<'a> CreateWebhookV1WebhooksPostBuilder<'a> {
+impl<'a> CreateWebhookBuilder2<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: CreateWebhook) -> Self {
@@ -9590,19 +9483,17 @@ impl<'a> CreateWebhookV1WebhooksPostBuilder<'a> {
         self
     }
     /// Send the request through the existing flat operation method.
-    pub async fn send(
-        self,
-    ) -> Result<Webhook, ApiOpError<CreateWebhookV1WebhooksPostApiError>> {
-        self.client.create_webhook_v1_webhooks_post(self.request).await
+    pub async fn send(self) -> Result<Webhook, ApiOpError<CreateWebhookApiError>> {
+        self.client.create_webhook(self.request).await
     }
 }
-#[doc = concat!("Additive request builder for `", "embeddings_v1_embeddings_post", "`.")]
+#[doc = concat!("Additive request builder for `", "embeddings", "`.")]
 #[must_use]
-pub struct EmbeddingsV1EmbeddingsPostBuilder<'a> {
+pub struct EmbeddingsBuilder<'a> {
     client: &'a HttpClient,
     request: EmbeddingRequest,
 }
-impl<'a> EmbeddingsV1EmbeddingsPostBuilder<'a> {
+impl<'a> EmbeddingsBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: EmbeddingRequest) -> Self {
@@ -9667,28 +9558,262 @@ impl<'a> EmbeddingsV1EmbeddingsPostBuilder<'a> {
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<EmbeddingResponse, ApiOpError<EmbeddingsV1EmbeddingsPostApiError>> {
-        self.client.embeddings_v1_embeddings_post(self.request).await
+    ) -> Result<EmbeddingResponse, ApiOpError<EmbeddingsApiError>> {
+        self.client.embeddings(self.request).await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `",
-    "execute_workflow_registration_v1_workflows_registrations__workflow_registration_id__execute_post",
-    "`."
-)]
+#[doc = concat!("Additive request builder for `", "execute_workflow", "`.")]
 #[must_use]
-pub struct ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostBuilder<
-    'a,
-> {
+pub struct ExecuteWorkflowBuilder<'a> {
+    client: &'a HttpClient,
+    workflow_identifier: String,
+    request: WorkflowExecutionRequest,
+}
+impl<'a> ExecuteWorkflowBuilder<'a> {
+    /// Replace the complete request body.
+    #[must_use]
+    pub fn request(mut self, request: WorkflowExecutionRequest) -> Self {
+        self.request = request;
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "call_context", "`.")]
+    #[must_use]
+    pub fn call_context(
+        mut self,
+        call_context: WorkflowExecutionRequestCallContext,
+    ) -> Self {
+        self.request.call_context = Some(Some(call_context));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable request-body field `", "call_context",
+        "` to JSON null."
+    )]
+    #[must_use]
+    pub fn call_context_null(mut self) -> Self {
+        self.request.call_context = Some(None);
+        self
+    }
+    #[doc = concat!(
+        "Omit the optional nullable request-body field `", "call_context", "`."
+    )]
+    #[must_use]
+    pub fn call_context_absent(mut self) -> Self {
+        self.request.call_context = None;
+        self
+    }
+    #[doc = concat!(
+        "Set the optional request-body field `", "custom_tracing_attributes", "`."
+    )]
+    #[must_use]
+    pub fn custom_tracing_attributes(
+        mut self,
+        custom_tracing_attributes: WorkflowExecutionRequestCustomTracingAttributes,
+    ) -> Self {
+        self.request.custom_tracing_attributes = Some(Some(custom_tracing_attributes));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable request-body field `", "custom_tracing_attributes",
+        "` to JSON null."
+    )]
+    #[must_use]
+    pub fn custom_tracing_attributes_null(mut self) -> Self {
+        self.request.custom_tracing_attributes = Some(None);
+        self
+    }
+    #[doc = concat!(
+        "Omit the optional nullable request-body field `", "custom_tracing_attributes",
+        "`."
+    )]
+    #[must_use]
+    pub fn custom_tracing_attributes_absent(mut self) -> Self {
+        self.request.custom_tracing_attributes = None;
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "deployment_name", "`.")]
+    #[must_use]
+    pub fn deployment_name(mut self, deployment_name: String) -> Self {
+        self.request.deployment_name = Some(Some(deployment_name));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable request-body field `", "deployment_name",
+        "` to JSON null."
+    )]
+    #[must_use]
+    pub fn deployment_name_null(mut self) -> Self {
+        self.request.deployment_name = Some(None);
+        self
+    }
+    #[doc = concat!(
+        "Omit the optional nullable request-body field `", "deployment_name", "`."
+    )]
+    #[must_use]
+    pub fn deployment_name_absent(mut self) -> Self {
+        self.request.deployment_name = None;
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "execution_id", "`.")]
+    #[must_use]
+    pub fn execution_id(mut self, execution_id: String) -> Self {
+        self.request.execution_id = Some(Some(execution_id));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable request-body field `", "execution_id",
+        "` to JSON null."
+    )]
+    #[must_use]
+    pub fn execution_id_null(mut self) -> Self {
+        self.request.execution_id = Some(None);
+        self
+    }
+    #[doc = concat!(
+        "Omit the optional nullable request-body field `", "execution_id", "`."
+    )]
+    #[must_use]
+    pub fn execution_id_absent(mut self) -> Self {
+        self.request.execution_id = None;
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "extensions", "`.")]
+    #[must_use]
+    pub fn extensions(mut self, extensions: WorkflowExecutionRequestExtensions) -> Self {
+        self.request.extensions = Some(Some(extensions));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable request-body field `", "extensions", "` to JSON null."
+    )]
+    #[must_use]
+    pub fn extensions_null(mut self) -> Self {
+        self.request.extensions = Some(None);
+        self
+    }
+    #[doc = concat!(
+        "Omit the optional nullable request-body field `", "extensions", "`."
+    )]
+    #[must_use]
+    pub fn extensions_absent(mut self) -> Self {
+        self.request.extensions = None;
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "force_new_trace", "`.")]
+    #[must_use]
+    pub fn force_new_trace(mut self, force_new_trace: bool) -> Self {
+        self.request.force_new_trace = Some(force_new_trace);
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "input", "`.")]
+    #[must_use]
+    pub fn input(mut self, input: WorkflowExecutionRequestInput) -> Self {
+        self.request.input = Some(Some(input));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable request-body field `", "input", "` to JSON null."
+    )]
+    #[must_use]
+    pub fn input_null(mut self) -> Self {
+        self.request.input = Some(None);
+        self
+    }
+    #[doc = concat!("Omit the optional nullable request-body field `", "input", "`.")]
+    #[must_use]
+    pub fn input_absent(mut self) -> Self {
+        self.request.input = None;
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "task_queue", "`.")]
+    #[must_use]
+    pub fn task_queue(mut self, task_queue: String) -> Self {
+        self.request.task_queue = Some(Some(task_queue));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable request-body field `", "task_queue", "` to JSON null."
+    )]
+    #[must_use]
+    pub fn task_queue_null(mut self) -> Self {
+        self.request.task_queue = Some(None);
+        self
+    }
+    #[doc = concat!(
+        "Omit the optional nullable request-body field `", "task_queue", "`."
+    )]
+    #[must_use]
+    pub fn task_queue_absent(mut self) -> Self {
+        self.request.task_queue = None;
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "timeout_seconds", "`.")]
+    #[must_use]
+    pub fn timeout_seconds(mut self, timeout_seconds: f64) -> Self {
+        self.request.timeout_seconds = Some(Some(timeout_seconds));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable request-body field `", "timeout_seconds",
+        "` to JSON null."
+    )]
+    #[must_use]
+    pub fn timeout_seconds_null(mut self) -> Self {
+        self.request.timeout_seconds = Some(None);
+        self
+    }
+    #[doc = concat!(
+        "Omit the optional nullable request-body field `", "timeout_seconds", "`."
+    )]
+    #[must_use]
+    pub fn timeout_seconds_absent(mut self) -> Self {
+        self.request.timeout_seconds = None;
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "traceparent", "`.")]
+    #[must_use]
+    pub fn traceparent(mut self, traceparent: String) -> Self {
+        self.request.traceparent = Some(Some(traceparent));
+        self
+    }
+    #[doc = concat!(
+        "Set the optional nullable request-body field `", "traceparent",
+        "` to JSON null."
+    )]
+    #[must_use]
+    pub fn traceparent_null(mut self) -> Self {
+        self.request.traceparent = Some(None);
+        self
+    }
+    #[doc = concat!(
+        "Omit the optional nullable request-body field `", "traceparent", "`."
+    )]
+    #[must_use]
+    pub fn traceparent_absent(mut self) -> Self {
+        self.request.traceparent = None;
+        self
+    }
+    #[doc = concat!("Set the optional request-body field `", "wait_for_result", "`.")]
+    #[must_use]
+    pub fn wait_for_result(mut self, wait_for_result: bool) -> Self {
+        self.request.wait_for_result = Some(wait_for_result);
+        self
+    }
+    /// Send the request through the existing flat operation method.
+    pub async fn send(
+        self,
+    ) -> Result<ExecuteWorkflowResponse, ApiOpError<ExecuteWorkflowApiError>> {
+        self.client.execute_workflow(self.workflow_identifier, self.request).await
+    }
+}
+#[doc = concat!("Additive request builder for `", "execute_workflow_registration", "`.")]
+#[must_use]
+pub struct ExecuteWorkflowRegistrationBuilder<'a> {
     client: &'a HttpClient,
     workflow_registration_id: String,
     request: WorkflowExecutionRequest,
 }
-impl<
-    'a,
-> ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostBuilder<
-    'a,
-> {
+impl<'a> ExecuteWorkflowRegistrationBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: WorkflowExecutionRequest) -> Self {
@@ -9923,271 +10048,11 @@ impl<
     pub async fn send(
         self,
     ) -> Result<
-        ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostResponse,
-        ApiOpError<
-            ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostApiError,
-        >,
+        ExecuteWorkflowRegistrationResponse,
+        ApiOpError<ExecuteWorkflowRegistrationApiError>,
     > {
         self.client
-            .execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post(
-                self.workflow_registration_id,
-                self.request,
-            )
-            .await
-    }
-}
-#[doc = concat!(
-    "Additive request builder for `",
-    "execute_workflow_v1_workflows__workflow_identifier__execute_post", "`."
-)]
-#[must_use]
-pub struct ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostBuilder<'a> {
-    client: &'a HttpClient,
-    workflow_identifier: String,
-    request: WorkflowExecutionRequest,
-}
-impl<'a> ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostBuilder<'a> {
-    /// Replace the complete request body.
-    #[must_use]
-    pub fn request(mut self, request: WorkflowExecutionRequest) -> Self {
-        self.request = request;
-        self
-    }
-    #[doc = concat!("Set the optional request-body field `", "call_context", "`.")]
-    #[must_use]
-    pub fn call_context(
-        mut self,
-        call_context: WorkflowExecutionRequestCallContext,
-    ) -> Self {
-        self.request.call_context = Some(Some(call_context));
-        self
-    }
-    #[doc = concat!(
-        "Set the optional nullable request-body field `", "call_context",
-        "` to JSON null."
-    )]
-    #[must_use]
-    pub fn call_context_null(mut self) -> Self {
-        self.request.call_context = Some(None);
-        self
-    }
-    #[doc = concat!(
-        "Omit the optional nullable request-body field `", "call_context", "`."
-    )]
-    #[must_use]
-    pub fn call_context_absent(mut self) -> Self {
-        self.request.call_context = None;
-        self
-    }
-    #[doc = concat!(
-        "Set the optional request-body field `", "custom_tracing_attributes", "`."
-    )]
-    #[must_use]
-    pub fn custom_tracing_attributes(
-        mut self,
-        custom_tracing_attributes: WorkflowExecutionRequestCustomTracingAttributes,
-    ) -> Self {
-        self.request.custom_tracing_attributes = Some(Some(custom_tracing_attributes));
-        self
-    }
-    #[doc = concat!(
-        "Set the optional nullable request-body field `", "custom_tracing_attributes",
-        "` to JSON null."
-    )]
-    #[must_use]
-    pub fn custom_tracing_attributes_null(mut self) -> Self {
-        self.request.custom_tracing_attributes = Some(None);
-        self
-    }
-    #[doc = concat!(
-        "Omit the optional nullable request-body field `", "custom_tracing_attributes",
-        "`."
-    )]
-    #[must_use]
-    pub fn custom_tracing_attributes_absent(mut self) -> Self {
-        self.request.custom_tracing_attributes = None;
-        self
-    }
-    #[doc = concat!("Set the optional request-body field `", "deployment_name", "`.")]
-    #[must_use]
-    pub fn deployment_name(mut self, deployment_name: String) -> Self {
-        self.request.deployment_name = Some(Some(deployment_name));
-        self
-    }
-    #[doc = concat!(
-        "Set the optional nullable request-body field `", "deployment_name",
-        "` to JSON null."
-    )]
-    #[must_use]
-    pub fn deployment_name_null(mut self) -> Self {
-        self.request.deployment_name = Some(None);
-        self
-    }
-    #[doc = concat!(
-        "Omit the optional nullable request-body field `", "deployment_name", "`."
-    )]
-    #[must_use]
-    pub fn deployment_name_absent(mut self) -> Self {
-        self.request.deployment_name = None;
-        self
-    }
-    #[doc = concat!("Set the optional request-body field `", "execution_id", "`.")]
-    #[must_use]
-    pub fn execution_id(mut self, execution_id: String) -> Self {
-        self.request.execution_id = Some(Some(execution_id));
-        self
-    }
-    #[doc = concat!(
-        "Set the optional nullable request-body field `", "execution_id",
-        "` to JSON null."
-    )]
-    #[must_use]
-    pub fn execution_id_null(mut self) -> Self {
-        self.request.execution_id = Some(None);
-        self
-    }
-    #[doc = concat!(
-        "Omit the optional nullable request-body field `", "execution_id", "`."
-    )]
-    #[must_use]
-    pub fn execution_id_absent(mut self) -> Self {
-        self.request.execution_id = None;
-        self
-    }
-    #[doc = concat!("Set the optional request-body field `", "extensions", "`.")]
-    #[must_use]
-    pub fn extensions(mut self, extensions: WorkflowExecutionRequestExtensions) -> Self {
-        self.request.extensions = Some(Some(extensions));
-        self
-    }
-    #[doc = concat!(
-        "Set the optional nullable request-body field `", "extensions", "` to JSON null."
-    )]
-    #[must_use]
-    pub fn extensions_null(mut self) -> Self {
-        self.request.extensions = Some(None);
-        self
-    }
-    #[doc = concat!(
-        "Omit the optional nullable request-body field `", "extensions", "`."
-    )]
-    #[must_use]
-    pub fn extensions_absent(mut self) -> Self {
-        self.request.extensions = None;
-        self
-    }
-    #[doc = concat!("Set the optional request-body field `", "force_new_trace", "`.")]
-    #[must_use]
-    pub fn force_new_trace(mut self, force_new_trace: bool) -> Self {
-        self.request.force_new_trace = Some(force_new_trace);
-        self
-    }
-    #[doc = concat!("Set the optional request-body field `", "input", "`.")]
-    #[must_use]
-    pub fn input(mut self, input: WorkflowExecutionRequestInput) -> Self {
-        self.request.input = Some(Some(input));
-        self
-    }
-    #[doc = concat!(
-        "Set the optional nullable request-body field `", "input", "` to JSON null."
-    )]
-    #[must_use]
-    pub fn input_null(mut self) -> Self {
-        self.request.input = Some(None);
-        self
-    }
-    #[doc = concat!("Omit the optional nullable request-body field `", "input", "`.")]
-    #[must_use]
-    pub fn input_absent(mut self) -> Self {
-        self.request.input = None;
-        self
-    }
-    #[doc = concat!("Set the optional request-body field `", "task_queue", "`.")]
-    #[must_use]
-    pub fn task_queue(mut self, task_queue: String) -> Self {
-        self.request.task_queue = Some(Some(task_queue));
-        self
-    }
-    #[doc = concat!(
-        "Set the optional nullable request-body field `", "task_queue", "` to JSON null."
-    )]
-    #[must_use]
-    pub fn task_queue_null(mut self) -> Self {
-        self.request.task_queue = Some(None);
-        self
-    }
-    #[doc = concat!(
-        "Omit the optional nullable request-body field `", "task_queue", "`."
-    )]
-    #[must_use]
-    pub fn task_queue_absent(mut self) -> Self {
-        self.request.task_queue = None;
-        self
-    }
-    #[doc = concat!("Set the optional request-body field `", "timeout_seconds", "`.")]
-    #[must_use]
-    pub fn timeout_seconds(mut self, timeout_seconds: f64) -> Self {
-        self.request.timeout_seconds = Some(Some(timeout_seconds));
-        self
-    }
-    #[doc = concat!(
-        "Set the optional nullable request-body field `", "timeout_seconds",
-        "` to JSON null."
-    )]
-    #[must_use]
-    pub fn timeout_seconds_null(mut self) -> Self {
-        self.request.timeout_seconds = Some(None);
-        self
-    }
-    #[doc = concat!(
-        "Omit the optional nullable request-body field `", "timeout_seconds", "`."
-    )]
-    #[must_use]
-    pub fn timeout_seconds_absent(mut self) -> Self {
-        self.request.timeout_seconds = None;
-        self
-    }
-    #[doc = concat!("Set the optional request-body field `", "traceparent", "`.")]
-    #[must_use]
-    pub fn traceparent(mut self, traceparent: String) -> Self {
-        self.request.traceparent = Some(Some(traceparent));
-        self
-    }
-    #[doc = concat!(
-        "Set the optional nullable request-body field `", "traceparent",
-        "` to JSON null."
-    )]
-    #[must_use]
-    pub fn traceparent_null(mut self) -> Self {
-        self.request.traceparent = Some(None);
-        self
-    }
-    #[doc = concat!(
-        "Omit the optional nullable request-body field `", "traceparent", "`."
-    )]
-    #[must_use]
-    pub fn traceparent_absent(mut self) -> Self {
-        self.request.traceparent = None;
-        self
-    }
-    #[doc = concat!("Set the optional request-body field `", "wait_for_result", "`.")]
-    #[must_use]
-    pub fn wait_for_result(mut self, wait_for_result: bool) -> Self {
-        self.request.wait_for_result = Some(wait_for_result);
-        self
-    }
-    /// Send the request through the existing flat operation method.
-    pub async fn send(
-        self,
-    ) -> Result<
-        ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostResponse,
-        ApiOpError<ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostApiError>,
-    > {
-        self.client
-            .execute_workflow_v1_workflows_workflow_identifier_execute_post(
-                self.workflow_identifier,
-                self.request,
-            )
+            .execute_workflow_registration(self.workflow_registration_id, self.request)
             .await
     }
 }
@@ -10269,15 +10134,13 @@ impl<'a> FilesApiRoutesListFilesBuilder<'a> {
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "fim_completion_v1_fim_completions_post", "`."
-)]
+#[doc = concat!("Additive request builder for `", "fim_completion", "`.")]
 #[must_use]
-pub struct FimCompletionV1FimCompletionsPostBuilder<'a> {
+pub struct FimCompletionBuilder<'a> {
     client: &'a HttpClient,
     request: FIMCompletionRequest,
 }
-impl<'a> FimCompletionV1FimCompletionsPostBuilder<'a> {
+impl<'a> FimCompletionBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: FIMCompletionRequest) -> Self {
@@ -10486,22 +10349,17 @@ impl<'a> FimCompletionV1FimCompletionsPostBuilder<'a> {
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        FIMCompletionResponse,
-        ApiOpError<FimCompletionV1FimCompletionsPostApiError>,
-    > {
-        self.client.fim_completion_v1_fim_completions_post(self.request).await
+    ) -> Result<FIMCompletionResponse, ApiOpError<FimCompletionApiError>> {
+        self.client.fim_completion(self.request).await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "fim_completion_v1_fim_completions_post", "`."
-)]
+#[doc = concat!("Additive request builder for `", "fim_completion", "`.")]
 #[must_use]
-pub struct FimCompletionV1FimCompletionsPostSseBuilder<'a> {
+pub struct FimCompletionSseBuilder<'a> {
     client: &'a HttpClient,
     request: FIMCompletionRequest,
 }
-impl<'a> FimCompletionV1FimCompletionsPostSseBuilder<'a> {
+impl<'a> FimCompletionSseBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: FIMCompletionRequest) -> Self {
@@ -10714,17 +10572,14 @@ impl<'a> FimCompletionV1FimCompletionsPostSseBuilder<'a> {
         super::sse::BoxSseStream<
             Result<super::sse::SseEvent<String>, super::sse::StreamingError>,
         >,
-        ApiOpError<FimCompletionV1FimCompletionsPostApiError>,
+        ApiOpError<FimCompletionApiError>,
     > {
-        self.client.fim_completion_v1_fim_completions_post_sse(self.request).await
+        self.client.fim_completion_sse(self.request).await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `",
-    "get_dataset_records_v1_observability_datasets__dataset_id__records_get", "`."
-)]
+#[doc = concat!("Additive request builder for `", "get_dataset_records", "`.")]
 #[must_use]
-pub struct GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetBuilder<'a> {
+pub struct GetDatasetRecordsBuilder<'a> {
     client: &'a HttpClient,
     dataset_id: String,
     split: Option<String>,
@@ -10732,7 +10587,7 @@ pub struct GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetBuilder<'a
     page_size: Option<i64>,
     page: Option<i64>,
 }
-impl<'a> GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetBuilder<'a> {
+impl<'a> GetDatasetRecordsBuilder<'a> {
     #[doc = concat!("Set the optional `", "split", "` operation parameter.")]
     #[must_use]
     pub fn split(mut self, split: impl Into<String>) -> Self {
@@ -10760,12 +10615,9 @@ impl<'a> GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetBuilder<'a> 
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        ListDatasetRecordsResponse,
-        ApiOpError<GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetApiError>,
-    > {
+    ) -> Result<ListDatasetRecordsResponse, ApiOpError<GetDatasetRecordsApiError>> {
         self.client
-            .get_dataset_records_v1_observability_datasets_dataset_id_records_get(
+            .get_dataset_records(
                 self.dataset_id,
                 self.split,
                 self.split_path,
@@ -10857,11 +10709,9 @@ impl<'a> GetDeploymentLogsBuilder<'a> {
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "get_schedules_v1_workflows_schedules_get", "`."
-)]
+#[doc = concat!("Additive request builder for `", "get_schedules", "`.")]
 #[must_use]
-pub struct GetSchedulesV1WorkflowsSchedulesGetBuilder<'a> {
+pub struct GetSchedulesBuilder<'a> {
     client: &'a HttpClient,
     workflow_name: Option<String>,
     user_id: Option<String>,
@@ -10870,7 +10720,7 @@ pub struct GetSchedulesV1WorkflowsSchedulesGetBuilder<'a> {
     page_size: Option<String>,
     next_page_token: Option<String>,
 }
-impl<'a> GetSchedulesV1WorkflowsSchedulesGetBuilder<'a> {
+impl<'a> GetSchedulesBuilder<'a> {
     #[doc = concat!("Set the optional `", "workflow_name", "` operation parameter.")]
     #[must_use]
     pub fn workflow_name(mut self, workflow_name: impl Into<String>) -> Self {
@@ -10910,12 +10760,9 @@ impl<'a> GetSchedulesV1WorkflowsSchedulesGetBuilder<'a> {
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        WorkflowScheduleListResponse,
-        ApiOpError<GetSchedulesV1WorkflowsSchedulesGetApiError>,
-    > {
+    ) -> Result<WorkflowScheduleListResponse, ApiOpError<GetSchedulesApiError>> {
         self.client
-            .get_schedules_v1_workflows_schedules_get(
+            .get_schedules(
                 self.workflow_name,
                 self.user_id,
                 self.status,
@@ -10926,14 +10773,11 @@ impl<'a> GetSchedulesV1WorkflowsSchedulesGetBuilder<'a> {
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "get_stream_events_v1_workflows_events_stream_get",
-    "`."
-)]
+#[doc = concat!("Additive request builder for `", "get_stream_events", "`.")]
 #[must_use]
-pub struct GetStreamEventsV1WorkflowsEventsStreamGetBuilder<'a> {
+pub struct GetStreamEventsBuilder<'a> {
     client: &'a HttpClient,
-    scope: Option<GetStreamEventsV1WorkflowsEventsStreamGetScope>,
+    scope: Option<GetStreamEventsScope>,
     activity_name: Option<String>,
     activity_id: Option<String>,
     workflow_name: Option<String>,
@@ -10946,13 +10790,10 @@ pub struct GetStreamEventsV1WorkflowsEventsStreamGetBuilder<'a> {
     workflow_event_types: Option<String>,
     last_event_id: Option<String>,
 }
-impl<'a> GetStreamEventsV1WorkflowsEventsStreamGetBuilder<'a> {
+impl<'a> GetStreamEventsBuilder<'a> {
     #[doc = concat!("Set the optional `", "scope", "` operation parameter.")]
     #[must_use]
-    pub fn scope(
-        mut self,
-        scope: GetStreamEventsV1WorkflowsEventsStreamGetScope,
-    ) -> Self {
+    pub fn scope(mut self, scope: GetStreamEventsScope) -> Self {
         self.scope = Some(scope);
         self
     }
@@ -11042,10 +10883,10 @@ impl<'a> GetStreamEventsV1WorkflowsEventsStreamGetBuilder<'a> {
         self,
     ) -> Result<
         impl futures_util::Stream<Item = Result<bytes::Bytes, reqwest::Error>>,
-        ApiOpError<GetStreamEventsV1WorkflowsEventsStreamGetApiError>,
+        ApiOpError<GetStreamEventsApiError>,
     > {
         self.client
-            .get_stream_events_v1_workflows_events_stream_get(
+            .get_stream_events(
                 self.scope,
                 self.activity_name,
                 self.activity_id,
@@ -11062,14 +10903,11 @@ impl<'a> GetStreamEventsV1WorkflowsEventsStreamGetBuilder<'a> {
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "get_stream_events_v1_workflows_events_stream_get",
-    "`."
-)]
+#[doc = concat!("Additive request builder for `", "get_stream_events", "`.")]
 #[must_use]
-pub struct GetStreamEventsV1WorkflowsEventsStreamGetSseBuilder<'a> {
+pub struct GetStreamEventsSseBuilder<'a> {
     client: &'a HttpClient,
-    scope: Option<GetStreamEventsV1WorkflowsEventsStreamGetScope>,
+    scope: Option<GetStreamEventsScope>,
     activity_name: Option<String>,
     activity_id: Option<String>,
     workflow_name: Option<String>,
@@ -11082,13 +10920,10 @@ pub struct GetStreamEventsV1WorkflowsEventsStreamGetSseBuilder<'a> {
     workflow_event_types: Option<String>,
     last_event_id: Option<String>,
 }
-impl<'a> GetStreamEventsV1WorkflowsEventsStreamGetSseBuilder<'a> {
+impl<'a> GetStreamEventsSseBuilder<'a> {
     #[doc = concat!("Set the optional `", "scope", "` operation parameter.")]
     #[must_use]
-    pub fn scope(
-        mut self,
-        scope: GetStreamEventsV1WorkflowsEventsStreamGetScope,
-    ) -> Self {
+    pub fn scope(mut self, scope: GetStreamEventsScope) -> Self {
         self.scope = Some(scope);
         self
     }
@@ -11180,10 +11015,10 @@ impl<'a> GetStreamEventsV1WorkflowsEventsStreamGetSseBuilder<'a> {
         super::sse::BoxSseStream<
             Result<super::sse::SseEvent<String>, super::sse::StreamingError>,
         >,
-        ApiOpError<GetStreamEventsV1WorkflowsEventsStreamGetApiError>,
+        ApiOpError<GetStreamEventsApiError>,
     > {
         self.client
-            .get_stream_events_v1_workflows_events_stream_get_sse(
+            .get_stream_events_sse(
                 self.scope,
                 self.activity_name,
                 self.activity_id,
@@ -11200,12 +11035,9 @@ impl<'a> GetStreamEventsV1WorkflowsEventsStreamGetSseBuilder<'a> {
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `",
-    "get_trace_spans_v1_observability_traces__trace_id__spans_get", "`."
-)]
+#[doc = concat!("Additive request builder for `", "get_trace_spans", "`.")]
 #[must_use]
-pub struct GetTraceSpansV1ObservabilityTracesTraceIdSpansGetBuilder<'a> {
+pub struct GetTraceSpansBuilder<'a> {
     client: &'a HttpClient,
     trace_id: String,
     from: Option<String>,
@@ -11213,7 +11045,7 @@ pub struct GetTraceSpansV1ObservabilityTracesTraceIdSpansGetBuilder<'a> {
     page_size: Option<i64>,
     cursor: Option<String>,
 }
-impl<'a> GetTraceSpansV1ObservabilityTracesTraceIdSpansGetBuilder<'a> {
+impl<'a> GetTraceSpansBuilder<'a> {
     #[doc = concat!("Set the optional `", "from", "` operation parameter.")]
     #[must_use]
     pub fn from(mut self, from: impl Into<String>) -> Self {
@@ -11239,14 +11071,9 @@ impl<'a> GetTraceSpansV1ObservabilityTracesTraceIdSpansGetBuilder<'a> {
         self
     }
     /// Send the request through the existing flat operation method.
-    pub async fn send(
-        self,
-    ) -> Result<
-        GetSpans,
-        ApiOpError<GetTraceSpansV1ObservabilityTracesTraceIdSpansGetApiError>,
-    > {
+    pub async fn send(self) -> Result<GetSpans, ApiOpError<GetTraceSpansApiError>> {
         self.client
-            .get_trace_spans_v1_observability_traces_trace_id_spans_get(
+            .get_trace_spans(
                 self.trace_id,
                 self.from,
                 self.to,
@@ -11256,12 +11083,9 @@ impl<'a> GetTraceSpansV1ObservabilityTracesTraceIdSpansGetBuilder<'a> {
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "get_workflow_events_v1_workflows_events_list_get",
-    "`."
-)]
+#[doc = concat!("Additive request builder for `", "get_workflow_events", "`.")]
 #[must_use]
-pub struct GetWorkflowEventsV1WorkflowsEventsListGetBuilder<'a> {
+pub struct GetWorkflowEventsBuilder<'a> {
     client: &'a HttpClient,
     root_workflow_exec_id: Option<String>,
     workflow_exec_id: Option<String>,
@@ -11269,7 +11093,7 @@ pub struct GetWorkflowEventsV1WorkflowsEventsListGetBuilder<'a> {
     limit: Option<i64>,
     cursor: Option<String>,
 }
-impl<'a> GetWorkflowEventsV1WorkflowsEventsListGetBuilder<'a> {
+impl<'a> GetWorkflowEventsBuilder<'a> {
     #[doc = concat!(
         "Set the optional `", "root_workflow_exec_id", "` operation parameter."
     )]
@@ -11308,12 +11132,9 @@ impl<'a> GetWorkflowEventsV1WorkflowsEventsListGetBuilder<'a> {
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        ListWorkflowEventResponse,
-        ApiOpError<GetWorkflowEventsV1WorkflowsEventsListGetApiError>,
-    > {
+    ) -> Result<ListWorkflowEventResponse, ApiOpError<GetWorkflowEventsApiError>> {
         self.client
-            .get_workflow_events_v1_workflows_events_list_get(
+            .get_workflow_events(
                 self.root_workflow_exec_id,
                 self.workflow_exec_id,
                 self.workflow_run_id,
@@ -11400,12 +11221,9 @@ impl<'a> GetWorkflowExecutionLogsBuilder<'a> {
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `",
-    "get_workflow_registrations_v1_workflows_registrations_get", "`."
-)]
+#[doc = concat!("Additive request builder for `", "get_workflow_registrations", "`.")]
 #[must_use]
-pub struct GetWorkflowRegistrationsV1WorkflowsRegistrationsGetBuilder<'a> {
+pub struct GetWorkflowRegistrationsBuilder<'a> {
     client: &'a HttpClient,
     workflow_id: Option<String>,
     task_queue: Option<String>,
@@ -11420,7 +11238,7 @@ pub struct GetWorkflowRegistrationsV1WorkflowsRegistrationsGetBuilder<'a> {
     limit: Option<i64>,
     cursor: Option<String>,
 }
-impl<'a> GetWorkflowRegistrationsV1WorkflowsRegistrationsGetBuilder<'a> {
+impl<'a> GetWorkflowRegistrationsBuilder<'a> {
     #[doc = concat!("Set the optional `", "workflow_id", "` operation parameter.")]
     #[must_use]
     pub fn workflow_id(mut self, workflow_id: impl Into<String>) -> Self {
@@ -11503,10 +11321,10 @@ impl<'a> GetWorkflowRegistrationsV1WorkflowsRegistrationsGetBuilder<'a> {
         self,
     ) -> Result<
         WorkflowRegistrationListResponse,
-        ApiOpError<GetWorkflowRegistrationsV1WorkflowsRegistrationsGetApiError>,
+        ApiOpError<GetWorkflowRegistrationsApiError>,
     > {
         self.client
-            .get_workflow_registrations_v1_workflows_registrations_get(
+            .get_workflow_registrations(
                 self.workflow_id,
                 self.task_queue,
                 self.active_only,
@@ -11523,11 +11341,9 @@ impl<'a> GetWorkflowRegistrationsV1WorkflowsRegistrationsGetBuilder<'a> {
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "get_workflows_v1_workflows_get", "`."
-)]
+#[doc = concat!("Additive request builder for `", "get_workflows", "`.")]
 #[must_use]
-pub struct GetWorkflowsV1WorkflowsGetBuilder<'a> {
+pub struct GetWorkflowsBuilder<'a> {
     client: &'a HttpClient,
     status: Option<String>,
     include_shared: Option<bool>,
@@ -11538,13 +11354,13 @@ pub struct GetWorkflowsV1WorkflowsGetBuilder<'a> {
     tags: Option<String>,
     exclude_tags: Option<String>,
     sort_by: Option<String>,
-    order: Option<GetWorkflowsV1WorkflowsGetOrder>,
+    order: Option<GetWorkflowsOrder>,
     cursor: Option<String>,
     limit: Option<i64>,
     active_only: Option<bool>,
     search: Option<String>,
 }
-impl<'a> GetWorkflowsV1WorkflowsGetBuilder<'a> {
+impl<'a> GetWorkflowsBuilder<'a> {
     #[doc = concat!("Set the optional `", "status", "` operation parameter.")]
     #[must_use]
     pub fn status(mut self, status: impl Into<String>) -> Self {
@@ -11606,7 +11422,7 @@ impl<'a> GetWorkflowsV1WorkflowsGetBuilder<'a> {
     }
     #[doc = concat!("Set the optional `", "order", "` operation parameter.")]
     #[must_use]
-    pub fn order(mut self, order: GetWorkflowsV1WorkflowsGetOrder) -> Self {
+    pub fn order(mut self, order: GetWorkflowsOrder) -> Self {
         self.order = Some(order);
         self
     }
@@ -11637,9 +11453,9 @@ impl<'a> GetWorkflowsV1WorkflowsGetBuilder<'a> {
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<WorkflowListResponse, ApiOpError<GetWorkflowsV1WorkflowsGetApiError>> {
+    ) -> Result<WorkflowListResponse, ApiOpError<GetWorkflowsApiError>> {
         self.client
-            .get_workflows_v1_workflows_get(
+            .get_workflows(
                 self.status,
                 self.include_shared,
                 self.available_in_chat_assistant,
@@ -12003,12 +11819,9 @@ impl<'a> LibrariesListV1Builder<'a> {
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "list_deployments_v1_workflows_deployments_get",
-    "`."
-)]
+#[doc = concat!("Additive request builder for `", "list_deployments", "`.")]
 #[must_use]
-pub struct ListDeploymentsV1WorkflowsDeploymentsGetBuilder<'a> {
+pub struct ListDeploymentsBuilder<'a> {
     client: &'a HttpClient,
     active_only: Option<bool>,
     is_hardened: Option<String>,
@@ -12018,14 +11831,14 @@ pub struct ListDeploymentsV1WorkflowsDeploymentsGetBuilder<'a> {
     location_types: Option<String>,
     search: Option<String>,
     order_by: Option<String>,
-    order: Option<ListDeploymentsV1WorkflowsDeploymentsGetOrder>,
+    order: Option<ListDeploymentsOrder>,
     limit: Option<i64>,
     cursor: Option<String>,
     workspace_id: Option<String>,
     repository_url: Option<String>,
     dockerfile_path: Option<String>,
 }
-impl<'a> ListDeploymentsV1WorkflowsDeploymentsGetBuilder<'a> {
+impl<'a> ListDeploymentsBuilder<'a> {
     #[doc = concat!("Set the optional `", "active_only", "` operation parameter.")]
     #[must_use]
     pub fn active_only(mut self, active_only: bool) -> Self {
@@ -12076,10 +11889,7 @@ impl<'a> ListDeploymentsV1WorkflowsDeploymentsGetBuilder<'a> {
     }
     #[doc = concat!("Set the optional `", "order", "` operation parameter.")]
     #[must_use]
-    pub fn order(
-        mut self,
-        order: ListDeploymentsV1WorkflowsDeploymentsGetOrder,
-    ) -> Self {
+    pub fn order(mut self, order: ListDeploymentsOrder) -> Self {
         self.order = Some(order);
         self
     }
@@ -12116,12 +11926,9 @@ impl<'a> ListDeploymentsV1WorkflowsDeploymentsGetBuilder<'a> {
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        DeploymentListResponse,
-        ApiOpError<ListDeploymentsV1WorkflowsDeploymentsGetApiError>,
-    > {
+    ) -> Result<DeploymentListResponse, ApiOpError<ListDeploymentsApiError>> {
         self.client
-            .list_deployments_v1_workflows_deployments_get(
+            .list_deployments(
                 self.active_only,
                 self.is_hardened,
                 self.workflow_name,
@@ -12140,11 +11947,9 @@ impl<'a> ListDeploymentsV1WorkflowsDeploymentsGetBuilder<'a> {
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "list_indexes_v1_context_search_indexes_get", "`."
-)]
+#[doc = concat!("Additive request builder for `", "list_indexes", "`.")]
 #[must_use]
-pub struct ListIndexesV1ContextSearchIndexesGetBuilder<'a> {
+pub struct ListIndexesBuilder<'a> {
     client: &'a HttpClient,
     page_size: Option<i64>,
     page_token: Option<String>,
@@ -12152,7 +11957,7 @@ pub struct ListIndexesV1ContextSearchIndexesGetBuilder<'a> {
     status: Option<String>,
     creator_id: Option<String>,
 }
-impl<'a> ListIndexesV1ContextSearchIndexesGetBuilder<'a> {
+impl<'a> ListIndexesBuilder<'a> {
     #[doc = concat!("Set the optional `", "page_size", "` operation parameter.")]
     #[must_use]
     pub fn page_size(mut self, page_size: i64) -> Self {
@@ -12186,12 +11991,9 @@ impl<'a> ListIndexesV1ContextSearchIndexesGetBuilder<'a> {
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        ListManagedIndexesResponse,
-        ApiOpError<ListIndexesV1ContextSearchIndexesGetApiError>,
-    > {
+    ) -> Result<ListManagedIndexesResponse, ApiOpError<ListIndexesApiError>> {
         self.client
-            .list_indexes_v1_context_search_indexes_get(
+            .list_indexes(
                 self.page_size,
                 self.page_token,
                 self.name,
@@ -12201,12 +12003,9 @@ impl<'a> ListIndexesV1ContextSearchIndexesGetBuilder<'a> {
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `",
-    "list_optimizations_v1_observability_optimizations_get", "`."
-)]
+#[doc = concat!("Additive request builder for `", "list_optimizations", "`.")]
 #[must_use]
-pub struct ListOptimizationsV1ObservabilityOptimizationsGetBuilder<'a> {
+pub struct ListOptimizationsBuilder<'a> {
     client: &'a HttpClient,
     project: Option<String>,
     evaluation: Option<String>,
@@ -12216,7 +12015,7 @@ pub struct ListOptimizationsV1ObservabilityOptimizationsGetBuilder<'a> {
     page_size: Option<i64>,
     page: Option<i64>,
 }
-impl<'a> ListOptimizationsV1ObservabilityOptimizationsGetBuilder<'a> {
+impl<'a> ListOptimizationsBuilder<'a> {
     #[doc = concat!("Set the optional `", "project", "` operation parameter.")]
     #[must_use]
     pub fn project(mut self, project: impl Into<String>) -> Self {
@@ -12262,12 +12061,9 @@ impl<'a> ListOptimizationsV1ObservabilityOptimizationsGetBuilder<'a> {
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        ListOptimizationsResponse,
-        ApiOpError<ListOptimizationsV1ObservabilityOptimizationsGetApiError>,
-    > {
+    ) -> Result<ListOptimizationsResponse, ApiOpError<ListOptimizationsApiError>> {
         self.client
-            .list_optimizations_v1_observability_optimizations_get(
+            .list_optimizations(
                 self.project,
                 self.evaluation,
                 self.status,
@@ -12279,12 +12075,9 @@ impl<'a> ListOptimizationsV1ObservabilityOptimizationsGetBuilder<'a> {
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "list_pipelines_v1_observability_pipelines_get",
-    "`."
-)]
+#[doc = concat!("Additive request builder for `", "list_pipelines", "`.")]
 #[must_use]
-pub struct ListPipelinesV1ObservabilityPipelinesGetBuilder<'a> {
+pub struct ListPipelinesBuilder<'a> {
     client: &'a HttpClient,
     enabled: Option<String>,
     from: Option<String>,
@@ -12293,7 +12086,7 @@ pub struct ListPipelinesV1ObservabilityPipelinesGetBuilder<'a> {
     page: Option<i64>,
     q: Option<String>,
 }
-impl<'a> ListPipelinesV1ObservabilityPipelinesGetBuilder<'a> {
+impl<'a> ListPipelinesBuilder<'a> {
     #[doc = concat!("Set the optional `", "enabled", "` operation parameter.")]
     #[must_use]
     pub fn enabled(mut self, enabled: impl Into<String>) -> Self {
@@ -12333,12 +12126,9 @@ impl<'a> ListPipelinesV1ObservabilityPipelinesGetBuilder<'a> {
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        PipelinesResponse,
-        ApiOpError<ListPipelinesV1ObservabilityPipelinesGetApiError>,
-    > {
+    ) -> Result<PipelinesResponse, ApiOpError<ListPipelinesApiError>> {
         self.client
-            .list_pipelines_v1_observability_pipelines_get(
+            .list_pipelines(
                 self.enabled,
                 self.from,
                 self.to,
@@ -12349,11 +12139,9 @@ impl<'a> ListPipelinesV1ObservabilityPipelinesGetBuilder<'a> {
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "list_runs_v1_workflows_runs_get", "`."
-)]
+#[doc = concat!("Additive request builder for `", "list_runs", "`.")]
 #[must_use]
-pub struct ListRunsV1WorkflowsRunsGetBuilder<'a> {
+pub struct ListRunsBuilder<'a> {
     client: &'a HttpClient,
     workflow_identifier: Option<String>,
     root_execution_id: Option<String>,
@@ -12361,7 +12149,7 @@ pub struct ListRunsV1WorkflowsRunsGetBuilder<'a> {
     status: Option<String>,
     deployment_name: Option<String>,
     sort_by: Option<String>,
-    order: Option<ListRunsV1WorkflowsRunsGetOrder>,
+    order: Option<ListRunsOrder>,
     start_time_after: Option<String>,
     start_time_before: Option<String>,
     end_time_after: Option<String>,
@@ -12374,7 +12162,7 @@ pub struct ListRunsV1WorkflowsRunsGetBuilder<'a> {
     next_page_token: Option<String>,
     search_key: Option<String>,
 }
-impl<'a> ListRunsV1WorkflowsRunsGetBuilder<'a> {
+impl<'a> ListRunsBuilder<'a> {
     #[doc = concat!(
         "Set the optional `", "workflow_identifier", "` operation parameter."
     )]
@@ -12418,7 +12206,7 @@ impl<'a> ListRunsV1WorkflowsRunsGetBuilder<'a> {
     }
     #[doc = concat!("Set the optional `", "order", "` operation parameter.")]
     #[must_use]
-    pub fn order(mut self, order: ListRunsV1WorkflowsRunsGetOrder) -> Self {
+    pub fn order(mut self, order: ListRunsOrder) -> Self {
         self.order = Some(order);
         self
     }
@@ -12496,12 +12284,9 @@ impl<'a> ListRunsV1WorkflowsRunsGetBuilder<'a> {
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        WorkflowExecutionListResponse,
-        ApiOpError<ListRunsV1WorkflowsRunsGetApiError>,
-    > {
+    ) -> Result<WorkflowExecutionListResponse, ApiOpError<ListRunsApiError>> {
         self.client
-            .list_runs_v1_workflows_runs_get(
+            .list_runs(
                 self.workflow_identifier,
                 self.root_execution_id,
                 self.search,
@@ -12524,11 +12309,9 @@ impl<'a> ListRunsV1WorkflowsRunsGetBuilder<'a> {
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "list_scorers_v1_observability_scorers_get", "`."
-)]
+#[doc = concat!("Additive request builder for `", "list_scorers", "`.")]
 #[must_use]
-pub struct ListScorersV1ObservabilityScorersGetBuilder<'a> {
+pub struct ListScorersBuilder<'a> {
     client: &'a HttpClient,
     created_by_me: Option<bool>,
     ootb: Option<bool>,
@@ -12536,7 +12319,7 @@ pub struct ListScorersV1ObservabilityScorersGetBuilder<'a> {
     page_size: Option<i64>,
     page: Option<i64>,
 }
-impl<'a> ListScorersV1ObservabilityScorersGetBuilder<'a> {
+impl<'a> ListScorersBuilder<'a> {
     #[doc = concat!("Set the optional `", "created_by_me", "` operation parameter.")]
     #[must_use]
     pub fn created_by_me(mut self, created_by_me: bool) -> Self {
@@ -12570,12 +12353,9 @@ impl<'a> ListScorersV1ObservabilityScorersGetBuilder<'a> {
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        ListScorersResponse,
-        ApiOpError<ListScorersV1ObservabilityScorersGetApiError>,
-    > {
+    ) -> Result<ListScorersResponse, ApiOpError<ListScorersApiError>> {
         self.client
-            .list_scorers_v1_observability_scorers_get(
+            .list_scorers(
                 self.created_by_me,
                 self.ootb,
                 self.q,
@@ -12585,12 +12365,9 @@ impl<'a> ListScorersV1ObservabilityScorersGetBuilder<'a> {
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "list_service_accounts_v1_service_accounts_get",
-    "`."
-)]
+#[doc = concat!("Additive request builder for `", "list_service_accounts", "`.")]
 #[must_use]
-pub struct ListServiceAccountsV1ServiceAccountsGetBuilder<'a> {
+pub struct ListServiceAccountsBuilder<'a> {
     client: &'a HttpClient,
     workspace_id: Option<String>,
     include_deleted: Option<bool>,
@@ -12600,7 +12377,7 @@ pub struct ListServiceAccountsV1ServiceAccountsGetBuilder<'a> {
     offset: u64,
     limit: i64,
 }
-impl<'a> ListServiceAccountsV1ServiceAccountsGetBuilder<'a> {
+impl<'a> ListServiceAccountsBuilder<'a> {
     #[doc = concat!("Set the optional `", "workspace_id", "` operation parameter.")]
     #[must_use]
     pub fn workspace_id(mut self, workspace_id: impl Into<String>) -> Self {
@@ -12634,12 +12411,9 @@ impl<'a> ListServiceAccountsV1ServiceAccountsGetBuilder<'a> {
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        ListServiceAccountsResponse,
-        ApiOpError<ListServiceAccountsV1ServiceAccountsGetApiError>,
-    > {
+    ) -> Result<ListServiceAccountsResponse, ApiOpError<ListServiceAccountsApiError>> {
         self.client
-            .list_service_accounts_v1_service_accounts_get(
+            .list_service_accounts(
                 self.workspace_id,
                 self.include_deleted,
                 self.q,
@@ -12651,13 +12425,13 @@ impl<'a> ListServiceAccountsV1ServiceAccountsGetBuilder<'a> {
             .await
     }
 }
-#[doc = concat!("Additive request builder for `", "ocr_v1_ocr_post", "`.")]
+#[doc = concat!("Additive request builder for `", "ocr", "`.")]
 #[must_use]
-pub struct OcrV1OcrPostBuilder<'a> {
+pub struct OcrBuilder<'a> {
     client: &'a HttpClient,
     request: OCRRequest,
 }
-impl<'a> OcrV1OcrPostBuilder<'a> {
+impl<'a> OcrBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: OCRRequest) -> Self {
@@ -12914,8 +12688,8 @@ impl<'a> OcrV1OcrPostBuilder<'a> {
         self
     }
     /// Send the request through the existing flat operation method.
-    pub async fn send(self) -> Result<OCRResponse, ApiOpError<OcrV1OcrPostApiError>> {
-        self.client.ocr_v1_ocr_post(self.request).await
+    pub async fn send(self) -> Result<OCRResponse, ApiOpError<OcrApiError>> {
+        self.client.ocr(self.request).await
     }
 }
 #[doc = concat!("Additive request builder for `", "prompts_create", "`.")]
@@ -13247,17 +13021,14 @@ impl<'a> PromptsUpdateBuilder<'a> {
         self.client.prompts_update(self.prompt_id, self.request).await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `",
-    "read_index_v1_context_search_indexes__index_name__read_post", "`."
-)]
+#[doc = concat!("Additive request builder for `", "read_index", "`.")]
 #[must_use]
-pub struct ReadIndexV1ContextSearchIndexesIndexNameReadPostBuilder<'a> {
+pub struct ReadIndexBuilder<'a> {
     client: &'a HttpClient,
     index_name: String,
     request: ReadRequest,
 }
-impl<'a> ReadIndexV1ContextSearchIndexesIndexNameReadPostBuilder<'a> {
+impl<'a> ReadIndexBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: ReadRequest) -> Self {
@@ -13324,28 +13095,17 @@ impl<'a> ReadIndexV1ContextSearchIndexesIndexNameReadPostBuilder<'a> {
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        NavigationResponse,
-        ApiOpError<ReadIndexV1ContextSearchIndexesIndexNameReadPostApiError>,
-    > {
-        self.client
-            .read_index_v1_context_search_indexes_index_name_read_post(
-                self.index_name,
-                self.request,
-            )
-            .await
+    ) -> Result<NavigationResponse, ApiOpError<ReadIndexApiError>> {
+        self.client.read_index(self.index_name, self.request).await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "schedule_workflow_v1_workflows_schedules_post",
-    "`."
-)]
+#[doc = concat!("Additive request builder for `", "schedule_workflow", "`.")]
 #[must_use]
-pub struct ScheduleWorkflowV1WorkflowsSchedulesPostBuilder<'a> {
+pub struct ScheduleWorkflowBuilder<'a> {
     client: &'a HttpClient,
     request: WorkflowScheduleRequest,
 }
-impl<'a> ScheduleWorkflowV1WorkflowsSchedulesPostBuilder<'a> {
+impl<'a> ScheduleWorkflowBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: WorkflowScheduleRequest) -> Self {
@@ -13505,29 +13265,19 @@ impl<'a> ScheduleWorkflowV1WorkflowsSchedulesPostBuilder<'a> {
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        WorkflowScheduleResponse,
-        ApiOpError<ScheduleWorkflowV1WorkflowsSchedulesPostApiError>,
-    > {
-        self.client.schedule_workflow_v1_workflows_schedules_post(self.request).await
+    ) -> Result<WorkflowScheduleResponse, ApiOpError<ScheduleWorkflowApiError>> {
+        self.client.schedule_workflow(self.request).await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `",
-    "search_all_evaluation_runs_v2_v1_observability_evaluation_runs_v2_search_post", "`."
-)]
+#[doc = concat!("Additive request builder for `", "search_all_evaluation_runs_v2", "`.")]
 #[must_use]
-pub struct SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostBuilder<
-    'a,
-> {
+pub struct SearchAllEvaluationRunsV2Builder<'a> {
     client: &'a HttpClient,
     page_size: Option<i64>,
     page: Option<i64>,
-    request: Option<
-        SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostRequest,
-    >,
+    request: Option<SearchAllEvaluationRunsV2Request>,
 }
-impl<'a> SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostBuilder<'a> {
+impl<'a> SearchAllEvaluationRunsV2Builder<'a> {
     #[doc = concat!("Set the optional `", "page_size", "` operation parameter.")]
     #[must_use]
     pub fn page_size(mut self, page_size: i64) -> Self {
@@ -13542,10 +13292,7 @@ impl<'a> SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostBuild
     }
     /// Replace the complete request body.
     #[must_use]
-    pub fn request(
-        mut self,
-        request: SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostRequest,
-    ) -> Self {
+    pub fn request(mut self, request: SearchAllEvaluationRunsV2Request) -> Self {
         self.request = Some(request);
         self
     }
@@ -13865,41 +13612,25 @@ impl<'a> SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostBuild
         self,
     ) -> Result<
         SearchAllEvaluationRunsResponse,
-        ApiOpError<
-            SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostApiError,
-        >,
+        ApiOpError<SearchAllEvaluationRunsV2ApiError>,
     > {
         self.client
-            .search_all_evaluation_runs_v2_v1_observability_evaluation_runs_v2_search_post(
-                self.page_size,
-                self.page,
-                self.request,
-            )
+            .search_all_evaluation_runs_v2(self.page_size, self.page, self.request)
             .await
     }
 }
 #[doc = concat!(
-    "Additive request builder for `",
-    "search_evaluation_run_records_v2_v1_observability_evaluation_runs_v2__run_id__records_search_post",
-    "`."
+    "Additive request builder for `", "search_evaluation_run_records_v2", "`."
 )]
 #[must_use]
-pub struct SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostBuilder<
-    'a,
-> {
+pub struct SearchEvaluationRunRecordsV2Builder<'a> {
     client: &'a HttpClient,
     run_id: String,
     page_size: Option<i64>,
     page: Option<i64>,
-    request: Option<
-        SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostRequest,
-    >,
+    request: Option<SearchEvaluationRunRecordsV2Request>,
 }
-impl<
-    'a,
-> SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostBuilder<
-    'a,
-> {
+impl<'a> SearchEvaluationRunRecordsV2Builder<'a> {
     #[doc = concat!("Set the optional `", "page_size", "` operation parameter.")]
     #[must_use]
     pub fn page_size(mut self, page_size: i64) -> Self {
@@ -13914,10 +13645,7 @@ impl<
     }
     /// Replace the complete request body.
     #[must_use]
-    pub fn request(
-        mut self,
-        request: SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostRequest,
-    ) -> Self {
+    pub fn request(mut self, request: SearchEvaluationRunRecordsV2Request) -> Self {
         self.request = Some(request);
         self
     }
@@ -14058,12 +13786,10 @@ impl<
         self,
     ) -> Result<
         ListEvaluationRunRecordsResponse,
-        ApiOpError<
-            SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostApiError,
-        >,
+        ApiOpError<SearchEvaluationRunRecordsV2ApiError>,
     > {
         self.client
-            .search_evaluation_run_records_v2_v1_observability_evaluation_runs_v2_run_id_records_search_post(
+            .search_evaluation_run_records_v2(
                 self.run_id,
                 self.page_size,
                 self.page,
@@ -14072,28 +13798,16 @@ impl<
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `",
-    "search_evaluation_runs_v2_v1_observability_evaluations_v2__evaluation_slug__runs_search_post",
-    "`."
-)]
+#[doc = concat!("Additive request builder for `", "search_evaluation_runs_v2", "`.")]
 #[must_use]
-pub struct SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostBuilder<
-    'a,
-> {
+pub struct SearchEvaluationRunsV2Builder<'a> {
     client: &'a HttpClient,
     evaluation_slug: String,
     page_size: Option<i64>,
     page: Option<i64>,
-    request: Option<
-        SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostRequest,
-    >,
+    request: Option<SearchEvaluationRunsV2Request>,
 }
-impl<
-    'a,
-> SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostBuilder<
-    'a,
-> {
+impl<'a> SearchEvaluationRunsV2Builder<'a> {
     #[doc = concat!("Set the optional `", "page_size", "` operation parameter.")]
     #[must_use]
     pub fn page_size(mut self, page_size: i64) -> Self {
@@ -14108,10 +13822,7 @@ impl<
     }
     /// Replace the complete request body.
     #[must_use]
-    pub fn request(
-        mut self,
-        request: SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostRequest,
-    ) -> Self {
+    pub fn request(mut self, request: SearchEvaluationRunsV2Request) -> Self {
         self.request = Some(request);
         self
     }
@@ -14429,14 +14140,9 @@ impl<
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        ListEvaluationRunsResponse,
-        ApiOpError<
-            SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostApiError,
-        >,
-    > {
+    ) -> Result<ListEvaluationRunsResponse, ApiOpError<SearchEvaluationRunsV2ApiError>> {
         self.client
-            .search_evaluation_runs_v2_v1_observability_evaluations_v2_evaluation_slug_runs_search_post(
+            .search_evaluation_runs_v2(
                 self.evaluation_slug,
                 self.page_size,
                 self.page,
@@ -14446,14 +14152,10 @@ impl<
     }
 }
 #[doc = concat!(
-    "Additive request builder for `",
-    "search_latest_span_evaluations_v1_observability_spans_evaluations_search_latest_post",
-    "`."
+    "Additive request builder for `", "search_latest_span_evaluations", "`."
 )]
 #[must_use]
-pub struct SearchLatestSpanEvaluationsV1ObservabilitySpansEvaluationsSearchLatestPostBuilder<
-    'a,
-> {
+pub struct SearchLatestSpanEvaluationsBuilder<'a> {
     client: &'a HttpClient,
     from: Option<String>,
     to: Option<String>,
@@ -14461,9 +14163,7 @@ pub struct SearchLatestSpanEvaluationsV1ObservabilitySpansEvaluationsSearchLates
     cursor: Option<String>,
     request: SpanEvaluationsRequest,
 }
-impl<
-    'a,
-> SearchLatestSpanEvaluationsV1ObservabilitySpansEvaluationsSearchLatestPostBuilder<'a> {
+impl<'a> SearchLatestSpanEvaluationsBuilder<'a> {
     #[doc = concat!("Set the optional `", "from", "` operation parameter.")]
     #[must_use]
     pub fn from(mut self, from: impl Into<String>) -> Self {
@@ -14520,14 +14220,9 @@ impl<
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        GetSpanEvaluations,
-        ApiOpError<
-            SearchLatestSpanEvaluationsV1ObservabilitySpansEvaluationsSearchLatestPostApiError,
-        >,
-    > {
+    ) -> Result<GetSpanEvaluations, ApiOpError<SearchLatestSpanEvaluationsApiError>> {
         self.client
-            .search_latest_span_evaluations_v1_observability_spans_evaluations_search_latest_post(
+            .search_latest_span_evaluations(
                 self.from,
                 self.to,
                 self.page_size,
@@ -14537,12 +14232,9 @@ impl<
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "search_logs_v1_observability_logs_search_post",
-    "`."
-)]
+#[doc = concat!("Additive request builder for `", "search_logs", "`.")]
 #[must_use]
-pub struct SearchLogsV1ObservabilityLogsSearchPostBuilder<'a> {
+pub struct SearchLogsBuilder<'a> {
     client: &'a HttpClient,
     from: Option<String>,
     to: Option<String>,
@@ -14550,7 +14242,7 @@ pub struct SearchLogsV1ObservabilityLogsSearchPostBuilder<'a> {
     cursor: Option<String>,
     request: LogsRequest,
 }
-impl<'a> SearchLogsV1ObservabilityLogsSearchPostBuilder<'a> {
+impl<'a> SearchLogsBuilder<'a> {
     #[doc = concat!("Set the optional `", "from", "` operation parameter.")]
     #[must_use]
     pub fn from(mut self, from: impl Into<String>) -> Self {
@@ -14611,26 +14303,15 @@ impl<'a> SearchLogsV1ObservabilityLogsSearchPostBuilder<'a> {
         self
     }
     /// Send the request through the existing flat operation method.
-    pub async fn send(
-        self,
-    ) -> Result<GetLogs, ApiOpError<SearchLogsV1ObservabilityLogsSearchPostApiError>> {
+    pub async fn send(self) -> Result<GetLogs, ApiOpError<SearchLogsApiError>> {
         self.client
-            .search_logs_v1_observability_logs_search_post(
-                self.from,
-                self.to,
-                self.page_size,
-                self.cursor,
-                self.request,
-            )
+            .search_logs(self.from, self.to, self.page_size, self.cursor, self.request)
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `",
-    "search_pipeline_results_v1_observability_pipeline_results_search_post", "`."
-)]
+#[doc = concat!("Additive request builder for `", "search_pipeline_results", "`.")]
 #[must_use]
-pub struct SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostBuilder<'a> {
+pub struct SearchPipelineResultsBuilder<'a> {
     client: &'a HttpClient,
     from: Option<String>,
     to: Option<String>,
@@ -14638,7 +14319,7 @@ pub struct SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostBuilder<
     cursor: Option<String>,
     request: PipelineResultsRequest,
 }
-impl<'a> SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostBuilder<'a> {
+impl<'a> SearchPipelineResultsBuilder<'a> {
     #[doc = concat!("Set the optional `", "from", "` operation parameter.")]
     #[must_use]
     pub fn from(mut self, from: impl Into<String>) -> Self {
@@ -14695,12 +14376,9 @@ impl<'a> SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostBuilder<'a
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        GetPipelineResults,
-        ApiOpError<SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostApiError>,
-    > {
+    ) -> Result<GetPipelineResults, ApiOpError<SearchPipelineResultsApiError>> {
         self.client
-            .search_pipeline_results_v1_observability_pipeline_results_search_post(
+            .search_pipeline_results(
                 self.from,
                 self.to,
                 self.page_size,
@@ -14710,12 +14388,9 @@ impl<'a> SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostBuilder<'a
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `",
-    "search_span_evaluations_v1_observability_spans_evaluations_search_post", "`."
-)]
+#[doc = concat!("Additive request builder for `", "search_span_evaluations", "`.")]
 #[must_use]
-pub struct SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostBuilder<'a> {
+pub struct SearchSpanEvaluationsBuilder<'a> {
     client: &'a HttpClient,
     from: Option<String>,
     to: Option<String>,
@@ -14723,7 +14398,7 @@ pub struct SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostBuilder
     cursor: Option<String>,
     request: SpanEvaluationsRequest,
 }
-impl<'a> SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostBuilder<'a> {
+impl<'a> SearchSpanEvaluationsBuilder<'a> {
     #[doc = concat!("Set the optional `", "from", "` operation parameter.")]
     #[must_use]
     pub fn from(mut self, from: impl Into<String>) -> Self {
@@ -14780,14 +14455,9 @@ impl<'a> SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostBuilder<'
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        GetSpanEvaluations,
-        ApiOpError<
-            SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostApiError,
-        >,
-    > {
+    ) -> Result<GetSpanEvaluations, ApiOpError<SearchSpanEvaluationsApiError>> {
         self.client
-            .search_span_evaluations_v1_observability_spans_evaluations_search_post(
+            .search_span_evaluations(
                 self.from,
                 self.to,
                 self.page_size,
@@ -14797,12 +14467,9 @@ impl<'a> SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostBuilder<'
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "search_spans_v1_observability_spans_search_post",
-    "`."
-)]
+#[doc = concat!("Additive request builder for `", "search_spans", "`.")]
 #[must_use]
-pub struct SearchSpansV1ObservabilitySpansSearchPostBuilder<'a> {
+pub struct SearchSpansBuilder<'a> {
     client: &'a HttpClient,
     from: Option<String>,
     to: Option<String>,
@@ -14810,7 +14477,7 @@ pub struct SearchSpansV1ObservabilitySpansSearchPostBuilder<'a> {
     cursor: Option<String>,
     request: SpansRequest,
 }
-impl<'a> SearchSpansV1ObservabilitySpansSearchPostBuilder<'a> {
+impl<'a> SearchSpansBuilder<'a> {
     #[doc = concat!("Set the optional `", "from", "` operation parameter.")]
     #[must_use]
     pub fn from(mut self, from: impl Into<String>) -> Self {
@@ -14865,29 +14532,15 @@ impl<'a> SearchSpansV1ObservabilitySpansSearchPostBuilder<'a> {
         self
     }
     /// Send the request through the existing flat operation method.
-    pub async fn send(
-        self,
-    ) -> Result<
-        GetSpans,
-        ApiOpError<SearchSpansV1ObservabilitySpansSearchPostApiError>,
-    > {
+    pub async fn send(self) -> Result<GetSpans, ApiOpError<SearchSpansApiError>> {
         self.client
-            .search_spans_v1_observability_spans_search_post(
-                self.from,
-                self.to,
-                self.page_size,
-                self.cursor,
-                self.request,
-            )
+            .search_spans(self.from, self.to, self.page_size, self.cursor, self.request)
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `",
-    "search_traces_v1_observability_traces_search_post", "`."
-)]
+#[doc = concat!("Additive request builder for `", "search_traces", "`.")]
 #[must_use]
-pub struct SearchTracesV1ObservabilityTracesSearchPostBuilder<'a> {
+pub struct SearchTracesBuilder<'a> {
     client: &'a HttpClient,
     from: Option<String>,
     to: Option<String>,
@@ -14895,7 +14548,7 @@ pub struct SearchTracesV1ObservabilityTracesSearchPostBuilder<'a> {
     cursor: Option<String>,
     request: TracesRequest,
 }
-impl<'a> SearchTracesV1ObservabilityTracesSearchPostBuilder<'a> {
+impl<'a> SearchTracesBuilder<'a> {
     #[doc = concat!("Set the optional `", "from", "` operation parameter.")]
     #[must_use]
     pub fn from(mut self, from: impl Into<String>) -> Self {
@@ -14950,20 +14603,9 @@ impl<'a> SearchTracesV1ObservabilityTracesSearchPostBuilder<'a> {
         self
     }
     /// Send the request through the existing flat operation method.
-    pub async fn send(
-        self,
-    ) -> Result<
-        GetTraces,
-        ApiOpError<SearchTracesV1ObservabilityTracesSearchPostApiError>,
-    > {
+    pub async fn send(self) -> Result<GetTraces, ApiOpError<SearchTracesApiError>> {
         self.client
-            .search_traces_v1_observability_traces_search_post(
-                self.from,
-                self.to,
-                self.page_size,
-                self.cursor,
-                self.request,
-            )
+            .search_traces(self.from, self.to, self.page_size, self.cursor, self.request)
             .await
     }
 }
@@ -15137,13 +14779,13 @@ impl<'a> SkillsListBuilder<'a> {
             .await
     }
 }
-#[doc = concat!("Additive request builder for `", "speech_v1_audio_speech_post", "`.")]
+#[doc = concat!("Additive request builder for `", "speech", "`.")]
 #[must_use]
-pub struct SpeechV1AudioSpeechPostBuilder<'a> {
+pub struct SpeechBuilder<'a> {
     client: &'a HttpClient,
     request: SpeechRequest,
 }
-impl<'a> SpeechV1AudioSpeechPostBuilder<'a> {
+impl<'a> SpeechBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: SpeechRequest) -> Self {
@@ -15408,22 +15050,17 @@ impl<'a> SpeechV1AudioSpeechPostBuilder<'a> {
         self
     }
     /// Send the request through the existing flat operation method.
-    pub async fn send(
-        self,
-    ) -> Result<
-        SpeechV1AudioSpeechPostResponse,
-        ApiOpError<SpeechV1AudioSpeechPostApiError>,
-    > {
-        self.client.speech_v1_audio_speech_post(self.request).await
+    pub async fn send(self) -> Result<SpeechResponse, ApiOpError<SpeechApiError>> {
+        self.client.speech(self.request).await
     }
 }
-#[doc = concat!("Additive request builder for `", "speech_v1_audio_speech_post", "`.")]
+#[doc = concat!("Additive request builder for `", "speech", "`.")]
 #[must_use]
-pub struct SpeechV1AudioSpeechPostSseBuilder<'a> {
+pub struct SpeechSseBuilder<'a> {
     client: &'a HttpClient,
     request: SpeechRequest,
 }
-impl<'a> SpeechV1AudioSpeechPostSseBuilder<'a> {
+impl<'a> SpeechSseBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: SpeechRequest) -> Self {
@@ -15694,9 +15331,9 @@ impl<'a> SpeechV1AudioSpeechPostSseBuilder<'a> {
         super::sse::BoxSseStream<
             Result<super::sse::SseEvent<String>, super::sse::StreamingError>,
         >,
-        ApiOpError<SpeechV1AudioSpeechPostApiError>,
+        ApiOpError<SpeechApiError>,
     > {
-        self.client.speech_v1_audio_speech_post_sse(self.request).await
+        self.client.speech_sse(self.request).await
     }
 }
 #[doc = concat!("Additive request builder for `", "stream_deployment_logs", "`.")]
@@ -15951,17 +15588,14 @@ impl<'a> StreamWorkflowExecutionLogsSseBuilder<'a> {
             .await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `",
-    "update_pipeline_v1_observability_pipelines__pipeline_id__put", "`."
-)]
+#[doc = concat!("Additive request builder for `", "update_pipeline", "`.")]
 #[must_use]
-pub struct UpdatePipelineV1ObservabilityPipelinesPipelineIdPutBuilder<'a> {
+pub struct UpdatePipelineBuilder<'a> {
     client: &'a HttpClient,
     pipeline_id: String,
     request: UpdatePipelineRequest,
 }
-impl<'a> UpdatePipelineV1ObservabilityPipelinesPipelineIdPutBuilder<'a> {
+impl<'a> UpdatePipelineBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: UpdatePipelineRequest) -> Self {
@@ -16016,31 +15650,18 @@ impl<'a> UpdatePipelineV1ObservabilityPipelinesPipelineIdPutBuilder<'a> {
         self
     }
     /// Send the request through the existing flat operation method.
-    pub async fn send(
-        self,
-    ) -> Result<
-        Pipeline,
-        ApiOpError<UpdatePipelineV1ObservabilityPipelinesPipelineIdPutApiError>,
-    > {
-        self.client
-            .update_pipeline_v1_observability_pipelines_pipeline_id_put(
-                self.pipeline_id,
-                self.request,
-            )
-            .await
+    pub async fn send(self) -> Result<Pipeline, ApiOpError<UpdatePipelineApiError>> {
+        self.client.update_pipeline(self.pipeline_id, self.request).await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `",
-    "update_session_v1_audio_sessions__session_id__patch", "`."
-)]
+#[doc = concat!("Additive request builder for `", "update_session", "`.")]
 #[must_use]
-pub struct UpdateSessionV1AudioSessionsSessionIdPatchBuilder<'a> {
+pub struct UpdateSessionBuilder<'a> {
     client: &'a HttpClient,
     session_id: String,
     request: AudioSessionUpdateRequest,
 }
-impl<'a> UpdateSessionV1AudioSessionsSessionIdPatchBuilder<'a> {
+impl<'a> UpdateSessionBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: AudioSessionUpdateRequest) -> Self {
@@ -16133,29 +15754,18 @@ impl<'a> UpdateSessionV1AudioSessionsSessionIdPatchBuilder<'a> {
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        AudioSessionUpdateResponse,
-        ApiOpError<UpdateSessionV1AudioSessionsSessionIdPatchApiError>,
-    > {
-        self.client
-            .update_session_v1_audio_sessions_session_id_patch(
-                self.session_id,
-                self.request,
-            )
-            .await
+    ) -> Result<AudioSessionUpdateResponse, ApiOpError<UpdateSessionApiError>> {
+        self.client.update_session(self.session_id, self.request).await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `", "update_voice_v1_audio_voices__voice_id__patch",
-    "`."
-)]
+#[doc = concat!("Additive request builder for `", "update_voice", "`.")]
 #[must_use]
-pub struct UpdateVoiceV1AudioVoicesVoiceIdPatchBuilder<'a> {
+pub struct UpdateVoiceBuilder<'a> {
     client: &'a HttpClient,
     voice_id: String,
     request: VoiceUpdateRequest,
 }
-impl<'a> UpdateVoiceV1AudioVoicesVoiceIdPatchBuilder<'a> {
+impl<'a> UpdateVoiceBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: VoiceUpdateRequest) -> Self {
@@ -16311,28 +15921,18 @@ impl<'a> UpdateVoiceV1AudioVoicesVoiceIdPatchBuilder<'a> {
         self
     }
     /// Send the request through the existing flat operation method.
-    pub async fn send(
-        self,
-    ) -> Result<
-        VoiceResponse,
-        ApiOpError<UpdateVoiceV1AudioVoicesVoiceIdPatchApiError>,
-    > {
-        self.client
-            .update_voice_v1_audio_voices_voice_id_patch(self.voice_id, self.request)
-            .await
+    pub async fn send(self) -> Result<VoiceResponse, ApiOpError<UpdateVoiceApiError>> {
+        self.client.update_voice(self.voice_id, self.request).await
     }
 }
-#[doc = concat!(
-    "Additive request builder for `",
-    "update_workflow_v1_workflows__workflow_identifier__put", "`."
-)]
+#[doc = concat!("Additive request builder for `", "update_workflow", "`.")]
 #[must_use]
-pub struct UpdateWorkflowV1WorkflowsWorkflowIdentifierPutBuilder<'a> {
+pub struct UpdateWorkflowBuilder<'a> {
     client: &'a HttpClient,
     workflow_identifier: String,
     request: WorkflowUpdateRequest,
 }
-impl<'a> UpdateWorkflowV1WorkflowsWorkflowIdentifierPutBuilder<'a> {
+impl<'a> UpdateWorkflowBuilder<'a> {
     /// Replace the complete request body.
     #[must_use]
     pub fn request(mut self, request: WorkflowUpdateRequest) -> Self {
@@ -16439,16 +16039,8 @@ impl<'a> UpdateWorkflowV1WorkflowsWorkflowIdentifierPutBuilder<'a> {
     /// Send the request through the existing flat operation method.
     pub async fn send(
         self,
-    ) -> Result<
-        WorkflowUpdateResponse,
-        ApiOpError<UpdateWorkflowV1WorkflowsWorkflowIdentifierPutApiError>,
-    > {
-        self.client
-            .update_workflow_v1_workflows_workflow_identifier_put(
-                self.workflow_identifier,
-                self.request,
-            )
-            .await
+    ) -> Result<WorkflowUpdateResponse, ApiOpError<UpdateWorkflowApiError>> {
+        self.client.update_workflow(self.workflow_identifier, self.request).await
     }
 }
 #[doc = concat!(
@@ -17898,13 +17490,10 @@ impl HttpClient {
     /// active trigger is returned unchanged.
     ///
     /// `POST /v1/triggers/{trigger_id}/activate`
-    pub async fn activate_trigger_v1_triggers_trigger_id_activate_post(
+    pub async fn activate_trigger(
         &self,
         trigger_id: impl AsRef<str>,
-    ) -> Result<
-        Trigger,
-        ApiOpError<ActivateTriggerV1TriggersTriggerIdActivatePostApiError>,
-    > {
+    ) -> Result<Trigger, ApiOpError<ActivateTriggerApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/triggers/{}/activate",
             __pct_encode_path_segment(trigger_id.as_ref()))
@@ -17966,17 +17555,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ActivateTriggerV1TriggersTriggerIdActivatePostApiError>;
+            let typed: Option<ActivateTriggerApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ActivateTriggerV1TriggersTriggerIdActivatePostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ActivateTriggerApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -18007,14 +17592,11 @@ impl HttpClient {
     /// Add Workflow Tags
     ///
     /// `POST /v1/workflows/{workflow_identifier}/tags`
-    pub async fn add_workflow_tags_v1_workflows_workflow_identifier_tags_post(
+    pub async fn add_workflow_tags(
         &self,
         workflow_identifier: impl AsRef<str>,
         request: WorkflowTagsAddRequest,
-    ) -> Result<
-        (),
-        ApiOpError<AddWorkflowTagsV1WorkflowsWorkflowIdentifierTagsPostApiError>,
-    > {
+    ) -> Result<(), ApiOpError<AddWorkflowTagsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/{}/tags",
             __pct_encode_path_segment(workflow_identifier.as_ref()))
@@ -18062,19 +17644,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                AddWorkflowTagsV1WorkflowsWorkflowIdentifierTagsPostApiError,
-            >;
+            let typed: Option<AddWorkflowTagsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                AddWorkflowTagsV1WorkflowsWorkflowIdentifierTagsPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(AddWorkflowTagsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -23484,13 +23060,10 @@ impl HttpClient {
     /// Agents Completion
     ///
     /// `POST /v1/agents/completions`
-    pub async fn agents_completion_v1_agents_completions_post(
+    pub async fn agents_completion(
         &self,
         request: AgentsCompletionRequest,
-    ) -> Result<
-        ChatCompletionResponse,
-        ApiOpError<AgentsCompletionV1AgentsCompletionsPostApiError>,
-    > {
+    ) -> Result<ChatCompletionResponse, ApiOpError<AgentsCompletionApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/agents/completions");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -23551,17 +23124,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<AgentsCompletionV1AgentsCompletionsPostApiError>;
+            let typed: Option<AgentsCompletionApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                AgentsCompletionV1AgentsCompletionsPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(AgentsCompletionApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -23592,17 +23161,12 @@ impl HttpClient {
     /// Aggregate span evaluations
     ///
     /// `POST /v1/observability/spans/evaluations/aggregate`
-    pub async fn aggregate_span_evaluations_v1_observability_spans_evaluations_aggregate_post(
+    pub async fn aggregate_span_evaluations(
         &self,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
         request: AggregationRequest,
-    ) -> Result<
-        Aggregation,
-        ApiOpError<
-            AggregateSpanEvaluationsV1ObservabilitySpansEvaluationsAggregatePostApiError,
-        >,
-    > {
+    ) -> Result<Aggregation, ApiOpError<AggregateSpanEvaluationsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/observability/spans/evaluations/aggregate"
         );
@@ -23677,19 +23241,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                AggregateSpanEvaluationsV1ObservabilitySpansEvaluationsAggregatePostApiError,
-            >;
+            let typed: Option<AggregateSpanEvaluationsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                AggregateSpanEvaluationsV1ObservabilitySpansEvaluationsAggregatePostApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(AggregateSpanEvaluationsApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -23701,11 +23259,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                AggregateSpanEvaluationsV1ObservabilitySpansEvaluationsAggregatePostApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(AggregateSpanEvaluationsApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -23717,11 +23271,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                AggregateSpanEvaluationsV1ObservabilitySpansEvaluationsAggregatePostApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(AggregateSpanEvaluationsApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -23733,11 +23283,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                AggregateSpanEvaluationsV1ObservabilitySpansEvaluationsAggregatePostApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(AggregateSpanEvaluationsApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -23749,11 +23295,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                AggregateSpanEvaluationsV1ObservabilitySpansEvaluationsAggregatePostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(AggregateSpanEvaluationsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -23784,15 +23326,12 @@ impl HttpClient {
     /// Aggregate spans
     ///
     /// `POST /v1/observability/spans/aggregate`
-    pub async fn aggregate_spans_v1_observability_spans_aggregate_post(
+    pub async fn aggregate_spans(
         &self,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
         request: AggregationRequest,
-    ) -> Result<
-        Aggregation,
-        ApiOpError<AggregateSpansV1ObservabilitySpansAggregatePostApiError>,
-    > {
+    ) -> Result<Aggregation, ApiOpError<AggregateSpansApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/observability/spans/aggregate"
         );
@@ -23867,17 +23406,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<AggregateSpansV1ObservabilitySpansAggregatePostApiError>;
+            let typed: Option<AggregateSpansApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                AggregateSpansV1ObservabilitySpansAggregatePostApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(AggregateSpansApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -23889,11 +23424,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                AggregateSpansV1ObservabilitySpansAggregatePostApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(AggregateSpansApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -23905,11 +23436,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                AggregateSpansV1ObservabilitySpansAggregatePostApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(AggregateSpansApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -23921,11 +23448,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                AggregateSpansV1ObservabilitySpansAggregatePostApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(AggregateSpansApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -23937,11 +23460,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                AggregateSpansV1ObservabilitySpansAggregatePostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(AggregateSpansApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -23972,15 +23491,12 @@ impl HttpClient {
     /// Aggregate traces
     ///
     /// `POST /v1/observability/traces/aggregate`
-    pub async fn aggregate_traces_v1_observability_traces_aggregate_post(
+    pub async fn aggregate_traces(
         &self,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
         request: AggregationRequest,
-    ) -> Result<
-        Aggregation,
-        ApiOpError<AggregateTracesV1ObservabilityTracesAggregatePostApiError>,
-    > {
+    ) -> Result<Aggregation, ApiOpError<AggregateTracesApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/observability/traces/aggregate"
         );
@@ -24055,17 +23571,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<AggregateTracesV1ObservabilityTracesAggregatePostApiError>;
+            let typed: Option<AggregateTracesApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                AggregateTracesV1ObservabilityTracesAggregatePostApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(AggregateTracesApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -24077,11 +23589,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                AggregateTracesV1ObservabilityTracesAggregatePostApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(AggregateTracesApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -24093,11 +23601,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                AggregateTracesV1ObservabilityTracesAggregatePostApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(AggregateTracesApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -24109,11 +23613,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                AggregateTracesV1ObservabilityTracesAggregatePostApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(AggregateTracesApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -24125,11 +23625,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                AggregateTracesV1ObservabilityTracesAggregatePostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(AggregateTracesApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -24160,13 +23656,10 @@ impl HttpClient {
     /// Archive Workflow
     ///
     /// `PUT /v1/workflows/{workflow_identifier}/archive`
-    pub async fn archive_workflow_v1_workflows_workflow_identifier_archive_put(
+    pub async fn archive_workflow(
         &self,
         workflow_identifier: impl AsRef<str>,
-    ) -> Result<
-        WorkflowArchiveResponse,
-        ApiOpError<ArchiveWorkflowV1WorkflowsWorkflowIdentifierArchivePutApiError>,
-    > {
+    ) -> Result<WorkflowArchiveResponse, ApiOpError<ArchiveWorkflowApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/{}/archive",
             __pct_encode_path_segment(workflow_identifier.as_ref()))
@@ -24228,19 +23721,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                ArchiveWorkflowV1WorkflowsWorkflowIdentifierArchivePutApiError,
-            >;
+            let typed: Option<ArchiveWorkflowApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ArchiveWorkflowV1WorkflowsWorkflowIdentifierArchivePutApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ArchiveWorkflowApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -25103,12 +24590,12 @@ impl HttpClient {
     /// Batch Cancel Workflow Executions
     ///
     /// `POST /v1/workflows/executions/cancel`
-    pub async fn batch_cancel_workflow_executions_v1_workflows_executions_cancel_post(
+    pub async fn batch_cancel_workflow_executions(
         &self,
         request: BatchExecutionBody,
     ) -> Result<
         BatchExecutionResponse,
-        ApiOpError<BatchCancelWorkflowExecutionsV1WorkflowsExecutionsCancelPostApiError>,
+        ApiOpError<BatchCancelWorkflowExecutionsApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/workflows/executions/cancel"
@@ -25172,18 +24659,14 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                BatchCancelWorkflowExecutionsV1WorkflowsExecutionsCancelPostApiError,
-            >;
+            let typed: Option<BatchCancelWorkflowExecutionsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                BatchCancelWorkflowExecutionsV1WorkflowsExecutionsCancelPostApiError::Status422(
-                                    v,
-                                ),
+                                BatchCancelWorkflowExecutionsApiError::Status422(v),
                             );
                             parse_error = None;
                         }
@@ -25215,14 +24698,12 @@ impl HttpClient {
     /// Batch Terminate Workflow Executions
     ///
     /// `POST /v1/workflows/executions/terminate`
-    pub async fn batch_terminate_workflow_executions_v1_workflows_executions_terminate_post(
+    pub async fn batch_terminate_workflow_executions(
         &self,
         request: BatchExecutionBody,
     ) -> Result<
         BatchExecutionResponse,
-        ApiOpError<
-            BatchTerminateWorkflowExecutionsV1WorkflowsExecutionsTerminatePostApiError,
-        >,
+        ApiOpError<BatchTerminateWorkflowExecutionsApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/workflows/executions/terminate"
@@ -25286,18 +24767,14 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                BatchTerminateWorkflowExecutionsV1WorkflowsExecutionsTerminatePostApiError,
-            >;
+            let typed: Option<BatchTerminateWorkflowExecutionsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                BatchTerminateWorkflowExecutionsV1WorkflowsExecutionsTerminatePostApiError::Status422(
-                                    v,
-                                ),
+                                BatchTerminateWorkflowExecutionsApiError::Status422(v),
                             );
                             parse_error = None;
                         }
@@ -25617,13 +25094,10 @@ impl HttpClient {
     /// Bulk Archive Workflows
     ///
     /// `PUT /v1/workflows/archive`
-    pub async fn bulk_archive_workflows_v1_workflows_archive_put(
+    pub async fn bulk_archive_workflows(
         &self,
         request: WorkflowBulkArchiveRequest,
-    ) -> Result<
-        WorkflowBulkArchiveResponse,
-        ApiOpError<BulkArchiveWorkflowsV1WorkflowsArchivePutApiError>,
-    > {
+    ) -> Result<WorkflowBulkArchiveResponse, ApiOpError<BulkArchiveWorkflowsApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/workflows/archive");
         let mut req = self.http_client.put(request_url);
         req = req
@@ -25684,17 +25158,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<BulkArchiveWorkflowsV1WorkflowsArchivePutApiError>;
+            let typed: Option<BulkArchiveWorkflowsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                BulkArchiveWorkflowsV1WorkflowsArchivePutApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(BulkArchiveWorkflowsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -25725,12 +25195,12 @@ impl HttpClient {
     /// Bulk Unarchive Workflows
     ///
     /// `PUT /v1/workflows/unarchive`
-    pub async fn bulk_unarchive_workflows_v1_workflows_unarchive_put(
+    pub async fn bulk_unarchive_workflows(
         &self,
         request: WorkflowBulkUnarchiveRequest,
     ) -> Result<
         WorkflowBulkUnarchiveResponse,
-        ApiOpError<BulkUnarchiveWorkflowsV1WorkflowsUnarchivePutApiError>,
+        ApiOpError<BulkUnarchiveWorkflowsApiError>,
     > {
         let request_url = format!("{}{}", self.base_url, "/v1/workflows/unarchive");
         let mut req = self.http_client.put(request_url);
@@ -25792,17 +25262,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<BulkUnarchiveWorkflowsV1WorkflowsUnarchivePutApiError>;
+            let typed: Option<BulkUnarchiveWorkflowsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                BulkUnarchiveWorkflowsV1WorkflowsUnarchivePutApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(BulkUnarchiveWorkflowsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -25833,15 +25299,10 @@ impl HttpClient {
     /// Cancel Workflow Execution
     ///
     /// `POST /v1/workflows/executions/{execution_id}/cancel`
-    pub async fn cancel_workflow_execution_v1_workflows_executions_execution_id_cancel_post(
+    pub async fn cancel_workflow_execution(
         &self,
         execution_id: impl AsRef<str>,
-    ) -> Result<
-        (),
-        ApiOpError<
-            CancelWorkflowExecutionV1WorkflowsExecutionsExecutionIdCancelPostApiError,
-        >,
-    > {
+    ) -> Result<(), ApiOpError<CancelWorkflowExecutionApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/executions/{}/cancel",
             __pct_encode_path_segment(execution_id.as_ref()))
@@ -25887,19 +25348,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                CancelWorkflowExecutionV1WorkflowsExecutionsExecutionIdCancelPostApiError,
-            >;
+            let typed: Option<CancelWorkflowExecutionApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CancelWorkflowExecutionV1WorkflowsExecutionsExecutionIdCancelPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CancelWorkflowExecutionApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -25930,13 +25385,10 @@ impl HttpClient {
     /// Chat Classifications
     ///
     /// `POST /v1/chat/classifications`
-    pub async fn chat_classifications_v1_chat_classifications_post(
+    pub async fn chat_classifications(
         &self,
         request: ChatClassificationRequest,
-    ) -> Result<
-        ClassificationResponse,
-        ApiOpError<ChatClassificationsV1ChatClassificationsPostApiError>,
-    > {
+    ) -> Result<ClassificationResponse, ApiOpError<ChatClassificationsApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/chat/classifications");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -25997,17 +25449,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ChatClassificationsV1ChatClassificationsPostApiError>;
+            let typed: Option<ChatClassificationsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ChatClassificationsV1ChatClassificationsPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ChatClassificationsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -26038,13 +25486,10 @@ impl HttpClient {
     /// Chat Completion
     ///
     /// `POST /v1/chat/completions`
-    pub async fn chat_completion_v1_chat_completions_post(
+    pub async fn chat_completion(
         &self,
         request: ChatCompletionRequest,
-    ) -> Result<
-        ChatCompletionResponse,
-        ApiOpError<ChatCompletionV1ChatCompletionsPostApiError>,
-    > {
+    ) -> Result<ChatCompletionResponse, ApiOpError<ChatCompletionApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/chat/completions");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -26105,15 +25550,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ChatCompletionV1ChatCompletionsPostApiError>;
+            let typed: Option<ChatCompletionApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ChatCompletionV1ChatCompletionsPostApiError::Status422(v),
-                            );
+                            typed = Some(ChatCompletionApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -26145,14 +25588,14 @@ impl HttpClient {
     ///
     /// `POST /v1/chat/completions`
     ///Select `text/event-stream` as parsed_sse; accepts response statuses 200. Other successful statuses and mismatched Content-Type values are returned as inspectable API errors.
-    pub async fn chat_completion_v1_chat_completions_post_sse(
+    pub async fn chat_completion_sse(
         &self,
         request: ChatCompletionRequest,
     ) -> Result<
         super::sse::BoxSseStream<
             Result<super::sse::SseEvent<String>, super::sse::StreamingError>,
         >,
-        ApiOpError<ChatCompletionV1ChatCompletionsPostApiError>,
+        ApiOpError<ChatCompletionApiError>,
     > {
         let request_url = format!("{}{}", self.base_url, "/v1/chat/completions");
         let mut req = self.http_client.post(request_url);
@@ -26284,15 +25727,13 @@ impl HttpClient {
                 let headers = response.headers().clone();
                 let raw_body = Vec::new();
                 let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-                let typed: Option<ChatCompletionV1ChatCompletionsPostApiError>;
+                let typed: Option<ChatCompletionApiError>;
                 let parse_error: Option<String>;
                 match status_code {
                     422u16 => {
                         match serde_json::from_str::<HTTPValidationError>(&body_text) {
                             Ok(v) => {
-                                typed = Some(
-                                    ChatCompletionV1ChatCompletionsPostApiError::Status422(v),
-                                );
+                                typed = Some(ChatCompletionApiError::Status422(v));
                                 parse_error = None;
                             }
                             Err(e) => {
@@ -26354,15 +25795,13 @@ impl HttpClient {
                 .await?;
             let raw_body = body_bytes;
             let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-            let typed: Option<ChatCompletionV1ChatCompletionsPostApiError>;
+            let typed: Option<ChatCompletionApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ChatCompletionV1ChatCompletionsPostApiError::Status422(v),
-                            );
+                            typed = Some(ChatCompletionApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -26393,13 +25832,10 @@ impl HttpClient {
     /// Chat Moderations
     ///
     /// `POST /v1/chat/moderations`
-    pub async fn chat_moderations_v1_chat_moderations_post(
+    pub async fn chat_moderations(
         &self,
         request: ChatModerationRequest,
-    ) -> Result<
-        ModerationResponse,
-        ApiOpError<ChatModerationsV1ChatModerationsPostApiError>,
-    > {
+    ) -> Result<ModerationResponse, ApiOpError<ChatModerationsApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/chat/moderations");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -26460,15 +25896,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ChatModerationsV1ChatModerationsPostApiError>;
+            let typed: Option<ChatModerationsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ChatModerationsV1ChatModerationsPostApiError::Status422(v),
-                            );
+                            typed = Some(ChatModerationsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -26499,13 +25933,10 @@ impl HttpClient {
     /// Classifications
     ///
     /// `POST /v1/classifications`
-    pub async fn classifications_v1_classifications_post(
+    pub async fn classifications(
         &self,
         request: ClassificationRequest,
-    ) -> Result<
-        ClassificationResponse,
-        ApiOpError<ClassificationsV1ClassificationsPostApiError>,
-    > {
+    ) -> Result<ClassificationResponse, ApiOpError<ClassificationsApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/classifications");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -26566,15 +25997,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ClassificationsV1ClassificationsPostApiError>;
+            let typed: Option<ClassificationsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ClassificationsV1ClassificationsPostApiError::Status422(v),
-                            );
+                            typed = Some(ClassificationsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -26605,17 +26034,13 @@ impl HttpClient {
     /// Compute statistics for a specific evaluation run with optional filters
     ///
     /// `POST /v1/observability/evaluation-runs_v2/{run_id}/statistics/compute`
-    pub async fn compute_filtered_run_statistics_v2_v1_observability_evaluation_runs_v2_run_id_statistics_compute_post(
+    pub async fn compute_filtered_run_statistics_v2(
         &self,
         run_id: impl AsRef<str>,
-        request: Option<
-            ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostRequest,
-        >,
+        request: Option<ComputeFilteredRunStatisticsV2Request>,
     ) -> Result<
         RunStatisticsResponse,
-        ApiOpError<
-            ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostApiError,
-        >,
+        ApiOpError<ComputeFilteredRunStatisticsV2ApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url,
@@ -26687,18 +26112,14 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostApiError,
-            >;
+            let typed: Option<ComputeFilteredRunStatisticsV2ApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostApiError::Status400(
-                                    v,
-                                ),
+                                ComputeFilteredRunStatisticsV2ApiError::Status400(v),
                             );
                             parse_error = None;
                         }
@@ -26712,9 +26133,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostApiError::Status404(
-                                    v,
-                                ),
+                                ComputeFilteredRunStatisticsV2ApiError::Status404(v),
                             );
                             parse_error = None;
                         }
@@ -26728,9 +26147,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostApiError::Status408(
-                                    v,
-                                ),
+                                ComputeFilteredRunStatisticsV2ApiError::Status408(v),
                             );
                             parse_error = None;
                         }
@@ -26744,9 +26161,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostApiError::Status409(
-                                    v,
-                                ),
+                                ComputeFilteredRunStatisticsV2ApiError::Status409(v),
                             );
                             parse_error = None;
                         }
@@ -26760,9 +26175,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostApiError::Status422(
-                                    v,
-                                ),
+                                ComputeFilteredRunStatisticsV2ApiError::Status422(v),
                             );
                             parse_error = None;
                         }
@@ -29293,7 +28706,7 @@ impl HttpClient {
     /// items and function results in input.
     ///
     /// `POST /v1/responses/input_tokens`
-    pub async fn count_input_tokens_v1_responses_input_tokens_post(
+    pub async fn count_input_tokens(
         &self,
         request: CountResponseInputTokensRequest,
     ) -> Result<CountResponseInputTokensResponse, ApiOpError<serde_json::Value>> {
@@ -29390,10 +28803,10 @@ impl HttpClient {
     /// Create an audio agent
     ///
     /// `POST /v1/audio/agents`
-    pub async fn create_agent_v1_audio_agents_post(
+    pub async fn create_agent(
         &self,
         request: AudioAgentCreateRequest,
-    ) -> Result<AudioAgentResponse, ApiOpError<CreateAgentV1AudioAgentsPostApiError>> {
+    ) -> Result<AudioAgentResponse, ApiOpError<CreateAgentApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/audio/agents");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -29454,15 +28867,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<CreateAgentV1AudioAgentsPostApiError>;
+            let typed: Option<CreateAgentApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateAgentV1AudioAgentsPostApiError::Status422(v),
-                            );
+                            typed = Some(CreateAgentApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -29493,13 +28904,10 @@ impl HttpClient {
     /// Create a client session. Requires the `create_client_session` permission.
     ///
     /// `POST /v1/client/sessions`
-    pub async fn create_client_session_v1_client_sessions_post(
+    pub async fn create_client_session(
         &self,
-        request: CreateClientSessionV1ClientSessionsPostRequest,
-    ) -> Result<
-        CreateRealtimeSessionResponse,
-        ApiOpError<CreateClientSessionV1ClientSessionsPostApiError>,
-    > {
+        request: CreateClientSessionRequest,
+    ) -> Result<CreateRealtimeSessionResponse, ApiOpError<CreateClientSessionApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/client/sessions");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -29560,17 +28968,162 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<CreateClientSessionV1ClientSessionsPostApiError>;
+            let typed: Option<CreateClientSessionApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateClientSessionV1ClientSessionsPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CreateClientSessionApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Create a new empty dataset
+    ///
+    /// Create a new empty dataset
+    ///
+    /// `POST /v1/observability/datasets`
+    pub async fn create_dataset(
+        &self,
+        request: CreateDatasetRequest,
+    ) -> Result<Dataset, ApiOpError<CreateDatasetApiError>> {
+        let request_url = format!("{}{}", self.base_url, "/v1/observability/datasets");
+        let mut req = self.http_client.post(request_url);
+        req = req
+            .body(serde_json::to_vec(&request).map_err(HttpError::serialization_error)?)
+            .header("content-type", "application/json");
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            if !name.eq_ignore_ascii_case("accept") {
+                req = req.header(name, value);
+            }
+        }
+        req = req.header(reqwest::header::ACCEPT, "application/json");
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 201u16 {
+            match serde_json::from_str(&body_text) {
+                Ok(body) => Ok(body),
+                Err(e) => {
+                    Err(
+                        ApiOpError::Api(ApiError {
+                            status: status_code,
+                            headers: headers,
+                            body: body_text,
+                            raw_body,
+                            typed: None,
+                            parse_error: Some(
+                                format!("failed to deserialize 2xx response body: {}", e),
+                            ),
+                        }),
+                    )
+                }
+            }
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "201",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<CreateDatasetApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                400u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(CreateDatasetApiError::Status400(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                404u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(CreateDatasetApiError::Status404(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                408u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(CreateDatasetApiError::Status408(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                409u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(CreateDatasetApiError::Status409(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                422u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(CreateDatasetApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -29601,16 +29154,11 @@ impl HttpClient {
     /// Add a record to the dataset
     ///
     /// `POST /v1/observability/datasets/{dataset_id}/records`
-    pub async fn create_dataset_record_v1_observability_datasets_dataset_id_records_post(
+    pub async fn create_dataset_record(
         &self,
         dataset_id: impl AsRef<str>,
         request: CreateDatasetRecordRequest,
-    ) -> Result<
-        DatasetRecord,
-        ApiOpError<
-            CreateDatasetRecordV1ObservabilityDatasetsDatasetIdRecordsPostApiError,
-        >,
-    > {
+    ) -> Result<DatasetRecord, ApiOpError<CreateDatasetRecordApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/datasets/{}/records",
             __pct_encode_path_segment(dataset_id.as_ref()))
@@ -29674,19 +29222,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                CreateDatasetRecordV1ObservabilityDatasetsDatasetIdRecordsPostApiError,
-            >;
+            let typed: Option<CreateDatasetRecordApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateDatasetRecordV1ObservabilityDatasetsDatasetIdRecordsPostApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CreateDatasetRecordApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -29698,11 +29240,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateDatasetRecordV1ObservabilityDatasetsDatasetIdRecordsPostApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CreateDatasetRecordApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -29714,11 +29252,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateDatasetRecordV1ObservabilityDatasetsDatasetIdRecordsPostApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CreateDatasetRecordApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -29730,11 +29264,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateDatasetRecordV1ObservabilityDatasetsDatasetIdRecordsPostApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CreateDatasetRecordApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -29746,11 +29276,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateDatasetRecordV1ObservabilityDatasetsDatasetIdRecordsPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CreateDatasetRecordApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -29781,16 +29307,11 @@ impl HttpClient {
     /// Creates 1 to 100 records in one transaction: if one record is invalid, none is created. Records are returned in the request order.
     ///
     /// `POST /v1/observability/datasets/{dataset_id}/records/bulk`
-    pub async fn create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post(
+    pub async fn create_dataset_records(
         &self,
         dataset_id: impl AsRef<str>,
         request: CreateDatasetRecordsRequest,
-    ) -> Result<
-        CreateDatasetRecordsResponse,
-        ApiOpError<
-            CreateDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsBulkPostApiError,
-        >,
-    > {
+    ) -> Result<CreateDatasetRecordsResponse, ApiOpError<CreateDatasetRecordsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/datasets/{}/records/bulk",
             __pct_encode_path_segment(dataset_id.as_ref()))
@@ -29854,19 +29375,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                CreateDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsBulkPostApiError,
-            >;
+            let typed: Option<CreateDatasetRecordsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsBulkPostApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CreateDatasetRecordsApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -29878,11 +29393,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsBulkPostApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CreateDatasetRecordsApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -29894,11 +29405,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsBulkPostApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CreateDatasetRecordsApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -29910,11 +29417,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsBulkPostApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CreateDatasetRecordsApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -29926,11 +29429,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsBulkPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CreateDatasetRecordsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -29956,16 +29455,16 @@ impl HttpClient {
             )
         }
     }
-    /// Create a new empty dataset
+    /// Create Deployment
     ///
-    /// Create a new empty dataset
+    /// Create Deployment
     ///
-    /// `POST /v1/observability/datasets`
-    pub async fn create_dataset_v1_observability_datasets_post(
+    /// `POST /v1/workflows/deployments`
+    pub async fn create_deployment(
         &self,
-        request: CreateDatasetRequest,
-    ) -> Result<Dataset, ApiOpError<CreateDatasetV1ObservabilityDatasetsPostApiError>> {
-        let request_url = format!("{}{}", self.base_url, "/v1/observability/datasets");
+        request: CreateDeploymentRequest,
+    ) -> Result<ManagedDeploymentResponse, ApiOpError<CreateDeploymentApiError>> {
+        let request_url = format!("{}{}", self.base_url, "/v1/workflows/deployments");
         let mut req = self.http_client.post(request_url);
         req = req
             .body(serde_json::to_vec(&request).map_err(HttpError::serialization_error)?)
@@ -29990,7 +29489,7 @@ impl HttpClient {
             .await?;
         let raw_body = body_bytes;
         let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-        if false || status_code == 201u16 {
+        if false || status_code == 202u16 {
             match serde_json::from_str(&body_text) {
                 Ok(body) => Ok(body),
                 Err(e) => {
@@ -30019,87 +29518,19 @@ impl HttpClient {
                     parse_error: Some(
                         format!(
                             "unexpected successful status {}; generated return type selects `{}`",
-                            status_code, "201",
+                            status_code, "202",
                         ),
                     ),
                 }),
             )
         } else {
-            let typed: Option<CreateDatasetV1ObservabilityDatasetsPostApiError>;
+            let typed: Option<CreateDeploymentApiError>;
             let parse_error: Option<String>;
             match status_code {
-                400u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                CreateDatasetV1ObservabilityDatasetsPostApiError::Status400(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                404u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                CreateDatasetV1ObservabilityDatasetsPostApiError::Status404(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                408u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                CreateDatasetV1ObservabilityDatasetsPostApiError::Status408(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                409u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                CreateDatasetV1ObservabilityDatasetsPostApiError::Status409(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
                 422u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateDatasetV1ObservabilityDatasetsPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CreateDeploymentApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -30132,12 +29563,12 @@ impl HttpClient {
     /// PUT the gzipped tar to `upload_url` with `upload_headers`, then pass `archive_id` in the spec on create or update.
     ///
     /// `POST /v1/workflows/deployments/archives`
-    pub async fn create_deployment_archive_v1_workflows_deployments_archives_post(
+    pub async fn create_deployment_archive(
         &self,
         request: CreateDeploymentArchiveRequest,
     ) -> Result<
         DeploymentArchiveUploadResponse,
-        ApiOpError<CreateDeploymentArchiveV1WorkflowsDeploymentsArchivesPostApiError>,
+        ApiOpError<CreateDeploymentArchiveApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/workflows/deployments/archives"
@@ -30201,127 +29632,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                CreateDeploymentArchiveV1WorkflowsDeploymentsArchivesPostApiError,
-            >;
+            let typed: Option<CreateDeploymentArchiveApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateDeploymentArchiveV1WorkflowsDeploymentsArchivesPostApiError::Status422(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                _ => {
-                    typed = None;
-                    parse_error = None;
-                }
-            }
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed,
-                    parse_error,
-                }),
-            )
-        }
-    }
-    /// Create Deployment
-    ///
-    /// Create Deployment
-    ///
-    /// `POST /v1/workflows/deployments`
-    pub async fn create_deployment_v1_workflows_deployments_post(
-        &self,
-        request: CreateDeploymentRequest,
-    ) -> Result<
-        ManagedDeploymentResponse,
-        ApiOpError<CreateDeploymentV1WorkflowsDeploymentsPostApiError>,
-    > {
-        let request_url = format!("{}{}", self.base_url, "/v1/workflows/deployments");
-        let mut req = self.http_client.post(request_url);
-        req = req
-            .body(serde_json::to_vec(&request).map_err(HttpError::serialization_error)?)
-            .header("content-type", "application/json");
-        if let Some(api_key) = &self.api_key {
-            req = req.bearer_auth(api_key);
-        }
-        for (name, value) in &self.custom_headers {
-            if !name.eq_ignore_ascii_case("accept") {
-                req = req.header(name, value);
-            }
-        }
-        req = req.header(reqwest::header::ACCEPT, "application/json");
-        let response = req.send().await?;
-        let status = response.status();
-        let status_code = status.as_u16();
-        let headers = response.headers().clone();
-        let body_bytes = __read_bounded_response_body(
-                response,
-                self.max_response_body_bytes,
-            )
-            .await?;
-        let raw_body = body_bytes;
-        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-        if false || status_code == 202u16 {
-            match serde_json::from_str(&body_text) {
-                Ok(body) => Ok(body),
-                Err(e) => {
-                    Err(
-                        ApiOpError::Api(ApiError {
-                            status: status_code,
-                            headers: headers,
-                            body: body_text,
-                            raw_body,
-                            typed: None,
-                            parse_error: Some(
-                                format!("failed to deserialize 2xx response body: {}", e),
-                            ),
-                        }),
-                    )
-                }
-            }
-        } else if status.is_success() {
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed: None,
-                    parse_error: Some(
-                        format!(
-                            "unexpected successful status {}; generated return type selects `{}`",
-                            status_code, "202",
-                        ),
-                    ),
-                }),
-            )
-        } else {
-            let typed: Option<CreateDeploymentV1WorkflowsDeploymentsPostApiError>;
-            let parse_error: Option<String>;
-            match status_code {
-                422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                CreateDeploymentV1WorkflowsDeploymentsPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CreateDeploymentArchiveApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -30352,13 +29669,10 @@ impl HttpClient {
     /// Reserves a managed search index and starts asynchronous backing-table provisioning. Poll the returned Location until status is ready or failed.
     ///
     /// `POST /v1/context/search-indexes`
-    pub async fn create_index_v1_context_search_indexes_post(
+    pub async fn create_index(
         &self,
         request: CreateManagedIndexRequest,
-    ) -> Result<
-        ManagedIndexResponse,
-        ApiOpError<CreateIndexV1ContextSearchIndexesPostApiError>,
-    > {
+    ) -> Result<ManagedIndexResponse, ApiOpError<CreateIndexApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/context/search-indexes");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -30419,15 +29733,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<CreateIndexV1ContextSearchIndexesPostApiError>;
+            let typed: Option<CreateIndexApiError>;
             let parse_error: Option<String>;
             match status_code {
                 409u16 => {
                     match serde_json::from_str::<IndexRefusedResponse>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateIndexV1ContextSearchIndexesPostApiError::Status409(v),
-                            );
+                            typed = Some(CreateIndexApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -30437,13 +29749,9 @@ impl HttpClient {
                     }
                 }
                 422u16 => {
-                    match serde_json::from_str::<
-                        CreateIndexV1ContextSearchIndexesPostResponse422,
-                    >(&body_text) {
+                    match serde_json::from_str::<CreateIndexResponse422>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateIndexV1ContextSearchIndexesPostApiError::Status422(v),
-                            );
+                            typed = Some(CreateIndexApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -30474,13 +29782,10 @@ impl HttpClient {
     /// Create a pipeline
     ///
     /// `POST /v1/observability/pipelines`
-    pub async fn create_pipeline_v1_observability_pipelines_post(
+    pub async fn create_pipeline(
         &self,
         request: CreatePipelineRequest,
-    ) -> Result<
-        Pipeline,
-        ApiOpError<CreatePipelineV1ObservabilityPipelinesPostApiError>,
-    > {
+    ) -> Result<Pipeline, ApiOpError<CreatePipelineApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/observability/pipelines");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -30541,17 +29846,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<CreatePipelineV1ObservabilityPipelinesPostApiError>;
+            let typed: Option<CreatePipelineApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreatePipelineV1ObservabilityPipelinesPostApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CreatePipelineApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -30563,11 +29864,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreatePipelineV1ObservabilityPipelinesPostApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CreatePipelineApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -30579,11 +29876,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreatePipelineV1ObservabilityPipelinesPostApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CreatePipelineApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -30595,11 +29888,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreatePipelineV1ObservabilityPipelinesPostApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CreatePipelineApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -30611,11 +29900,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreatePipelineV1ObservabilityPipelinesPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CreatePipelineApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -30654,7 +29939,7 @@ impl HttpClient {
     /// client-executed function tools are supported.
     ///
     /// `POST /v1/responses`
-    pub async fn create_response_v1_responses_post(
+    pub async fn create_response(
         &self,
         request: CreateResponseRequest,
     ) -> Result<CreateResponseResponse, ApiOpError<serde_json::Value>> {
@@ -30760,7 +30045,7 @@ impl HttpClient {
     ///
     /// `POST /v1/responses`
     ///Select `text/event-stream` as parsed_sse; accepts response statuses 200. Other successful statuses and mismatched Content-Type values are returned as inspectable API errors.
-    pub async fn create_response_v1_responses_post_sse(
+    pub async fn create_response_sse(
         &self,
         request: CreateResponseRequest,
     ) -> Result<
@@ -30996,10 +30281,10 @@ impl HttpClient {
     /// Create a scorer
     ///
     /// `POST /v1/observability/scorers`
-    pub async fn create_scorer_v1_observability_scorers_post(
+    pub async fn create_scorer(
         &self,
         request: CreateScorerRequest,
-    ) -> Result<Scorer, ApiOpError<CreateScorerV1ObservabilityScorersPostApiError>> {
+    ) -> Result<Scorer, ApiOpError<CreateScorerApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/observability/scorers");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -31060,15 +30345,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<CreateScorerV1ObservabilityScorersPostApiError>;
+            let typed: Option<CreateScorerApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateScorerV1ObservabilityScorersPostApiError::Status400(v),
-                            );
+                            typed = Some(CreateScorerApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -31080,9 +30363,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateScorerV1ObservabilityScorersPostApiError::Status404(v),
-                            );
+                            typed = Some(CreateScorerApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -31094,9 +30375,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateScorerV1ObservabilityScorersPostApiError::Status408(v),
-                            );
+                            typed = Some(CreateScorerApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -31108,9 +30387,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateScorerV1ObservabilityScorersPostApiError::Status409(v),
-                            );
+                            typed = Some(CreateScorerApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -31122,9 +30399,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateScorerV1ObservabilityScorersPostApiError::Status422(v),
-                            );
+                            typed = Some(CreateScorerApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -31155,13 +30430,10 @@ impl HttpClient {
     /// Create a service account in a workspace. Requires the Workspace admin (`workspace_admin`) role.
     ///
     /// `POST /v1/service-accounts`
-    pub async fn create_service_account_v1_service_accounts_post(
+    pub async fn create_service_account(
         &self,
         request: CreateServiceAccountRequest,
-    ) -> Result<
-        ServiceAccount,
-        ApiOpError<CreateServiceAccountV1ServiceAccountsPostApiError>,
-    > {
+    ) -> Result<ServiceAccount, ApiOpError<CreateServiceAccountApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/service-accounts");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -31222,17 +30494,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<CreateServiceAccountV1ServiceAccountsPostApiError>;
+            let typed: Option<CreateServiceAccountApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateServiceAccountV1ServiceAccountsPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(CreateServiceAccountApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -31263,13 +30531,10 @@ impl HttpClient {
     /// Create a real-time audio agent session.
     ///
     /// `POST /v1/audio/sessions`
-    pub async fn create_session_v1_audio_sessions_post(
+    pub async fn create_session(
         &self,
         request: AudioSessionCreateRequest,
-    ) -> Result<
-        AudioSessionCreateResponse,
-        ApiOpError<CreateSessionV1AudioSessionsPostApiError>,
-    > {
+    ) -> Result<AudioSessionCreateResponse, ApiOpError<CreateSessionApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/audio/sessions");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -31330,15 +30595,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<CreateSessionV1AudioSessionsPostApiError>;
+            let typed: Option<CreateSessionApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateSessionV1AudioSessionsPostApiError::Status422(v),
-                            );
+                            typed = Some(CreateSessionApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -31369,10 +30632,10 @@ impl HttpClient {
     /// Create Trigger
     ///
     /// `POST /v1/triggers`
-    pub async fn create_trigger_v1_triggers_post(
+    pub async fn create_trigger(
         &self,
         request: CreateTrigger,
-    ) -> Result<Trigger, ApiOpError<CreateTriggerV1TriggersPostApiError>> {
+    ) -> Result<Trigger, ApiOpError<CreateTriggerApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/triggers");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -31433,15 +30696,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<CreateTriggerV1TriggersPostApiError>;
+            let typed: Option<CreateTriggerApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateTriggerV1TriggersPostApiError::Status422(v),
-                            );
+                            typed = Some(CreateTriggerApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -31472,10 +30733,10 @@ impl HttpClient {
     /// Create a new voice with a base64-encoded audio sample
     ///
     /// `POST /v1/audio/voices`
-    pub async fn create_voice_v1_audio_voices_post(
+    pub async fn create_voice(
         &self,
         request: VoiceCreateRequest,
-    ) -> Result<VoiceResponse, ApiOpError<CreateVoiceV1AudioVoicesPostApiError>> {
+    ) -> Result<VoiceResponse, ApiOpError<CreateVoiceApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/audio/voices");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -31536,15 +30797,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<CreateVoiceV1AudioVoicesPostApiError>;
+            let typed: Option<CreateVoiceApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateVoiceV1AudioVoicesPostApiError::Status422(v),
-                            );
+                            typed = Some(CreateVoiceApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -31575,10 +30834,10 @@ impl HttpClient {
     /// Create Webhook
     ///
     /// `POST /v1/webhooks`
-    pub async fn create_webhook_v1_webhooks_post(
+    pub async fn create_webhook(
         &self,
         request: CreateWebhook,
-    ) -> Result<Webhook, ApiOpError<CreateWebhookV1WebhooksPostApiError>> {
+    ) -> Result<Webhook, ApiOpError<CreateWebhookApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/webhooks");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -31639,15 +30898,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<CreateWebhookV1WebhooksPostApiError>;
+            let typed: Option<CreateWebhookApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                CreateWebhookV1WebhooksPostApiError::Status422(v),
-                            );
+                            typed = Some(CreateWebhookApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -31681,13 +30938,10 @@ impl HttpClient {
     /// including one deactivated after repeated failures.
     ///
     /// `POST /v1/triggers/{trigger_id}/deactivate`
-    pub async fn deactivate_trigger_v1_triggers_trigger_id_deactivate_post(
+    pub async fn deactivate_trigger(
         &self,
         trigger_id: impl AsRef<str>,
-    ) -> Result<
-        Trigger,
-        ApiOpError<DeactivateTriggerV1TriggersTriggerIdDeactivatePostApiError>,
-    > {
+    ) -> Result<Trigger, ApiOpError<DeactivateTriggerApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/triggers/{}/deactivate",
             __pct_encode_path_segment(trigger_id.as_ref()))
@@ -31749,19 +31003,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                DeactivateTriggerV1TriggersTriggerIdDeactivatePostApiError,
-            >;
+            let typed: Option<DeactivateTriggerApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeactivateTriggerV1TriggersTriggerIdDeactivatePostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeactivateTriggerApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -31792,10 +31040,10 @@ impl HttpClient {
     /// Delete an audio agent
     ///
     /// `DELETE /v1/audio/agents/{agent_id}`
-    pub async fn delete_agent_v1_audio_agents_agent_id_delete(
+    pub async fn delete_agent(
         &self,
         agent_id: impl AsRef<str>,
-    ) -> Result<(), ApiOpError<DeleteAgentV1AudioAgentsAgentIdDeleteApiError>> {
+    ) -> Result<(), ApiOpError<DeleteAgentApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/audio/agents/{}",
             __pct_encode_path_segment(agent_id.as_ref()))
@@ -31840,15 +31088,146 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<DeleteAgentV1AudioAgentsAgentIdDeleteApiError>;
+            let typed: Option<DeleteAgentApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteAgentV1AudioAgentsAgentIdDeleteApiError::Status422(v),
-                            );
+                            typed = Some(DeleteAgentApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Delete a dataset
+    ///
+    /// Delete a dataset
+    ///
+    /// `DELETE /v1/observability/datasets/{dataset_id}`
+    pub async fn delete_dataset(
+        &self,
+        dataset_id: impl AsRef<str>,
+    ) -> Result<(), ApiOpError<DeleteDatasetApiError>> {
+        let request_url = format!(
+            "{}{}", self.base_url, format!("/v1/observability/datasets/{}",
+            __pct_encode_path_segment(dataset_id.as_ref()))
+        );
+        let mut req = self.http_client.delete(request_url);
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            req = req.header(name, value);
+        }
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 204u16 {
+            let _ = body_text;
+            let _ = raw_body;
+            let _ = headers;
+            Ok(())
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "204",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<DeleteDatasetApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                400u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(DeleteDatasetApiError::Status400(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                404u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(DeleteDatasetApiError::Status404(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                408u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(DeleteDatasetApiError::Status408(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                409u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(DeleteDatasetApiError::Status409(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                422u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(DeleteDatasetApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -31879,15 +31258,10 @@ impl HttpClient {
     /// Delete a record from a dataset
     ///
     /// `DELETE /v1/observability/dataset-records/{dataset_record_id}`
-    pub async fn delete_dataset_record_v1_observability_dataset_records_dataset_record_id_delete(
+    pub async fn delete_dataset_record(
         &self,
         dataset_record_id: impl AsRef<str>,
-    ) -> Result<
-        (),
-        ApiOpError<
-            DeleteDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdDeleteApiError,
-        >,
-    > {
+    ) -> Result<(), ApiOpError<DeleteDatasetRecordApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/dataset-records/{}",
             __pct_encode_path_segment(dataset_record_id.as_ref()))
@@ -31932,19 +31306,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                DeleteDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdDeleteApiError,
-            >;
+            let typed: Option<DeleteDatasetRecordApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdDeleteApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteDatasetRecordApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -31956,11 +31324,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdDeleteApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteDatasetRecordApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -31972,11 +31336,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdDeleteApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteDatasetRecordApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -31988,11 +31348,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdDeleteApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteDatasetRecordApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -32004,11 +31360,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdDeleteApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteDatasetRecordApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -32039,15 +31391,10 @@ impl HttpClient {
     /// Delete multiple records from datasets
     ///
     /// `POST /v1/observability/dataset-records/bulk-delete`
-    pub async fn delete_dataset_records_v1_observability_dataset_records_bulk_delete_post(
+    pub async fn delete_dataset_records(
         &self,
         request: DeleteDatasetRecordsRequest,
-    ) -> Result<
-        (),
-        ApiOpError<
-            DeleteDatasetRecordsV1ObservabilityDatasetRecordsBulkDeletePostApiError,
-        >,
-    > {
+    ) -> Result<(), ApiOpError<DeleteDatasetRecordsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/observability/dataset-records/bulk-delete"
         );
@@ -32094,19 +31441,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                DeleteDatasetRecordsV1ObservabilityDatasetRecordsBulkDeletePostApiError,
-            >;
+            let typed: Option<DeleteDatasetRecordsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteDatasetRecordsV1ObservabilityDatasetRecordsBulkDeletePostApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteDatasetRecordsApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -32118,11 +31459,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteDatasetRecordsV1ObservabilityDatasetRecordsBulkDeletePostApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteDatasetRecordsApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -32134,11 +31471,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteDatasetRecordsV1ObservabilityDatasetRecordsBulkDeletePostApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteDatasetRecordsApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -32150,11 +31483,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteDatasetRecordsV1ObservabilityDatasetRecordsBulkDeletePostApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteDatasetRecordsApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -32166,169 +31495,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteDatasetRecordsV1ObservabilityDatasetRecordsBulkDeletePostApiError::Status422(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                _ => {
-                    typed = None;
-                    parse_error = None;
-                }
-            }
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed,
-                    parse_error,
-                }),
-            )
-        }
-    }
-    /// Delete a dataset
-    ///
-    /// Delete a dataset
-    ///
-    /// `DELETE /v1/observability/datasets/{dataset_id}`
-    pub async fn delete_dataset_v1_observability_datasets_dataset_id_delete(
-        &self,
-        dataset_id: impl AsRef<str>,
-    ) -> Result<
-        (),
-        ApiOpError<DeleteDatasetV1ObservabilityDatasetsDatasetIdDeleteApiError>,
-    > {
-        let request_url = format!(
-            "{}{}", self.base_url, format!("/v1/observability/datasets/{}",
-            __pct_encode_path_segment(dataset_id.as_ref()))
-        );
-        let mut req = self.http_client.delete(request_url);
-        if let Some(api_key) = &self.api_key {
-            req = req.bearer_auth(api_key);
-        }
-        for (name, value) in &self.custom_headers {
-            req = req.header(name, value);
-        }
-        let response = req.send().await?;
-        let status = response.status();
-        let status_code = status.as_u16();
-        let headers = response.headers().clone();
-        let body_bytes = __read_bounded_response_body(
-                response,
-                self.max_response_body_bytes,
-            )
-            .await?;
-        let raw_body = body_bytes;
-        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-        if false || status_code == 204u16 {
-            let _ = body_text;
-            let _ = raw_body;
-            let _ = headers;
-            Ok(())
-        } else if status.is_success() {
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed: None,
-                    parse_error: Some(
-                        format!(
-                            "unexpected successful status {}; generated return type selects `{}`",
-                            status_code, "204",
-                        ),
-                    ),
-                }),
-            )
-        } else {
-            let typed: Option<
-                DeleteDatasetV1ObservabilityDatasetsDatasetIdDeleteApiError,
-            >;
-            let parse_error: Option<String>;
-            match status_code {
-                400u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                DeleteDatasetV1ObservabilityDatasetsDatasetIdDeleteApiError::Status400(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                404u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                DeleteDatasetV1ObservabilityDatasetsDatasetIdDeleteApiError::Status404(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                408u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                DeleteDatasetV1ObservabilityDatasetsDatasetIdDeleteApiError::Status408(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                409u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                DeleteDatasetV1ObservabilityDatasetsDatasetIdDeleteApiError::Status409(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                422u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                DeleteDatasetV1ObservabilityDatasetsDatasetIdDeleteApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteDatasetRecordsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -32359,13 +31526,10 @@ impl HttpClient {
     /// Delete Deployment
     ///
     /// `DELETE /v1/workflows/deployments/{name}`
-    pub async fn delete_deployment_v1_workflows_deployments_name_delete(
+    pub async fn delete_deployment(
         &self,
         name: impl AsRef<str>,
-    ) -> Result<
-        ManagedDeploymentResponse,
-        ApiOpError<DeleteDeploymentV1WorkflowsDeploymentsNameDeleteApiError>,
-    > {
+    ) -> Result<ManagedDeploymentResponse, ApiOpError<DeleteDeploymentApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/deployments/{}",
             __pct_encode_path_segment(name.as_ref()))
@@ -32426,17 +31590,118 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<DeleteDeploymentV1WorkflowsDeploymentsNameDeleteApiError>;
+            let typed: Option<DeleteDeploymentApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteDeploymentV1WorkflowsDeploymentsNameDeleteApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteDeploymentApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Delete documents from a managed index
+    ///
+    /// Deletes the given documents by id. Returns the ids actually removed and, in `missing`, any requested ids that were not present.
+    ///
+    /// `DELETE /v1/context/search-indexes/{index_name}/documents`
+    pub async fn delete_documents(
+        &self,
+        index_name: impl AsRef<str>,
+        request: DeleteDocumentsRequest,
+    ) -> Result<DeleteDocumentsResponse, ApiOpError<DeleteDocumentsApiError>> {
+        let request_url = format!(
+            "{}{}", self.base_url, format!("/v1/context/search-indexes/{}/documents",
+            __pct_encode_path_segment(index_name.as_ref()))
+        );
+        let mut req = self.http_client.delete(request_url);
+        req = req
+            .body(serde_json::to_vec(&request).map_err(HttpError::serialization_error)?)
+            .header("content-type", "application/json");
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            if !name.eq_ignore_ascii_case("accept") {
+                req = req.header(name, value);
+            }
+        }
+        req = req.header(reqwest::header::ACCEPT, "application/json");
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 200u16 {
+            match serde_json::from_str(&body_text) {
+                Ok(body) => Ok(body),
+                Err(e) => {
+                    Err(
+                        ApiOpError::Api(ApiError {
+                            status: status_code,
+                            headers: headers,
+                            body: body_text,
+                            raw_body,
+                            typed: None,
+                            parse_error: Some(
+                                format!("failed to deserialize 2xx response body: {}", e),
+                            ),
+                        }),
+                    )
+                }
+            }
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "200",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<DeleteDocumentsApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                422u16 => {
+                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(DeleteDocumentsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -32467,15 +31732,13 @@ impl HttpClient {
     /// Deletes every document with at least one chunk matching `filter`, in `document_id` order, up to 1000 documents per request. The filter takes the same form as a search filter. While `has_more` is true, send the request again to delete the next documents.
     ///
     /// `POST /v1/context/search-indexes/{index_name}/documents/delete`
-    pub async fn delete_documents_by_filter_v1_context_search_indexes_index_name_documents_delete_post(
+    pub async fn delete_documents_by_filter(
         &self,
         index_name: impl AsRef<str>,
         request: DeleteDocumentsByFilterRequest,
     ) -> Result<
         DeleteDocumentsByFilterResponse,
-        ApiOpError<
-            DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostApiError,
-        >,
+        ApiOpError<DeleteDocumentsByFilterApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url,
@@ -32541,21 +31804,15 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostApiError,
-            >;
+            let typed: Option<DeleteDocumentsByFilterApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<
-                        DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse400,
+                        DeleteDocumentsByFilterResponse400,
                     >(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteDocumentsByFilterApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -32567,125 +31824,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostApiError::Status422(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                _ => {
-                    typed = None;
-                    parse_error = None;
-                }
-            }
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed,
-                    parse_error,
-                }),
-            )
-        }
-    }
-    /// Delete documents from a managed index
-    ///
-    /// Deletes the given documents by id. Returns the ids actually removed and, in `missing`, any requested ids that were not present.
-    ///
-    /// `DELETE /v1/context/search-indexes/{index_name}/documents`
-    pub async fn delete_documents_v1_context_search_indexes_index_name_documents_delete(
-        &self,
-        index_name: impl AsRef<str>,
-        request: DeleteDocumentsRequest,
-    ) -> Result<
-        DeleteDocumentsResponse,
-        ApiOpError<DeleteDocumentsV1ContextSearchIndexesIndexNameDocumentsDeleteApiError>,
-    > {
-        let request_url = format!(
-            "{}{}", self.base_url, format!("/v1/context/search-indexes/{}/documents",
-            __pct_encode_path_segment(index_name.as_ref()))
-        );
-        let mut req = self.http_client.delete(request_url);
-        req = req
-            .body(serde_json::to_vec(&request).map_err(HttpError::serialization_error)?)
-            .header("content-type", "application/json");
-        if let Some(api_key) = &self.api_key {
-            req = req.bearer_auth(api_key);
-        }
-        for (name, value) in &self.custom_headers {
-            if !name.eq_ignore_ascii_case("accept") {
-                req = req.header(name, value);
-            }
-        }
-        req = req.header(reqwest::header::ACCEPT, "application/json");
-        let response = req.send().await?;
-        let status = response.status();
-        let status_code = status.as_u16();
-        let headers = response.headers().clone();
-        let body_bytes = __read_bounded_response_body(
-                response,
-                self.max_response_body_bytes,
-            )
-            .await?;
-        let raw_body = body_bytes;
-        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-        if false || status_code == 200u16 {
-            match serde_json::from_str(&body_text) {
-                Ok(body) => Ok(body),
-                Err(e) => {
-                    Err(
-                        ApiOpError::Api(ApiError {
-                            status: status_code,
-                            headers: headers,
-                            body: body_text,
-                            raw_body,
-                            typed: None,
-                            parse_error: Some(
-                                format!("failed to deserialize 2xx response body: {}", e),
-                            ),
-                        }),
-                    )
-                }
-            }
-        } else if status.is_success() {
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed: None,
-                    parse_error: Some(
-                        format!(
-                            "unexpected successful status {}; generated return type selects `{}`",
-                            status_code, "200",
-                        ),
-                    ),
-                }),
-            )
-        } else {
-            let typed: Option<
-                DeleteDocumentsV1ContextSearchIndexesIndexNameDocumentsDeleteApiError,
-            >;
-            let parse_error: Option<String>;
-            match status_code {
-                422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                DeleteDocumentsV1ContextSearchIndexesIndexNameDocumentsDeleteApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteDocumentsByFilterApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -32716,13 +31855,10 @@ impl HttpClient {
     /// Marks the managed search index for deletion and returns it with status deleting. The backing table is dropped asynchronously; poll the index until it returns 404.
     ///
     /// `DELETE /v1/context/search-indexes/{index_name}`
-    pub async fn delete_index_v1_context_search_indexes_index_name_delete(
+    pub async fn delete_index(
         &self,
         index_name: impl AsRef<str>,
-    ) -> Result<
-        DeleteManagedIndexResponse,
-        ApiOpError<DeleteIndexV1ContextSearchIndexesIndexNameDeleteApiError>,
-    > {
+    ) -> Result<DeleteManagedIndexResponse, ApiOpError<DeleteIndexApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/context/search-indexes/{}",
             __pct_encode_path_segment(index_name.as_ref()))
@@ -32783,17 +31919,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<DeleteIndexV1ContextSearchIndexesIndexNameDeleteApiError>;
+            let typed: Option<DeleteIndexApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteIndexV1ContextSearchIndexesIndexNameDeleteApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteIndexApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -32824,13 +31956,10 @@ impl HttpClient {
     /// Delete a fine-tuned model.
     ///
     /// `DELETE /v1/models/{model_id}`
-    pub async fn delete_model_v1_models_model_id_delete(
+    pub async fn delete_model(
         &self,
         model_id: impl AsRef<str>,
-    ) -> Result<
-        DeleteModelResponse,
-        ApiOpError<DeleteModelV1ModelsModelIdDeleteApiError>,
-    > {
+    ) -> Result<DeleteModelResponse, ApiOpError<DeleteModelApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/models/{}",
             __pct_encode_path_segment(model_id.as_ref()))
@@ -32891,15 +32020,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<DeleteModelV1ModelsModelIdDeleteApiError>;
+            let typed: Option<DeleteModelApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteModelV1ModelsModelIdDeleteApiError::Status422(v),
-                            );
+                            typed = Some(DeleteModelApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -32930,13 +32057,10 @@ impl HttpClient {
     /// Delete a pipeline
     ///
     /// `DELETE /v1/observability/pipelines/{pipeline_id}`
-    pub async fn delete_pipeline_v1_observability_pipelines_pipeline_id_delete(
+    pub async fn delete_pipeline(
         &self,
         pipeline_id: impl AsRef<str>,
-    ) -> Result<
-        (),
-        ApiOpError<DeletePipelineV1ObservabilityPipelinesPipelineIdDeleteApiError>,
-    > {
+    ) -> Result<(), ApiOpError<DeletePipelineApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/pipelines/{}",
             __pct_encode_path_segment(pipeline_id.as_ref()))
@@ -32981,19 +32105,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                DeletePipelineV1ObservabilityPipelinesPipelineIdDeleteApiError,
-            >;
+            let typed: Option<DeletePipelineApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeletePipelineV1ObservabilityPipelinesPipelineIdDeleteApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeletePipelineApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33005,11 +32123,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeletePipelineV1ObservabilityPipelinesPipelineIdDeleteApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeletePipelineApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33021,11 +32135,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeletePipelineV1ObservabilityPipelinesPipelineIdDeleteApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeletePipelineApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33037,11 +32147,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeletePipelineV1ObservabilityPipelinesPipelineIdDeleteApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeletePipelineApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33053,11 +32159,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeletePipelineV1ObservabilityPipelinesPipelineIdDeleteApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeletePipelineApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33088,13 +32190,10 @@ impl HttpClient {
     /// Delete a scorer
     ///
     /// `DELETE /v1/observability/scorers/{scorer_slug}`
-    pub async fn delete_scorer_v1_observability_scorers_scorer_slug_delete(
+    pub async fn delete_scorer(
         &self,
         scorer_slug: impl AsRef<str>,
-    ) -> Result<
-        (),
-        ApiOpError<DeleteScorerV1ObservabilityScorersScorerSlugDeleteApiError>,
-    > {
+    ) -> Result<(), ApiOpError<DeleteScorerApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/scorers/{}",
             __pct_encode_path_segment(scorer_slug.as_ref()))
@@ -33139,19 +32238,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                DeleteScorerV1ObservabilityScorersScorerSlugDeleteApiError,
-            >;
+            let typed: Option<DeleteScorerApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteScorerV1ObservabilityScorersScorerSlugDeleteApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteScorerApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33163,11 +32256,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteScorerV1ObservabilityScorersScorerSlugDeleteApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteScorerApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33179,11 +32268,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteScorerV1ObservabilityScorersScorerSlugDeleteApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteScorerApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33195,11 +32280,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteScorerV1ObservabilityScorersScorerSlugDeleteApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteScorerApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33211,11 +32292,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteScorerV1ObservabilityScorersScorerSlugDeleteApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteScorerApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33248,13 +32325,10 @@ impl HttpClient {
     /// Requires the Workspace admin (`workspace_admin`) role.
     ///
     /// `DELETE /v1/service-accounts/{service_account_id}`
-    pub async fn delete_service_account_v1_service_accounts_service_account_id_delete(
+    pub async fn delete_service_account(
         &self,
         service_account_id: impl AsRef<str>,
-    ) -> Result<
-        (),
-        ApiOpError<DeleteServiceAccountV1ServiceAccountsServiceAccountIdDeleteApiError>,
-    > {
+    ) -> Result<(), ApiOpError<DeleteServiceAccountApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/service-accounts/{}",
             __pct_encode_path_segment(service_account_id.as_ref()))
@@ -33299,19 +32373,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                DeleteServiceAccountV1ServiceAccountsServiceAccountIdDeleteApiError,
-            >;
+            let typed: Option<DeleteServiceAccountApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteServiceAccountV1ServiceAccountsServiceAccountIdDeleteApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteServiceAccountApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33343,10 +32411,10 @@ impl HttpClient {
     ///
     /// `DELETE /v1/audio/sessions/{session_id}`
     #[deprecated]
-    pub async fn delete_session_v1_audio_sessions_session_id_delete(
+    pub async fn delete_session(
         &self,
         session_id: impl AsRef<str>,
-    ) -> Result<(), ApiOpError<DeleteSessionV1AudioSessionsSessionIdDeleteApiError>> {
+    ) -> Result<(), ApiOpError<DeleteSessionApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/audio/sessions/{}",
             __pct_encode_path_segment(session_id.as_ref()))
@@ -33391,17 +32459,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<DeleteSessionV1AudioSessionsSessionIdDeleteApiError>;
+            let typed: Option<DeleteSessionApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteSessionV1AudioSessionsSessionIdDeleteApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(DeleteSessionApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33432,10 +32496,10 @@ impl HttpClient {
     /// Delete Trigger
     ///
     /// `DELETE /v1/triggers/{trigger_id}`
-    pub async fn delete_trigger_v1_triggers_trigger_id_delete(
+    pub async fn delete_trigger(
         &self,
         trigger_id: impl AsRef<str>,
-    ) -> Result<(), ApiOpError<DeleteTriggerV1TriggersTriggerIdDeleteApiError>> {
+    ) -> Result<(), ApiOpError<DeleteTriggerApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/triggers/{}",
             __pct_encode_path_segment(trigger_id.as_ref()))
@@ -33480,15 +32544,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<DeleteTriggerV1TriggersTriggerIdDeleteApiError>;
+            let typed: Option<DeleteTriggerApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteTriggerV1TriggersTriggerIdDeleteApiError::Status422(v),
-                            );
+                            typed = Some(DeleteTriggerApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33519,13 +32581,10 @@ impl HttpClient {
     /// Delete a custom voice
     ///
     /// `DELETE /v1/audio/voices/{voice_id}`
-    pub async fn delete_voice_v1_audio_voices_voice_id_delete(
+    pub async fn delete_voice(
         &self,
         voice_id: impl AsRef<str>,
-    ) -> Result<
-        VoiceResponse,
-        ApiOpError<DeleteVoiceV1AudioVoicesVoiceIdDeleteApiError>,
-    > {
+    ) -> Result<VoiceResponse, ApiOpError<DeleteVoiceApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/audio/voices/{}",
             __pct_encode_path_segment(voice_id.as_ref()))
@@ -33586,15 +32645,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<DeleteVoiceV1AudioVoicesVoiceIdDeleteApiError>;
+            let typed: Option<DeleteVoiceApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteVoiceV1AudioVoicesVoiceIdDeleteApiError::Status422(v),
-                            );
+                            typed = Some(DeleteVoiceApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33625,10 +32682,10 @@ impl HttpClient {
     /// Delete Webhook
     ///
     /// `DELETE /v1/webhooks/{webhook_id}`
-    pub async fn delete_webhook_v1_webhooks_webhook_id_delete(
+    pub async fn delete_webhook(
         &self,
         webhook_id: impl AsRef<str>,
-    ) -> Result<(), ApiOpError<DeleteWebhookV1WebhooksWebhookIdDeleteApiError>> {
+    ) -> Result<(), ApiOpError<DeleteWebhookApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/webhooks/{}",
             __pct_encode_path_segment(webhook_id.as_ref()))
@@ -33673,15 +32730,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<DeleteWebhookV1WebhooksWebhookIdDeleteApiError>;
+            let typed: Option<DeleteWebhookApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                DeleteWebhookV1WebhooksWebhookIdDeleteApiError::Status422(v),
-                            );
+                            typed = Some(DeleteWebhookApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33717,9 +32772,9 @@ impl HttpClient {
     /// ``"false"`` / ``null`` (null = not tested, see the matching ``*_reason``).
     ///
     /// `POST /v1/watermarking/detect`
-    pub async fn detections_v1_watermarking_detect_post(
+    pub async fn detections(
         &self,
-        request: DetectionsV1WatermarkingDetectPostRequest,
+        request: DetectionsRequest,
     ) -> Result<DetectionResponse, ApiOpError<serde_json::Value>> {
         let request_url = format!("{}{}", self.base_url, "/v1/watermarking/detect");
         let mut req = self.http_client.post(request_url);
@@ -33814,14 +32869,11 @@ impl HttpClient {
     /// Edit a scorer
     ///
     /// `PATCH /v1/observability/scorers/{scorer_slug}`
-    pub async fn edit_scorer_v1_observability_scorers_scorer_slug_patch(
+    pub async fn edit_scorer(
         &self,
         scorer_slug: impl AsRef<str>,
         request: EditScorerRequest,
-    ) -> Result<
-        Scorer,
-        ApiOpError<EditScorerV1ObservabilityScorersScorerSlugPatchApiError>,
-    > {
+    ) -> Result<Scorer, ApiOpError<EditScorerApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/scorers/{}",
             __pct_encode_path_segment(scorer_slug.as_ref()))
@@ -33885,17 +32937,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<EditScorerV1ObservabilityScorersScorerSlugPatchApiError>;
+            let typed: Option<EditScorerApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                EditScorerV1ObservabilityScorersScorerSlugPatchApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(EditScorerApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33907,11 +32955,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                EditScorerV1ObservabilityScorersScorerSlugPatchApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(EditScorerApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33923,11 +32967,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                EditScorerV1ObservabilityScorersScorerSlugPatchApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(EditScorerApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33939,11 +32979,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                EditScorerV1ObservabilityScorersScorerSlugPatchApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(EditScorerApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33955,11 +32991,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                EditScorerV1ObservabilityScorersScorerSlugPatchApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(EditScorerApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -33990,10 +33022,10 @@ impl HttpClient {
     /// Embeddings
     ///
     /// `POST /v1/embeddings`
-    pub async fn embeddings_v1_embeddings_post(
+    pub async fn embeddings(
         &self,
         request: EmbeddingRequest,
-    ) -> Result<EmbeddingResponse, ApiOpError<EmbeddingsV1EmbeddingsPostApiError>> {
+    ) -> Result<EmbeddingResponse, ApiOpError<EmbeddingsApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/embeddings");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -34054,15 +33086,118 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<EmbeddingsV1EmbeddingsPostApiError>;
+            let typed: Option<EmbeddingsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                EmbeddingsV1EmbeddingsPostApiError::Status422(v),
-                            );
+                            typed = Some(EmbeddingsApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Execute Workflow
+    ///
+    /// Execute Workflow
+    ///
+    /// `POST /v1/workflows/{workflow_identifier}/execute`
+    pub async fn execute_workflow(
+        &self,
+        workflow_identifier: impl AsRef<str>,
+        request: WorkflowExecutionRequest,
+    ) -> Result<ExecuteWorkflowResponse, ApiOpError<ExecuteWorkflowApiError>> {
+        let request_url = format!(
+            "{}{}", self.base_url, format!("/v1/workflows/{}/execute",
+            __pct_encode_path_segment(workflow_identifier.as_ref()))
+        );
+        let mut req = self.http_client.post(request_url);
+        req = req
+            .body(serde_json::to_vec(&request).map_err(HttpError::serialization_error)?)
+            .header("content-type", "application/json");
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            if !name.eq_ignore_ascii_case("accept") {
+                req = req.header(name, value);
+            }
+        }
+        req = req.header(reqwest::header::ACCEPT, "application/json");
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 200u16 {
+            match serde_json::from_str(&body_text) {
+                Ok(body) => Ok(body),
+                Err(e) => {
+                    Err(
+                        ApiOpError::Api(ApiError {
+                            status: status_code,
+                            headers: headers,
+                            body: body_text,
+                            raw_body,
+                            typed: None,
+                            parse_error: Some(
+                                format!("failed to deserialize 2xx response body: {}", e),
+                            ),
+                        }),
+                    )
+                }
+            }
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "200",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<ExecuteWorkflowApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                422u16 => {
+                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(ExecuteWorkflowApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -34094,15 +33229,13 @@ impl HttpClient {
     ///
     /// `POST /v1/workflows/registrations/{workflow_registration_id}/execute`
     #[deprecated]
-    pub async fn execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post(
+    pub async fn execute_workflow_registration(
         &self,
         workflow_registration_id: impl AsRef<str>,
         request: WorkflowExecutionRequest,
     ) -> Result<
-        ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostResponse,
-        ApiOpError<
-            ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostApiError,
-        >,
+        ExecuteWorkflowRegistrationResponse,
+        ApiOpError<ExecuteWorkflowRegistrationApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/registrations/{}/execute",
@@ -34167,132 +33300,14 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostApiError,
-            >;
+            let typed: Option<ExecuteWorkflowRegistrationApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostApiError::Status422(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                _ => {
-                    typed = None;
-                    parse_error = None;
-                }
-            }
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed,
-                    parse_error,
-                }),
-            )
-        }
-    }
-    /// Execute Workflow
-    ///
-    /// Execute Workflow
-    ///
-    /// `POST /v1/workflows/{workflow_identifier}/execute`
-    pub async fn execute_workflow_v1_workflows_workflow_identifier_execute_post(
-        &self,
-        workflow_identifier: impl AsRef<str>,
-        request: WorkflowExecutionRequest,
-    ) -> Result<
-        ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostResponse,
-        ApiOpError<ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostApiError>,
-    > {
-        let request_url = format!(
-            "{}{}", self.base_url, format!("/v1/workflows/{}/execute",
-            __pct_encode_path_segment(workflow_identifier.as_ref()))
-        );
-        let mut req = self.http_client.post(request_url);
-        req = req
-            .body(serde_json::to_vec(&request).map_err(HttpError::serialization_error)?)
-            .header("content-type", "application/json");
-        if let Some(api_key) = &self.api_key {
-            req = req.bearer_auth(api_key);
-        }
-        for (name, value) in &self.custom_headers {
-            if !name.eq_ignore_ascii_case("accept") {
-                req = req.header(name, value);
-            }
-        }
-        req = req.header(reqwest::header::ACCEPT, "application/json");
-        let response = req.send().await?;
-        let status = response.status();
-        let status_code = status.as_u16();
-        let headers = response.headers().clone();
-        let body_bytes = __read_bounded_response_body(
-                response,
-                self.max_response_body_bytes,
-            )
-            .await?;
-        let raw_body = body_bytes;
-        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-        if false || status_code == 200u16 {
-            match serde_json::from_str(&body_text) {
-                Ok(body) => Ok(body),
-                Err(e) => {
-                    Err(
-                        ApiOpError::Api(ApiError {
-                            status: status_code,
-                            headers: headers,
-                            body: body_text,
-                            raw_body,
-                            typed: None,
-                            parse_error: Some(
-                                format!("failed to deserialize 2xx response body: {}", e),
-                            ),
-                        }),
-                    )
-                }
-            }
-        } else if status.is_success() {
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed: None,
-                    parse_error: Some(
-                        format!(
-                            "unexpected successful status {}; generated return type selects `{}`",
-                            status_code, "200",
-                        ),
-                    ),
-                }),
-            )
-        } else {
-            let typed: Option<
-                ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostApiError,
-            >;
-            let parse_error: Option<String>;
-            match status_code {
-                422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostApiError::Status422(
-                                    v,
-                                ),
+                                ExecuteWorkflowRegistrationApiError::Status422(v),
                             );
                             parse_error = None;
                         }
@@ -34324,15 +33339,10 @@ impl HttpClient {
     /// Export to the Files API and retrieve presigned URL to download the resulting JSONL file
     ///
     /// `GET /v1/observability/datasets/{dataset_id}/exports/to-jsonl`
-    pub async fn export_dataset_to_jsonl_v1_observability_datasets_dataset_id_exports_to_jsonl_get(
+    pub async fn export_dataset_to_jsonl(
         &self,
         dataset_id: impl AsRef<str>,
-    ) -> Result<
-        ExportDatasetResponse,
-        ApiOpError<
-            ExportDatasetToJsonlV1ObservabilityDatasetsDatasetIdExportsToJsonlGetApiError,
-        >,
-    > {
+    ) -> Result<ExportDatasetResponse, ApiOpError<ExportDatasetToJsonlApiError>> {
         let request_url = format!(
             "{}{}", self.base_url,
             format!("/v1/observability/datasets/{}/exports/to-jsonl",
@@ -34394,19 +33404,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                ExportDatasetToJsonlV1ObservabilityDatasetsDatasetIdExportsToJsonlGetApiError,
-            >;
+            let typed: Option<ExportDatasetToJsonlApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ExportDatasetToJsonlV1ObservabilityDatasetsDatasetIdExportsToJsonlGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ExportDatasetToJsonlApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -34418,11 +33422,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ExportDatasetToJsonlV1ObservabilityDatasetsDatasetIdExportsToJsonlGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ExportDatasetToJsonlApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -34434,11 +33434,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ExportDatasetToJsonlV1ObservabilityDatasetsDatasetIdExportsToJsonlGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ExportDatasetToJsonlApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -34450,11 +33446,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ExportDatasetToJsonlV1ObservabilityDatasetsDatasetIdExportsToJsonlGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ExportDatasetToJsonlApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -34466,11 +33458,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ExportDatasetToJsonlV1ObservabilityDatasetsDatasetIdExportsToJsonlGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ExportDatasetToJsonlApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -35381,13 +34369,10 @@ impl HttpClient {
     /// FIM completion.
     ///
     /// `POST /v1/fim/completions`
-    pub async fn fim_completion_v1_fim_completions_post(
+    pub async fn fim_completion(
         &self,
         request: FIMCompletionRequest,
-    ) -> Result<
-        FIMCompletionResponse,
-        ApiOpError<FimCompletionV1FimCompletionsPostApiError>,
-    > {
+    ) -> Result<FIMCompletionResponse, ApiOpError<FimCompletionApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/fim/completions");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -35448,15 +34433,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<FimCompletionV1FimCompletionsPostApiError>;
+            let typed: Option<FimCompletionApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                FimCompletionV1FimCompletionsPostApiError::Status422(v),
-                            );
+                            typed = Some(FimCompletionApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -35488,14 +34471,14 @@ impl HttpClient {
     ///
     /// `POST /v1/fim/completions`
     ///Select `text/event-stream` as parsed_sse; accepts response statuses 200. Other successful statuses and mismatched Content-Type values are returned as inspectable API errors.
-    pub async fn fim_completion_v1_fim_completions_post_sse(
+    pub async fn fim_completion_sse(
         &self,
         request: FIMCompletionRequest,
     ) -> Result<
         super::sse::BoxSseStream<
             Result<super::sse::SseEvent<String>, super::sse::StreamingError>,
         >,
-        ApiOpError<FimCompletionV1FimCompletionsPostApiError>,
+        ApiOpError<FimCompletionApiError>,
     > {
         let request_url = format!("{}{}", self.base_url, "/v1/fim/completions");
         let mut req = self.http_client.post(request_url);
@@ -35627,15 +34610,13 @@ impl HttpClient {
                 let headers = response.headers().clone();
                 let raw_body = Vec::new();
                 let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-                let typed: Option<FimCompletionV1FimCompletionsPostApiError>;
+                let typed: Option<FimCompletionApiError>;
                 let parse_error: Option<String>;
                 match status_code {
                     422u16 => {
                         match serde_json::from_str::<HTTPValidationError>(&body_text) {
                             Ok(v) => {
-                                typed = Some(
-                                    FimCompletionV1FimCompletionsPostApiError::Status422(v),
-                                );
+                                typed = Some(FimCompletionApiError::Status422(v));
                                 parse_error = None;
                             }
                             Err(e) => {
@@ -35697,15 +34678,13 @@ impl HttpClient {
                 .await?;
             let raw_body = body_bytes;
             let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-            let typed: Option<FimCompletionV1FimCompletionsPostApiError>;
+            let typed: Option<FimCompletionApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                FimCompletionV1FimCompletionsPostApiError::Status422(v),
-                            );
+                            typed = Some(FimCompletionApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -35742,17 +34721,12 @@ impl HttpClient {
     /// already exists.
     ///
     /// `POST /v1/context/search-indexes/{index_name}/summary_field/{language}`
-    pub async fn generate_managed_index_summary_post_v1_context_search_indexes_index_name_summary_field_language_post(
+    pub async fn generate_managed_index_summary_post(
         &self,
-        language: GenerateManagedIndexSummaryPostV1ContextSearchIndexesIndexNameSummaryFieldLanguagePostLanguage,
+        language: GenerateManagedIndexSummaryPostLanguage,
         index_name: impl AsRef<str>,
         force: Option<bool>,
-    ) -> Result<
-        (),
-        ApiOpError<
-            GenerateManagedIndexSummaryPostV1ContextSearchIndexesIndexNameSummaryFieldLanguagePostApiError,
-        >,
-    > {
+    ) -> Result<(), ApiOpError<GenerateManagedIndexSummaryPostApiError>> {
         let request_url = format!(
             "{}{}", self.base_url,
             format!("/v1/context/search-indexes/{}/summary_field/{}",
@@ -35809,18 +34783,14 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GenerateManagedIndexSummaryPostV1ContextSearchIndexesIndexNameSummaryFieldLanguagePostApiError,
-            >;
+            let typed: Option<GenerateManagedIndexSummaryPostApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                GenerateManagedIndexSummaryPostV1ContextSearchIndexesIndexNameSummaryFieldLanguagePostApiError::Status422(
-                                    v,
-                                ),
+                                GenerateManagedIndexSummaryPostApiError::Status422(v),
                             );
                             parse_error = None;
                         }
@@ -35852,14 +34822,11 @@ impl HttpClient {
     /// Get an audio agent
     ///
     /// `GET /v1/audio/agents/{agent_id}`
-    pub async fn get_agent_v1_audio_agents_agent_id_get(
+    pub async fn get_agent(
         &self,
         agent_id: impl AsRef<str>,
         version: Option<impl AsRef<str>>,
-    ) -> Result<
-        AudioAgentResponse,
-        ApiOpError<GetAgentV1AudioAgentsAgentIdGetApiError>,
-    > {
+    ) -> Result<AudioAgentResponse, ApiOpError<GetAgentApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/audio/agents/{}",
             __pct_encode_path_segment(agent_id.as_ref()))
@@ -35929,15 +34896,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetAgentV1AudioAgentsAgentIdGetApiError>;
+            let typed: Option<GetAgentApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetAgentV1AudioAgentsAgentIdGetApiError::Status422(v),
-                            );
+                            typed = Some(GetAgentApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -35968,14 +34933,11 @@ impl HttpClient {
     /// Get Vibe Work usage by agent for a time range.
     ///
     /// `GET /v1/admin/analytics/vibe/work/usage/by_agent_stats`
-    pub async fn get_by_agent_stats_v1_admin_analytics_vibe_work_usage_by_agent_stats(
+    pub async fn get_by_agent_stats(
         &self,
         start_time: i64,
         end_time: i64,
-    ) -> Result<
-        VibeWorkByAgentStatsOUT,
-        ApiOpError<GetByAgentStatsV1AdminAnalyticsVibeWorkUsageByAgentStatsApiError>,
-    > {
+    ) -> Result<VibeWorkByAgentStatsOUT, ApiOpError<GetByAgentStatsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/admin/analytics/vibe/work/usage/by_agent_stats"
         );
@@ -36043,19 +35005,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetByAgentStatsV1AdminAnalyticsVibeWorkUsageByAgentStatsApiError,
-            >;
+            let typed: Option<GetByAgentStatsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetByAgentStatsV1AdminAnalyticsVibeWorkUsageByAgentStatsApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetByAgentStatsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -36086,15 +35042,12 @@ impl HttpClient {
     /// Get Vibe Work usage over time.
     ///
     /// `GET /v1/admin/analytics/vibe/work/usage/by_time_stats`
-    pub async fn get_by_time_stats_v1_admin_analytics_vibe_work_usage_by_time_stats(
+    pub async fn get_by_time_stats(
         &self,
         start_time: i64,
         end_time: i64,
         granularity: Option<impl AsRef<str>>,
-    ) -> Result<
-        VibeWorkByTimeStatsOUT,
-        ApiOpError<GetByTimeStatsV1AdminAnalyticsVibeWorkUsageByTimeStatsApiError>,
-    > {
+    ) -> Result<VibeWorkByTimeStatsOUT, ApiOpError<GetByTimeStatsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/admin/analytics/vibe/work/usage/by_time_stats"
         );
@@ -36165,19 +35118,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetByTimeStatsV1AdminAnalyticsVibeWorkUsageByTimeStatsApiError,
-            >;
+            let typed: Option<GetByTimeStatsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetByTimeStatsV1AdminAnalyticsVibeWorkUsageByTimeStatsApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetByTimeStatsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -36208,14 +35155,11 @@ impl HttpClient {
     /// Get Vibe Work usage by user for a time range.
     ///
     /// `GET /v1/admin/analytics/vibe/work/usage/by_user_stats`
-    pub async fn get_by_user_stats_v1_admin_analytics_vibe_work_usage_by_user_stats(
+    pub async fn get_by_user_stats(
         &self,
         start_time: i64,
         end_time: i64,
-    ) -> Result<
-        VibeWorkByUserStatsOUT,
-        ApiOpError<GetByUserStatsV1AdminAnalyticsVibeWorkUsageByUserStatsApiError>,
-    > {
+    ) -> Result<VibeWorkByUserStatsOUT, ApiOpError<GetByUserStatsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/admin/analytics/vibe/work/usage/by_user_stats"
         );
@@ -36283,19 +35227,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetByUserStatsV1AdminAnalyticsVibeWorkUsageByUserStatsApiError,
-            >;
+            let typed: Option<GetByUserStatsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetByUserStatsV1AdminAnalyticsVibeWorkUsageByUserStatsApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetByUserStatsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -36326,14 +35264,11 @@ impl HttpClient {
     /// Returns a single chunk by its canonical id. A 404 means no chunk with that id exists in the index.
     ///
     /// `GET /v1/context/search-indexes/{index_name}/chunks/{chunk_id}`
-    pub async fn get_chunk_index_v1_context_search_indexes_index_name_chunks_chunk_id_get(
+    pub async fn get_chunk_index(
         &self,
         index_name: impl AsRef<str>,
         chunk_id: impl AsRef<str>,
-    ) -> Result<
-        NavigationResponse,
-        ApiOpError<GetChunkIndexV1ContextSearchIndexesIndexNameChunksChunkIdGetApiError>,
-    > {
+    ) -> Result<NavigationResponse, ApiOpError<GetChunkIndexApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/context/search-indexes/{}/chunks/{}",
             __pct_encode_path_segment(index_name.as_ref()),
@@ -36395,19 +35330,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetChunkIndexV1ContextSearchIndexesIndexNameChunksChunkIdGetApiError,
-            >;
+            let typed: Option<GetChunkIndexApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetChunkIndexV1ContextSearchIndexesIndexNameChunksChunkIdGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetChunkIndexApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -36438,12 +35367,9 @@ impl HttpClient {
     /// For the current workspace, lists all of the registered ingestion pipeline configurations.
     ///
     /// `GET /v1/rag/ingestion_pipeline_configurations`
-    pub async fn get_configs_v1_rag_ingestion_pipeline_configurations_get(
+    pub async fn get_configs(
         &self,
-    ) -> Result<
-        GetConfigsV1RagIngestionPipelineConfigurationsGetResponse,
-        ApiOpError<serde_json::Value>,
-    > {
+    ) -> Result<GetConfigsResponse, ApiOpError<serde_json::Value>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/rag/ingestion_pipeline_configurations"
         );
@@ -36536,13 +35462,10 @@ impl HttpClient {
     /// Get dataset by ID or slug
     ///
     /// `GET /v1/observability/datasets/{dataset_id}`
-    pub async fn get_dataset_by_id_v1_observability_datasets_dataset_id_get(
+    pub async fn get_dataset_by_id(
         &self,
         dataset_id: impl AsRef<str>,
-    ) -> Result<
-        DatasetPreview,
-        ApiOpError<GetDatasetByIdV1ObservabilityDatasetsDatasetIdGetApiError>,
-    > {
+    ) -> Result<DatasetPreview, ApiOpError<GetDatasetByIdApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/datasets/{}",
             __pct_encode_path_segment(dataset_id.as_ref()))
@@ -36603,17 +35526,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetDatasetByIdV1ObservabilityDatasetsDatasetIdGetApiError>;
+            let typed: Option<GetDatasetByIdApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetByIdV1ObservabilityDatasetsDatasetIdGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetByIdApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -36625,11 +35544,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetByIdV1ObservabilityDatasetsDatasetIdGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetByIdApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -36641,11 +35556,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetByIdV1ObservabilityDatasetsDatasetIdGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetByIdApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -36657,11 +35568,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetByIdV1ObservabilityDatasetsDatasetIdGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetByIdApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -36673,11 +35580,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetByIdV1ObservabilityDatasetsDatasetIdGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetByIdApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -36708,16 +35611,11 @@ impl HttpClient {
     /// Get status of a dataset import task
     ///
     /// `GET /v1/observability/datasets/{dataset_id}/tasks/{task_id}`
-    pub async fn get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get(
+    pub async fn get_dataset_import_task(
         &self,
         dataset_id: impl AsRef<str>,
         task_id: impl AsRef<str>,
-    ) -> Result<
-        DatasetImportTask,
-        ApiOpError<
-            GetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGetApiError,
-        >,
-    > {
+    ) -> Result<DatasetImportTask, ApiOpError<GetDatasetImportTaskApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/datasets/{}/tasks/{}",
             __pct_encode_path_segment(dataset_id.as_ref()),
@@ -36779,19 +35677,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGetApiError,
-            >;
+            let typed: Option<GetDatasetImportTaskApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetImportTaskApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -36803,11 +35695,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetImportTaskApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -36819,11 +35707,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetImportTaskApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -36835,11 +35719,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetImportTaskApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -36851,11 +35731,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetImportTaskApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -36886,14 +35762,14 @@ impl HttpClient {
     /// List import tasks for the given dataset
     ///
     /// `GET /v1/observability/datasets/{dataset_id}/tasks`
-    pub async fn get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get(
+    pub async fn get_dataset_import_tasks(
         &self,
         dataset_id: impl AsRef<str>,
         page_size: Option<i64>,
         page: Option<i64>,
     ) -> Result<
         ListDatasetImportTasksResponse,
-        ApiOpError<GetDatasetImportTasksV1ObservabilityDatasetsDatasetIdTasksGetApiError>,
+        ApiOpError<GetDatasetImportTasksApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/datasets/{}/tasks",
@@ -36967,19 +35843,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetDatasetImportTasksV1ObservabilityDatasetsDatasetIdTasksGetApiError,
-            >;
+            let typed: Option<GetDatasetImportTasksApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetImportTasksV1ObservabilityDatasetsDatasetIdTasksGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetImportTasksApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -36991,11 +35861,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetImportTasksV1ObservabilityDatasetsDatasetIdTasksGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetImportTasksApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37007,11 +35873,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetImportTasksV1ObservabilityDatasetsDatasetIdTasksGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetImportTasksApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37023,11 +35885,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetImportTasksV1ObservabilityDatasetsDatasetIdTasksGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetImportTasksApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37039,11 +35897,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetImportTasksV1ObservabilityDatasetsDatasetIdTasksGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetImportTasksApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37074,15 +35928,10 @@ impl HttpClient {
     /// Get the content of a given dataset record
     ///
     /// `GET /v1/observability/dataset-records/{dataset_record_id}`
-    pub async fn get_dataset_record_v1_observability_dataset_records_dataset_record_id_get(
+    pub async fn get_dataset_record(
         &self,
         dataset_record_id: impl AsRef<str>,
-    ) -> Result<
-        DatasetRecord,
-        ApiOpError<
-            GetDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdGetApiError,
-        >,
-    > {
+    ) -> Result<DatasetRecord, ApiOpError<GetDatasetRecordApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/dataset-records/{}",
             __pct_encode_path_segment(dataset_record_id.as_ref()))
@@ -37143,19 +35992,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdGetApiError,
-            >;
+            let typed: Option<GetDatasetRecordApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetRecordApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37167,11 +36010,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetRecordApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37183,11 +36022,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetRecordApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37199,11 +36034,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetRecordApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37215,11 +36046,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetRecordApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37250,17 +36077,14 @@ impl HttpClient {
     /// List existing records in the dataset
     ///
     /// `GET /v1/observability/datasets/{dataset_id}/records`
-    pub async fn get_dataset_records_v1_observability_datasets_dataset_id_records_get(
+    pub async fn get_dataset_records(
         &self,
         dataset_id: impl AsRef<str>,
         split: Option<impl AsRef<str>>,
         split_path: Option<impl AsRef<str>>,
         page_size: Option<i64>,
         page: Option<i64>,
-    ) -> Result<
-        ListDatasetRecordsResponse,
-        ApiOpError<GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetApiError>,
-    > {
+    ) -> Result<ListDatasetRecordsResponse, ApiOpError<GetDatasetRecordsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/datasets/{}/records",
             __pct_encode_path_segment(dataset_id.as_ref()))
@@ -37339,19 +36163,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetApiError,
-            >;
+            let typed: Option<GetDatasetRecordsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetRecordsApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37363,11 +36181,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetRecordsApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37379,11 +36193,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetRecordsApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37395,11 +36205,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetRecordsApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37411,11 +36217,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDatasetRecordsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37446,15 +36248,12 @@ impl HttpClient {
     /// List existing datasets
     ///
     /// `GET /v1/observability/datasets`
-    pub async fn get_datasets_v1_observability_datasets_get(
+    pub async fn get_datasets(
         &self,
         page_size: Option<i64>,
         page: Option<i64>,
         q: Option<impl AsRef<str>>,
-    ) -> Result<
-        ListDatasetsResponse,
-        ApiOpError<GetDatasetsV1ObservabilityDatasetsGetApiError>,
-    > {
+    ) -> Result<ListDatasetsResponse, ApiOpError<GetDatasetsApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/observability/datasets");
         let mut req = self.http_client.get(request_url);
         {
@@ -37527,15 +36326,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetDatasetsV1ObservabilityDatasetsGetApiError>;
+            let typed: Option<GetDatasetsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetsV1ObservabilityDatasetsGetApiError::Status400(v),
-                            );
+                            typed = Some(GetDatasetsApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37547,9 +36344,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetsV1ObservabilityDatasetsGetApiError::Status404(v),
-                            );
+                            typed = Some(GetDatasetsApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37561,9 +36356,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetsV1ObservabilityDatasetsGetApiError::Status408(v),
-                            );
+                            typed = Some(GetDatasetsApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37575,9 +36368,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetsV1ObservabilityDatasetsGetApiError::Status409(v),
-                            );
+                            typed = Some(GetDatasetsApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37589,9 +36380,118 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDatasetsV1ObservabilityDatasetsGetApiError::Status422(v),
-                            );
+                            typed = Some(GetDatasetsApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Get Deployment
+    ///
+    /// Get Deployment
+    ///
+    /// `GET /v1/workflows/deployments/{name}`
+    pub async fn get_deployment(
+        &self,
+        name: impl AsRef<str>,
+        workflow_name: Option<impl AsRef<str>>,
+    ) -> Result<DeploymentDetailResponse, ApiOpError<GetDeploymentApiError>> {
+        let request_url = format!(
+            "{}{}", self.base_url, format!("/v1/workflows/deployments/{}",
+            __pct_encode_path_segment(name.as_ref()))
+        );
+        let mut req = self.http_client.get(request_url);
+        {
+            let mut query_params: Vec<(String, String)> = Vec::new();
+            if let Some(v) = workflow_name {
+                query_params.push(("workflow_name".to_string(), v.as_ref().to_string()));
+            }
+            if !query_params.is_empty() {
+                req = req.query(&query_params);
+            }
+        }
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            if !name.eq_ignore_ascii_case("accept") {
+                req = req.header(name, value);
+            }
+        }
+        req = req.header(reqwest::header::ACCEPT, "application/json");
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 200u16 {
+            match serde_json::from_str(&body_text) {
+                Ok(body) => Ok(body),
+                Err(e) => {
+                    Err(
+                        ApiOpError::Api(ApiError {
+                            status: status_code,
+                            headers: headers,
+                            body: body_text,
+                            raw_body,
+                            typed: None,
+                            parse_error: Some(
+                                format!("failed to deserialize 2xx response body: {}", e),
+                            ),
+                        }),
+                    )
+                }
+            }
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "200",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<GetDeploymentApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                422u16 => {
+                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetDeploymentApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37625,13 +36525,10 @@ impl HttpClient {
     /// A deployment that builds from a repository answers 404.
     ///
     /// `GET /v1/workflows/deployments/{name}/archive`
-    pub async fn get_deployment_archive_v1_workflows_deployments_name_archive_get(
+    pub async fn get_deployment_archive(
         &self,
         name: impl AsRef<str>,
-    ) -> Result<
-        DeploymentArchiveResponse,
-        ApiOpError<GetDeploymentArchiveV1WorkflowsDeploymentsNameArchiveGetApiError>,
-    > {
+    ) -> Result<DeploymentArchiveResponse, ApiOpError<GetDeploymentArchiveApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/deployments/{}/archive",
             __pct_encode_path_segment(name.as_ref()))
@@ -37692,19 +36589,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetDeploymentArchiveV1WorkflowsDeploymentsNameArchiveGetApiError,
-            >;
+            let typed: Option<GetDeploymentArchiveApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetDeploymentArchiveV1WorkflowsDeploymentsNameArchiveGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetDeploymentArchiveApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -37875,138 +36766,18 @@ impl HttpClient {
             )
         }
     }
-    /// Get Deployment
-    ///
-    /// Get Deployment
-    ///
-    /// `GET /v1/workflows/deployments/{name}`
-    pub async fn get_deployment_v1_workflows_deployments_name_get(
-        &self,
-        name: impl AsRef<str>,
-        workflow_name: Option<impl AsRef<str>>,
-    ) -> Result<
-        DeploymentDetailResponse,
-        ApiOpError<GetDeploymentV1WorkflowsDeploymentsNameGetApiError>,
-    > {
-        let request_url = format!(
-            "{}{}", self.base_url, format!("/v1/workflows/deployments/{}",
-            __pct_encode_path_segment(name.as_ref()))
-        );
-        let mut req = self.http_client.get(request_url);
-        {
-            let mut query_params: Vec<(String, String)> = Vec::new();
-            if let Some(v) = workflow_name {
-                query_params.push(("workflow_name".to_string(), v.as_ref().to_string()));
-            }
-            if !query_params.is_empty() {
-                req = req.query(&query_params);
-            }
-        }
-        if let Some(api_key) = &self.api_key {
-            req = req.bearer_auth(api_key);
-        }
-        for (name, value) in &self.custom_headers {
-            if !name.eq_ignore_ascii_case("accept") {
-                req = req.header(name, value);
-            }
-        }
-        req = req.header(reqwest::header::ACCEPT, "application/json");
-        let response = req.send().await?;
-        let status = response.status();
-        let status_code = status.as_u16();
-        let headers = response.headers().clone();
-        let body_bytes = __read_bounded_response_body(
-                response,
-                self.max_response_body_bytes,
-            )
-            .await?;
-        let raw_body = body_bytes;
-        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-        if false || status_code == 200u16 {
-            match serde_json::from_str(&body_text) {
-                Ok(body) => Ok(body),
-                Err(e) => {
-                    Err(
-                        ApiOpError::Api(ApiError {
-                            status: status_code,
-                            headers: headers,
-                            body: body_text,
-                            raw_body,
-                            typed: None,
-                            parse_error: Some(
-                                format!("failed to deserialize 2xx response body: {}", e),
-                            ),
-                        }),
-                    )
-                }
-            }
-        } else if status.is_success() {
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed: None,
-                    parse_error: Some(
-                        format!(
-                            "unexpected successful status {}; generated return type selects `{}`",
-                            status_code, "200",
-                        ),
-                    ),
-                }),
-            )
-        } else {
-            let typed: Option<GetDeploymentV1WorkflowsDeploymentsNameGetApiError>;
-            let parse_error: Option<String>;
-            match status_code {
-                422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                GetDeploymentV1WorkflowsDeploymentsNameGetApiError::Status422(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                _ => {
-                    typed = None;
-                    parse_error = None;
-                }
-            }
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed,
-                    parse_error,
-                }),
-            )
-        }
-    }
     /// Get a specific record from an evaluation run
     ///
     /// Get a specific record from an evaluation run
     ///
     /// `GET /v1/observability/evaluation-runs_v2/{run_id}/records/{record_id}`
-    pub async fn get_evaluation_run_record_v2_v1_observability_evaluation_runs_v2_run_id_records_record_id_get(
+    pub async fn get_evaluation_run_record_v2(
         &self,
         run_id: impl AsRef<str>,
         record_id: impl AsRef<str>,
     ) -> Result<
         EvaluationRunRecordV2Response,
-        ApiOpError<
-            GetEvaluationRunRecordV2V1ObservabilityEvaluationRunsV2RunIdRecordsRecordIdGetApiError,
-        >,
+        ApiOpError<GetEvaluationRunRecordV2ApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url,
@@ -38070,19 +36841,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetEvaluationRunRecordV2V1ObservabilityEvaluationRunsV2RunIdRecordsRecordIdGetApiError,
-            >;
+            let typed: Option<GetEvaluationRunRecordV2ApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetEvaluationRunRecordV2V1ObservabilityEvaluationRunsV2RunIdRecordsRecordIdGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetEvaluationRunRecordV2ApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38094,11 +36859,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetEvaluationRunRecordV2V1ObservabilityEvaluationRunsV2RunIdRecordsRecordIdGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetEvaluationRunRecordV2ApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38110,11 +36871,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetEvaluationRunRecordV2V1ObservabilityEvaluationRunsV2RunIdRecordsRecordIdGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetEvaluationRunRecordV2ApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38126,11 +36883,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetEvaluationRunRecordV2V1ObservabilityEvaluationRunsV2RunIdRecordsRecordIdGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetEvaluationRunRecordV2ApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38142,11 +36895,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetEvaluationRunRecordV2V1ObservabilityEvaluationRunsV2RunIdRecordsRecordIdGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetEvaluationRunRecordV2ApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38177,12 +36926,12 @@ impl HttpClient {
     /// Get a specific evaluation run by ID
     ///
     /// `GET /v1/observability/evaluation-runs_v2/{run_id}`
-    pub async fn get_evaluation_run_v2_v1_observability_evaluation_runs_v2_run_id_get(
+    pub async fn get_evaluation_run_v2(
         &self,
         run_id: impl AsRef<str>,
     ) -> Result<
         EvaluationRunV2WithRefsResponse,
-        ApiOpError<GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetApiError>,
+        ApiOpError<GetEvaluationRunV2ApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/evaluation-runs_v2/{}",
@@ -38244,19 +36993,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetApiError,
-            >;
+            let typed: Option<GetEvaluationRunV2ApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetEvaluationRunV2ApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38268,11 +37011,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetEvaluationRunV2ApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38284,11 +37023,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetEvaluationRunV2ApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38300,11 +37035,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetEvaluationRunV2ApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38316,11 +37047,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetEvaluationRunV2ApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38351,13 +37078,10 @@ impl HttpClient {
     /// Get evaluation by slug
     ///
     /// `GET /v1/observability/evaluations_v2/{evaluation_slug}`
-    pub async fn get_evaluation_v2_v1_observability_evaluations_v2_evaluation_slug_get(
+    pub async fn get_evaluation_v2(
         &self,
         evaluation_slug: impl AsRef<str>,
-    ) -> Result<
-        EvaluationV2,
-        ApiOpError<GetEvaluationV2V1ObservabilityEvaluationsV2EvaluationSlugGetApiError>,
-    > {
+    ) -> Result<EvaluationV2, ApiOpError<GetEvaluationV2ApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/evaluations_v2/{}",
             __pct_encode_path_segment(evaluation_slug.as_ref()))
@@ -38418,19 +37142,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetEvaluationV2V1ObservabilityEvaluationsV2EvaluationSlugGetApiError,
-            >;
+            let typed: Option<GetEvaluationV2ApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetEvaluationV2V1ObservabilityEvaluationsV2EvaluationSlugGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetEvaluationV2ApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38442,11 +37160,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetEvaluationV2V1ObservabilityEvaluationsV2EvaluationSlugGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetEvaluationV2ApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38458,11 +37172,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetEvaluationV2V1ObservabilityEvaluationsV2EvaluationSlugGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetEvaluationV2ApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38474,11 +37184,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetEvaluationV2V1ObservabilityEvaluationsV2EvaluationSlugGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetEvaluationV2ApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38490,11 +37196,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetEvaluationV2V1ObservabilityEvaluationsV2EvaluationSlugGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetEvaluationV2ApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38525,13 +37227,10 @@ impl HttpClient {
     /// Returns the managed search index with the given name.
     ///
     /// `GET /v1/context/search-indexes/{index_name}`
-    pub async fn get_index_v1_context_search_indexes_index_name_get(
+    pub async fn get_index(
         &self,
         index_name: impl AsRef<str>,
-    ) -> Result<
-        ManagedIndexResponse,
-        ApiOpError<GetIndexV1ContextSearchIndexesIndexNameGetApiError>,
-    > {
+    ) -> Result<ManagedIndexResponse, ApiOpError<GetIndexApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/context/search-indexes/{}",
             __pct_encode_path_segment(index_name.as_ref()))
@@ -38592,17 +37291,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetIndexV1ContextSearchIndexesIndexNameGetApiError>;
+            let typed: Option<GetIndexApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetIndexV1ContextSearchIndexesIndexNameGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetIndexApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38633,17 +37328,12 @@ impl HttpClient {
     /// Get options for a log field
     ///
     /// `GET /v1/observability/logs/fields/{field_name}/options`
-    pub async fn get_log_field_options_v1_observability_logs_fields_field_name_options_get(
+    pub async fn get_log_field_options(
         &self,
         field_name: impl AsRef<str>,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
-    ) -> Result<
-        GetLogFieldOptions,
-        ApiOpError<
-            GetLogFieldOptionsV1ObservabilityLogsFieldsFieldNameOptionsGetApiError,
-        >,
-    > {
+    ) -> Result<GetLogFieldOptions, ApiOpError<GetLogFieldOptionsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/logs/fields/{}/options",
             __pct_encode_path_segment(field_name.as_ref()))
@@ -38716,19 +37406,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetLogFieldOptionsV1ObservabilityLogsFieldsFieldNameOptionsGetApiError,
-            >;
+            let typed: Option<GetLogFieldOptionsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetLogFieldOptionsV1ObservabilityLogsFieldsFieldNameOptionsGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetLogFieldOptionsApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38740,11 +37424,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetLogFieldOptionsV1ObservabilityLogsFieldsFieldNameOptionsGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetLogFieldOptionsApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38756,11 +37436,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetLogFieldOptionsV1ObservabilityLogsFieldsFieldNameOptionsGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetLogFieldOptionsApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38772,11 +37448,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetLogFieldOptionsV1ObservabilityLogsFieldsFieldNameOptionsGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetLogFieldOptionsApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38788,11 +37460,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetLogFieldOptionsV1ObservabilityLogsFieldsFieldNameOptionsGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetLogFieldOptionsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38823,12 +37491,9 @@ impl HttpClient {
     /// Get log field definitions
     ///
     /// `GET /v1/observability/logs/fields`
-    pub async fn get_log_fields_v1_observability_logs_fields_get(
+    pub async fn get_log_fields(
         &self,
-    ) -> Result<
-        GetLogFields,
-        ApiOpError<GetLogFieldsV1ObservabilityLogsFieldsGetApiError>,
-    > {
+    ) -> Result<GetLogFields, ApiOpError<GetLogFieldsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/observability/logs/fields"
         );
@@ -38888,17 +37553,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetLogFieldsV1ObservabilityLogsFieldsGetApiError>;
+            let typed: Option<GetLogFieldsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetLogFieldsV1ObservabilityLogsFieldsGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetLogFieldsApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38910,11 +37571,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetLogFieldsV1ObservabilityLogsFieldsGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetLogFieldsApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38926,11 +37583,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetLogFieldsV1ObservabilityLogsFieldsGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetLogFieldsApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38942,11 +37595,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetLogFieldsV1ObservabilityLogsFieldsGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetLogFieldsApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38958,11 +37607,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetLogFieldsV1ObservabilityLogsFieldsGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetLogFieldsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -38993,16 +37638,11 @@ impl HttpClient {
     /// Retrieve the summary field for a managed index if it exists
     ///
     /// `GET /v1/context/search-indexes/{index_name}/summary_field/{language}`
-    pub async fn get_managed_index_summary_v1_context_search_indexes_index_name_summary_field_language_get(
+    pub async fn get_managed_index_summary(
         &self,
-        language: GetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguageGetLanguage,
+        language: GetManagedIndexSummaryLanguage,
         index_name: impl AsRef<str>,
-    ) -> Result<
-        GetSummaryResponseSummary,
-        ApiOpError<
-            GetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguageGetApiError,
-        >,
-    > {
+    ) -> Result<GetSummaryResponseSummary, ApiOpError<GetManagedIndexSummaryApiError>> {
         let request_url = format!(
             "{}{}", self.base_url,
             format!("/v1/context/search-indexes/{}/summary_field/{}",
@@ -39065,19 +37705,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguageGetApiError,
-            >;
+            let typed: Option<GetManagedIndexSummaryApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguageGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetManagedIndexSummaryApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39108,13 +37742,10 @@ impl HttpClient {
     /// Get an optimization by id (with its anchored evaluation + project)
     ///
     /// `GET /v1/observability/optimizations/{optimization_id}`
-    pub async fn get_optimization_v1_observability_optimizations_optimization_id_get(
+    pub async fn get_optimization(
         &self,
         optimization_id: impl AsRef<str>,
-    ) -> Result<
-        OptimizationDetail,
-        ApiOpError<GetOptimizationV1ObservabilityOptimizationsOptimizationIdGetApiError>,
-    > {
+    ) -> Result<OptimizationDetail, ApiOpError<GetOptimizationApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/optimizations/{}",
             __pct_encode_path_segment(optimization_id.as_ref()))
@@ -39175,19 +37806,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetOptimizationV1ObservabilityOptimizationsOptimizationIdGetApiError,
-            >;
+            let typed: Option<GetOptimizationApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetOptimizationV1ObservabilityOptimizationsOptimizationIdGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetOptimizationApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39199,11 +37824,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetOptimizationV1ObservabilityOptimizationsOptimizationIdGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetOptimizationApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39215,11 +37836,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetOptimizationV1ObservabilityOptimizationsOptimizationIdGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetOptimizationApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39231,11 +37848,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetOptimizationV1ObservabilityOptimizationsOptimizationIdGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetOptimizationApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39247,11 +37860,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetOptimizationV1ObservabilityOptimizationsOptimizationIdGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetOptimizationApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39282,16 +37891,11 @@ impl HttpClient {
     /// Get Vibe Code usage for the Organization.
     ///
     /// `GET /v1/admin/analytics/vibe/code/usage/by_organization`
-    pub async fn get_organization_stats_v1_admin_analytics_vibe_code_usage_by_organization(
+    pub async fn get_organization_stats(
         &self,
         start_time: i64,
         end_time: i64,
-    ) -> Result<
-        VibeOrganizationStatsOUT,
-        ApiOpError<
-            GetOrganizationStatsV1AdminAnalyticsVibeCodeUsageByOrganizationApiError,
-        >,
-    > {
+    ) -> Result<VibeOrganizationStatsOUT, ApiOpError<GetOrganizationStatsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/admin/analytics/vibe/code/usage/by_organization"
         );
@@ -39359,19 +37963,162 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetOrganizationStatsV1AdminAnalyticsVibeCodeUsageByOrganizationApiError,
-            >;
+            let typed: Option<GetOrganizationStatsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetOrganizationStatsV1AdminAnalyticsVibeCodeUsageByOrganizationApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetOrganizationStatsApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Get a pipeline
+    ///
+    /// Get a pipeline
+    ///
+    /// `GET /v1/observability/pipelines/{pipeline_id}`
+    pub async fn get_pipeline(
+        &self,
+        pipeline_id: impl AsRef<str>,
+    ) -> Result<Pipeline, ApiOpError<GetPipelineApiError>> {
+        let request_url = format!(
+            "{}{}", self.base_url, format!("/v1/observability/pipelines/{}",
+            __pct_encode_path_segment(pipeline_id.as_ref()))
+        );
+        let mut req = self.http_client.get(request_url);
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            if !name.eq_ignore_ascii_case("accept") {
+                req = req.header(name, value);
+            }
+        }
+        req = req.header(reqwest::header::ACCEPT, "application/json");
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 200u16 {
+            match serde_json::from_str(&body_text) {
+                Ok(body) => Ok(body),
+                Err(e) => {
+                    Err(
+                        ApiOpError::Api(ApiError {
+                            status: status_code,
+                            headers: headers,
+                            body: body_text,
+                            raw_body,
+                            typed: None,
+                            parse_error: Some(
+                                format!("failed to deserialize 2xx response body: {}", e),
+                            ),
+                        }),
+                    )
+                }
+            }
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "200",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<GetPipelineApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                400u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetPipelineApiError::Status400(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                404u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetPipelineApiError::Status404(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                408u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetPipelineApiError::Status408(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                409u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetPipelineApiError::Status409(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                422u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetPipelineApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39402,15 +38149,10 @@ impl HttpClient {
     /// Get pipeline result field definitions
     ///
     /// `GET /v1/observability/pipelines/{pipeline_id}/results/fields`
-    pub async fn get_pipeline_result_fields_v1_observability_pipelines_pipeline_id_results_fields_get(
+    pub async fn get_pipeline_result_fields(
         &self,
         pipeline_id: impl AsRef<str>,
-    ) -> Result<
-        GetPipelineResultFields,
-        ApiOpError<
-            GetPipelineResultFieldsV1ObservabilityPipelinesPipelineIdResultsFieldsGetApiError,
-        >,
-    > {
+    ) -> Result<GetPipelineResultFields, ApiOpError<GetPipelineResultFieldsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url,
             format!("/v1/observability/pipelines/{}/results/fields",
@@ -39472,19 +38214,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetPipelineResultFieldsV1ObservabilityPipelinesPipelineIdResultsFieldsGetApiError,
-            >;
+            let typed: Option<GetPipelineResultFieldsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetPipelineResultFieldsV1ObservabilityPipelinesPipelineIdResultsFieldsGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetPipelineResultFieldsApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39496,11 +38232,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetPipelineResultFieldsV1ObservabilityPipelinesPipelineIdResultsFieldsGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetPipelineResultFieldsApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39512,11 +38244,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetPipelineResultFieldsV1ObservabilityPipelinesPipelineIdResultsFieldsGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetPipelineResultFieldsApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39528,11 +38256,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetPipelineResultFieldsV1ObservabilityPipelinesPipelineIdResultsFieldsGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetPipelineResultFieldsApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39544,11 +38268,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetPipelineResultFieldsV1ObservabilityPipelinesPipelineIdResultsFieldsGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetPipelineResultFieldsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39574,21 +38294,18 @@ impl HttpClient {
             )
         }
     }
-    /// Get a pipeline
+    /// Get project by slug
     ///
-    /// Get a pipeline
+    /// Get project by slug
     ///
-    /// `GET /v1/observability/pipelines/{pipeline_id}`
-    pub async fn get_pipeline_v1_observability_pipelines_pipeline_id_get(
+    /// `GET /v1/observability/projects/{project_slug}`
+    pub async fn get_project(
         &self,
-        pipeline_id: impl AsRef<str>,
-    ) -> Result<
-        Pipeline,
-        ApiOpError<GetPipelineV1ObservabilityPipelinesPipelineIdGetApiError>,
-    > {
+        project_slug: impl AsRef<str>,
+    ) -> Result<Project, ApiOpError<GetProjectApiError>> {
         let request_url = format!(
-            "{}{}", self.base_url, format!("/v1/observability/pipelines/{}",
-            __pct_encode_path_segment(pipeline_id.as_ref()))
+            "{}{}", self.base_url, format!("/v1/observability/projects/{}",
+            __pct_encode_path_segment(project_slug.as_ref()))
         );
         let mut req = self.http_client.get(request_url);
         if let Some(api_key) = &self.api_key {
@@ -39646,17 +38363,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetPipelineV1ObservabilityPipelinesPipelineIdGetApiError>;
+            let typed: Option<GetProjectApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetPipelineV1ObservabilityPipelinesPipelineIdGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetProjectApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39668,11 +38381,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetPipelineV1ObservabilityPipelinesPipelineIdGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetProjectApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39684,11 +38393,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetPipelineV1ObservabilityPipelinesPipelineIdGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetProjectApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39700,11 +38405,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetPipelineV1ObservabilityPipelinesPipelineIdGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetProjectApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39716,11 +38417,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetPipelineV1ObservabilityPipelinesPipelineIdGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetProjectApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39751,17 +38448,12 @@ impl HttpClient {
     /// List evaluations for a project
     ///
     /// `GET /v1/observability/projects/{project_slug}/evaluations_v2`
-    pub async fn get_project_evaluations_v2_v1_observability_projects_project_slug_evaluations_v2_get(
+    pub async fn get_project_evaluations_v2(
         &self,
         project_slug: impl AsRef<str>,
         page_size: Option<i64>,
         page: Option<i64>,
-    ) -> Result<
-        EvaluationsV2,
-        ApiOpError<
-            GetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2GetApiError,
-        >,
-    > {
+    ) -> Result<EvaluationsV2, ApiOpError<GetProjectEvaluationsV2ApiError>> {
         let request_url = format!(
             "{}{}", self.base_url,
             format!("/v1/observability/projects/{}/evaluations_v2",
@@ -39835,19 +38527,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2GetApiError,
-            >;
+            let typed: Option<GetProjectEvaluationsV2ApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2GetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetProjectEvaluationsV2ApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39859,11 +38545,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2GetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetProjectEvaluationsV2ApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39875,11 +38557,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2GetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetProjectEvaluationsV2ApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39891,11 +38569,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2GetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetProjectEvaluationsV2ApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -39907,183 +38581,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2GetApiError::Status422(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                _ => {
-                    typed = None;
-                    parse_error = None;
-                }
-            }
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed,
-                    parse_error,
-                }),
-            )
-        }
-    }
-    /// Get project by slug
-    ///
-    /// Get project by slug
-    ///
-    /// `GET /v1/observability/projects/{project_slug}`
-    pub async fn get_project_v1_observability_projects_project_slug_get(
-        &self,
-        project_slug: impl AsRef<str>,
-    ) -> Result<
-        Project,
-        ApiOpError<GetProjectV1ObservabilityProjectsProjectSlugGetApiError>,
-    > {
-        let request_url = format!(
-            "{}{}", self.base_url, format!("/v1/observability/projects/{}",
-            __pct_encode_path_segment(project_slug.as_ref()))
-        );
-        let mut req = self.http_client.get(request_url);
-        if let Some(api_key) = &self.api_key {
-            req = req.bearer_auth(api_key);
-        }
-        for (name, value) in &self.custom_headers {
-            if !name.eq_ignore_ascii_case("accept") {
-                req = req.header(name, value);
-            }
-        }
-        req = req.header(reqwest::header::ACCEPT, "application/json");
-        let response = req.send().await?;
-        let status = response.status();
-        let status_code = status.as_u16();
-        let headers = response.headers().clone();
-        let body_bytes = __read_bounded_response_body(
-                response,
-                self.max_response_body_bytes,
-            )
-            .await?;
-        let raw_body = body_bytes;
-        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-        if false || status_code == 200u16 {
-            match serde_json::from_str(&body_text) {
-                Ok(body) => Ok(body),
-                Err(e) => {
-                    Err(
-                        ApiOpError::Api(ApiError {
-                            status: status_code,
-                            headers: headers,
-                            body: body_text,
-                            raw_body,
-                            typed: None,
-                            parse_error: Some(
-                                format!("failed to deserialize 2xx response body: {}", e),
-                            ),
-                        }),
-                    )
-                }
-            }
-        } else if status.is_success() {
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed: None,
-                    parse_error: Some(
-                        format!(
-                            "unexpected successful status {}; generated return type selects `{}`",
-                            status_code, "200",
-                        ),
-                    ),
-                }),
-            )
-        } else {
-            let typed: Option<GetProjectV1ObservabilityProjectsProjectSlugGetApiError>;
-            let parse_error: Option<String>;
-            match status_code {
-                400u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                GetProjectV1ObservabilityProjectsProjectSlugGetApiError::Status400(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                404u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                GetProjectV1ObservabilityProjectsProjectSlugGetApiError::Status404(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                408u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                GetProjectV1ObservabilityProjectsProjectSlugGetApiError::Status408(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                409u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                GetProjectV1ObservabilityProjectsProjectSlugGetApiError::Status409(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                422u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                GetProjectV1ObservabilityProjectsProjectSlugGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetProjectEvaluationsV2ApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -40114,12 +38612,12 @@ impl HttpClient {
     /// List projects
     ///
     /// `GET /v1/observability/projects`
-    pub async fn get_projects_v1_observability_projects_get(
+    pub async fn get_projects(
         &self,
         q: Option<impl AsRef<str>>,
         page_size: Option<i64>,
         page: Option<i64>,
-    ) -> Result<Projects, ApiOpError<GetProjectsV1ObservabilityProjectsGetApiError>> {
+    ) -> Result<Projects, ApiOpError<GetProjectsApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/observability/projects");
         let mut req = self.http_client.get(request_url);
         {
@@ -40192,15 +38690,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetProjectsV1ObservabilityProjectsGetApiError>;
+            let typed: Option<GetProjectsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetProjectsV1ObservabilityProjectsGetApiError::Status400(v),
-                            );
+                            typed = Some(GetProjectsApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -40212,9 +38708,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetProjectsV1ObservabilityProjectsGetApiError::Status404(v),
-                            );
+                            typed = Some(GetProjectsApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -40226,9 +38720,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetProjectsV1ObservabilityProjectsGetApiError::Status408(v),
-                            );
+                            typed = Some(GetProjectsApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -40240,9 +38732,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetProjectsV1ObservabilityProjectsGetApiError::Status409(v),
-                            );
+                            typed = Some(GetProjectsApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -40254,9 +38744,108 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetProjectsV1ObservabilityProjectsGetApiError::Status422(v),
-                            );
+                            typed = Some(GetProjectsApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Get Run
+    ///
+    /// Get Run
+    ///
+    /// `GET /v1/workflows/runs/{run_id}`
+    pub async fn get_run(
+        &self,
+        run_id: impl AsRef<str>,
+    ) -> Result<WorkflowExecutionResponse, ApiOpError<GetRunApiError>> {
+        let request_url = format!(
+            "{}{}", self.base_url, format!("/v1/workflows/runs/{}",
+            __pct_encode_path_segment(run_id.as_ref()))
+        );
+        let mut req = self.http_client.get(request_url);
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            if !name.eq_ignore_ascii_case("accept") {
+                req = req.header(name, value);
+            }
+        }
+        req = req.header(reqwest::header::ACCEPT, "application/json");
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 200u16 {
+            match serde_json::from_str(&body_text) {
+                Ok(body) => Ok(body),
+                Err(e) => {
+                    Err(
+                        ApiOpError::Api(ApiError {
+                            status: status_code,
+                            headers: headers,
+                            body: body_text,
+                            raw_body,
+                            typed: None,
+                            parse_error: Some(
+                                format!("failed to deserialize 2xx response body: {}", e),
+                            ),
+                        }),
+                    )
+                }
+            }
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "200",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<GetRunApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                422u16 => {
+                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetRunApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -40287,14 +38876,11 @@ impl HttpClient {
     /// Get Run History
     ///
     /// `GET /v1/workflows/runs/{run_id}/history`
-    pub async fn get_run_history_v1_workflows_runs_run_id_history_get(
+    pub async fn get_run_history(
         &self,
         run_id: impl AsRef<str>,
         decode_payloads: Option<bool>,
-    ) -> Result<
-        GetRunHistoryV1WorkflowsRunsRunIdHistoryGetResponse,
-        ApiOpError<GetRunHistoryV1WorkflowsRunsRunIdHistoryGetApiError>,
-    > {
+    ) -> Result<GetRunHistoryResponse, ApiOpError<GetRunHistoryApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/runs/{}/history",
             __pct_encode_path_segment(run_id.as_ref()))
@@ -40364,123 +38950,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetRunHistoryV1WorkflowsRunsRunIdHistoryGetApiError>;
+            let typed: Option<GetRunHistoryApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetRunHistoryV1WorkflowsRunsRunIdHistoryGetApiError::Status422(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                _ => {
-                    typed = None;
-                    parse_error = None;
-                }
-            }
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed,
-                    parse_error,
-                }),
-            )
-        }
-    }
-    /// Get Run
-    ///
-    /// Get Run
-    ///
-    /// `GET /v1/workflows/runs/{run_id}`
-    pub async fn get_run_v1_workflows_runs_run_id_get(
-        &self,
-        run_id: impl AsRef<str>,
-    ) -> Result<
-        WorkflowExecutionResponse,
-        ApiOpError<GetRunV1WorkflowsRunsRunIdGetApiError>,
-    > {
-        let request_url = format!(
-            "{}{}", self.base_url, format!("/v1/workflows/runs/{}",
-            __pct_encode_path_segment(run_id.as_ref()))
-        );
-        let mut req = self.http_client.get(request_url);
-        if let Some(api_key) = &self.api_key {
-            req = req.bearer_auth(api_key);
-        }
-        for (name, value) in &self.custom_headers {
-            if !name.eq_ignore_ascii_case("accept") {
-                req = req.header(name, value);
-            }
-        }
-        req = req.header(reqwest::header::ACCEPT, "application/json");
-        let response = req.send().await?;
-        let status = response.status();
-        let status_code = status.as_u16();
-        let headers = response.headers().clone();
-        let body_bytes = __read_bounded_response_body(
-                response,
-                self.max_response_body_bytes,
-            )
-            .await?;
-        let raw_body = body_bytes;
-        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-        if false || status_code == 200u16 {
-            match serde_json::from_str(&body_text) {
-                Ok(body) => Ok(body),
-                Err(e) => {
-                    Err(
-                        ApiOpError::Api(ApiError {
-                            status: status_code,
-                            headers: headers,
-                            body: body_text,
-                            raw_body,
-                            typed: None,
-                            parse_error: Some(
-                                format!("failed to deserialize 2xx response body: {}", e),
-                            ),
-                        }),
-                    )
-                }
-            }
-        } else if status.is_success() {
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed: None,
-                    parse_error: Some(
-                        format!(
-                            "unexpected successful status {}; generated return type selects `{}`",
-                            status_code, "200",
-                        ),
-                    ),
-                }),
-            )
-        } else {
-            let typed: Option<GetRunV1WorkflowsRunsRunIdGetApiError>;
-            let parse_error: Option<String>;
-            match status_code {
-                422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                GetRunV1WorkflowsRunsRunIdGetApiError::Status422(v),
-                            );
+                            typed = Some(GetRunHistoryApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -40511,13 +38987,10 @@ impl HttpClient {
     /// Get Schedule
     ///
     /// `GET /v1/workflows/schedules/{schedule_id}`
-    pub async fn get_schedule_v1_workflows_schedules_schedule_id_get(
+    pub async fn get_schedule(
         &self,
         schedule_id: impl AsRef<str>,
-    ) -> Result<
-        ScheduleDefinitionOutput,
-        ApiOpError<GetScheduleV1WorkflowsSchedulesScheduleIdGetApiError>,
-    > {
+    ) -> Result<ScheduleDefinitionOutput, ApiOpError<GetScheduleApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/schedules/{}",
             __pct_encode_path_segment(schedule_id.as_ref()))
@@ -40578,17 +39051,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetScheduleV1WorkflowsSchedulesScheduleIdGetApiError>;
+            let typed: Option<GetScheduleApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetScheduleV1WorkflowsSchedulesScheduleIdGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetScheduleApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -40619,7 +39088,7 @@ impl HttpClient {
     /// Get Schedules
     ///
     /// `GET /v1/workflows/schedules`
-    pub async fn get_schedules_v1_workflows_schedules_get(
+    pub async fn get_schedules(
         &self,
         workflow_name: Option<impl AsRef<str>>,
         user_id: Option<impl AsRef<str>>,
@@ -40627,10 +39096,7 @@ impl HttpClient {
         search: Option<impl AsRef<str>>,
         page_size: Option<impl AsRef<str>>,
         next_page_token: Option<impl AsRef<str>>,
-    ) -> Result<
-        WorkflowScheduleListResponse,
-        ApiOpError<GetSchedulesV1WorkflowsSchedulesGetApiError>,
-    > {
+    ) -> Result<WorkflowScheduleListResponse, ApiOpError<GetSchedulesApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/workflows/schedules");
         let mut req = self.http_client.get(request_url);
         {
@@ -40713,189 +39179,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetSchedulesV1WorkflowsSchedulesGetApiError>;
+            let typed: Option<GetSchedulesApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSchedulesV1WorkflowsSchedulesGetApiError::Status422(v),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                _ => {
-                    typed = None;
-                    parse_error = None;
-                }
-            }
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed,
-                    parse_error,
-                }),
-            )
-        }
-    }
-    /// Get a Mistral scorer template by slug
-    ///
-    /// Get a Mistral scorer template by slug
-    ///
-    /// `GET /v1/observability/scorer-templates/{slug}`
-    pub async fn get_scorer_template_v1_observability_scorer_templates_slug_get(
-        &self,
-        slug: impl AsRef<str>,
-    ) -> Result<
-        ScorerTemplate,
-        ApiOpError<GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetApiError>,
-    > {
-        let request_url = format!(
-            "{}{}", self.base_url, format!("/v1/observability/scorer-templates/{}",
-            __pct_encode_path_segment(slug.as_ref()))
-        );
-        let mut req = self.http_client.get(request_url);
-        if let Some(api_key) = &self.api_key {
-            req = req.bearer_auth(api_key);
-        }
-        for (name, value) in &self.custom_headers {
-            if !name.eq_ignore_ascii_case("accept") {
-                req = req.header(name, value);
-            }
-        }
-        req = req.header(reqwest::header::ACCEPT, "application/json");
-        let response = req.send().await?;
-        let status = response.status();
-        let status_code = status.as_u16();
-        let headers = response.headers().clone();
-        let body_bytes = __read_bounded_response_body(
-                response,
-                self.max_response_body_bytes,
-            )
-            .await?;
-        let raw_body = body_bytes;
-        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-        if false || status_code == 200u16 {
-            match serde_json::from_str(&body_text) {
-                Ok(body) => Ok(body),
-                Err(e) => {
-                    Err(
-                        ApiOpError::Api(ApiError {
-                            status: status_code,
-                            headers: headers,
-                            body: body_text,
-                            raw_body,
-                            typed: None,
-                            parse_error: Some(
-                                format!("failed to deserialize 2xx response body: {}", e),
-                            ),
-                        }),
-                    )
-                }
-            }
-        } else if status.is_success() {
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed: None,
-                    parse_error: Some(
-                        format!(
-                            "unexpected successful status {}; generated return type selects `{}`",
-                            status_code, "200",
-                        ),
-                    ),
-                }),
-            )
-        } else {
-            let typed: Option<
-                GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetApiError,
-            >;
-            let parse_error: Option<String>;
-            match status_code {
-                400u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetApiError::Status400(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                404u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetApiError::Status404(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                408u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetApiError::Status408(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                409u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetApiError::Status409(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                422u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSchedulesApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -40926,13 +39216,10 @@ impl HttpClient {
     /// Get a scorer by slug
     ///
     /// `GET /v1/observability/scorers/{scorer_slug}`
-    pub async fn get_scorer_v1_observability_scorers_scorer_slug_get(
+    pub async fn get_scorer(
         &self,
         scorer_slug: impl AsRef<str>,
-    ) -> Result<
-        Scorer,
-        ApiOpError<GetScorerV1ObservabilityScorersScorerSlugGetApiError>,
-    > {
+    ) -> Result<Scorer, ApiOpError<GetScorerApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/scorers/{}",
             __pct_encode_path_segment(scorer_slug.as_ref()))
@@ -40993,17 +39280,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetScorerV1ObservabilityScorersScorerSlugGetApiError>;
+            let typed: Option<GetScorerApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetScorerV1ObservabilityScorersScorerSlugGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetScorerApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -41015,11 +39298,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetScorerV1ObservabilityScorersScorerSlugGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetScorerApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -41031,11 +39310,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetScorerV1ObservabilityScorersScorerSlugGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetScorerApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -41047,11 +39322,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetScorerV1ObservabilityScorersScorerSlugGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetScorerApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -41063,11 +39334,156 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetScorerV1ObservabilityScorersScorerSlugGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetScorerApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Get a Mistral scorer template by slug
+    ///
+    /// Get a Mistral scorer template by slug
+    ///
+    /// `GET /v1/observability/scorer-templates/{slug}`
+    pub async fn get_scorer_template(
+        &self,
+        slug: impl AsRef<str>,
+    ) -> Result<ScorerTemplate, ApiOpError<GetScorerTemplateApiError>> {
+        let request_url = format!(
+            "{}{}", self.base_url, format!("/v1/observability/scorer-templates/{}",
+            __pct_encode_path_segment(slug.as_ref()))
+        );
+        let mut req = self.http_client.get(request_url);
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            if !name.eq_ignore_ascii_case("accept") {
+                req = req.header(name, value);
+            }
+        }
+        req = req.header(reqwest::header::ACCEPT, "application/json");
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 200u16 {
+            match serde_json::from_str(&body_text) {
+                Ok(body) => Ok(body),
+                Err(e) => {
+                    Err(
+                        ApiOpError::Api(ApiError {
+                            status: status_code,
+                            headers: headers,
+                            body: body_text,
+                            raw_body,
+                            typed: None,
+                            parse_error: Some(
+                                format!("failed to deserialize 2xx response body: {}", e),
+                            ),
+                        }),
+                    )
+                }
+            }
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "200",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<GetScorerTemplateApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                400u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetScorerTemplateApiError::Status400(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                404u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetScorerTemplateApiError::Status404(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                408u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetScorerTemplateApiError::Status408(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                409u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetScorerTemplateApiError::Status409(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                422u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetScorerTemplateApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -41098,16 +39514,11 @@ impl HttpClient {
     /// Get one version of a scorer
     ///
     /// `GET /v1/observability/scorers/{scorer_slug}/versions/{version}`
-    pub async fn get_scorer_version_v1_observability_scorers_scorer_slug_versions_version_get(
+    pub async fn get_scorer_version(
         &self,
         scorer_slug: impl AsRef<str>,
         version: i64,
-    ) -> Result<
-        ScorerVersion,
-        ApiOpError<
-            GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetApiError,
-        >,
-    > {
+    ) -> Result<ScorerVersion, ApiOpError<GetScorerVersionApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/scorers/{}/versions/{}",
             __pct_encode_path_segment(scorer_slug.as_ref()), __pct_encode_path_segment(&
@@ -41169,19 +39580,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetApiError,
-            >;
+            let typed: Option<GetScorerVersionApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetScorerVersionApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -41193,11 +39598,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetScorerVersionApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -41209,11 +39610,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetScorerVersionApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -41225,11 +39622,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetScorerVersionApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -41241,11 +39634,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetScorerVersionApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -41279,13 +39668,10 @@ impl HttpClient {
     /// Only the former returns the account's `role_ids`.
     ///
     /// `GET /v1/service-accounts/{service_account_id}`
-    pub async fn get_service_account_v1_service_accounts_service_account_id_get(
+    pub async fn get_service_account(
         &self,
         service_account_id: impl AsRef<str>,
-    ) -> Result<
-        ServiceAccount,
-        ApiOpError<GetServiceAccountV1ServiceAccountsServiceAccountIdGetApiError>,
-    > {
+    ) -> Result<ServiceAccount, ApiOpError<GetServiceAccountApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/service-accounts/{}",
             __pct_encode_path_segment(service_account_id.as_ref()))
@@ -41346,19 +39732,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetServiceAccountV1ServiceAccountsServiceAccountIdGetApiError,
-            >;
+            let typed: Option<GetServiceAccountApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetServiceAccountV1ServiceAccountsServiceAccountIdGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetServiceAccountApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -41389,13 +39769,10 @@ impl HttpClient {
     /// Retrieve an audio agent session with the transcript of its conversation.
     ///
     /// `GET /v1/audio/sessions/{session_id}`
-    pub async fn get_session_v1_audio_sessions_session_id_get(
+    pub async fn get_session(
         &self,
         session_id: impl AsRef<str>,
-    ) -> Result<
-        AudioSessionResponse,
-        ApiOpError<GetSessionV1AudioSessionsSessionIdGetApiError>,
-    > {
+    ) -> Result<AudioSessionResponse, ApiOpError<GetSessionApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/audio/sessions/{}",
             __pct_encode_path_segment(session_id.as_ref()))
@@ -41456,15 +39833,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetSessionV1AudioSessionsSessionIdGetApiError>;
+            let typed: Option<GetSessionApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSessionV1AudioSessionsSessionIdGetApiError::Status422(v),
-                            );
+                            typed = Some(GetSessionApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -41495,14 +39870,12 @@ impl HttpClient {
     /// Get statistics for a specific evaluation run
     ///
     /// `GET /v1/observability/evaluation-runs_v2/{run_id}/statistics`
-    pub async fn get_single_evaluation_run_statistics_v2_v1_observability_evaluation_runs_v2_run_id_statistics_get(
+    pub async fn get_single_evaluation_run_statistics_v2(
         &self,
         run_id: impl AsRef<str>,
     ) -> Result<
         RunStatisticsResponse,
-        ApiOpError<
-            GetSingleEvaluationRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsGetApiError,
-        >,
+        ApiOpError<GetSingleEvaluationRunStatisticsV2ApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url,
@@ -41565,18 +39938,14 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetSingleEvaluationRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsGetApiError,
-            >;
+            let typed: Option<GetSingleEvaluationRunStatisticsV2ApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                GetSingleEvaluationRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsGetApiError::Status400(
-                                    v,
-                                ),
+                                GetSingleEvaluationRunStatisticsV2ApiError::Status400(v),
                             );
                             parse_error = None;
                         }
@@ -41590,9 +39959,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                GetSingleEvaluationRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsGetApiError::Status404(
-                                    v,
-                                ),
+                                GetSingleEvaluationRunStatisticsV2ApiError::Status404(v),
                             );
                             parse_error = None;
                         }
@@ -41606,9 +39973,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                GetSingleEvaluationRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsGetApiError::Status408(
-                                    v,
-                                ),
+                                GetSingleEvaluationRunStatisticsV2ApiError::Status408(v),
                             );
                             parse_error = None;
                         }
@@ -41622,9 +39987,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                GetSingleEvaluationRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsGetApiError::Status409(
-                                    v,
-                                ),
+                                GetSingleEvaluationRunStatisticsV2ApiError::Status409(v),
                             );
                             parse_error = None;
                         }
@@ -41638,9 +40001,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                GetSingleEvaluationRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsGetApiError::Status422(
-                                    v,
-                                ),
+                                GetSingleEvaluationRunStatisticsV2ApiError::Status422(v),
                             );
                             parse_error = None;
                         }
@@ -41672,16 +40033,13 @@ impl HttpClient {
     /// Get span by id
     ///
     /// `GET /v1/observability/traces/{trace_id}/spans/{span_id}`
-    pub async fn get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get(
+    pub async fn get_span_by_id(
         &self,
         trace_id: impl AsRef<str>,
         span_id: impl AsRef<str>,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
-    ) -> Result<
-        GetSpan,
-        ApiOpError<GetSpanByIdV1ObservabilityTracesTraceIdSpansSpanIdGetApiError>,
-    > {
+    ) -> Result<GetSpan, ApiOpError<GetSpanByIdApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/traces/{}/spans/{}",
             __pct_encode_path_segment(trace_id.as_ref()),
@@ -41755,19 +40113,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetSpanByIdV1ObservabilityTracesTraceIdSpansSpanIdGetApiError,
-            >;
+            let typed: Option<GetSpanByIdApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanByIdV1ObservabilityTracesTraceIdSpansSpanIdGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanByIdApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -41779,11 +40131,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanByIdV1ObservabilityTracesTraceIdSpansSpanIdGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanByIdApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -41795,11 +40143,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanByIdV1ObservabilityTracesTraceIdSpansSpanIdGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanByIdApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -41811,11 +40155,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanByIdV1ObservabilityTracesTraceIdSpansSpanIdGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanByIdApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -41827,11 +40167,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanByIdV1ObservabilityTracesTraceIdSpansSpanIdGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanByIdApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -41862,16 +40198,14 @@ impl HttpClient {
     /// Get options for a span evaluation field
     ///
     /// `GET /v1/observability/spans/evaluations/fields/{field_name}/options`
-    pub async fn get_span_evaluation_field_options_v1_observability_spans_evaluations_fields_field_name_options_get(
+    pub async fn get_span_evaluation_field_options(
         &self,
         field_name: impl AsRef<str>,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
     ) -> Result<
         GetSpanEvaluationFieldOptions,
-        ApiOpError<
-            GetSpanEvaluationFieldOptionsV1ObservabilitySpansEvaluationsFieldsFieldNameOptionsGetApiError,
-        >,
+        ApiOpError<GetSpanEvaluationFieldOptionsApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url,
@@ -41946,18 +40280,14 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetSpanEvaluationFieldOptionsV1ObservabilitySpansEvaluationsFieldsFieldNameOptionsGetApiError,
-            >;
+            let typed: Option<GetSpanEvaluationFieldOptionsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                GetSpanEvaluationFieldOptionsV1ObservabilitySpansEvaluationsFieldsFieldNameOptionsGetApiError::Status400(
-                                    v,
-                                ),
+                                GetSpanEvaluationFieldOptionsApiError::Status400(v),
                             );
                             parse_error = None;
                         }
@@ -41971,9 +40301,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                GetSpanEvaluationFieldOptionsV1ObservabilitySpansEvaluationsFieldsFieldNameOptionsGetApiError::Status404(
-                                    v,
-                                ),
+                                GetSpanEvaluationFieldOptionsApiError::Status404(v),
                             );
                             parse_error = None;
                         }
@@ -41987,9 +40315,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                GetSpanEvaluationFieldOptionsV1ObservabilitySpansEvaluationsFieldsFieldNameOptionsGetApiError::Status408(
-                                    v,
-                                ),
+                                GetSpanEvaluationFieldOptionsApiError::Status408(v),
                             );
                             parse_error = None;
                         }
@@ -42003,9 +40329,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                GetSpanEvaluationFieldOptionsV1ObservabilitySpansEvaluationsFieldsFieldNameOptionsGetApiError::Status409(
-                                    v,
-                                ),
+                                GetSpanEvaluationFieldOptionsApiError::Status409(v),
                             );
                             parse_error = None;
                         }
@@ -42019,9 +40343,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                GetSpanEvaluationFieldOptionsV1ObservabilitySpansEvaluationsFieldsFieldNameOptionsGetApiError::Status422(
-                                    v,
-                                ),
+                                GetSpanEvaluationFieldOptionsApiError::Status422(v),
                             );
                             parse_error = None;
                         }
@@ -42053,14 +40375,9 @@ impl HttpClient {
     /// Get span evaluation field definitions
     ///
     /// `GET /v1/observability/spans/evaluations/fields`
-    pub async fn get_span_evaluation_fields_v1_observability_spans_evaluations_fields_get(
+    pub async fn get_span_evaluation_fields(
         &self,
-    ) -> Result<
-        GetSpanEvaluationFields,
-        ApiOpError<
-            GetSpanEvaluationFieldsV1ObservabilitySpansEvaluationsFieldsGetApiError,
-        >,
-    > {
+    ) -> Result<GetSpanEvaluationFields, ApiOpError<GetSpanEvaluationFieldsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/observability/spans/evaluations/fields"
         );
@@ -42120,19 +40437,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetSpanEvaluationFieldsV1ObservabilitySpansEvaluationsFieldsGetApiError,
-            >;
+            let typed: Option<GetSpanEvaluationFieldsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanEvaluationFieldsV1ObservabilitySpansEvaluationsFieldsGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanEvaluationFieldsApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -42144,11 +40455,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanEvaluationFieldsV1ObservabilitySpansEvaluationsFieldsGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanEvaluationFieldsApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -42160,11 +40467,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanEvaluationFieldsV1ObservabilitySpansEvaluationsFieldsGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanEvaluationFieldsApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -42176,11 +40479,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanEvaluationFieldsV1ObservabilitySpansEvaluationsFieldsGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanEvaluationFieldsApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -42192,11 +40491,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanEvaluationFieldsV1ObservabilitySpansEvaluationsFieldsGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanEvaluationFieldsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -42227,17 +40522,12 @@ impl HttpClient {
     /// Get options for a span field
     ///
     /// `GET /v1/observability/spans/fields/{field_name}/options`
-    pub async fn get_span_field_options_v1_observability_spans_fields_field_name_options_get(
+    pub async fn get_span_field_options(
         &self,
         field_name: impl AsRef<str>,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
-    ) -> Result<
-        GetSpanFieldOptions,
-        ApiOpError<
-            GetSpanFieldOptionsV1ObservabilitySpansFieldsFieldNameOptionsGetApiError,
-        >,
-    > {
+    ) -> Result<GetSpanFieldOptions, ApiOpError<GetSpanFieldOptionsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/spans/fields/{}/options",
             __pct_encode_path_segment(field_name.as_ref()))
@@ -42310,19 +40600,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetSpanFieldOptionsV1ObservabilitySpansFieldsFieldNameOptionsGetApiError,
-            >;
+            let typed: Option<GetSpanFieldOptionsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanFieldOptionsV1ObservabilitySpansFieldsFieldNameOptionsGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanFieldOptionsApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -42334,11 +40618,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanFieldOptionsV1ObservabilitySpansFieldsFieldNameOptionsGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanFieldOptionsApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -42350,11 +40630,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanFieldOptionsV1ObservabilitySpansFieldsFieldNameOptionsGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanFieldOptionsApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -42366,11 +40642,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanFieldOptionsV1ObservabilitySpansFieldsFieldNameOptionsGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanFieldOptionsApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -42382,11 +40654,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanFieldOptionsV1ObservabilitySpansFieldsFieldNameOptionsGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanFieldOptionsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -42417,12 +40685,9 @@ impl HttpClient {
     /// Get span field definitions
     ///
     /// `GET /v1/observability/spans/fields`
-    pub async fn get_span_fields_v1_observability_spans_fields_get(
+    pub async fn get_span_fields(
         &self,
-    ) -> Result<
-        GetSpanFields,
-        ApiOpError<GetSpanFieldsV1ObservabilitySpansFieldsGetApiError>,
-    > {
+    ) -> Result<GetSpanFields, ApiOpError<GetSpanFieldsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/observability/spans/fields"
         );
@@ -42482,17 +40747,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetSpanFieldsV1ObservabilitySpansFieldsGetApiError>;
+            let typed: Option<GetSpanFieldsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanFieldsV1ObservabilitySpansFieldsGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanFieldsApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -42504,11 +40765,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanFieldsV1ObservabilitySpansFieldsGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanFieldsApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -42520,11 +40777,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanFieldsV1ObservabilitySpansFieldsGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanFieldsApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -42536,11 +40789,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanFieldsV1ObservabilitySpansFieldsGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanFieldsApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -42552,11 +40801,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetSpanFieldsV1ObservabilitySpansFieldsGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetSpanFieldsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -42589,7 +40834,7 @@ impl HttpClient {
     /// One of `root_workflow_exec_id`, `parent_workflow_exec_id` or `workflow_exec_id` is required.
     ///
     /// `GET /v1/workflows/events/stream`
-    pub async fn get_stream_events_v1_workflows_events_stream_get<
+    pub async fn get_stream_events<
         __Param0: AsRef<str>,
         __Param1: AsRef<str>,
         __Param2: AsRef<str>,
@@ -42602,7 +40847,7 @@ impl HttpClient {
         __Param9: AsRef<str>,
     >(
         &self,
-        scope: Option<GetStreamEventsV1WorkflowsEventsStreamGetScope>,
+        scope: Option<GetStreamEventsScope>,
         activity_name: Option<__Param0>,
         activity_id: Option<__Param1>,
         workflow_name: Option<__Param2>,
@@ -42618,7 +40863,7 @@ impl HttpClient {
         impl futures_util::Stream<
             Item = Result<bytes::Bytes, reqwest::Error>,
         > + 'static + use<__Param0, __Param1, __Param2, __Param3, __Param4, __Param5, __Param6, __Param7, __Param8, __Param9>,
-        ApiOpError<GetStreamEventsV1WorkflowsEventsStreamGetApiError>,
+        ApiOpError<GetStreamEventsApiError>,
     > {
         let request_url = format!("{}{}", self.base_url, "/v1/workflows/events/stream");
         let mut req = self.http_client.get(request_url);
@@ -42712,17 +40957,13 @@ impl HttpClient {
                 .await?;
             let raw_body = body_bytes;
             let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-            let typed: Option<GetStreamEventsV1WorkflowsEventsStreamGetApiError>;
+            let typed: Option<GetStreamEventsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetStreamEventsV1WorkflowsEventsStreamGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetStreamEventsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -42756,9 +40997,9 @@ impl HttpClient {
     ///
     /// `GET /v1/workflows/events/stream`
     ///Select `text/event-stream` as parsed_sse; accepts response statuses 200. Other successful statuses and mismatched Content-Type values are returned as inspectable API errors.
-    pub async fn get_stream_events_v1_workflows_events_stream_get_sse(
+    pub async fn get_stream_events_sse(
         &self,
-        scope: Option<GetStreamEventsV1WorkflowsEventsStreamGetScope>,
+        scope: Option<GetStreamEventsScope>,
         activity_name: Option<impl AsRef<str>>,
         activity_id: Option<impl AsRef<str>>,
         workflow_name: Option<impl AsRef<str>>,
@@ -42774,7 +41015,7 @@ impl HttpClient {
         super::sse::BoxSseStream<
             Result<super::sse::SseEvent<String>, super::sse::StreamingError>,
         >,
-        ApiOpError<GetStreamEventsV1WorkflowsEventsStreamGetApiError>,
+        ApiOpError<GetStreamEventsApiError>,
     > {
         let request_url = format!("{}{}", self.base_url, "/v1/workflows/events/stream");
         let mut req = self.http_client.get(request_url);
@@ -42953,17 +41194,13 @@ impl HttpClient {
                 let headers = response.headers().clone();
                 let raw_body = Vec::new();
                 let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-                let typed: Option<GetStreamEventsV1WorkflowsEventsStreamGetApiError>;
+                let typed: Option<GetStreamEventsApiError>;
                 let parse_error: Option<String>;
                 match status_code {
                     422u16 => {
                         match serde_json::from_str::<HTTPValidationError>(&body_text) {
                             Ok(v) => {
-                                typed = Some(
-                                    GetStreamEventsV1WorkflowsEventsStreamGetApiError::Status422(
-                                        v,
-                                    ),
-                                );
+                                typed = Some(GetStreamEventsApiError::Status422(v));
                                 parse_error = None;
                             }
                             Err(e) => {
@@ -43025,17 +41262,13 @@ impl HttpClient {
                 .await?;
             let raw_body = body_bytes;
             let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-            let typed: Option<GetStreamEventsV1WorkflowsEventsStreamGetApiError>;
+            let typed: Option<GetStreamEventsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetStreamEventsV1WorkflowsEventsStreamGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetStreamEventsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43066,13 +41299,10 @@ impl HttpClient {
     /// Get trace by id
     ///
     /// `GET /v1/observability/traces/{trace_id}`
-    pub async fn get_trace_by_id_v1_observability_traces_trace_id_get(
+    pub async fn get_trace_by_id(
         &self,
         trace_id: impl AsRef<str>,
-    ) -> Result<
-        GetTrace,
-        ApiOpError<GetTraceByIdV1ObservabilityTracesTraceIdGetApiError>,
-    > {
+    ) -> Result<GetTrace, ApiOpError<GetTraceByIdApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/traces/{}",
             __pct_encode_path_segment(trace_id.as_ref()))
@@ -43133,17 +41363,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetTraceByIdV1ObservabilityTracesTraceIdGetApiError>;
+            let typed: Option<GetTraceByIdApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceByIdV1ObservabilityTracesTraceIdGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceByIdApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43155,11 +41381,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceByIdV1ObservabilityTracesTraceIdGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceByIdApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43171,11 +41393,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceByIdV1ObservabilityTracesTraceIdGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceByIdApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43187,11 +41405,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceByIdV1ObservabilityTracesTraceIdGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceByIdApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43203,11 +41417,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceByIdV1ObservabilityTracesTraceIdGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceByIdApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43238,17 +41448,12 @@ impl HttpClient {
     /// Get options for a trace field
     ///
     /// `GET /v1/observability/traces/fields/{field_name}/options`
-    pub async fn get_trace_field_options_v1_observability_traces_fields_field_name_options_get(
+    pub async fn get_trace_field_options(
         &self,
         field_name: impl AsRef<str>,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
-    ) -> Result<
-        GetTraceFieldOptions,
-        ApiOpError<
-            GetTraceFieldOptionsV1ObservabilityTracesFieldsFieldNameOptionsGetApiError,
-        >,
-    > {
+    ) -> Result<GetTraceFieldOptions, ApiOpError<GetTraceFieldOptionsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/traces/fields/{}/options",
             __pct_encode_path_segment(field_name.as_ref()))
@@ -43321,19 +41526,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetTraceFieldOptionsV1ObservabilityTracesFieldsFieldNameOptionsGetApiError,
-            >;
+            let typed: Option<GetTraceFieldOptionsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceFieldOptionsV1ObservabilityTracesFieldsFieldNameOptionsGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceFieldOptionsApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43345,11 +41544,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceFieldOptionsV1ObservabilityTracesFieldsFieldNameOptionsGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceFieldOptionsApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43361,11 +41556,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceFieldOptionsV1ObservabilityTracesFieldsFieldNameOptionsGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceFieldOptionsApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43377,11 +41568,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceFieldOptionsV1ObservabilityTracesFieldsFieldNameOptionsGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceFieldOptionsApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43393,11 +41580,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceFieldOptionsV1ObservabilityTracesFieldsFieldNameOptionsGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceFieldOptionsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43428,12 +41611,9 @@ impl HttpClient {
     /// Get trace field definitions
     ///
     /// `GET /v1/observability/traces/fields`
-    pub async fn get_trace_fields_v1_observability_traces_fields_get(
+    pub async fn get_trace_fields(
         &self,
-    ) -> Result<
-        GetTraceFields,
-        ApiOpError<GetTraceFieldsV1ObservabilityTracesFieldsGetApiError>,
-    > {
+    ) -> Result<GetTraceFields, ApiOpError<GetTraceFieldsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/observability/traces/fields"
         );
@@ -43493,17 +41673,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetTraceFieldsV1ObservabilityTracesFieldsGetApiError>;
+            let typed: Option<GetTraceFieldsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceFieldsV1ObservabilityTracesFieldsGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceFieldsApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43515,11 +41691,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceFieldsV1ObservabilityTracesFieldsGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceFieldsApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43531,11 +41703,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceFieldsV1ObservabilityTracesFieldsGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceFieldsApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43547,11 +41715,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceFieldsV1ObservabilityTracesFieldsGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceFieldsApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43563,11 +41727,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceFieldsV1ObservabilityTracesFieldsGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceFieldsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43598,17 +41758,14 @@ impl HttpClient {
     /// Get trace spans
     ///
     /// `GET /v1/observability/traces/{trace_id}/spans`
-    pub async fn get_trace_spans_v1_observability_traces_trace_id_spans_get(
+    pub async fn get_trace_spans(
         &self,
         trace_id: impl AsRef<str>,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
         page_size: Option<i64>,
         cursor: Option<impl AsRef<str>>,
-    ) -> Result<
-        GetSpans,
-        ApiOpError<GetTraceSpansV1ObservabilityTracesTraceIdSpansGetApiError>,
-    > {
+    ) -> Result<GetSpans, ApiOpError<GetTraceSpansApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/traces/{}/spans",
             __pct_encode_path_segment(trace_id.as_ref()))
@@ -43687,17 +41844,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetTraceSpansV1ObservabilityTracesTraceIdSpansGetApiError>;
+            let typed: Option<GetTraceSpansApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceSpansV1ObservabilityTracesTraceIdSpansGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceSpansApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43709,11 +41862,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceSpansV1ObservabilityTracesTraceIdSpansGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceSpansApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43725,11 +41874,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceSpansV1ObservabilityTracesTraceIdSpansGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceSpansApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43741,11 +41886,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceSpansV1ObservabilityTracesTraceIdSpansGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceSpansApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43757,11 +41898,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTraceSpansV1ObservabilityTracesTraceIdSpansGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetTraceSpansApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43792,10 +41929,10 @@ impl HttpClient {
     /// Get Trigger
     ///
     /// `GET /v1/triggers/{trigger_id}`
-    pub async fn get_trigger_v1_triggers_trigger_id_get(
+    pub async fn get_trigger(
         &self,
         trigger_id: impl AsRef<str>,
-    ) -> Result<Trigger, ApiOpError<GetTriggerV1TriggersTriggerIdGetApiError>> {
+    ) -> Result<Trigger, ApiOpError<GetTriggerApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/triggers/{}",
             __pct_encode_path_segment(trigger_id.as_ref()))
@@ -43856,15 +41993,114 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetTriggerV1TriggersTriggerIdGetApiError>;
+            let typed: Option<GetTriggerApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetTriggerV1TriggersTriggerIdGetApiError::Status422(v),
-                            );
+                            typed = Some(GetTriggerApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Get voice details
+    ///
+    /// Get voice details (excluding sample)
+    ///
+    /// `GET /v1/audio/voices/{voice_id}`
+    pub async fn get_voice(
+        &self,
+        voice_id: impl AsRef<str>,
+    ) -> Result<VoiceResponse, ApiOpError<GetVoiceApiError>> {
+        let request_url = format!(
+            "{}{}", self.base_url, format!("/v1/audio/voices/{}",
+            __pct_encode_path_segment(voice_id.as_ref()))
+        );
+        let mut req = self.http_client.get(request_url);
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            if !name.eq_ignore_ascii_case("accept") {
+                req = req.header(name, value);
+            }
+        }
+        req = req.header(reqwest::header::ACCEPT, "application/json");
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 200u16 {
+            match serde_json::from_str(&body_text) {
+                Ok(body) => Ok(body),
+                Err(e) => {
+                    Err(
+                        ApiOpError::Api(ApiError {
+                            status: status_code,
+                            headers: headers,
+                            body: body_text,
+                            raw_body,
+                            typed: None,
+                            parse_error: Some(
+                                format!("failed to deserialize 2xx response body: {}", e),
+                            ),
+                        }),
+                    )
+                }
+            }
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "200",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<GetVoiceApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                422u16 => {
+                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetVoiceApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43895,13 +42131,10 @@ impl HttpClient {
     /// Get the audio sample for a voice
     ///
     /// `GET /v1/audio/voices/{voice_id}/sample`
-    pub async fn get_voice_sample_audio_v1_audio_voices_voice_id_sample_get(
+    pub async fn get_voice_sample_audio(
         &self,
         voice_id: impl AsRef<str>,
-    ) -> Result<
-        bytes::Bytes,
-        ApiOpError<GetVoiceSampleAudioV1AudioVoicesVoiceIdSampleGetApiError>,
-    > {
+    ) -> Result<bytes::Bytes, ApiOpError<GetVoiceSampleAudioApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/audio/voices/{}/sample",
             __pct_encode_path_segment(voice_id.as_ref()))
@@ -43947,17 +42180,13 @@ impl HttpClient {
                     }),
                 );
             }
-            let typed: Option<GetVoiceSampleAudioV1AudioVoicesVoiceIdSampleGetApiError>;
+            let typed: Option<GetVoiceSampleAudioApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetVoiceSampleAudioV1AudioVoicesVoiceIdSampleGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetVoiceSampleAudioApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -43990,16 +42219,14 @@ impl HttpClient {
     /// `GET /v1/audio/voices/{voice_id}/sample`
     ///Select `audio/wav` as binary_stream; accepts response statuses 200. Other successful statuses and mismatched Content-Type values are returned as inspectable API errors.
     ///Success chunks are returned live without a total body-size limit. Error responses use the configured buffered body-size limit.
-    pub async fn get_voice_sample_audio_v1_audio_voices_voice_id_sample_get_binary_stream<
-        __Param0: AsRef<str>,
-    >(
+    pub async fn get_voice_sample_audio_binary_stream<__Param0: AsRef<str>>(
         &self,
         voice_id: __Param0,
     ) -> Result<
         impl futures_util::Stream<
             Item = Result<bytes::Bytes, reqwest::Error>,
         > + 'static + use<__Param0>,
-        ApiOpError<GetVoiceSampleAudioV1AudioVoicesVoiceIdSampleGetApiError>,
+        ApiOpError<GetVoiceSampleAudioApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/audio/voices/{}/sample",
@@ -44131,19 +42358,13 @@ impl HttpClient {
                 let headers = response.headers().clone();
                 let raw_body = Vec::new();
                 let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-                let typed: Option<
-                    GetVoiceSampleAudioV1AudioVoicesVoiceIdSampleGetApiError,
-                >;
+                let typed: Option<GetVoiceSampleAudioApiError>;
                 let parse_error: Option<String>;
                 match status_code {
                     422u16 => {
                         match serde_json::from_str::<HTTPValidationError>(&body_text) {
                             Ok(v) => {
-                                typed = Some(
-                                    GetVoiceSampleAudioV1AudioVoicesVoiceIdSampleGetApiError::Status422(
-                                        v,
-                                    ),
-                                );
+                                typed = Some(GetVoiceSampleAudioApiError::Status422(v));
                                 parse_error = None;
                             }
                             Err(e) => {
@@ -44205,230 +42426,13 @@ impl HttpClient {
                 .await?;
             let raw_body = body_bytes;
             let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-            let typed: Option<GetVoiceSampleAudioV1AudioVoicesVoiceIdSampleGetApiError>;
+            let typed: Option<GetVoiceSampleAudioApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetVoiceSampleAudioV1AudioVoicesVoiceIdSampleGetApiError::Status422(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                _ => {
-                    typed = None;
-                    parse_error = None;
-                }
-            }
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed,
-                    parse_error,
-                }),
-            )
-        }
-    }
-    /// Get voice details
-    ///
-    /// Get voice details (excluding sample)
-    ///
-    /// `GET /v1/audio/voices/{voice_id}`
-    pub async fn get_voice_v1_audio_voices_voice_id_get(
-        &self,
-        voice_id: impl AsRef<str>,
-    ) -> Result<VoiceResponse, ApiOpError<GetVoiceV1AudioVoicesVoiceIdGetApiError>> {
-        let request_url = format!(
-            "{}{}", self.base_url, format!("/v1/audio/voices/{}",
-            __pct_encode_path_segment(voice_id.as_ref()))
-        );
-        let mut req = self.http_client.get(request_url);
-        if let Some(api_key) = &self.api_key {
-            req = req.bearer_auth(api_key);
-        }
-        for (name, value) in &self.custom_headers {
-            if !name.eq_ignore_ascii_case("accept") {
-                req = req.header(name, value);
-            }
-        }
-        req = req.header(reqwest::header::ACCEPT, "application/json");
-        let response = req.send().await?;
-        let status = response.status();
-        let status_code = status.as_u16();
-        let headers = response.headers().clone();
-        let body_bytes = __read_bounded_response_body(
-                response,
-                self.max_response_body_bytes,
-            )
-            .await?;
-        let raw_body = body_bytes;
-        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-        if false || status_code == 200u16 {
-            match serde_json::from_str(&body_text) {
-                Ok(body) => Ok(body),
-                Err(e) => {
-                    Err(
-                        ApiOpError::Api(ApiError {
-                            status: status_code,
-                            headers: headers,
-                            body: body_text,
-                            raw_body,
-                            typed: None,
-                            parse_error: Some(
-                                format!("failed to deserialize 2xx response body: {}", e),
-                            ),
-                        }),
-                    )
-                }
-            }
-        } else if status.is_success() {
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed: None,
-                    parse_error: Some(
-                        format!(
-                            "unexpected successful status {}; generated return type selects `{}`",
-                            status_code, "200",
-                        ),
-                    ),
-                }),
-            )
-        } else {
-            let typed: Option<GetVoiceV1AudioVoicesVoiceIdGetApiError>;
-            let parse_error: Option<String>;
-            match status_code {
-                422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                GetVoiceV1AudioVoicesVoiceIdGetApiError::Status422(v),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                _ => {
-                    typed = None;
-                    parse_error = None;
-                }
-            }
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed,
-                    parse_error,
-                }),
-            )
-        }
-    }
-    /// Get Webhook Signing Secret
-    ///
-    /// Get Webhook Signing Secret
-    ///
-    /// `GET /v1/webhooks/{webhook_id}/signing-secret`
-    pub async fn get_webhook_signing_secret_v1_webhooks_webhook_id_signing_secret_get(
-        &self,
-        webhook_id: impl AsRef<str>,
-    ) -> Result<
-        WebhookSigningSecret,
-        ApiOpError<GetWebhookSigningSecretV1WebhooksWebhookIdSigningSecretGetApiError>,
-    > {
-        let request_url = format!(
-            "{}{}", self.base_url, format!("/v1/webhooks/{}/signing-secret",
-            __pct_encode_path_segment(webhook_id.as_ref()))
-        );
-        let mut req = self.http_client.get(request_url);
-        if let Some(api_key) = &self.api_key {
-            req = req.bearer_auth(api_key);
-        }
-        for (name, value) in &self.custom_headers {
-            if !name.eq_ignore_ascii_case("accept") {
-                req = req.header(name, value);
-            }
-        }
-        req = req.header(reqwest::header::ACCEPT, "application/json");
-        let response = req.send().await?;
-        let status = response.status();
-        let status_code = status.as_u16();
-        let headers = response.headers().clone();
-        let body_bytes = __read_bounded_response_body(
-                response,
-                self.max_response_body_bytes,
-            )
-            .await?;
-        let raw_body = body_bytes;
-        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-        if false || status_code == 200u16 {
-            match serde_json::from_str(&body_text) {
-                Ok(body) => Ok(body),
-                Err(e) => {
-                    Err(
-                        ApiOpError::Api(ApiError {
-                            status: status_code,
-                            headers: headers,
-                            body: body_text,
-                            raw_body,
-                            typed: None,
-                            parse_error: Some(
-                                format!("failed to deserialize 2xx response body: {}", e),
-                            ),
-                        }),
-                    )
-                }
-            }
-        } else if status.is_success() {
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed: None,
-                    parse_error: Some(
-                        format!(
-                            "unexpected successful status {}; generated return type selects `{}`",
-                            status_code, "200",
-                        ),
-                    ),
-                }),
-            )
-        } else {
-            let typed: Option<
-                GetWebhookSigningSecretV1WebhooksWebhookIdSigningSecretGetApiError,
-            >;
-            let parse_error: Option<String>;
-            match status_code {
-                422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                GetWebhookSigningSecretV1WebhooksWebhookIdSigningSecretGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetVoiceSampleAudioApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -44459,10 +42463,10 @@ impl HttpClient {
     /// Get Webhook
     ///
     /// `GET /v1/webhooks/{webhook_id}`
-    pub async fn get_webhook_v1_webhooks_webhook_id_get(
+    pub async fn get_webhook(
         &self,
         webhook_id: impl AsRef<str>,
-    ) -> Result<Webhook, ApiOpError<GetWebhookV1WebhooksWebhookIdGetApiError>> {
+    ) -> Result<Webhook, ApiOpError<GetWebhookApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/webhooks/{}",
             __pct_encode_path_segment(webhook_id.as_ref()))
@@ -44523,15 +42527,215 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetWebhookV1WebhooksWebhookIdGetApiError>;
+            let typed: Option<GetWebhookApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetWebhookV1WebhooksWebhookIdGetApiError::Status422(v),
-                            );
+                            typed = Some(GetWebhookApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Get Webhook Signing Secret
+    ///
+    /// Get Webhook Signing Secret
+    ///
+    /// `GET /v1/webhooks/{webhook_id}/signing-secret`
+    pub async fn get_webhook_signing_secret(
+        &self,
+        webhook_id: impl AsRef<str>,
+    ) -> Result<WebhookSigningSecret, ApiOpError<GetWebhookSigningSecretApiError>> {
+        let request_url = format!(
+            "{}{}", self.base_url, format!("/v1/webhooks/{}/signing-secret",
+            __pct_encode_path_segment(webhook_id.as_ref()))
+        );
+        let mut req = self.http_client.get(request_url);
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            if !name.eq_ignore_ascii_case("accept") {
+                req = req.header(name, value);
+            }
+        }
+        req = req.header(reqwest::header::ACCEPT, "application/json");
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 200u16 {
+            match serde_json::from_str(&body_text) {
+                Ok(body) => Ok(body),
+                Err(e) => {
+                    Err(
+                        ApiOpError::Api(ApiError {
+                            status: status_code,
+                            headers: headers,
+                            body: body_text,
+                            raw_body,
+                            typed: None,
+                            parse_error: Some(
+                                format!("failed to deserialize 2xx response body: {}", e),
+                            ),
+                        }),
+                    )
+                }
+            }
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "200",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<GetWebhookSigningSecretApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                422u16 => {
+                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetWebhookSigningSecretApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Get Workflow
+    ///
+    /// Get Workflow
+    ///
+    /// `GET /v1/workflows/{workflow_identifier}`
+    pub async fn get_workflow(
+        &self,
+        workflow_identifier: impl AsRef<str>,
+    ) -> Result<WorkflowGetResponse, ApiOpError<GetWorkflowApiError>> {
+        let request_url = format!(
+            "{}{}", self.base_url, format!("/v1/workflows/{}",
+            __pct_encode_path_segment(workflow_identifier.as_ref()))
+        );
+        let mut req = self.http_client.get(request_url);
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            if !name.eq_ignore_ascii_case("accept") {
+                req = req.header(name, value);
+            }
+        }
+        req = req.header(reqwest::header::ACCEPT, "application/json");
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 200u16 {
+            match serde_json::from_str(&body_text) {
+                Ok(body) => Ok(body),
+                Err(e) => {
+                    Err(
+                        ApiOpError::Api(ApiError {
+                            status: status_code,
+                            headers: headers,
+                            body: body_text,
+                            raw_body,
+                            typed: None,
+                            parse_error: Some(
+                                format!("failed to deserialize 2xx response body: {}", e),
+                            ),
+                        }),
+                    )
+                }
+            }
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "200",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<GetWorkflowApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                422u16 => {
+                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetWorkflowApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -44562,17 +42766,14 @@ impl HttpClient {
     /// Get Workflow Events
     ///
     /// `GET /v1/workflows/events/list`
-    pub async fn get_workflow_events_v1_workflows_events_list_get(
+    pub async fn get_workflow_events(
         &self,
         root_workflow_exec_id: Option<impl AsRef<str>>,
         workflow_exec_id: Option<impl AsRef<str>>,
         workflow_run_id: Option<impl AsRef<str>>,
         limit: Option<i64>,
         cursor: Option<impl AsRef<str>>,
-    ) -> Result<
-        ListWorkflowEventResponse,
-        ApiOpError<GetWorkflowEventsV1WorkflowsEventsListGetApiError>,
-    > {
+    ) -> Result<ListWorkflowEventResponse, ApiOpError<GetWorkflowEventsApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/workflows/events/list");
         let mut req = self.http_client.get(request_url);
         {
@@ -44654,17 +42855,124 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetWorkflowEventsV1WorkflowsEventsListGetApiError>;
+            let typed: Option<GetWorkflowEventsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetWorkflowEventsV1WorkflowsEventsListGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetWorkflowEventsApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Get Workflow Execution
+    ///
+    /// Get Workflow Execution
+    ///
+    /// `GET /v1/workflows/executions/{execution_id}`
+    pub async fn get_workflow_execution(
+        &self,
+        execution_id: impl AsRef<str>,
+        include_search_keys: Option<bool>,
+    ) -> Result<WorkflowExecutionResponse, ApiOpError<GetWorkflowExecutionApiError>> {
+        let request_url = format!(
+            "{}{}", self.base_url, format!("/v1/workflows/executions/{}",
+            __pct_encode_path_segment(execution_id.as_ref()))
+        );
+        let mut req = self.http_client.get(request_url);
+        {
+            let mut query_params: Vec<(String, String)> = Vec::new();
+            if let Some(v) = include_search_keys {
+                query_params.push(("include_search_keys".to_string(), v.to_string()));
+            }
+            if !query_params.is_empty() {
+                req = req.query(&query_params);
+            }
+        }
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            if !name.eq_ignore_ascii_case("accept") {
+                req = req.header(name, value);
+            }
+        }
+        req = req.header(reqwest::header::ACCEPT, "application/json");
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 200u16 {
+            match serde_json::from_str(&body_text) {
+                Ok(body) => Ok(body),
+                Err(e) => {
+                    Err(
+                        ApiOpError::Api(ApiError {
+                            status: status_code,
+                            headers: headers,
+                            body: body_text,
+                            raw_body,
+                            typed: None,
+                            parse_error: Some(
+                                format!("failed to deserialize 2xx response body: {}", e),
+                            ),
+                        }),
+                    )
+                }
+            }
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "200",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<GetWorkflowExecutionApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                422u16 => {
+                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(GetWorkflowExecutionApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -44695,15 +43003,13 @@ impl HttpClient {
     /// Get Workflow Execution History
     ///
     /// `GET /v1/workflows/executions/{execution_id}/history`
-    pub async fn get_workflow_execution_history_v1_workflows_executions_execution_id_history_get(
+    pub async fn get_workflow_execution_history(
         &self,
         execution_id: impl AsRef<str>,
         decode_payloads: Option<bool>,
     ) -> Result<
-        GetWorkflowExecutionHistoryV1WorkflowsExecutionsExecutionIdHistoryGetResponse,
-        ApiOpError<
-            GetWorkflowExecutionHistoryV1WorkflowsExecutionsExecutionIdHistoryGetApiError,
-        >,
+        GetWorkflowExecutionHistoryResponse,
+        ApiOpError<GetWorkflowExecutionHistoryApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/executions/{}/history",
@@ -44774,18 +43080,14 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetWorkflowExecutionHistoryV1WorkflowsExecutionsExecutionIdHistoryGetApiError,
-            >;
+            let typed: Option<GetWorkflowExecutionHistoryApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                GetWorkflowExecutionHistoryV1WorkflowsExecutionsExecutionIdHistoryGetApiError::Status422(
-                                    v,
-                                ),
+                                GetWorkflowExecutionHistoryApiError::Status422(v),
                             );
                             parse_error = None;
                         }
@@ -45392,126 +43694,6 @@ impl HttpClient {
             )
         }
     }
-    /// Get Workflow Execution
-    ///
-    /// Get Workflow Execution
-    ///
-    /// `GET /v1/workflows/executions/{execution_id}`
-    pub async fn get_workflow_execution_v1_workflows_executions_execution_id_get(
-        &self,
-        execution_id: impl AsRef<str>,
-        include_search_keys: Option<bool>,
-    ) -> Result<
-        WorkflowExecutionResponse,
-        ApiOpError<GetWorkflowExecutionV1WorkflowsExecutionsExecutionIdGetApiError>,
-    > {
-        let request_url = format!(
-            "{}{}", self.base_url, format!("/v1/workflows/executions/{}",
-            __pct_encode_path_segment(execution_id.as_ref()))
-        );
-        let mut req = self.http_client.get(request_url);
-        {
-            let mut query_params: Vec<(String, String)> = Vec::new();
-            if let Some(v) = include_search_keys {
-                query_params.push(("include_search_keys".to_string(), v.to_string()));
-            }
-            if !query_params.is_empty() {
-                req = req.query(&query_params);
-            }
-        }
-        if let Some(api_key) = &self.api_key {
-            req = req.bearer_auth(api_key);
-        }
-        for (name, value) in &self.custom_headers {
-            if !name.eq_ignore_ascii_case("accept") {
-                req = req.header(name, value);
-            }
-        }
-        req = req.header(reqwest::header::ACCEPT, "application/json");
-        let response = req.send().await?;
-        let status = response.status();
-        let status_code = status.as_u16();
-        let headers = response.headers().clone();
-        let body_bytes = __read_bounded_response_body(
-                response,
-                self.max_response_body_bytes,
-            )
-            .await?;
-        let raw_body = body_bytes;
-        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-        if false || status_code == 200u16 {
-            match serde_json::from_str(&body_text) {
-                Ok(body) => Ok(body),
-                Err(e) => {
-                    Err(
-                        ApiOpError::Api(ApiError {
-                            status: status_code,
-                            headers: headers,
-                            body: body_text,
-                            raw_body,
-                            typed: None,
-                            parse_error: Some(
-                                format!("failed to deserialize 2xx response body: {}", e),
-                            ),
-                        }),
-                    )
-                }
-            }
-        } else if status.is_success() {
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed: None,
-                    parse_error: Some(
-                        format!(
-                            "unexpected successful status {}; generated return type selects `{}`",
-                            status_code, "200",
-                        ),
-                    ),
-                }),
-            )
-        } else {
-            let typed: Option<
-                GetWorkflowExecutionV1WorkflowsExecutionsExecutionIdGetApiError,
-            >;
-            let parse_error: Option<String>;
-            match status_code {
-                422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                GetWorkflowExecutionV1WorkflowsExecutionsExecutionIdGetApiError::Status422(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                _ => {
-                    typed = None;
-                    parse_error = None;
-                }
-            }
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed,
-                    parse_error,
-                }),
-            )
-        }
-    }
     /// Get Workflow Metrics
     ///
     /// Get comprehensive metrics for a specific workflow.
@@ -45536,15 +43718,12 @@ impl HttpClient {
     ///     GET /v1/workflows/MyWorkflow/metrics?start_time=2025-01-01T00:00:00Z&end_time=2025-12-31T23:59:59Z
     ///
     /// `GET /v1/workflows/{workflow_name}/metrics`
-    pub async fn get_workflow_metrics_v1_workflows_workflow_name_metrics_get(
+    pub async fn get_workflow_metrics(
         &self,
         workflow_name: impl AsRef<str>,
         start_time: Option<impl AsRef<str>>,
         end_time: Option<impl AsRef<str>>,
-    ) -> Result<
-        WorkflowMetrics,
-        ApiOpError<GetWorkflowMetricsV1WorkflowsWorkflowNameMetricsGetApiError>,
-    > {
+    ) -> Result<WorkflowMetrics, ApiOpError<GetWorkflowMetricsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/{}/metrics",
             __pct_encode_path_segment(workflow_name.as_ref()))
@@ -45617,19 +43796,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetWorkflowMetricsV1WorkflowsWorkflowNameMetricsGetApiError,
-            >;
+            let typed: Option<GetWorkflowMetricsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetWorkflowMetricsV1WorkflowsWorkflowNameMetricsGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetWorkflowMetricsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -45660,16 +43833,14 @@ impl HttpClient {
     /// Get Workflow Registration
     ///
     /// `GET /v1/workflows/registrations/{workflow_registration_id}`
-    pub async fn get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get(
+    pub async fn get_workflow_registration(
         &self,
         workflow_registration_id: impl AsRef<str>,
         with_workflow: Option<bool>,
         include_shared: Option<bool>,
     ) -> Result<
         WorkflowRegistrationGetResponse,
-        ApiOpError<
-            GetWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdGetApiError,
-        >,
+        ApiOpError<GetWorkflowRegistrationApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/registrations/{}",
@@ -45743,19 +43914,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdGetApiError,
-            >;
+            let typed: Option<GetWorkflowRegistrationApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetWorkflowRegistrationApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -45786,7 +43951,7 @@ impl HttpClient {
     /// Get Workflow Registrations
     ///
     /// `GET /v1/workflows/registrations`
-    pub async fn get_workflow_registrations_v1_workflows_registrations_get(
+    pub async fn get_workflow_registrations(
         &self,
         workflow_id: Option<impl AsRef<str>>,
         task_queue: Option<impl AsRef<str>>,
@@ -45802,7 +43967,7 @@ impl HttpClient {
         cursor: Option<impl AsRef<str>>,
     ) -> Result<
         WorkflowRegistrationListResponse,
-        ApiOpError<GetWorkflowRegistrationsV1WorkflowsRegistrationsGetApiError>,
+        ApiOpError<GetWorkflowRegistrationsApiError>,
     > {
         let request_url = format!("{}{}", self.base_url, "/v1/workflows/registrations");
         let mut req = self.http_client.get(request_url);
@@ -45908,127 +44073,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetWorkflowRegistrationsV1WorkflowsRegistrationsGetApiError,
-            >;
+            let typed: Option<GetWorkflowRegistrationsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetWorkflowRegistrationsV1WorkflowsRegistrationsGetApiError::Status422(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                _ => {
-                    typed = None;
-                    parse_error = None;
-                }
-            }
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed,
-                    parse_error,
-                }),
-            )
-        }
-    }
-    /// Get Workflow
-    ///
-    /// Get Workflow
-    ///
-    /// `GET /v1/workflows/{workflow_identifier}`
-    pub async fn get_workflow_v1_workflows_workflow_identifier_get(
-        &self,
-        workflow_identifier: impl AsRef<str>,
-    ) -> Result<
-        WorkflowGetResponse,
-        ApiOpError<GetWorkflowV1WorkflowsWorkflowIdentifierGetApiError>,
-    > {
-        let request_url = format!(
-            "{}{}", self.base_url, format!("/v1/workflows/{}",
-            __pct_encode_path_segment(workflow_identifier.as_ref()))
-        );
-        let mut req = self.http_client.get(request_url);
-        if let Some(api_key) = &self.api_key {
-            req = req.bearer_auth(api_key);
-        }
-        for (name, value) in &self.custom_headers {
-            if !name.eq_ignore_ascii_case("accept") {
-                req = req.header(name, value);
-            }
-        }
-        req = req.header(reqwest::header::ACCEPT, "application/json");
-        let response = req.send().await?;
-        let status = response.status();
-        let status_code = status.as_u16();
-        let headers = response.headers().clone();
-        let body_bytes = __read_bounded_response_body(
-                response,
-                self.max_response_body_bytes,
-            )
-            .await?;
-        let raw_body = body_bytes;
-        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-        if false || status_code == 200u16 {
-            match serde_json::from_str(&body_text) {
-                Ok(body) => Ok(body),
-                Err(e) => {
-                    Err(
-                        ApiOpError::Api(ApiError {
-                            status: status_code,
-                            headers: headers,
-                            body: body_text,
-                            raw_body,
-                            typed: None,
-                            parse_error: Some(
-                                format!("failed to deserialize 2xx response body: {}", e),
-                            ),
-                        }),
-                    )
-                }
-            }
-        } else if status.is_success() {
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed: None,
-                    parse_error: Some(
-                        format!(
-                            "unexpected successful status {}; generated return type selects `{}`",
-                            status_code, "200",
-                        ),
-                    ),
-                }),
-            )
-        } else {
-            let typed: Option<GetWorkflowV1WorkflowsWorkflowIdentifierGetApiError>;
-            let parse_error: Option<String>;
-            match status_code {
-                422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                GetWorkflowV1WorkflowsWorkflowIdentifierGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetWorkflowRegistrationsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -46059,7 +44110,7 @@ impl HttpClient {
     /// Get Workflows
     ///
     /// `GET /v1/workflows`
-    pub async fn get_workflows_v1_workflows_get(
+    pub async fn get_workflows(
         &self,
         status: Option<impl AsRef<str>>,
         include_shared: Option<bool>,
@@ -46070,12 +44121,12 @@ impl HttpClient {
         tags: Option<impl AsRef<str>>,
         exclude_tags: Option<impl AsRef<str>>,
         sort_by: Option<impl AsRef<str>>,
-        order: Option<GetWorkflowsV1WorkflowsGetOrder>,
+        order: Option<GetWorkflowsOrder>,
         cursor: Option<impl AsRef<str>>,
         limit: Option<i64>,
         active_only: Option<bool>,
         search: Option<impl AsRef<str>>,
-    ) -> Result<WorkflowListResponse, ApiOpError<GetWorkflowsV1WorkflowsGetApiError>> {
+    ) -> Result<WorkflowListResponse, ApiOpError<GetWorkflowsApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/workflows");
         let mut req = self.http_client.get(request_url);
         {
@@ -46187,15 +44238,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GetWorkflowsV1WorkflowsGetApiError>;
+            let typed: Option<GetWorkflowsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetWorkflowsV1WorkflowsGetApiError::Status422(v),
-                            );
+                            typed = Some(GetWorkflowsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -46226,15 +44275,12 @@ impl HttpClient {
     /// Get Vibe Code usage for a Workspace.
     ///
     /// `GET /v1/admin/analytics/vibe/code/usage/by_workspace`
-    pub async fn get_workspace_stats_v1_admin_analytics_vibe_code_usage_by_workspace(
+    pub async fn get_workspace_stats(
         &self,
         start_time: i64,
         end_time: i64,
         workspace_id: Option<impl AsRef<str>>,
-    ) -> Result<
-        VibeWorkspaceStatsOUT,
-        ApiOpError<GetWorkspaceStatsV1AdminAnalyticsVibeCodeUsageByWorkspaceApiError>,
-    > {
+    ) -> Result<VibeWorkspaceStatsOUT, ApiOpError<GetWorkspaceStatsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/admin/analytics/vibe/code/usage/by_workspace"
         );
@@ -46305,19 +44351,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                GetWorkspaceStatsV1AdminAnalyticsVibeCodeUsageByWorkspaceApiError,
-            >;
+            let typed: Option<GetWorkspaceStatsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GetWorkspaceStatsV1AdminAnalyticsVibeCodeUsageByWorkspaceApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GetWorkspaceStatsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -46348,14 +44388,11 @@ impl HttpClient {
     /// Lexical substring match within a single source, in reading order. PHRASE mode matches the pattern literally (whitespace-sensitive, case-insensitive); TERM mode requires every whitespace-split token present in any order. A 200 with an empty list means the source exists but no chunk matched; a 404 means the source has no chunks at all.
     ///
     /// `POST /v1/context/search-indexes/{index_name}/grep`
-    pub async fn grep_index_v1_context_search_indexes_index_name_grep_post(
+    pub async fn grep_index(
         &self,
         index_name: impl AsRef<str>,
         request: GrepRequest,
-    ) -> Result<
-        NavigationResponse,
-        ApiOpError<GrepIndexV1ContextSearchIndexesIndexNameGrepPostApiError>,
-    > {
+    ) -> Result<NavigationResponse, ApiOpError<GrepIndexApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/context/search-indexes/{}/grep",
             __pct_encode_path_segment(index_name.as_ref()))
@@ -46419,17 +44456,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<GrepIndexV1ContextSearchIndexesIndexNameGrepPostApiError>;
+            let typed: Option<GrepIndexApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                GrepIndexV1ContextSearchIndexesIndexNameGrepPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(GrepIndexApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -46460,14 +44493,11 @@ impl HttpClient {
     /// Validates and persists documents. Returns 200 with each document reported as accepted or rejected in the response body, or 403 once the index holds its limit of chunks.
     ///
     /// `POST /v1/context/search-indexes/{index_name}/documents`
-    pub async fn ingest_documents_v1_context_search_indexes_index_name_documents_post(
+    pub async fn ingest_documents(
         &self,
         index_name: impl AsRef<str>,
         request: IngestDocumentsRequest,
-    ) -> Result<
-        IngestDocumentsResponse,
-        ApiOpError<IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostApiError>,
-    > {
+    ) -> Result<IngestDocumentsResponse, ApiOpError<IngestDocumentsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/context/search-indexes/{}/documents",
             __pct_encode_path_segment(index_name.as_ref()))
@@ -46531,19 +44561,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostApiError,
-            >;
+            let typed: Option<IngestDocumentsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(IngestDocumentsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -49563,15 +47587,12 @@ impl HttpClient {
     /// List audio agent sessions
     ///
     /// `GET /v1/audio/agents/{agent_id}/sessions`
-    pub async fn list_agent_sessions_v1_audio_agents_agent_id_sessions_get(
+    pub async fn list_agent_sessions(
         &self,
         agent_id: impl AsRef<str>,
         page_size: Option<i64>,
         page_token: Option<impl AsRef<str>>,
-    ) -> Result<
-        AudioAgentSessionListPage,
-        ApiOpError<ListAgentSessionsV1AudioAgentsAgentIdSessionsGetApiError>,
-    > {
+    ) -> Result<AudioAgentSessionListPage, ApiOpError<ListAgentSessionsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/audio/agents/{}/sessions",
             __pct_encode_path_segment(agent_id.as_ref()))
@@ -49644,17 +47665,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ListAgentSessionsV1AudioAgentsAgentIdSessionsGetApiError>;
+            let typed: Option<ListAgentSessionsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListAgentSessionsV1AudioAgentsAgentIdSessionsGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListAgentSessionsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -49685,15 +47702,12 @@ impl HttpClient {
     /// List audio agent versions
     ///
     /// `GET /v1/audio/agents/{agent_id}/versions`
-    pub async fn list_agent_versions_v1_audio_agents_agent_id_versions_get(
+    pub async fn list_agent_versions(
         &self,
         agent_id: impl AsRef<str>,
         page_size: Option<i64>,
         page_token: Option<impl AsRef<str>>,
-    ) -> Result<
-        AudioAgentListPage,
-        ApiOpError<ListAgentVersionsV1AudioAgentsAgentIdVersionsGetApiError>,
-    > {
+    ) -> Result<AudioAgentListPage, ApiOpError<ListAgentVersionsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/audio/agents/{}/versions",
             __pct_encode_path_segment(agent_id.as_ref()))
@@ -49766,17 +47780,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ListAgentVersionsV1AudioAgentsAgentIdVersionsGetApiError>;
+            let typed: Option<ListAgentVersionsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListAgentVersionsV1AudioAgentsAgentIdVersionsGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListAgentVersionsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -49807,12 +47817,12 @@ impl HttpClient {
     /// List audio agents
     ///
     /// `GET /v1/audio/agents`
-    pub async fn list_agents_v1_audio_agents_get(
+    pub async fn list_agents(
         &self,
         page_size: Option<i64>,
         page_token: Option<impl AsRef<str>>,
         search: Option<impl AsRef<str>>,
-    ) -> Result<AudioAgentListPage, ApiOpError<ListAgentsV1AudioAgentsGetApiError>> {
+    ) -> Result<AudioAgentListPage, ApiOpError<ListAgentsApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/audio/agents");
         let mut req = self.http_client.get(request_url);
         {
@@ -49885,15 +47895,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ListAgentsV1AudioAgentsGetApiError>;
+            let typed: Option<ListAgentsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListAgentsV1AudioAgentsGetApiError::Status422(v),
-                            );
+                            typed = Some(ListAgentsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -49926,14 +47934,12 @@ impl HttpClient {
     /// Requires the Workspace admin (`workspace_admin`) role.
     ///
     /// `GET /v1/service-accounts/assignable-roles`
-    pub async fn list_assignable_service_account_roles_v1_service_accounts_assignable_roles_get(
+    pub async fn list_assignable_service_account_roles(
         &self,
         workspace_id: impl AsRef<str>,
     ) -> Result<
         ListAssignableServiceAccountRolesResponse,
-        ApiOpError<
-            ListAssignableServiceAccountRolesV1ServiceAccountsAssignableRolesGetApiError,
-        >,
+        ApiOpError<ListAssignableServiceAccountRolesApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/service-accounts/assignable-roles"
@@ -50002,18 +48008,14 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                ListAssignableServiceAccountRolesV1ServiceAccountsAssignableRolesGetApiError,
-            >;
+            let typed: Option<ListAssignableServiceAccountRolesApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                ListAssignableServiceAccountRolesV1ServiceAccountsAssignableRolesGetApiError::Status422(
-                                    v,
-                                ),
+                                ListAssignableServiceAccountRolesApiError::Status422(v),
                             );
                             parse_error = None;
                         }
@@ -50045,7 +48047,7 @@ impl HttpClient {
     /// List Deployment Workers
     ///
     /// `GET /v1/workflows/deployments/{name}/workers`
-    pub async fn list_deployment_workers_v1_workflows_deployments_name_workers_get(
+    pub async fn list_deployment_workers(
         &self,
         name: impl AsRef<str>,
         worker_status: Option<impl AsRef<str>>,
@@ -50053,7 +48055,7 @@ impl HttpClient {
         cursor: Option<impl AsRef<str>>,
     ) -> Result<
         DeploymentWorkerListResponse,
-        ApiOpError<ListDeploymentWorkersV1WorkflowsDeploymentsNameWorkersGetApiError>,
+        ApiOpError<ListDeploymentWorkersApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/deployments/{}/workers",
@@ -50130,19 +48132,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                ListDeploymentWorkersV1WorkflowsDeploymentsNameWorkersGetApiError,
-            >;
+            let typed: Option<ListDeploymentWorkersApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListDeploymentWorkersV1WorkflowsDeploymentsNameWorkersGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListDeploymentWorkersApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -50173,7 +48169,7 @@ impl HttpClient {
     /// List Deployments
     ///
     /// `GET /v1/workflows/deployments`
-    pub async fn list_deployments_v1_workflows_deployments_get(
+    pub async fn list_deployments(
         &self,
         active_only: Option<bool>,
         is_hardened: Option<impl AsRef<str>>,
@@ -50183,16 +48179,13 @@ impl HttpClient {
         location_types: Option<impl AsRef<str>>,
         search: Option<impl AsRef<str>>,
         order_by: Option<impl AsRef<str>>,
-        order: Option<ListDeploymentsV1WorkflowsDeploymentsGetOrder>,
+        order: Option<ListDeploymentsOrder>,
         limit: Option<i64>,
         cursor: Option<impl AsRef<str>>,
         workspace_id: Option<impl AsRef<str>>,
         repository_url: Option<impl AsRef<str>>,
         dockerfile_path: Option<impl AsRef<str>>,
-    ) -> Result<
-        DeploymentListResponse,
-        ApiOpError<ListDeploymentsV1WorkflowsDeploymentsGetApiError>,
-    > {
+    ) -> Result<DeploymentListResponse, ApiOpError<ListDeploymentsApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/workflows/deployments");
         let mut req = self.http_client.get(request_url);
         {
@@ -50301,17 +48294,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ListDeploymentsV1WorkflowsDeploymentsGetApiError>;
+            let typed: Option<ListDeploymentsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListDeploymentsV1WorkflowsDeploymentsGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListDeploymentsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -50342,17 +48331,14 @@ impl HttpClient {
     /// Lists all managed search indexes for the current workspace.
     ///
     /// `GET /v1/context/search-indexes`
-    pub async fn list_indexes_v1_context_search_indexes_get(
+    pub async fn list_indexes(
         &self,
         page_size: Option<i64>,
         page_token: Option<impl AsRef<str>>,
         name: Option<impl AsRef<str>>,
         status: Option<impl AsRef<str>>,
         creator_id: Option<impl AsRef<str>>,
-    ) -> Result<
-        ListManagedIndexesResponse,
-        ApiOpError<ListIndexesV1ContextSearchIndexesGetApiError>,
-    > {
+    ) -> Result<ListManagedIndexesResponse, ApiOpError<ListIndexesApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/context/search-indexes");
         let mut req = self.http_client.get(request_url);
         {
@@ -50431,15 +48417,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ListIndexesV1ContextSearchIndexesGetApiError>;
+            let typed: Option<ListIndexesApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListIndexesV1ContextSearchIndexesGetApiError::Status422(v),
-                            );
+                            typed = Some(ListIndexesApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -50470,11 +48454,11 @@ impl HttpClient {
     /// List all models available to the user.
     ///
     /// `GET /v1/models`
-    pub async fn list_models_v1_models_get(
+    pub async fn list_models(
         &self,
         provider: Option<impl AsRef<str>>,
         model: Option<impl AsRef<str>>,
-    ) -> Result<ModelList, ApiOpError<ListModelsV1ModelsGetApiError>> {
+    ) -> Result<ModelList, ApiOpError<ListModelsApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/models");
         let mut req = self.http_client.get(request_url);
         {
@@ -50544,13 +48528,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ListModelsV1ModelsGetApiError>;
+            let typed: Option<ListModelsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(ListModelsV1ModelsGetApiError::Status422(v));
+                            typed = Some(ListModelsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -50581,16 +48565,14 @@ impl HttpClient {
     /// List an optimization's trials with their observation runs (paginated)
     ///
     /// `GET /v1/observability/optimizations/{optimization_id}/trials`
-    pub async fn list_optimization_trials_v1_observability_optimizations_optimization_id_trials_get(
+    pub async fn list_optimization_trials(
         &self,
         optimization_id: impl AsRef<str>,
         page_size: Option<i64>,
         page: Option<i64>,
     ) -> Result<
         ListOptimizationTrialsResponse,
-        ApiOpError<
-            ListOptimizationTrialsV1ObservabilityOptimizationsOptimizationIdTrialsGetApiError,
-        >,
+        ApiOpError<ListOptimizationTrialsApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/optimizations/{}/trials",
@@ -50664,19 +48646,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                ListOptimizationTrialsV1ObservabilityOptimizationsOptimizationIdTrialsGetApiError,
-            >;
+            let typed: Option<ListOptimizationTrialsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListOptimizationTrialsV1ObservabilityOptimizationsOptimizationIdTrialsGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListOptimizationTrialsApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -50688,11 +48664,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListOptimizationTrialsV1ObservabilityOptimizationsOptimizationIdTrialsGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListOptimizationTrialsApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -50704,11 +48676,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListOptimizationTrialsV1ObservabilityOptimizationsOptimizationIdTrialsGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListOptimizationTrialsApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -50720,11 +48688,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListOptimizationTrialsV1ObservabilityOptimizationsOptimizationIdTrialsGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListOptimizationTrialsApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -50736,11 +48700,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListOptimizationTrialsV1ObservabilityOptimizationsOptimizationIdTrialsGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListOptimizationTrialsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -50771,7 +48731,7 @@ impl HttpClient {
     /// List optimizations with optional filters
     ///
     /// `GET /v1/observability/optimizations`
-    pub async fn list_optimizations_v1_observability_optimizations_get(
+    pub async fn list_optimizations(
         &self,
         project: Option<impl AsRef<str>>,
         evaluation: Option<impl AsRef<str>>,
@@ -50780,10 +48740,7 @@ impl HttpClient {
         tags: Option<impl AsRef<str>>,
         page_size: Option<i64>,
         page: Option<i64>,
-    ) -> Result<
-        ListOptimizationsResponse,
-        ApiOpError<ListOptimizationsV1ObservabilityOptimizationsGetApiError>,
-    > {
+    ) -> Result<ListOptimizationsResponse, ApiOpError<ListOptimizationsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/observability/optimizations"
         );
@@ -50870,17 +48827,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ListOptimizationsV1ObservabilityOptimizationsGetApiError>;
+            let typed: Option<ListOptimizationsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListOptimizationsV1ObservabilityOptimizationsGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListOptimizationsApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -50892,11 +48845,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListOptimizationsV1ObservabilityOptimizationsGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListOptimizationsApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -50908,11 +48857,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListOptimizationsV1ObservabilityOptimizationsGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListOptimizationsApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -50924,11 +48869,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListOptimizationsV1ObservabilityOptimizationsGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListOptimizationsApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -50940,11 +48881,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListOptimizationsV1ObservabilityOptimizationsGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListOptimizationsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -50975,7 +48912,7 @@ impl HttpClient {
     /// List pipelines
     ///
     /// `GET /v1/observability/pipelines`
-    pub async fn list_pipelines_v1_observability_pipelines_get(
+    pub async fn list_pipelines(
         &self,
         enabled: Option<impl AsRef<str>>,
         from: Option<impl AsRef<str>>,
@@ -50983,10 +48920,7 @@ impl HttpClient {
         page_size: Option<i64>,
         page: Option<i64>,
         q: Option<impl AsRef<str>>,
-    ) -> Result<
-        PipelinesResponse,
-        ApiOpError<ListPipelinesV1ObservabilityPipelinesGetApiError>,
-    > {
+    ) -> Result<PipelinesResponse, ApiOpError<ListPipelinesApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/observability/pipelines");
         let mut req = self.http_client.get(request_url);
         {
@@ -51068,17 +49002,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ListPipelinesV1ObservabilityPipelinesGetApiError>;
+            let typed: Option<ListPipelinesApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListPipelinesV1ObservabilityPipelinesGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListPipelinesApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -51090,11 +49020,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListPipelinesV1ObservabilityPipelinesGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListPipelinesApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -51106,11 +49032,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListPipelinesV1ObservabilityPipelinesGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListPipelinesApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -51122,11 +49044,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListPipelinesV1ObservabilityPipelinesGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListPipelinesApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -51138,11 +49056,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListPipelinesV1ObservabilityPipelinesGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListPipelinesApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -51173,7 +49087,7 @@ impl HttpClient {
     /// List Runs
     ///
     /// `GET /v1/workflows/runs`
-    pub async fn list_runs_v1_workflows_runs_get(
+    pub async fn list_runs(
         &self,
         workflow_identifier: Option<impl AsRef<str>>,
         root_execution_id: Option<impl AsRef<str>>,
@@ -51181,7 +49095,7 @@ impl HttpClient {
         status: Option<impl AsRef<str>>,
         deployment_name: Option<impl AsRef<str>>,
         sort_by: Option<impl AsRef<str>>,
-        order: Option<ListRunsV1WorkflowsRunsGetOrder>,
+        order: Option<ListRunsOrder>,
         start_time_after: Option<impl AsRef<str>>,
         start_time_before: Option<impl AsRef<str>>,
         end_time_after: Option<impl AsRef<str>>,
@@ -51193,10 +49107,7 @@ impl HttpClient {
         page_size: Option<i64>,
         next_page_token: Option<impl AsRef<str>>,
         search_key: Option<impl AsRef<str>>,
-    ) -> Result<
-        WorkflowExecutionListResponse,
-        ApiOpError<ListRunsV1WorkflowsRunsGetApiError>,
-    > {
+    ) -> Result<WorkflowExecutionListResponse, ApiOpError<ListRunsApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/workflows/runs");
         let mut req = self.http_client.get(request_url);
         {
@@ -51323,15 +49234,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ListRunsV1WorkflowsRunsGetApiError>;
+            let typed: Option<ListRunsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListRunsV1WorkflowsRunsGetApiError::Status422(v),
-                            );
+                            typed = Some(ListRunsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -51362,12 +49271,9 @@ impl HttpClient {
     /// List Mistral scorer templates
     ///
     /// `GET /v1/observability/scorer-templates`
-    pub async fn list_scorer_templates_v1_observability_scorer_templates_get(
+    pub async fn list_scorer_templates(
         &self,
-    ) -> Result<
-        ListScorerTemplatesResponse,
-        ApiOpError<ListScorerTemplatesV1ObservabilityScorerTemplatesGetApiError>,
-    > {
+    ) -> Result<ListScorerTemplatesResponse, ApiOpError<ListScorerTemplatesApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/observability/scorer-templates"
         );
@@ -51427,19 +49333,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                ListScorerTemplatesV1ObservabilityScorerTemplatesGetApiError,
-            >;
+            let typed: Option<ListScorerTemplatesApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListScorerTemplatesV1ObservabilityScorerTemplatesGetApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListScorerTemplatesApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -51451,11 +49351,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListScorerTemplatesV1ObservabilityScorerTemplatesGetApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListScorerTemplatesApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -51467,11 +49363,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListScorerTemplatesV1ObservabilityScorerTemplatesGetApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListScorerTemplatesApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -51483,11 +49375,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListScorerTemplatesV1ObservabilityScorerTemplatesGetApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListScorerTemplatesApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -51499,11 +49387,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListScorerTemplatesV1ObservabilityScorerTemplatesGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListScorerTemplatesApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -51534,17 +49418,14 @@ impl HttpClient {
     /// List scorers
     ///
     /// `GET /v1/observability/scorers`
-    pub async fn list_scorers_v1_observability_scorers_get(
+    pub async fn list_scorers(
         &self,
         created_by_me: Option<bool>,
         ootb: Option<bool>,
         q: Option<impl AsRef<str>>,
         page_size: Option<i64>,
         page: Option<i64>,
-    ) -> Result<
-        ListScorersResponse,
-        ApiOpError<ListScorersV1ObservabilityScorersGetApiError>,
-    > {
+    ) -> Result<ListScorersResponse, ApiOpError<ListScorersApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/observability/scorers");
         let mut req = self.http_client.get(request_url);
         {
@@ -51623,15 +49504,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ListScorersV1ObservabilityScorersGetApiError>;
+            let typed: Option<ListScorersApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListScorersV1ObservabilityScorersGetApiError::Status400(v),
-                            );
+                            typed = Some(ListScorersApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -51643,9 +49522,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListScorersV1ObservabilityScorersGetApiError::Status404(v),
-                            );
+                            typed = Some(ListScorersApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -51657,9 +49534,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListScorersV1ObservabilityScorersGetApiError::Status408(v),
-                            );
+                            typed = Some(ListScorersApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -51671,9 +49546,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListScorersV1ObservabilityScorersGetApiError::Status409(v),
-                            );
+                            typed = Some(ListScorersApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -51685,9 +49558,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListScorersV1ObservabilityScorersGetApiError::Status422(v),
-                            );
+                            typed = Some(ListScorersApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -51720,14 +49591,12 @@ impl HttpClient {
     /// Requires the Workspace admin (`workspace_admin`) role.
     ///
     /// `GET /v1/service-accounts/{service_account_id}/roles`
-    pub async fn list_service_account_roles_v1_service_accounts_service_account_id_roles_get(
+    pub async fn list_service_account_roles(
         &self,
         service_account_id: impl AsRef<str>,
     ) -> Result<
         ListServiceAccountRolesResponse,
-        ApiOpError<
-            ListServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGetApiError,
-        >,
+        ApiOpError<ListServiceAccountRolesApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/service-accounts/{}/roles",
@@ -51789,19 +49658,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                ListServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGetApiError,
-            >;
+            let typed: Option<ListServiceAccountRolesApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListServiceAccountRolesApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -51840,7 +49703,7 @@ impl HttpClient {
     /// kind of service account; omitted, every kind is returned.
     ///
     /// `GET /v1/service-accounts`
-    pub async fn list_service_accounts_v1_service_accounts_get(
+    pub async fn list_service_accounts(
         &self,
         workspace_id: Option<impl AsRef<str>>,
         include_deleted: Option<bool>,
@@ -51849,10 +49712,7 @@ impl HttpClient {
         kind: Option<impl AsRef<str>>,
         offset: u64,
         limit: i64,
-    ) -> Result<
-        ListServiceAccountsResponse,
-        ApiOpError<ListServiceAccountsV1ServiceAccountsGetApiError>,
-    > {
+    ) -> Result<ListServiceAccountsResponse, ApiOpError<ListServiceAccountsApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/service-accounts");
         let mut req = self.http_client.get(request_url);
         {
@@ -51933,17 +49793,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ListServiceAccountsV1ServiceAccountsGetApiError>;
+            let typed: Option<ListServiceAccountsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListServiceAccountsV1ServiceAccountsGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListServiceAccountsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -51974,14 +49830,11 @@ impl HttpClient {
     /// List Trigger Events
     ///
     /// `GET /v1/triggers/{trigger_id}/events`
-    pub async fn list_trigger_events_v1_triggers_trigger_id_events_get(
+    pub async fn list_trigger_events(
         &self,
         trigger_id: impl AsRef<str>,
         limit: Option<i64>,
-    ) -> Result<
-        TriggerEventList,
-        ApiOpError<ListTriggerEventsV1TriggersTriggerIdEventsGetApiError>,
-    > {
+    ) -> Result<TriggerEventList, ApiOpError<ListTriggerEventsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/triggers/{}/events",
             __pct_encode_path_segment(trigger_id.as_ref()))
@@ -52051,17 +49904,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ListTriggerEventsV1TriggersTriggerIdEventsGetApiError>;
+            let typed: Option<ListTriggerEventsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListTriggerEventsV1TriggersTriggerIdEventsGetApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ListTriggerEventsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -52092,15 +49941,12 @@ impl HttpClient {
     /// List Triggers
     ///
     /// `GET /v1/triggers`
-    pub async fn list_triggers_v1_triggers_get(
+    pub async fn list_triggers(
         &self,
         handler: Option<impl AsRef<str>>,
         primitive_id: Option<impl AsRef<str>>,
         event_source_id: Option<impl AsRef<str>>,
-    ) -> Result<
-        ListTriggersV1TriggersGetResponse,
-        ApiOpError<ListTriggersV1TriggersGetApiError>,
-    > {
+    ) -> Result<ListTriggersResponse, ApiOpError<ListTriggersApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/triggers");
         let mut req = self.http_client.get(request_url);
         {
@@ -52174,15 +50020,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ListTriggersV1TriggersGetApiError>;
+            let typed: Option<ListTriggersApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListTriggersV1TriggersGetApiError::Status422(v),
-                            );
+                            typed = Some(ListTriggersApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -52214,12 +50058,12 @@ impl HttpClient {
     ///
     /// `GET /v1/audio/voices`
     #[deprecated]
-    pub async fn list_voices_v1_audio_voices_get(
+    pub async fn list_voices(
         &self,
         limit: Option<i64>,
         offset: Option<i64>,
-        r#type: Option<ListVoicesV1AudioVoicesGetType>,
-    ) -> Result<VoiceListResponse, ApiOpError<ListVoicesV1AudioVoicesGetApiError>> {
+        r#type: Option<ListVoicesType>,
+    ) -> Result<VoiceListResponse, ApiOpError<ListVoicesApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/audio/voices");
         let mut req = self.http_client.get(request_url);
         {
@@ -52292,15 +50136,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ListVoicesV1AudioVoicesGetApiError>;
+            let typed: Option<ListVoicesApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ListVoicesV1AudioVoicesGetApiError::Status422(v),
-                            );
+                            typed = Some(ListVoicesApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -52331,9 +50173,9 @@ impl HttpClient {
     /// List Webhooks
     ///
     /// `GET /v1/webhooks`
-    pub async fn list_webhooks_v1_webhooks_get(
+    pub async fn list_webhooks(
         &self,
-    ) -> Result<ListWebhooksV1WebhooksGetResponse, ApiOpError<serde_json::Value>> {
+    ) -> Result<ListWebhooksResponse, ApiOpError<serde_json::Value>> {
         let request_url = format!("{}{}", self.base_url, "/v1/webhooks");
         let mut req = self.http_client.get(request_url);
         if let Some(api_key) = &self.api_key {
@@ -52424,10 +50266,10 @@ impl HttpClient {
     /// Moderations
     ///
     /// `POST /v1/moderations`
-    pub async fn moderations_v1_moderations_post(
+    pub async fn moderations(
         &self,
         request: ModerationRequest,
-    ) -> Result<ModerationResponse, ApiOpError<ModerationsV1ModerationsPostApiError>> {
+    ) -> Result<ModerationResponse, ApiOpError<ModerationsApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/moderations");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -52488,15 +50330,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ModerationsV1ModerationsPostApiError>;
+            let typed: Option<ModerationsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ModerationsV1ModerationsPostApiError::Status422(v),
-                            );
+                            typed = Some(ModerationsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -52527,14 +50367,11 @@ impl HttpClient {
     /// Returns the chunks adjacent to a position within a source, in reading order. NEXT fetches chunks at or after the end offset; PREVIOUS fetches chunks before the start offset. A 200 with an empty list means the source exists but no chunk falls in the requested direction; a 404 means the source has no chunks at all.
     ///
     /// `POST /v1/context/search-indexes/{index_name}/navigate`
-    pub async fn navigate_index_v1_context_search_indexes_index_name_navigate_post(
+    pub async fn navigate_index(
         &self,
         index_name: impl AsRef<str>,
         request: NavigateRequest,
-    ) -> Result<
-        NavigationResponse,
-        ApiOpError<NavigateIndexV1ContextSearchIndexesIndexNameNavigatePostApiError>,
-    > {
+    ) -> Result<NavigationResponse, ApiOpError<NavigateIndexApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/context/search-indexes/{}/navigate",
             __pct_encode_path_segment(index_name.as_ref()))
@@ -52598,19 +50435,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                NavigateIndexV1ContextSearchIndexesIndexNameNavigatePostApiError,
-            >;
+            let typed: Option<NavigateIndexApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                NavigateIndexV1ContextSearchIndexesIndexNameNavigatePostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(NavigateIndexApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -52641,10 +50472,10 @@ impl HttpClient {
     /// OCR
     ///
     /// `POST /v1/ocr`
-    pub async fn ocr_v1_ocr_post(
+    pub async fn ocr(
         &self,
         request: OCRRequest,
-    ) -> Result<OCRResponse, ApiOpError<OcrV1OcrPostApiError>> {
+    ) -> Result<OCRResponse, ApiOpError<OcrApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/ocr");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -52705,13 +50536,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<OcrV1OcrPostApiError>;
+            let typed: Option<OcrApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(OcrV1OcrPostApiError::Status422(v));
+                            typed = Some(OcrApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -52742,14 +50573,11 @@ impl HttpClient {
     /// Pause Schedule
     ///
     /// `POST /v1/workflows/schedules/{schedule_id}/pause`
-    pub async fn pause_schedule_v1_workflows_schedules_schedule_id_pause_post(
+    pub async fn pause_schedule(
         &self,
         schedule_id: impl AsRef<str>,
-        request: Option<PauseScheduleV1WorkflowsSchedulesScheduleIdPausePostRequest>,
-    ) -> Result<
-        (),
-        ApiOpError<PauseScheduleV1WorkflowsSchedulesScheduleIdPausePostApiError>,
-    > {
+        request: Option<PauseScheduleRequest>,
+    ) -> Result<(), ApiOpError<PauseScheduleApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/schedules/{}/pause",
             __pct_encode_path_segment(schedule_id.as_ref()))
@@ -52803,19 +50631,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                PauseScheduleV1WorkflowsSchedulesScheduleIdPausePostApiError,
-            >;
+            let typed: Option<PauseScheduleApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                PauseScheduleV1WorkflowsSchedulesScheduleIdPausePostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(PauseScheduleApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -52846,16 +50668,11 @@ impl HttpClient {
     /// Populate the dataset with records from another dataset
     ///
     /// `POST /v1/observability/datasets/{dataset_id}/imports/from-dataset`
-    pub async fn post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post(
+    pub async fn post_dataset_records_from_dataset(
         &self,
         dataset_id: impl AsRef<str>,
         request: ImportDatasetFromDatasetRequest,
-    ) -> Result<
-        DatasetImportTask,
-        ApiOpError<
-            PostDatasetRecordsFromDatasetV1ObservabilityDatasetsDatasetIdImportsFromDatasetPostApiError,
-        >,
-    > {
+    ) -> Result<DatasetImportTask, ApiOpError<PostDatasetRecordsFromDatasetApiError>> {
         let request_url = format!(
             "{}{}", self.base_url,
             format!("/v1/observability/datasets/{}/imports/from-dataset",
@@ -52920,18 +50737,14 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                PostDatasetRecordsFromDatasetV1ObservabilityDatasetsDatasetIdImportsFromDatasetPostApiError,
-            >;
+            let typed: Option<PostDatasetRecordsFromDatasetApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                PostDatasetRecordsFromDatasetV1ObservabilityDatasetsDatasetIdImportsFromDatasetPostApiError::Status400(
-                                    v,
-                                ),
+                                PostDatasetRecordsFromDatasetApiError::Status400(v),
                             );
                             parse_error = None;
                         }
@@ -52945,9 +50758,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                PostDatasetRecordsFromDatasetV1ObservabilityDatasetsDatasetIdImportsFromDatasetPostApiError::Status404(
-                                    v,
-                                ),
+                                PostDatasetRecordsFromDatasetApiError::Status404(v),
                             );
                             parse_error = None;
                         }
@@ -52961,9 +50772,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                PostDatasetRecordsFromDatasetV1ObservabilityDatasetsDatasetIdImportsFromDatasetPostApiError::Status408(
-                                    v,
-                                ),
+                                PostDatasetRecordsFromDatasetApiError::Status408(v),
                             );
                             parse_error = None;
                         }
@@ -52977,9 +50786,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                PostDatasetRecordsFromDatasetV1ObservabilityDatasetsDatasetIdImportsFromDatasetPostApiError::Status409(
-                                    v,
-                                ),
+                                PostDatasetRecordsFromDatasetApiError::Status409(v),
                             );
                             parse_error = None;
                         }
@@ -52993,9 +50800,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                PostDatasetRecordsFromDatasetV1ObservabilityDatasetsDatasetIdImportsFromDatasetPostApiError::Status422(
-                                    v,
-                                ),
+                                PostDatasetRecordsFromDatasetApiError::Status422(v),
                             );
                             parse_error = None;
                         }
@@ -53027,16 +50832,11 @@ impl HttpClient {
     /// Populate the dataset with records from an uploaded file
     ///
     /// `POST /v1/observability/datasets/{dataset_id}/imports/from-file`
-    pub async fn post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post(
+    pub async fn post_dataset_records_from_file(
         &self,
         dataset_id: impl AsRef<str>,
         request: ImportDatasetFromFileRequest,
-    ) -> Result<
-        DatasetImportTask,
-        ApiOpError<
-            PostDatasetRecordsFromFileV1ObservabilityDatasetsDatasetIdImportsFromFilePostApiError,
-        >,
-    > {
+    ) -> Result<DatasetImportTask, ApiOpError<PostDatasetRecordsFromFileApiError>> {
         let request_url = format!(
             "{}{}", self.base_url,
             format!("/v1/observability/datasets/{}/imports/from-file",
@@ -53101,18 +50901,14 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                PostDatasetRecordsFromFileV1ObservabilityDatasetsDatasetIdImportsFromFilePostApiError,
-            >;
+            let typed: Option<PostDatasetRecordsFromFileApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                PostDatasetRecordsFromFileV1ObservabilityDatasetsDatasetIdImportsFromFilePostApiError::Status400(
-                                    v,
-                                ),
+                                PostDatasetRecordsFromFileApiError::Status400(v),
                             );
                             parse_error = None;
                         }
@@ -53126,9 +50922,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                PostDatasetRecordsFromFileV1ObservabilityDatasetsDatasetIdImportsFromFilePostApiError::Status404(
-                                    v,
-                                ),
+                                PostDatasetRecordsFromFileApiError::Status404(v),
                             );
                             parse_error = None;
                         }
@@ -53142,9 +50936,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                PostDatasetRecordsFromFileV1ObservabilityDatasetsDatasetIdImportsFromFilePostApiError::Status408(
-                                    v,
-                                ),
+                                PostDatasetRecordsFromFileApiError::Status408(v),
                             );
                             parse_error = None;
                         }
@@ -53158,9 +50950,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                PostDatasetRecordsFromFileV1ObservabilityDatasetsDatasetIdImportsFromFilePostApiError::Status409(
-                                    v,
-                                ),
+                                PostDatasetRecordsFromFileApiError::Status409(v),
                             );
                             parse_error = None;
                         }
@@ -53174,9 +50964,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                PostDatasetRecordsFromFileV1ObservabilityDatasetsDatasetIdImportsFromFilePostApiError::Status422(
-                                    v,
-                                ),
+                                PostDatasetRecordsFromFileApiError::Status422(v),
                             );
                             parse_error = None;
                         }
@@ -53208,16 +50996,11 @@ impl HttpClient {
     /// Starts an asynchronous import of the requested telemetry spans. References not returned by the tenant-scoped telemetry query are skipped without distinguishing absence from access restrictions.
     ///
     /// `POST /v1/observability/datasets/{dataset_id}/imports/from-spans`
-    pub async fn post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post(
+    pub async fn post_dataset_records_from_spans(
         &self,
         dataset_id: impl AsRef<str>,
         request: ImportDatasetFromSpansRequest,
-    ) -> Result<
-        DatasetImportTask,
-        ApiOpError<
-            PostDatasetRecordsFromSpansV1ObservabilityDatasetsDatasetIdImportsFromSpansPostApiError,
-        >,
-    > {
+    ) -> Result<DatasetImportTask, ApiOpError<PostDatasetRecordsFromSpansApiError>> {
         let request_url = format!(
             "{}{}", self.base_url,
             format!("/v1/observability/datasets/{}/imports/from-spans",
@@ -53282,18 +51065,14 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                PostDatasetRecordsFromSpansV1ObservabilityDatasetsDatasetIdImportsFromSpansPostApiError,
-            >;
+            let typed: Option<PostDatasetRecordsFromSpansApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                PostDatasetRecordsFromSpansV1ObservabilityDatasetsDatasetIdImportsFromSpansPostApiError::Status400(
-                                    v,
-                                ),
+                                PostDatasetRecordsFromSpansApiError::Status400(v),
                             );
                             parse_error = None;
                         }
@@ -53307,9 +51086,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                PostDatasetRecordsFromSpansV1ObservabilityDatasetsDatasetIdImportsFromSpansPostApiError::Status404(
-                                    v,
-                                ),
+                                PostDatasetRecordsFromSpansApiError::Status404(v),
                             );
                             parse_error = None;
                         }
@@ -53323,9 +51100,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                PostDatasetRecordsFromSpansV1ObservabilityDatasetsDatasetIdImportsFromSpansPostApiError::Status408(
-                                    v,
-                                ),
+                                PostDatasetRecordsFromSpansApiError::Status408(v),
                             );
                             parse_error = None;
                         }
@@ -53339,9 +51114,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                PostDatasetRecordsFromSpansV1ObservabilityDatasetsDatasetIdImportsFromSpansPostApiError::Status409(
-                                    v,
-                                ),
+                                PostDatasetRecordsFromSpansApiError::Status409(v),
                             );
                             parse_error = None;
                         }
@@ -53355,9 +51128,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                PostDatasetRecordsFromSpansV1ObservabilityDatasetsDatasetIdImportsFromSpansPostApiError::Status422(
-                                    v,
-                                ),
+                                PostDatasetRecordsFromSpansApiError::Status422(v),
                             );
                             parse_error = None;
                         }
@@ -54363,16 +52134,11 @@ impl HttpClient {
     /// Query Workflow Execution
     ///
     /// `POST /v1/workflows/executions/{execution_id}/queries`
-    pub async fn query_workflow_execution_v1_workflows_executions_execution_id_queries_post(
+    pub async fn query_workflow_execution(
         &self,
         execution_id: impl AsRef<str>,
         request: QueryInvocationBody,
-    ) -> Result<
-        QueryWorkflowResponse,
-        ApiOpError<
-            QueryWorkflowExecutionV1WorkflowsExecutionsExecutionIdQueriesPostApiError,
-        >,
-    > {
+    ) -> Result<QueryWorkflowResponse, ApiOpError<QueryWorkflowExecutionApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/executions/{}/queries",
             __pct_encode_path_segment(execution_id.as_ref()))
@@ -54436,19 +52202,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                QueryWorkflowExecutionV1WorkflowsExecutionsExecutionIdQueriesPostApiError,
-            >;
+            let typed: Option<QueryWorkflowExecutionApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                QueryWorkflowExecutionV1WorkflowsExecutionsExecutionIdQueriesPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(QueryWorkflowExecutionApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -54479,14 +52239,11 @@ impl HttpClient {
     /// Returns the chunks of a source whose span falls within [start_offset, end_offset). Either bound may be omitted to leave that side open. A 200 with an empty list means the source exists but no chunk falls in the range; a 404 means the source has no chunks at all.
     ///
     /// `POST /v1/context/search-indexes/{index_name}/read`
-    pub async fn read_index_v1_context_search_indexes_index_name_read_post(
+    pub async fn read_index(
         &self,
         index_name: impl AsRef<str>,
         request: ReadRequest,
-    ) -> Result<
-        NavigationResponse,
-        ApiOpError<ReadIndexV1ContextSearchIndexesIndexNameReadPostApiError>,
-    > {
+    ) -> Result<NavigationResponse, ApiOpError<ReadIndexApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/context/search-indexes/{}/read",
             __pct_encode_path_segment(index_name.as_ref()))
@@ -54550,17 +52307,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ReadIndexV1ContextSearchIndexesIndexNameReadPostApiError>;
+            let typed: Option<ReadIndexApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ReadIndexV1ContextSearchIndexesIndexNameReadPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ReadIndexApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -54591,13 +52344,10 @@ impl HttpClient {
     /// Register an ingestion configuration.
     ///
     /// `PUT /v1/rag/ingestion_pipeline_configurations`
-    pub async fn register_config_v1_rag_ingestion_pipeline_configurations_put(
+    pub async fn register_config(
         &self,
         request: CreateIngestionPipelineConfigurationRequest,
-    ) -> Result<
-        IngestionPipelineConfiguration,
-        ApiOpError<RegisterConfigV1RagIngestionPipelineConfigurationsPutApiError>,
-    > {
+    ) -> Result<IngestionPipelineConfiguration, ApiOpError<RegisterConfigApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/rag/ingestion_pipeline_configurations"
         );
@@ -54660,19 +52410,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                RegisterConfigV1RagIngestionPipelineConfigurationsPutApiError,
-            >;
+            let typed: Option<RegisterConfigApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                RegisterConfigV1RagIngestionPipelineConfigurationsPutApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(RegisterConfigApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -54703,14 +52447,11 @@ impl HttpClient {
     /// Reset Workflow
     ///
     /// `POST /v1/workflows/executions/{execution_id}/reset`
-    pub async fn reset_workflow_v1_workflows_executions_execution_id_reset_post(
+    pub async fn reset_workflow(
         &self,
         execution_id: impl AsRef<str>,
         request: ResetInvocationBody,
-    ) -> Result<
-        (),
-        ApiOpError<ResetWorkflowV1WorkflowsExecutionsExecutionIdResetPostApiError>,
-    > {
+    ) -> Result<(), ApiOpError<ResetWorkflowApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/executions/{}/reset",
             __pct_encode_path_segment(execution_id.as_ref()))
@@ -54758,19 +52499,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                ResetWorkflowV1WorkflowsExecutionsExecutionIdResetPostApiError,
-            >;
+            let typed: Option<ResetWorkflowApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ResetWorkflowV1WorkflowsExecutionsExecutionIdResetPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ResetWorkflowApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -54801,13 +52536,10 @@ impl HttpClient {
     /// Restart Deployment
     ///
     /// `POST /v1/workflows/deployments/{name}/restart`
-    pub async fn restart_deployment_v1_workflows_deployments_name_restart_post(
+    pub async fn restart_deployment(
         &self,
         name: impl AsRef<str>,
-    ) -> Result<
-        ManagedDeploymentResponse,
-        ApiOpError<RestartDeploymentV1WorkflowsDeploymentsNameRestartPostApiError>,
-    > {
+    ) -> Result<ManagedDeploymentResponse, ApiOpError<RestartDeploymentApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/deployments/{}/restart",
             __pct_encode_path_segment(name.as_ref()))
@@ -54869,19 +52601,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                RestartDeploymentV1WorkflowsDeploymentsNameRestartPostApiError,
-            >;
+            let typed: Option<RestartDeploymentApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                RestartDeploymentV1WorkflowsDeploymentsNameRestartPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(RestartDeploymentApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -54912,14 +52638,11 @@ impl HttpClient {
     /// Resume Schedule
     ///
     /// `POST /v1/workflows/schedules/{schedule_id}/resume`
-    pub async fn resume_schedule_v1_workflows_schedules_schedule_id_resume_post(
+    pub async fn resume_schedule(
         &self,
         schedule_id: impl AsRef<str>,
-        request: Option<ResumeScheduleV1WorkflowsSchedulesScheduleIdResumePostRequest>,
-    ) -> Result<
-        (),
-        ApiOpError<ResumeScheduleV1WorkflowsSchedulesScheduleIdResumePostApiError>,
-    > {
+        request: Option<ResumeScheduleRequest>,
+    ) -> Result<(), ApiOpError<ResumeScheduleApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/schedules/{}/resume",
             __pct_encode_path_segment(schedule_id.as_ref()))
@@ -54973,19 +52696,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                ResumeScheduleV1WorkflowsSchedulesScheduleIdResumePostApiError,
-            >;
+            let typed: Option<ResumeScheduleApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ResumeScheduleV1WorkflowsSchedulesScheduleIdResumePostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ResumeScheduleApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -55018,15 +52735,10 @@ impl HttpClient {
     /// Requires the Workspace admin (`workspace_admin`) role.
     ///
     /// `POST /v1/service-accounts/{service_account_id}/resume`
-    pub async fn resume_service_account_v1_service_accounts_service_account_id_resume_post(
+    pub async fn resume_service_account(
         &self,
         service_account_id: impl AsRef<str>,
-    ) -> Result<
-        ServiceAccount,
-        ApiOpError<
-            ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostApiError,
-        >,
-    > {
+    ) -> Result<ServiceAccount, ApiOpError<ResumeServiceAccountApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/service-accounts/{}/resume",
             __pct_encode_path_segment(service_account_id.as_ref()))
@@ -55088,19 +52800,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostApiError,
-            >;
+            let typed: Option<ResumeServiceAccountApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ResumeServiceAccountApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -55131,13 +52837,10 @@ impl HttpClient {
     /// Retrieve information about a model.
     ///
     /// `GET /v1/models/{model_id}`
-    pub async fn retrieve_model_v1_models_model_id_get(
+    pub async fn retrieve_model(
         &self,
         model_id: impl AsRef<str>,
-    ) -> Result<
-        RetrieveModelV1ModelsModelIdGetResponse,
-        ApiOpError<RetrieveModelV1ModelsModelIdGetApiError>,
-    > {
+    ) -> Result<RetrieveModelResponse, ApiOpError<RetrieveModelApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/models/{}",
             __pct_encode_path_segment(model_id.as_ref()))
@@ -55198,15 +52901,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<RetrieveModelV1ModelsModelIdGetApiError>;
+            let typed: Option<RetrieveModelApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                RetrieveModelV1ModelsModelIdGetApiError::Status422(v),
-                            );
+                            typed = Some(RetrieveModelApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -55237,13 +52938,10 @@ impl HttpClient {
     /// Schedule Workflow
     ///
     /// `POST /v1/workflows/schedules`
-    pub async fn schedule_workflow_v1_workflows_schedules_post(
+    pub async fn schedule_workflow(
         &self,
         request: WorkflowScheduleRequest,
-    ) -> Result<
-        WorkflowScheduleResponse,
-        ApiOpError<ScheduleWorkflowV1WorkflowsSchedulesPostApiError>,
-    > {
+    ) -> Result<WorkflowScheduleResponse, ApiOpError<ScheduleWorkflowApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/workflows/schedules");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -55304,17 +53002,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<ScheduleWorkflowV1WorkflowsSchedulesPostApiError>;
+            let typed: Option<ScheduleWorkflowApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                ScheduleWorkflowV1WorkflowsSchedulesPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(ScheduleWorkflowApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -55345,18 +53039,14 @@ impl HttpClient {
     /// Search evaluation runs across all evaluations
     ///
     /// `POST /v1/observability/evaluation-runs_v2/search`
-    pub async fn search_all_evaluation_runs_v2_v1_observability_evaluation_runs_v2_search_post(
+    pub async fn search_all_evaluation_runs_v2(
         &self,
         page_size: Option<i64>,
         page: Option<i64>,
-        request: Option<
-            SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostRequest,
-        >,
+        request: Option<SearchAllEvaluationRunsV2Request>,
     ) -> Result<
         SearchAllEvaluationRunsResponse,
-        ApiOpError<
-            SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostApiError,
-        >,
+        ApiOpError<SearchAllEvaluationRunsV2ApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/observability/evaluation-runs_v2/search"
@@ -55438,18 +53128,14 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostApiError,
-            >;
+            let typed: Option<SearchAllEvaluationRunsV2ApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostApiError::Status400(
-                                    v,
-                                ),
+                                SearchAllEvaluationRunsV2ApiError::Status400(v),
                             );
                             parse_error = None;
                         }
@@ -55463,9 +53149,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostApiError::Status404(
-                                    v,
-                                ),
+                                SearchAllEvaluationRunsV2ApiError::Status404(v),
                             );
                             parse_error = None;
                         }
@@ -55479,9 +53163,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostApiError::Status408(
-                                    v,
-                                ),
+                                SearchAllEvaluationRunsV2ApiError::Status408(v),
                             );
                             parse_error = None;
                         }
@@ -55495,9 +53177,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostApiError::Status409(
-                                    v,
-                                ),
+                                SearchAllEvaluationRunsV2ApiError::Status409(v),
                             );
                             parse_error = None;
                         }
@@ -55511,9 +53191,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostApiError::Status422(
-                                    v,
-                                ),
+                                SearchAllEvaluationRunsV2ApiError::Status422(v),
                             );
                             parse_error = None;
                         }
@@ -55545,19 +53223,15 @@ impl HttpClient {
     /// Search records for an evaluation run with content filters
     ///
     /// `POST /v1/observability/evaluation-runs_v2/{run_id}/records/search`
-    pub async fn search_evaluation_run_records_v2_v1_observability_evaluation_runs_v2_run_id_records_search_post(
+    pub async fn search_evaluation_run_records_v2(
         &self,
         run_id: impl AsRef<str>,
         page_size: Option<i64>,
         page: Option<i64>,
-        request: Option<
-            SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostRequest,
-        >,
+        request: Option<SearchEvaluationRunRecordsV2Request>,
     ) -> Result<
         ListEvaluationRunRecordsResponse,
-        ApiOpError<
-            SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostApiError,
-        >,
+        ApiOpError<SearchEvaluationRunRecordsV2ApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url,
@@ -55641,18 +53315,14 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostApiError,
-            >;
+            let typed: Option<SearchEvaluationRunRecordsV2ApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostApiError::Status400(
-                                    v,
-                                ),
+                                SearchEvaluationRunRecordsV2ApiError::Status400(v),
                             );
                             parse_error = None;
                         }
@@ -55666,9 +53336,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostApiError::Status404(
-                                    v,
-                                ),
+                                SearchEvaluationRunRecordsV2ApiError::Status404(v),
                             );
                             parse_error = None;
                         }
@@ -55682,9 +53350,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostApiError::Status408(
-                                    v,
-                                ),
+                                SearchEvaluationRunRecordsV2ApiError::Status408(v),
                             );
                             parse_error = None;
                         }
@@ -55698,9 +53364,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostApiError::Status409(
-                                    v,
-                                ),
+                                SearchEvaluationRunRecordsV2ApiError::Status409(v),
                             );
                             parse_error = None;
                         }
@@ -55714,9 +53378,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostApiError::Status422(
-                                    v,
-                                ),
+                                SearchEvaluationRunRecordsV2ApiError::Status422(v),
                             );
                             parse_error = None;
                         }
@@ -55748,20 +53410,13 @@ impl HttpClient {
     /// Search evaluation runs with filters
     ///
     /// `POST /v1/observability/evaluations_v2/{evaluation_slug}/runs/search`
-    pub async fn search_evaluation_runs_v2_v1_observability_evaluations_v2_evaluation_slug_runs_search_post(
+    pub async fn search_evaluation_runs_v2(
         &self,
         evaluation_slug: impl AsRef<str>,
         page_size: Option<i64>,
         page: Option<i64>,
-        request: Option<
-            SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostRequest,
-        >,
-    ) -> Result<
-        ListEvaluationRunsResponse,
-        ApiOpError<
-            SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostApiError,
-        >,
-    > {
+        request: Option<SearchEvaluationRunsV2Request>,
+    ) -> Result<ListEvaluationRunsResponse, ApiOpError<SearchEvaluationRunsV2ApiError>> {
         let request_url = format!(
             "{}{}", self.base_url,
             format!("/v1/observability/evaluations_v2/{}/runs/search",
@@ -55844,19 +53499,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostApiError,
-            >;
+            let typed: Option<SearchEvaluationRunsV2ApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchEvaluationRunsV2ApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -55868,11 +53517,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchEvaluationRunsV2ApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -55884,11 +53529,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchEvaluationRunsV2ApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -55900,11 +53541,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchEvaluationRunsV2ApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -55916,11 +53553,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchEvaluationRunsV2ApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -55951,14 +53584,11 @@ impl HttpClient {
     /// Runs an approximate-nearest-neighbor vector search over the index and returns matching chunks, closest-first.
     ///
     /// `POST /v1/context/search-indexes/{index_name}/search`
-    pub async fn search_index_v1_context_search_indexes_index_name_search_post(
+    pub async fn search_index(
         &self,
         index_name: impl AsRef<str>,
         request: SearchRequest,
-    ) -> Result<
-        SearchResponse,
-        ApiOpError<SearchIndexV1ContextSearchIndexesIndexNameSearchPostApiError>,
-    > {
+    ) -> Result<SearchResponse, ApiOpError<SearchIndexApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/context/search-indexes/{}/search",
             __pct_encode_path_segment(index_name.as_ref()))
@@ -56022,21 +53652,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                SearchIndexV1ContextSearchIndexesIndexNameSearchPostApiError,
-            >;
+            let typed: Option<SearchIndexApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
-                    match serde_json::from_str::<
-                        SearchIndexV1ContextSearchIndexesIndexNameSearchPostResponse400,
-                    >(&body_text) {
+                    match serde_json::from_str::<SearchIndexResponse400>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchIndexV1ContextSearchIndexesIndexNameSearchPostApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchIndexApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -56048,11 +53670,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchIndexV1ContextSearchIndexesIndexNameSearchPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchIndexApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -56083,19 +53701,14 @@ impl HttpClient {
     /// Search latest span evaluations
     ///
     /// `POST /v1/observability/spans/evaluations/search/latest`
-    pub async fn search_latest_span_evaluations_v1_observability_spans_evaluations_search_latest_post(
+    pub async fn search_latest_span_evaluations(
         &self,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
         page_size: Option<i64>,
         cursor: Option<impl AsRef<str>>,
         request: SpanEvaluationsRequest,
-    ) -> Result<
-        GetSpanEvaluations,
-        ApiOpError<
-            SearchLatestSpanEvaluationsV1ObservabilitySpansEvaluationsSearchLatestPostApiError,
-        >,
-    > {
+    ) -> Result<GetSpanEvaluations, ApiOpError<SearchLatestSpanEvaluationsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/observability/spans/evaluations/search/latest"
         );
@@ -56176,18 +53789,14 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                SearchLatestSpanEvaluationsV1ObservabilitySpansEvaluationsSearchLatestPostApiError,
-            >;
+            let typed: Option<SearchLatestSpanEvaluationsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                SearchLatestSpanEvaluationsV1ObservabilitySpansEvaluationsSearchLatestPostApiError::Status400(
-                                    v,
-                                ),
+                                SearchLatestSpanEvaluationsApiError::Status400(v),
                             );
                             parse_error = None;
                         }
@@ -56201,9 +53810,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                SearchLatestSpanEvaluationsV1ObservabilitySpansEvaluationsSearchLatestPostApiError::Status404(
-                                    v,
-                                ),
+                                SearchLatestSpanEvaluationsApiError::Status404(v),
                             );
                             parse_error = None;
                         }
@@ -56217,9 +53824,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                SearchLatestSpanEvaluationsV1ObservabilitySpansEvaluationsSearchLatestPostApiError::Status408(
-                                    v,
-                                ),
+                                SearchLatestSpanEvaluationsApiError::Status408(v),
                             );
                             parse_error = None;
                         }
@@ -56233,9 +53838,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                SearchLatestSpanEvaluationsV1ObservabilitySpansEvaluationsSearchLatestPostApiError::Status409(
-                                    v,
-                                ),
+                                SearchLatestSpanEvaluationsApiError::Status409(v),
                             );
                             parse_error = None;
                         }
@@ -56249,9 +53852,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                SearchLatestSpanEvaluationsV1ObservabilitySpansEvaluationsSearchLatestPostApiError::Status422(
-                                    v,
-                                ),
+                                SearchLatestSpanEvaluationsApiError::Status422(v),
                             );
                             parse_error = None;
                         }
@@ -56283,14 +53884,14 @@ impl HttpClient {
     /// Search logs
     ///
     /// `POST /v1/observability/logs/search`
-    pub async fn search_logs_v1_observability_logs_search_post(
+    pub async fn search_logs(
         &self,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
         page_size: Option<i64>,
         cursor: Option<impl AsRef<str>>,
         request: LogsRequest,
-    ) -> Result<GetLogs, ApiOpError<SearchLogsV1ObservabilityLogsSearchPostApiError>> {
+    ) -> Result<GetLogs, ApiOpError<SearchLogsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/observability/logs/search"
         );
@@ -56371,17 +53972,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<SearchLogsV1ObservabilityLogsSearchPostApiError>;
+            let typed: Option<SearchLogsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchLogsV1ObservabilityLogsSearchPostApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchLogsApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -56393,11 +53990,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchLogsV1ObservabilityLogsSearchPostApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchLogsApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -56409,11 +54002,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchLogsV1ObservabilityLogsSearchPostApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchLogsApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -56425,11 +54014,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchLogsV1ObservabilityLogsSearchPostApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchLogsApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -56441,11 +54026,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchLogsV1ObservabilityLogsSearchPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchLogsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -56476,17 +54057,14 @@ impl HttpClient {
     /// Search pipeline results
     ///
     /// `POST /v1/observability/pipeline-results/search`
-    pub async fn search_pipeline_results_v1_observability_pipeline_results_search_post(
+    pub async fn search_pipeline_results(
         &self,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
         page_size: Option<i64>,
         cursor: Option<impl AsRef<str>>,
         request: PipelineResultsRequest,
-    ) -> Result<
-        GetPipelineResults,
-        ApiOpError<SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostApiError>,
-    > {
+    ) -> Result<GetPipelineResults, ApiOpError<SearchPipelineResultsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/observability/pipeline-results/search"
         );
@@ -56567,19 +54145,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostApiError,
-            >;
+            let typed: Option<SearchPipelineResultsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchPipelineResultsApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -56591,11 +54163,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchPipelineResultsApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -56607,11 +54175,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchPipelineResultsApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -56623,11 +54187,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchPipelineResultsApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -56639,11 +54199,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchPipelineResultsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -56674,19 +54230,14 @@ impl HttpClient {
     /// Search span evaluations
     ///
     /// `POST /v1/observability/spans/evaluations/search`
-    pub async fn search_span_evaluations_v1_observability_spans_evaluations_search_post(
+    pub async fn search_span_evaluations(
         &self,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
         page_size: Option<i64>,
         cursor: Option<impl AsRef<str>>,
         request: SpanEvaluationsRequest,
-    ) -> Result<
-        GetSpanEvaluations,
-        ApiOpError<
-            SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostApiError,
-        >,
-    > {
+    ) -> Result<GetSpanEvaluations, ApiOpError<SearchSpanEvaluationsApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/observability/spans/evaluations/search"
         );
@@ -56767,19 +54318,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostApiError,
-            >;
+            let typed: Option<SearchSpanEvaluationsApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchSpanEvaluationsApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -56791,11 +54336,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchSpanEvaluationsApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -56807,11 +54348,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchSpanEvaluationsApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -56823,11 +54360,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchSpanEvaluationsApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -56839,11 +54372,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchSpanEvaluationsApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -56874,17 +54403,14 @@ impl HttpClient {
     /// Search spans
     ///
     /// `POST /v1/observability/spans/search`
-    pub async fn search_spans_v1_observability_spans_search_post(
+    pub async fn search_spans(
         &self,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
         page_size: Option<i64>,
         cursor: Option<impl AsRef<str>>,
         request: SpansRequest,
-    ) -> Result<
-        GetSpans,
-        ApiOpError<SearchSpansV1ObservabilitySpansSearchPostApiError>,
-    > {
+    ) -> Result<GetSpans, ApiOpError<SearchSpansApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/observability/spans/search"
         );
@@ -56965,17 +54491,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<SearchSpansV1ObservabilitySpansSearchPostApiError>;
+            let typed: Option<SearchSpansApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchSpansV1ObservabilitySpansSearchPostApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchSpansApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -56987,11 +54509,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchSpansV1ObservabilitySpansSearchPostApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchSpansApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -57003,11 +54521,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchSpansV1ObservabilitySpansSearchPostApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchSpansApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -57019,11 +54533,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchSpansV1ObservabilitySpansSearchPostApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchSpansApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -57035,11 +54545,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchSpansV1ObservabilitySpansSearchPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchSpansApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -57070,17 +54576,14 @@ impl HttpClient {
     /// Search traces
     ///
     /// `POST /v1/observability/traces/search`
-    pub async fn search_traces_v1_observability_traces_search_post(
+    pub async fn search_traces(
         &self,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
         page_size: Option<i64>,
         cursor: Option<impl AsRef<str>>,
         request: TracesRequest,
-    ) -> Result<
-        GetTraces,
-        ApiOpError<SearchTracesV1ObservabilityTracesSearchPostApiError>,
-    > {
+    ) -> Result<GetTraces, ApiOpError<SearchTracesApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, "/v1/observability/traces/search"
         );
@@ -57161,17 +54664,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<SearchTracesV1ObservabilityTracesSearchPostApiError>;
+            let typed: Option<SearchTracesApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchTracesV1ObservabilityTracesSearchPostApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchTracesApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -57183,11 +54682,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchTracesV1ObservabilityTracesSearchPostApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchTracesApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -57199,11 +54694,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchTracesV1ObservabilityTracesSearchPostApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchTracesApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -57215,11 +54706,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchTracesV1ObservabilityTracesSearchPostApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchTracesApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -57231,11 +54718,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SearchTracesV1ObservabilityTracesSearchPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SearchTracesApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -57266,16 +54749,14 @@ impl HttpClient {
     /// Update the summary field for a managed index
     ///
     /// `PUT /v1/context/search-indexes/{index_name}/summary_field/{language}`
-    pub async fn set_managed_index_summary_v1_context_search_indexes_index_name_summary_field_language_put(
+    pub async fn set_managed_index_summary(
         &self,
-        language: SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutLanguage,
+        language: SetManagedIndexSummaryLanguage,
         index_name: impl AsRef<str>,
         request: UpdateSummaryRequestSummary,
     ) -> Result<
-        SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutResponse,
-        ApiOpError<
-            SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutApiError,
-        >,
+        SetManagedIndexSummaryResponse,
+        ApiOpError<SetManagedIndexSummaryApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url,
@@ -57342,19 +54823,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutApiError,
-            >;
+            let typed: Option<SetManagedIndexSummaryApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SetManagedIndexSummaryApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -57387,15 +54862,13 @@ impl HttpClient {
     /// Requires the Workspace admin (`workspace_admin`) role.
     ///
     /// `PUT /v1/service-accounts/{service_account_id}/roles`
-    pub async fn set_service_account_roles_v1_service_accounts_service_account_id_roles_put(
+    pub async fn set_service_account_roles(
         &self,
         service_account_id: impl AsRef<str>,
         request: SetServiceAccountRolesRequest,
     ) -> Result<
         ListServiceAccountRolesResponse,
-        ApiOpError<
-            SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPutApiError,
-        >,
+        ApiOpError<SetServiceAccountRolesApiError>,
     > {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/service-accounts/{}/roles",
@@ -57460,19 +54933,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPutApiError,
-            >;
+            let typed: Option<SetServiceAccountRolesApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPutApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SetServiceAccountRolesApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -57503,16 +54970,11 @@ impl HttpClient {
     /// Signal Workflow Execution
     ///
     /// `POST /v1/workflows/executions/{execution_id}/signals`
-    pub async fn signal_workflow_execution_v1_workflows_executions_execution_id_signals_post(
+    pub async fn signal_workflow_execution(
         &self,
         execution_id: impl AsRef<str>,
         request: SignalInvocationBody,
-    ) -> Result<
-        SignalWorkflowResponse,
-        ApiOpError<
-            SignalWorkflowExecutionV1WorkflowsExecutionsExecutionIdSignalsPostApiError,
-        >,
-    > {
+    ) -> Result<SignalWorkflowResponse, ApiOpError<SignalWorkflowExecutionApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/executions/{}/signals",
             __pct_encode_path_segment(execution_id.as_ref()))
@@ -57576,19 +55038,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                SignalWorkflowExecutionV1WorkflowsExecutionsExecutionIdSignalsPostApiError,
-            >;
+            let typed: Option<SignalWorkflowExecutionApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SignalWorkflowExecutionV1WorkflowsExecutionsExecutionIdSignalsPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SignalWorkflowExecutionApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -58589,13 +56045,10 @@ impl HttpClient {
     /// Speech
     ///
     /// `POST /v1/audio/speech`
-    pub async fn speech_v1_audio_speech_post(
+    pub async fn speech(
         &self,
         request: SpeechRequest,
-    ) -> Result<
-        SpeechV1AudioSpeechPostResponse,
-        ApiOpError<SpeechV1AudioSpeechPostApiError>,
-    > {
+    ) -> Result<SpeechResponse, ApiOpError<SpeechApiError>> {
         let request_url = format!("{}{}", self.base_url, "/v1/audio/speech");
         let mut req = self.http_client.post(request_url);
         req = req
@@ -58656,13 +56109,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<SpeechV1AudioSpeechPostApiError>;
+            let typed: Option<SpeechApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(SpeechV1AudioSpeechPostApiError::Status422(v));
+                            typed = Some(SpeechApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -58694,14 +56147,14 @@ impl HttpClient {
     ///
     /// `POST /v1/audio/speech`
     ///Select `text/event-stream` as parsed_sse; accepts response statuses 200. Other successful statuses and mismatched Content-Type values are returned as inspectable API errors.
-    pub async fn speech_v1_audio_speech_post_sse(
+    pub async fn speech_sse(
         &self,
         request: SpeechRequest,
     ) -> Result<
         super::sse::BoxSseStream<
             Result<super::sse::SseEvent<String>, super::sse::StreamingError>,
         >,
-        ApiOpError<SpeechV1AudioSpeechPostApiError>,
+        ApiOpError<SpeechApiError>,
     > {
         let request_url = format!("{}{}", self.base_url, "/v1/audio/speech");
         let mut req = self.http_client.post(request_url);
@@ -58833,13 +56286,13 @@ impl HttpClient {
                 let headers = response.headers().clone();
                 let raw_body = Vec::new();
                 let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-                let typed: Option<SpeechV1AudioSpeechPostApiError>;
+                let typed: Option<SpeechApiError>;
                 let parse_error: Option<String>;
                 match status_code {
                     422u16 => {
                         match serde_json::from_str::<HTTPValidationError>(&body_text) {
                             Ok(v) => {
-                                typed = Some(SpeechV1AudioSpeechPostApiError::Status422(v));
+                                typed = Some(SpeechApiError::Status422(v));
                                 parse_error = None;
                             }
                             Err(e) => {
@@ -58901,13 +56354,13 @@ impl HttpClient {
                 .await?;
             let raw_body = body_bytes;
             let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-            let typed: Option<SpeechV1AudioSpeechPostApiError>;
+            let typed: Option<SpeechApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(SpeechV1AudioSpeechPostApiError::Status422(v));
+                            typed = Some(SpeechApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -58938,13 +56391,10 @@ impl HttpClient {
     /// Start Deployment
     ///
     /// `POST /v1/workflows/deployments/{name}/start`
-    pub async fn start_deployment_v1_workflows_deployments_name_start_post(
+    pub async fn start_deployment(
         &self,
         name: impl AsRef<str>,
-    ) -> Result<
-        ManagedDeploymentResponse,
-        ApiOpError<StartDeploymentV1WorkflowsDeploymentsNameStartPostApiError>,
-    > {
+    ) -> Result<ManagedDeploymentResponse, ApiOpError<StartDeploymentApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/deployments/{}/start",
             __pct_encode_path_segment(name.as_ref()))
@@ -59006,19 +56456,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                StartDeploymentV1WorkflowsDeploymentsNameStartPostApiError,
-            >;
+            let typed: Option<StartDeploymentApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                StartDeploymentV1WorkflowsDeploymentsNameStartPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(StartDeploymentApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -59049,13 +56493,10 @@ impl HttpClient {
     /// Stop Deployment
     ///
     /// `POST /v1/workflows/deployments/{name}/stop`
-    pub async fn stop_deployment_v1_workflows_deployments_name_stop_post(
+    pub async fn stop_deployment(
         &self,
         name: impl AsRef<str>,
-    ) -> Result<
-        ManagedDeploymentResponse,
-        ApiOpError<StopDeploymentV1WorkflowsDeploymentsNameStopPostApiError>,
-    > {
+    ) -> Result<ManagedDeploymentResponse, ApiOpError<StopDeploymentApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/deployments/{}/stop",
             __pct_encode_path_segment(name.as_ref()))
@@ -59117,17 +56558,381 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<StopDeploymentV1WorkflowsDeploymentsNameStopPostApiError>;
+            let typed: Option<StopDeploymentApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                StopDeploymentV1WorkflowsDeploymentsNameStopPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(StopDeploymentApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Stream
+    ///
+    /// Stream
+    ///
+    /// `GET /v1/workflows/executions/{execution_id}/stream`
+    pub async fn stream<
+        __Param0: AsRef<str>,
+        __Param1: AsRef<str>,
+        __Param2: AsRef<str>,
+    >(
+        &self,
+        execution_id: __Param0,
+        event_source: Option<__Param1>,
+        last_event_id: Option<__Param2>,
+    ) -> Result<
+        impl futures_util::Stream<
+            Item = Result<bytes::Bytes, reqwest::Error>,
+        > + 'static + use<__Param0, __Param1, __Param2>,
+        ApiOpError<StreamApiError>,
+    > {
+        let request_url = format!(
+            "{}{}", self.base_url, format!("/v1/workflows/executions/{}/stream",
+            __pct_encode_path_segment(execution_id.as_ref()))
+        );
+        let mut req = self.http_client.get(request_url);
+        {
+            let mut query_params: Vec<(String, String)> = Vec::new();
+            if let Some(v) = event_source {
+                query_params.push(("event_source".to_string(), v.as_ref().to_string()));
+            }
+            if let Some(v) = last_event_id {
+                query_params.push(("last_event_id".to_string(), v.as_ref().to_string()));
+            }
+            if !query_params.is_empty() {
+                req = req.query(&query_params);
+            }
+        }
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            if !name.eq_ignore_ascii_case("accept") {
+                req = req.header(name, value);
+            }
+        }
+        req = req.header(reqwest::header::ACCEPT, "text/event-stream");
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        if false || status_code == 200u16 {
+            Ok(response.bytes_stream())
+        } else {
+            if status.is_success() {
+                return Err(
+                    ApiOpError::Api(ApiError {
+                        status: status_code,
+                        headers,
+                        body: String::new(),
+                        raw_body: Vec::new(),
+                        typed: None,
+                        parse_error: Some(
+                            format!(
+                                "unexpected successful status {}; generated return type selects `{}`; live response body was not buffered",
+                                status_code, "200",
+                            ),
+                        ),
+                    }),
+                );
+            }
+            let body_bytes = __read_bounded_response_body(
+                    response,
+                    self.max_response_body_bytes,
+                )
+                .await?;
+            let raw_body = body_bytes;
+            let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+            let typed: Option<StreamApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                422u16 => {
+                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(StreamApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Stream
+    ///
+    /// Stream
+    ///
+    /// `GET /v1/workflows/executions/{execution_id}/stream`
+    ///Select `text/event-stream` as parsed_sse; accepts response statuses 200. Other successful statuses and mismatched Content-Type values are returned as inspectable API errors.
+    pub async fn stream_sse(
+        &self,
+        execution_id: impl AsRef<str>,
+        event_source: Option<impl AsRef<str>>,
+        last_event_id: Option<impl AsRef<str>>,
+    ) -> Result<
+        super::sse::BoxSseStream<
+            Result<super::sse::SseEvent<String>, super::sse::StreamingError>,
+        >,
+        ApiOpError<StreamApiError>,
+    > {
+        let request_url = format!(
+            "{}{}", self.base_url, format!("/v1/workflows/executions/{}/stream",
+            __pct_encode_path_segment(execution_id.as_ref()))
+        );
+        let mut req = self.http_client.get(request_url);
+        {
+            let mut query_params: Vec<(String, String)> = Vec::new();
+            if let Some(v) = event_source {
+                query_params.push(("event_source".to_string(), v.as_ref().to_string()));
+            }
+            if let Some(v) = last_event_id {
+                query_params.push(("last_event_id".to_string(), v.as_ref().to_string()));
+            }
+            if !query_params.is_empty() {
+                req = req.query(&query_params);
+            }
+        }
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            if !name.eq_ignore_ascii_case("accept") {
+                req = req.header(name, value);
+            }
+        }
+        req = req.header(reqwest::header::ACCEPT, "text/event-stream");
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        if false || status_code == 200u16 {
+            let actual = response
+                .headers()
+                .get(reqwest::header::CONTENT_TYPE)
+                .and_then(|value| value.to_str().ok())
+                .unwrap_or("")
+                .to_string();
+            let expected = "text/event-stream";
+            let parse_media = |value: &str| {
+                let mut parts = Vec::new();
+                let mut start = 0;
+                let mut quoted = false;
+                let mut escaped = false;
+                for (index, character) in value.char_indices() {
+                    if escaped {
+                        escaped = false;
+                        continue;
+                    }
+                    if character == '\\' && quoted {
+                        escaped = true;
+                        continue;
+                    }
+                    if character == '"' {
+                        quoted = !quoted;
+                    }
+                    if character == ';' && !quoted {
+                        parts.push(&value[start..index]);
+                        start = index + 1;
+                    }
+                }
+                if quoted || escaped {
+                    return None;
+                }
+                parts.push(&value[start..]);
+                let essence = parts
+                    .first()
+                    .copied()
+                    .unwrap_or("")
+                    .trim()
+                    .to_ascii_lowercase();
+                let mut parameters = std::collections::BTreeMap::new();
+                for part in parts.into_iter().skip(1) {
+                    let (name, value) = part.split_once('=')?;
+                    let name = name.trim().to_ascii_lowercase();
+                    if name.is_empty() {
+                        return None;
+                    }
+                    let value = value.trim();
+                    let value = if let Some(quoted) = value.strip_prefix('"') {
+                        let inner = quoted.strip_suffix('"')?;
+                        let mut decoded = String::new();
+                        let mut escaped = false;
+                        for character in inner.chars() {
+                            if escaped {
+                                decoded.push(character);
+                                escaped = false;
+                            } else if character == '\\' {
+                                escaped = true;
+                            } else if character == '"' {
+                                return None
+                            } else {
+                                decoded.push(character);
+                            }
+                        }
+                        if escaped {
+                            return None;
+                        }
+                        decoded
+                    } else {
+                        if value.contains('"') {
+                            return None;
+                        }
+                        value.to_string()
+                    };
+                    if parameters.insert(name, value).is_some() {
+                        return None;
+                    }
+                }
+                Some((essence, parameters))
+            };
+            let matches = match (parse_media(&actual), parse_media(expected)) {
+                (
+                    Some((actual_essence, actual_parameters)),
+                    Some((expected_essence, expected_parameters)),
+                ) => {
+                    let essence_matches = if expected_essence == "*/*" {
+                        actual_essence.contains('/')
+                    } else if let Some(prefix) = expected_essence.strip_suffix("/*") {
+                        actual_essence.split('/').next() == Some(prefix)
+                    } else {
+                        actual_essence == expected_essence
+                    };
+                    essence_matches
+                        && expected_parameters
+                            .iter()
+                            .all(|(name, value)| {
+                                actual_parameters
+                                    .get(name)
+                                    .is_some_and(|actual| {
+                                        if name == "charset" {
+                                            actual.eq_ignore_ascii_case(value)
+                                        } else {
+                                            actual == value
+                                        }
+                                    })
+                            })
+                }
+                _ => false,
+            };
+            if !matches {
+                let headers = response.headers().clone();
+                let raw_body = Vec::new();
+                let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+                let typed: Option<StreamApiError>;
+                let parse_error: Option<String>;
+                match status_code {
+                    422u16 => {
+                        match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                            Ok(v) => {
+                                typed = Some(StreamApiError::Status422(v));
+                                parse_error = None;
+                            }
+                            Err(e) => {
+                                typed = None;
+                                parse_error = Some(e.to_string());
+                            }
+                        }
+                    }
+                    _ => {
+                        typed = None;
+                        parse_error = None;
+                    }
+                }
+                let _ = parse_error;
+                return Err(
+                    ApiOpError::Api(ApiError {
+                        status: status_code,
+                        headers,
+                        body: body_text,
+                        raw_body,
+                        typed,
+                        parse_error: Some(
+                            format!(
+                                "unexpected response Content-Type `{}`; expected `{}`",
+                                actual, expected
+                            ),
+                        ),
+                    }),
+                );
+            }
+        }
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        if false || status_code == 200u16 {
+            Ok(super::sse::parse_sse_response(response))
+        } else {
+            if status.is_success() {
+                return Err(
+                    ApiOpError::Api(ApiError {
+                        status: status_code,
+                        headers,
+                        body: String::new(),
+                        raw_body: Vec::new(),
+                        typed: None,
+                        parse_error: Some(
+                            format!(
+                                "unexpected successful status {}; generated return type selects `{}`; live response body was not buffered",
+                                status_code, "200",
+                            ),
+                        ),
+                    }),
+                );
+            }
+            let body_bytes = __read_bounded_response_body(
+                    response,
+                    self.max_response_body_bytes,
+                )
+                .await?;
+            let raw_body = body_bytes;
+            let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+            let typed: Option<StreamApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                422u16 => {
+                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(StreamApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -59930,388 +57735,6 @@ impl HttpClient {
             )
         }
     }
-    /// Stream
-    ///
-    /// Stream
-    ///
-    /// `GET /v1/workflows/executions/{execution_id}/stream`
-    pub async fn stream_v1_workflows_executions_execution_id_stream_get<
-        __Param0: AsRef<str>,
-        __Param1: AsRef<str>,
-        __Param2: AsRef<str>,
-    >(
-        &self,
-        execution_id: __Param0,
-        event_source: Option<__Param1>,
-        last_event_id: Option<__Param2>,
-    ) -> Result<
-        impl futures_util::Stream<
-            Item = Result<bytes::Bytes, reqwest::Error>,
-        > + 'static + use<__Param0, __Param1, __Param2>,
-        ApiOpError<StreamV1WorkflowsExecutionsExecutionIdStreamGetApiError>,
-    > {
-        let request_url = format!(
-            "{}{}", self.base_url, format!("/v1/workflows/executions/{}/stream",
-            __pct_encode_path_segment(execution_id.as_ref()))
-        );
-        let mut req = self.http_client.get(request_url);
-        {
-            let mut query_params: Vec<(String, String)> = Vec::new();
-            if let Some(v) = event_source {
-                query_params.push(("event_source".to_string(), v.as_ref().to_string()));
-            }
-            if let Some(v) = last_event_id {
-                query_params.push(("last_event_id".to_string(), v.as_ref().to_string()));
-            }
-            if !query_params.is_empty() {
-                req = req.query(&query_params);
-            }
-        }
-        if let Some(api_key) = &self.api_key {
-            req = req.bearer_auth(api_key);
-        }
-        for (name, value) in &self.custom_headers {
-            if !name.eq_ignore_ascii_case("accept") {
-                req = req.header(name, value);
-            }
-        }
-        req = req.header(reqwest::header::ACCEPT, "text/event-stream");
-        let response = req.send().await?;
-        let status = response.status();
-        let status_code = status.as_u16();
-        let headers = response.headers().clone();
-        if false || status_code == 200u16 {
-            Ok(response.bytes_stream())
-        } else {
-            if status.is_success() {
-                return Err(
-                    ApiOpError::Api(ApiError {
-                        status: status_code,
-                        headers,
-                        body: String::new(),
-                        raw_body: Vec::new(),
-                        typed: None,
-                        parse_error: Some(
-                            format!(
-                                "unexpected successful status {}; generated return type selects `{}`; live response body was not buffered",
-                                status_code, "200",
-                            ),
-                        ),
-                    }),
-                );
-            }
-            let body_bytes = __read_bounded_response_body(
-                    response,
-                    self.max_response_body_bytes,
-                )
-                .await?;
-            let raw_body = body_bytes;
-            let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-            let typed: Option<StreamV1WorkflowsExecutionsExecutionIdStreamGetApiError>;
-            let parse_error: Option<String>;
-            match status_code {
-                422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                StreamV1WorkflowsExecutionsExecutionIdStreamGetApiError::Status422(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                _ => {
-                    typed = None;
-                    parse_error = None;
-                }
-            }
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed,
-                    parse_error,
-                }),
-            )
-        }
-    }
-    /// Stream
-    ///
-    /// Stream
-    ///
-    /// `GET /v1/workflows/executions/{execution_id}/stream`
-    ///Select `text/event-stream` as parsed_sse; accepts response statuses 200. Other successful statuses and mismatched Content-Type values are returned as inspectable API errors.
-    pub async fn stream_v1_workflows_executions_execution_id_stream_get_sse(
-        &self,
-        execution_id: impl AsRef<str>,
-        event_source: Option<impl AsRef<str>>,
-        last_event_id: Option<impl AsRef<str>>,
-    ) -> Result<
-        super::sse::BoxSseStream<
-            Result<super::sse::SseEvent<String>, super::sse::StreamingError>,
-        >,
-        ApiOpError<StreamV1WorkflowsExecutionsExecutionIdStreamGetApiError>,
-    > {
-        let request_url = format!(
-            "{}{}", self.base_url, format!("/v1/workflows/executions/{}/stream",
-            __pct_encode_path_segment(execution_id.as_ref()))
-        );
-        let mut req = self.http_client.get(request_url);
-        {
-            let mut query_params: Vec<(String, String)> = Vec::new();
-            if let Some(v) = event_source {
-                query_params.push(("event_source".to_string(), v.as_ref().to_string()));
-            }
-            if let Some(v) = last_event_id {
-                query_params.push(("last_event_id".to_string(), v.as_ref().to_string()));
-            }
-            if !query_params.is_empty() {
-                req = req.query(&query_params);
-            }
-        }
-        if let Some(api_key) = &self.api_key {
-            req = req.bearer_auth(api_key);
-        }
-        for (name, value) in &self.custom_headers {
-            if !name.eq_ignore_ascii_case("accept") {
-                req = req.header(name, value);
-            }
-        }
-        req = req.header(reqwest::header::ACCEPT, "text/event-stream");
-        let response = req.send().await?;
-        let status = response.status();
-        let status_code = status.as_u16();
-        if false || status_code == 200u16 {
-            let actual = response
-                .headers()
-                .get(reqwest::header::CONTENT_TYPE)
-                .and_then(|value| value.to_str().ok())
-                .unwrap_or("")
-                .to_string();
-            let expected = "text/event-stream";
-            let parse_media = |value: &str| {
-                let mut parts = Vec::new();
-                let mut start = 0;
-                let mut quoted = false;
-                let mut escaped = false;
-                for (index, character) in value.char_indices() {
-                    if escaped {
-                        escaped = false;
-                        continue;
-                    }
-                    if character == '\\' && quoted {
-                        escaped = true;
-                        continue;
-                    }
-                    if character == '"' {
-                        quoted = !quoted;
-                    }
-                    if character == ';' && !quoted {
-                        parts.push(&value[start..index]);
-                        start = index + 1;
-                    }
-                }
-                if quoted || escaped {
-                    return None;
-                }
-                parts.push(&value[start..]);
-                let essence = parts
-                    .first()
-                    .copied()
-                    .unwrap_or("")
-                    .trim()
-                    .to_ascii_lowercase();
-                let mut parameters = std::collections::BTreeMap::new();
-                for part in parts.into_iter().skip(1) {
-                    let (name, value) = part.split_once('=')?;
-                    let name = name.trim().to_ascii_lowercase();
-                    if name.is_empty() {
-                        return None;
-                    }
-                    let value = value.trim();
-                    let value = if let Some(quoted) = value.strip_prefix('"') {
-                        let inner = quoted.strip_suffix('"')?;
-                        let mut decoded = String::new();
-                        let mut escaped = false;
-                        for character in inner.chars() {
-                            if escaped {
-                                decoded.push(character);
-                                escaped = false;
-                            } else if character == '\\' {
-                                escaped = true;
-                            } else if character == '"' {
-                                return None
-                            } else {
-                                decoded.push(character);
-                            }
-                        }
-                        if escaped {
-                            return None;
-                        }
-                        decoded
-                    } else {
-                        if value.contains('"') {
-                            return None;
-                        }
-                        value.to_string()
-                    };
-                    if parameters.insert(name, value).is_some() {
-                        return None;
-                    }
-                }
-                Some((essence, parameters))
-            };
-            let matches = match (parse_media(&actual), parse_media(expected)) {
-                (
-                    Some((actual_essence, actual_parameters)),
-                    Some((expected_essence, expected_parameters)),
-                ) => {
-                    let essence_matches = if expected_essence == "*/*" {
-                        actual_essence.contains('/')
-                    } else if let Some(prefix) = expected_essence.strip_suffix("/*") {
-                        actual_essence.split('/').next() == Some(prefix)
-                    } else {
-                        actual_essence == expected_essence
-                    };
-                    essence_matches
-                        && expected_parameters
-                            .iter()
-                            .all(|(name, value)| {
-                                actual_parameters
-                                    .get(name)
-                                    .is_some_and(|actual| {
-                                        if name == "charset" {
-                                            actual.eq_ignore_ascii_case(value)
-                                        } else {
-                                            actual == value
-                                        }
-                                    })
-                            })
-                }
-                _ => false,
-            };
-            if !matches {
-                let headers = response.headers().clone();
-                let raw_body = Vec::new();
-                let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-                let typed: Option<
-                    StreamV1WorkflowsExecutionsExecutionIdStreamGetApiError,
-                >;
-                let parse_error: Option<String>;
-                match status_code {
-                    422u16 => {
-                        match serde_json::from_str::<HTTPValidationError>(&body_text) {
-                            Ok(v) => {
-                                typed = Some(
-                                    StreamV1WorkflowsExecutionsExecutionIdStreamGetApiError::Status422(
-                                        v,
-                                    ),
-                                );
-                                parse_error = None;
-                            }
-                            Err(e) => {
-                                typed = None;
-                                parse_error = Some(e.to_string());
-                            }
-                        }
-                    }
-                    _ => {
-                        typed = None;
-                        parse_error = None;
-                    }
-                }
-                let _ = parse_error;
-                return Err(
-                    ApiOpError::Api(ApiError {
-                        status: status_code,
-                        headers,
-                        body: body_text,
-                        raw_body,
-                        typed,
-                        parse_error: Some(
-                            format!(
-                                "unexpected response Content-Type `{}`; expected `{}`",
-                                actual, expected
-                            ),
-                        ),
-                    }),
-                );
-            }
-        }
-        let status = response.status();
-        let status_code = status.as_u16();
-        let headers = response.headers().clone();
-        if false || status_code == 200u16 {
-            Ok(super::sse::parse_sse_response(response))
-        } else {
-            if status.is_success() {
-                return Err(
-                    ApiOpError::Api(ApiError {
-                        status: status_code,
-                        headers,
-                        body: String::new(),
-                        raw_body: Vec::new(),
-                        typed: None,
-                        parse_error: Some(
-                            format!(
-                                "unexpected successful status {}; generated return type selects `{}`; live response body was not buffered",
-                                status_code, "200",
-                            ),
-                        ),
-                    }),
-                );
-            }
-            let body_bytes = __read_bounded_response_body(
-                    response,
-                    self.max_response_body_bytes,
-                )
-                .await?;
-            let raw_body = body_bytes;
-            let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-            let typed: Option<StreamV1WorkflowsExecutionsExecutionIdStreamGetApiError>;
-            let parse_error: Option<String>;
-            match status_code {
-                422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                StreamV1WorkflowsExecutionsExecutionIdStreamGetApiError::Status422(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                _ => {
-                    typed = None;
-                    parse_error = None;
-                }
-            }
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed,
-                    parse_error,
-                }),
-            )
-        }
-    }
     /// Stream Workflow Execution Logs
     ///
     /// Stream logs for a workflow execution via SSE.
@@ -60726,15 +58149,10 @@ impl HttpClient {
     /// Requires the Workspace admin (`workspace_admin`) role.
     ///
     /// `POST /v1/service-accounts/{service_account_id}/suspend`
-    pub async fn suspend_service_account_v1_service_accounts_service_account_id_suspend_post(
+    pub async fn suspend_service_account(
         &self,
         service_account_id: impl AsRef<str>,
-    ) -> Result<
-        ServiceAccount,
-        ApiOpError<
-            SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostApiError,
-        >,
-    > {
+    ) -> Result<ServiceAccount, ApiOpError<SuspendServiceAccountApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/service-accounts/{}/suspend",
             __pct_encode_path_segment(service_account_id.as_ref()))
@@ -60796,19 +58214,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostApiError,
-            >;
+            let typed: Option<SuspendServiceAccountApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(SuspendServiceAccountApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -60839,15 +58251,10 @@ impl HttpClient {
     /// Terminate Workflow Execution
     ///
     /// `POST /v1/workflows/executions/{execution_id}/terminate`
-    pub async fn terminate_workflow_execution_v1_workflows_executions_execution_id_terminate_post(
+    pub async fn terminate_workflow_execution(
         &self,
         execution_id: impl AsRef<str>,
-    ) -> Result<
-        (),
-        ApiOpError<
-            TerminateWorkflowExecutionV1WorkflowsExecutionsExecutionIdTerminatePostApiError,
-        >,
-    > {
+    ) -> Result<(), ApiOpError<TerminateWorkflowExecutionApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/executions/{}/terminate",
             __pct_encode_path_segment(execution_id.as_ref()))
@@ -60893,18 +58300,14 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                TerminateWorkflowExecutionV1WorkflowsExecutionsExecutionIdTerminatePostApiError,
-            >;
+            let typed: Option<TerminateWorkflowExecutionApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                TerminateWorkflowExecutionV1WorkflowsExecutionsExecutionIdTerminatePostApiError::Status422(
-                                    v,
-                                ),
+                                TerminateWorkflowExecutionApiError::Status422(v),
                             );
                             parse_error = None;
                         }
@@ -60936,14 +58339,11 @@ impl HttpClient {
     /// Trigger Schedule
     ///
     /// `POST /v1/workflows/schedules/{schedule_id}/trigger`
-    pub async fn trigger_schedule_v1_workflows_schedules_schedule_id_trigger_post(
+    pub async fn trigger_schedule(
         &self,
         schedule_id: impl AsRef<str>,
-        request: Option<TriggerScheduleV1WorkflowsSchedulesScheduleIdTriggerPostRequest>,
-    ) -> Result<
-        (),
-        ApiOpError<TriggerScheduleV1WorkflowsSchedulesScheduleIdTriggerPostApiError>,
-    > {
+        request: Option<TriggerScheduleRequest>,
+    ) -> Result<(), ApiOpError<TriggerScheduleApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/schedules/{}/trigger",
             __pct_encode_path_segment(schedule_id.as_ref()))
@@ -60997,19 +58397,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                TriggerScheduleV1WorkflowsSchedulesScheduleIdTriggerPostApiError,
-            >;
+            let typed: Option<TriggerScheduleApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                TriggerScheduleV1WorkflowsSchedulesScheduleIdTriggerPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(TriggerScheduleApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -61040,13 +58434,10 @@ impl HttpClient {
     /// Unarchive Workflow
     ///
     /// `PUT /v1/workflows/{workflow_identifier}/unarchive`
-    pub async fn unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put(
+    pub async fn unarchive_workflow(
         &self,
         workflow_identifier: impl AsRef<str>,
-    ) -> Result<
-        WorkflowUnarchiveResponse,
-        ApiOpError<UnarchiveWorkflowV1WorkflowsWorkflowIdentifierUnarchivePutApiError>,
-    > {
+    ) -> Result<WorkflowUnarchiveResponse, ApiOpError<UnarchiveWorkflowApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/{}/unarchive",
             __pct_encode_path_segment(workflow_identifier.as_ref()))
@@ -61108,19 +58499,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                UnarchiveWorkflowV1WorkflowsWorkflowIdentifierUnarchivePutApiError,
-            >;
+            let typed: Option<UnarchiveWorkflowApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                UnarchiveWorkflowV1WorkflowsWorkflowIdentifierUnarchivePutApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(UnarchiveWorkflowApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -61151,7 +58536,7 @@ impl HttpClient {
     /// Unharden Deployment
     ///
     /// `POST /v1/workflows/deployments/{deployment_id}/unharden`
-    pub async fn unharden_deployment_v1_workflows_deployments_deployment_id_unharden_post(
+    pub async fn unharden_deployment(
         &self,
         deployment_id: impl AsRef<str>,
         workspace_id: Option<impl AsRef<str>>,
@@ -61243,13 +58628,10 @@ impl HttpClient {
     /// Unschedule Workflow
     ///
     /// `DELETE /v1/workflows/schedules/{schedule_id}`
-    pub async fn unschedule_workflow_v1_workflows_schedules_schedule_id_delete(
+    pub async fn unschedule_workflow(
         &self,
         schedule_id: impl AsRef<str>,
-    ) -> Result<
-        (),
-        ApiOpError<UnscheduleWorkflowV1WorkflowsSchedulesScheduleIdDeleteApiError>,
-    > {
+    ) -> Result<(), ApiOpError<UnscheduleWorkflowApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/schedules/{}",
             __pct_encode_path_segment(schedule_id.as_ref()))
@@ -61294,19 +58676,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                UnscheduleWorkflowV1WorkflowsSchedulesScheduleIdDeleteApiError,
-            >;
+            let typed: Option<UnscheduleWorkflowApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                UnscheduleWorkflowV1WorkflowsSchedulesScheduleIdDeleteApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(UnscheduleWorkflowApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -61337,14 +58713,11 @@ impl HttpClient {
     /// Update an audio agent
     ///
     /// `PUT /v1/audio/agents/{agent_id}`
-    pub async fn update_agent_v1_audio_agents_agent_id_put(
+    pub async fn update_agent(
         &self,
         agent_id: impl AsRef<str>,
         request: AudioAgentUpdateRequest,
-    ) -> Result<
-        AudioAgentResponse,
-        ApiOpError<UpdateAgentV1AudioAgentsAgentIdPutApiError>,
-    > {
+    ) -> Result<AudioAgentResponse, ApiOpError<UpdateAgentApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/audio/agents/{}",
             __pct_encode_path_segment(agent_id.as_ref()))
@@ -61408,345 +58781,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<UpdateAgentV1AudioAgentsAgentIdPutApiError>;
+            let typed: Option<UpdateAgentApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                UpdateAgentV1AudioAgentsAgentIdPutApiError::Status422(v),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                _ => {
-                    typed = None;
-                    parse_error = None;
-                }
-            }
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed,
-                    parse_error,
-                }),
-            )
-        }
-    }
-    /// Update a dataset record payload
-    ///
-    /// Update a dataset record payload
-    ///
-    /// `PUT /v1/observability/dataset-records/{dataset_record_id}/payload`
-    pub async fn update_dataset_record_payload_v1_observability_dataset_records_dataset_record_id_payload_put(
-        &self,
-        dataset_record_id: impl AsRef<str>,
-        request: UpdateDatasetRecordPayloadRequest,
-    ) -> Result<
-        (),
-        ApiOpError<
-            UpdateDatasetRecordPayloadV1ObservabilityDatasetRecordsDatasetRecordIdPayloadPutApiError,
-        >,
-    > {
-        let request_url = format!(
-            "{}{}", self.base_url,
-            format!("/v1/observability/dataset-records/{}/payload",
-            __pct_encode_path_segment(dataset_record_id.as_ref()))
-        );
-        let mut req = self.http_client.put(request_url);
-        req = req
-            .body(serde_json::to_vec(&request).map_err(HttpError::serialization_error)?)
-            .header("content-type", "application/json");
-        if let Some(api_key) = &self.api_key {
-            req = req.bearer_auth(api_key);
-        }
-        for (name, value) in &self.custom_headers {
-            req = req.header(name, value);
-        }
-        let response = req.send().await?;
-        let status = response.status();
-        let status_code = status.as_u16();
-        let headers = response.headers().clone();
-        let body_bytes = __read_bounded_response_body(
-                response,
-                self.max_response_body_bytes,
-            )
-            .await?;
-        let raw_body = body_bytes;
-        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-        if false || status_code == 204u16 {
-            let _ = body_text;
-            let _ = raw_body;
-            let _ = headers;
-            Ok(())
-        } else if status.is_success() {
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed: None,
-                    parse_error: Some(
-                        format!(
-                            "unexpected successful status {}; generated return type selects `{}`",
-                            status_code, "204",
-                        ),
-                    ),
-                }),
-            )
-        } else {
-            let typed: Option<
-                UpdateDatasetRecordPayloadV1ObservabilityDatasetRecordsDatasetRecordIdPayloadPutApiError,
-            >;
-            let parse_error: Option<String>;
-            match status_code {
-                400u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                UpdateDatasetRecordPayloadV1ObservabilityDatasetRecordsDatasetRecordIdPayloadPutApiError::Status400(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                404u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                UpdateDatasetRecordPayloadV1ObservabilityDatasetRecordsDatasetRecordIdPayloadPutApiError::Status404(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                408u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                UpdateDatasetRecordPayloadV1ObservabilityDatasetRecordsDatasetRecordIdPayloadPutApiError::Status408(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                409u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                UpdateDatasetRecordPayloadV1ObservabilityDatasetRecordsDatasetRecordIdPayloadPutApiError::Status409(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                422u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                UpdateDatasetRecordPayloadV1ObservabilityDatasetRecordsDatasetRecordIdPayloadPutApiError::Status422(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                _ => {
-                    typed = None;
-                    parse_error = None;
-                }
-            }
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed,
-                    parse_error,
-                }),
-            )
-        }
-    }
-    /// Update dataset record properties
-    ///
-    /// Update dataset record properties
-    ///
-    /// `PUT /v1/observability/dataset-records/{dataset_record_id}/properties`
-    pub async fn update_dataset_record_properties_v1_observability_dataset_records_dataset_record_id_properties_put(
-        &self,
-        dataset_record_id: impl AsRef<str>,
-        request: UpdateDatasetRecordPropertiesRequest,
-    ) -> Result<
-        (),
-        ApiOpError<
-            UpdateDatasetRecordPropertiesV1ObservabilityDatasetRecordsDatasetRecordIdPropertiesPutApiError,
-        >,
-    > {
-        let request_url = format!(
-            "{}{}", self.base_url,
-            format!("/v1/observability/dataset-records/{}/properties",
-            __pct_encode_path_segment(dataset_record_id.as_ref()))
-        );
-        let mut req = self.http_client.put(request_url);
-        req = req
-            .body(serde_json::to_vec(&request).map_err(HttpError::serialization_error)?)
-            .header("content-type", "application/json");
-        if let Some(api_key) = &self.api_key {
-            req = req.bearer_auth(api_key);
-        }
-        for (name, value) in &self.custom_headers {
-            req = req.header(name, value);
-        }
-        let response = req.send().await?;
-        let status = response.status();
-        let status_code = status.as_u16();
-        let headers = response.headers().clone();
-        let body_bytes = __read_bounded_response_body(
-                response,
-                self.max_response_body_bytes,
-            )
-            .await?;
-        let raw_body = body_bytes;
-        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-        if false || status_code == 204u16 {
-            let _ = body_text;
-            let _ = raw_body;
-            let _ = headers;
-            Ok(())
-        } else if status.is_success() {
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed: None,
-                    parse_error: Some(
-                        format!(
-                            "unexpected successful status {}; generated return type selects `{}`",
-                            status_code, "204",
-                        ),
-                    ),
-                }),
-            )
-        } else {
-            let typed: Option<
-                UpdateDatasetRecordPropertiesV1ObservabilityDatasetRecordsDatasetRecordIdPropertiesPutApiError,
-            >;
-            let parse_error: Option<String>;
-            match status_code {
-                400u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                UpdateDatasetRecordPropertiesV1ObservabilityDatasetRecordsDatasetRecordIdPropertiesPutApiError::Status400(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                404u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                UpdateDatasetRecordPropertiesV1ObservabilityDatasetRecordsDatasetRecordIdPropertiesPutApiError::Status404(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                408u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                UpdateDatasetRecordPropertiesV1ObservabilityDatasetRecordsDatasetRecordIdPropertiesPutApiError::Status408(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                409u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                UpdateDatasetRecordPropertiesV1ObservabilityDatasetRecordsDatasetRecordIdPropertiesPutApiError::Status409(
-                                    v,
-                                ),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                422u16 => {
-                    match serde_json::from_str::<ObservabilityError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                UpdateDatasetRecordPropertiesV1ObservabilityDatasetRecordsDatasetRecordIdPropertiesPutApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(UpdateAgentApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -61777,14 +58818,11 @@ impl HttpClient {
     /// Patch dataset
     ///
     /// `PATCH /v1/observability/datasets/{dataset_id}`
-    pub async fn update_dataset_v1_observability_datasets_dataset_id_patch(
+    pub async fn update_dataset(
         &self,
         dataset_id: impl AsRef<str>,
         request: UpdateDatasetRequest,
-    ) -> Result<
-        DatasetPreview,
-        ApiOpError<UpdateDatasetV1ObservabilityDatasetsDatasetIdPatchApiError>,
-    > {
+    ) -> Result<DatasetPreview, ApiOpError<UpdateDatasetApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/datasets/{}",
             __pct_encode_path_segment(dataset_id.as_ref()))
@@ -61848,18 +58886,152 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                UpdateDatasetV1ObservabilityDatasetsDatasetIdPatchApiError,
-            >;
+            let typed: Option<UpdateDatasetApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                400u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(UpdateDatasetApiError::Status400(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                404u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(UpdateDatasetApiError::Status404(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                408u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(UpdateDatasetApiError::Status408(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                409u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(UpdateDatasetApiError::Status409(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                422u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(UpdateDatasetApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Update a dataset record payload
+    ///
+    /// Update a dataset record payload
+    ///
+    /// `PUT /v1/observability/dataset-records/{dataset_record_id}/payload`
+    pub async fn update_dataset_record_payload(
+        &self,
+        dataset_record_id: impl AsRef<str>,
+        request: UpdateDatasetRecordPayloadRequest,
+    ) -> Result<(), ApiOpError<UpdateDatasetRecordPayloadApiError>> {
+        let request_url = format!(
+            "{}{}", self.base_url,
+            format!("/v1/observability/dataset-records/{}/payload",
+            __pct_encode_path_segment(dataset_record_id.as_ref()))
+        );
+        let mut req = self.http_client.put(request_url);
+        req = req
+            .body(serde_json::to_vec(&request).map_err(HttpError::serialization_error)?)
+            .header("content-type", "application/json");
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            req = req.header(name, value);
+        }
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 204u16 {
+            let _ = body_text;
+            let _ = raw_body;
+            let _ = headers;
+            Ok(())
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "204",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<UpdateDatasetRecordPayloadApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                UpdateDatasetV1ObservabilityDatasetsDatasetIdPatchApiError::Status400(
-                                    v,
-                                ),
+                                UpdateDatasetRecordPayloadApiError::Status400(v),
                             );
                             parse_error = None;
                         }
@@ -61873,9 +59045,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                UpdateDatasetV1ObservabilityDatasetsDatasetIdPatchApiError::Status404(
-                                    v,
-                                ),
+                                UpdateDatasetRecordPayloadApiError::Status404(v),
                             );
                             parse_error = None;
                         }
@@ -61889,9 +59059,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                UpdateDatasetV1ObservabilityDatasetsDatasetIdPatchApiError::Status408(
-                                    v,
-                                ),
+                                UpdateDatasetRecordPayloadApiError::Status408(v),
                             );
                             parse_error = None;
                         }
@@ -61905,9 +59073,7 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                UpdateDatasetV1ObservabilityDatasetsDatasetIdPatchApiError::Status409(
-                                    v,
-                                ),
+                                UpdateDatasetRecordPayloadApiError::Status409(v),
                             );
                             parse_error = None;
                         }
@@ -61921,9 +59087,155 @@ impl HttpClient {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
                             typed = Some(
-                                UpdateDatasetV1ObservabilityDatasetsDatasetIdPatchApiError::Status422(
-                                    v,
-                                ),
+                                UpdateDatasetRecordPayloadApiError::Status422(v),
+                            );
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Update dataset record properties
+    ///
+    /// Update dataset record properties
+    ///
+    /// `PUT /v1/observability/dataset-records/{dataset_record_id}/properties`
+    pub async fn update_dataset_record_properties(
+        &self,
+        dataset_record_id: impl AsRef<str>,
+        request: UpdateDatasetRecordPropertiesRequest,
+    ) -> Result<(), ApiOpError<UpdateDatasetRecordPropertiesApiError>> {
+        let request_url = format!(
+            "{}{}", self.base_url,
+            format!("/v1/observability/dataset-records/{}/properties",
+            __pct_encode_path_segment(dataset_record_id.as_ref()))
+        );
+        let mut req = self.http_client.put(request_url);
+        req = req
+            .body(serde_json::to_vec(&request).map_err(HttpError::serialization_error)?)
+            .header("content-type", "application/json");
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            req = req.header(name, value);
+        }
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 204u16 {
+            let _ = body_text;
+            let _ = raw_body;
+            let _ = headers;
+            Ok(())
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "204",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<UpdateDatasetRecordPropertiesApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                400u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(
+                                UpdateDatasetRecordPropertiesApiError::Status400(v),
+                            );
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                404u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(
+                                UpdateDatasetRecordPropertiesApiError::Status404(v),
+                            );
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                408u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(
+                                UpdateDatasetRecordPropertiesApiError::Status408(v),
+                            );
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                409u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(
+                                UpdateDatasetRecordPropertiesApiError::Status409(v),
+                            );
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                422u16 => {
+                    match serde_json::from_str::<ObservabilityError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(
+                                UpdateDatasetRecordPropertiesApiError::Status422(v),
                             );
                             parse_error = None;
                         }
@@ -61955,14 +59267,11 @@ impl HttpClient {
     /// Update Deployment
     ///
     /// `PATCH /v1/workflows/deployments/{name}`
-    pub async fn update_deployment_v1_workflows_deployments_name_patch(
+    pub async fn update_deployment(
         &self,
         name: impl AsRef<str>,
         request: UpdateDeploymentRequest,
-    ) -> Result<
-        ManagedDeploymentResponse,
-        ApiOpError<UpdateDeploymentV1WorkflowsDeploymentsNamePatchApiError>,
-    > {
+    ) -> Result<ManagedDeploymentResponse, ApiOpError<UpdateDeploymentApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/deployments/{}",
             __pct_encode_path_segment(name.as_ref()))
@@ -62026,17 +59335,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<UpdateDeploymentV1WorkflowsDeploymentsNamePatchApiError>;
+            let typed: Option<UpdateDeploymentApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                UpdateDeploymentV1WorkflowsDeploymentsNamePatchApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(UpdateDeploymentApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -62067,17 +59372,12 @@ impl HttpClient {
     /// Sets the given document fields on every chunk of the document, leaving its content, embeddings and other fields as they are. Only fields the index's `document_fields` declare can be set; any other field fails the request with 422, and nothing is written. Ingesting the document again replaces all its chunks, so it drops the values set here unless it carries them.
     ///
     /// `PATCH /v1/context/search-indexes/{index_name}/documents/{document_id}`
-    pub async fn update_document_v1_context_search_indexes_index_name_documents_document_id_patch(
+    pub async fn update_document(
         &self,
         index_name: impl AsRef<str>,
         document_id: impl AsRef<str>,
-        request: UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRequest,
-    ) -> Result<
-        UpdateDocumentResponse,
-        ApiOpError<
-            UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchApiError,
-        >,
-    > {
+        request: UpdateDocumentRequestInline,
+    ) -> Result<UpdateDocumentResponse, ApiOpError<UpdateDocumentApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/context/search-indexes/{}/documents/{}",
             __pct_encode_path_segment(index_name.as_ref()),
@@ -62142,21 +59442,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchApiError,
-            >;
+            let typed: Option<UpdateDocumentApiError>;
             let parse_error: Option<String>;
             match status_code {
                 404u16 => {
-                    match serde_json::from_str::<
-                        UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse404,
-                    >(&body_text) {
+                    match serde_json::from_str::<UpdateDocumentResponse404>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(UpdateDocumentApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -62168,11 +59460,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(UpdateDocumentApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -62203,7 +59491,7 @@ impl HttpClient {
     /// Records a new schema for the managed search index and applies it asynchronously. The index keeps serving its current schema until the new one is on disk; poll it until status is ready. Additive only: the new schema must keep every field the current one has.
     ///
     /// `PUT /v1/context/search-indexes/{index_name}`
-    pub async fn update_index_v1_context_search_indexes_index_name_put(
+    pub async fn update_index(
         &self,
         index_name: impl AsRef<str>,
         request: UpdateManagedIndexRequest,
@@ -62304,14 +59592,11 @@ impl HttpClient {
     /// Update a pipeline
     ///
     /// `PUT /v1/observability/pipelines/{pipeline_id}`
-    pub async fn update_pipeline_v1_observability_pipelines_pipeline_id_put(
+    pub async fn update_pipeline(
         &self,
         pipeline_id: impl AsRef<str>,
         request: UpdatePipelineRequest,
-    ) -> Result<
-        Pipeline,
-        ApiOpError<UpdatePipelineV1ObservabilityPipelinesPipelineIdPutApiError>,
-    > {
+    ) -> Result<Pipeline, ApiOpError<UpdatePipelineApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/observability/pipelines/{}",
             __pct_encode_path_segment(pipeline_id.as_ref()))
@@ -62375,19 +59660,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                UpdatePipelineV1ObservabilityPipelinesPipelineIdPutApiError,
-            >;
+            let typed: Option<UpdatePipelineApiError>;
             let parse_error: Option<String>;
             match status_code {
                 400u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                UpdatePipelineV1ObservabilityPipelinesPipelineIdPutApiError::Status400(
-                                    v,
-                                ),
-                            );
+                            typed = Some(UpdatePipelineApiError::Status400(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -62399,11 +59678,7 @@ impl HttpClient {
                 404u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                UpdatePipelineV1ObservabilityPipelinesPipelineIdPutApiError::Status404(
-                                    v,
-                                ),
-                            );
+                            typed = Some(UpdatePipelineApiError::Status404(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -62415,11 +59690,7 @@ impl HttpClient {
                 408u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                UpdatePipelineV1ObservabilityPipelinesPipelineIdPutApiError::Status408(
-                                    v,
-                                ),
-                            );
+                            typed = Some(UpdatePipelineApiError::Status408(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -62431,11 +59702,7 @@ impl HttpClient {
                 409u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                UpdatePipelineV1ObservabilityPipelinesPipelineIdPutApiError::Status409(
-                                    v,
-                                ),
-                            );
+                            typed = Some(UpdatePipelineApiError::Status409(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -62447,11 +59714,7 @@ impl HttpClient {
                 422u16 => {
                     match serde_json::from_str::<ObservabilityError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                UpdatePipelineV1ObservabilityPipelinesPipelineIdPutApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(UpdatePipelineApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -62482,14 +59745,11 @@ impl HttpClient {
     /// Update Run Info
     ///
     /// `PUT /v1/rag/ingestion_pipeline_configurations/{id}/run_info`
-    pub async fn update_run_info_v1_rag_ingestion_pipeline_configurations_id_run_info_put(
+    pub async fn update_run_info(
         &self,
         id: impl AsRef<str>,
         request: UpdateRunInfo,
-    ) -> Result<
-        IngestionPipelineConfiguration,
-        ApiOpError<UpdateRunInfoV1RagIngestionPipelineConfigurationsIdRunInfoPutApiError>,
-    > {
+    ) -> Result<IngestionPipelineConfiguration, ApiOpError<UpdateRunInfoApiError>> {
         let request_url = format!(
             "{}{}", self.base_url,
             format!("/v1/rag/ingestion_pipeline_configurations/{}/run_info",
@@ -62554,19 +59814,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                UpdateRunInfoV1RagIngestionPipelineConfigurationsIdRunInfoPutApiError,
-            >;
+            let typed: Option<UpdateRunInfoApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                UpdateRunInfoV1RagIngestionPipelineConfigurationsIdRunInfoPutApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(UpdateRunInfoApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -62597,14 +59851,11 @@ impl HttpClient {
     /// Update Schedule
     ///
     /// `PATCH /v1/workflows/schedules/{schedule_id}`
-    pub async fn update_schedule_v1_workflows_schedules_schedule_id_patch(
+    pub async fn update_schedule(
         &self,
         schedule_id: impl AsRef<str>,
         request: WorkflowScheduleUpdateRequest,
-    ) -> Result<
-        WorkflowScheduleResponse,
-        ApiOpError<UpdateScheduleV1WorkflowsSchedulesScheduleIdPatchApiError>,
-    > {
+    ) -> Result<WorkflowScheduleResponse, ApiOpError<UpdateScheduleApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/schedules/{}",
             __pct_encode_path_segment(schedule_id.as_ref()))
@@ -62668,17 +59919,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<UpdateScheduleV1WorkflowsSchedulesScheduleIdPatchApiError>;
+            let typed: Option<UpdateScheduleApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                UpdateScheduleV1WorkflowsSchedulesScheduleIdPatchApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(UpdateScheduleApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -62712,14 +59959,11 @@ impl HttpClient {
     /// Requires the Workspace admin (`workspace_admin`) role.
     ///
     /// `PATCH /v1/service-accounts/{service_account_id}`
-    pub async fn update_service_account_v1_service_accounts_service_account_id_patch(
+    pub async fn update_service_account(
         &self,
         service_account_id: impl AsRef<str>,
         request: UpdateServiceAccountRequest,
-    ) -> Result<
-        ServiceAccount,
-        ApiOpError<UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatchApiError>,
-    > {
+    ) -> Result<ServiceAccount, ApiOpError<UpdateServiceAccountApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/service-accounts/{}",
             __pct_encode_path_segment(service_account_id.as_ref()))
@@ -62783,19 +60027,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<
-                UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatchApiError,
-            >;
+            let typed: Option<UpdateServiceAccountApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatchApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(UpdateServiceAccountApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -62831,14 +60069,11 @@ impl HttpClient {
     /// the outcome to your server.
     ///
     /// `PATCH /v1/audio/sessions/{session_id}`
-    pub async fn update_session_v1_audio_sessions_session_id_patch(
+    pub async fn update_session(
         &self,
         session_id: impl AsRef<str>,
         request: AudioSessionUpdateRequest,
-    ) -> Result<
-        AudioSessionUpdateResponse,
-        ApiOpError<UpdateSessionV1AudioSessionsSessionIdPatchApiError>,
-    > {
+    ) -> Result<AudioSessionUpdateResponse, ApiOpError<UpdateSessionApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/audio/sessions/{}",
             __pct_encode_path_segment(session_id.as_ref()))
@@ -62902,17 +60137,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<UpdateSessionV1AudioSessionsSessionIdPatchApiError>;
+            let typed: Option<UpdateSessionApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                UpdateSessionV1AudioSessionsSessionIdPatchApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(UpdateSessionApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -62943,14 +60174,11 @@ impl HttpClient {
     /// Update voice metadata (name, gender, languages, age, tags, retention notice).
     ///
     /// `PATCH /v1/audio/voices/{voice_id}`
-    pub async fn update_voice_v1_audio_voices_voice_id_patch(
+    pub async fn update_voice(
         &self,
         voice_id: impl AsRef<str>,
         request: VoiceUpdateRequest,
-    ) -> Result<
-        VoiceResponse,
-        ApiOpError<UpdateVoiceV1AudioVoicesVoiceIdPatchApiError>,
-    > {
+    ) -> Result<VoiceResponse, ApiOpError<UpdateVoiceApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/audio/voices/{}",
             __pct_encode_path_segment(voice_id.as_ref()))
@@ -63014,131 +60242,13 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<UpdateVoiceV1AudioVoicesVoiceIdPatchApiError>;
+            let typed: Option<UpdateVoiceApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                UpdateVoiceV1AudioVoicesVoiceIdPatchApiError::Status422(v),
-                            );
-                            parse_error = None;
-                        }
-                        Err(e) => {
-                            typed = None;
-                            parse_error = Some(e.to_string());
-                        }
-                    }
-                }
-                _ => {
-                    typed = None;
-                    parse_error = None;
-                }
-            }
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed,
-                    parse_error,
-                }),
-            )
-        }
-    }
-    /// Update Workflow Execution
-    ///
-    /// Update Workflow Execution
-    ///
-    /// `POST /v1/workflows/executions/{execution_id}/updates`
-    pub async fn update_workflow_execution_v1_workflows_executions_execution_id_updates_post(
-        &self,
-        execution_id: impl AsRef<str>,
-        request: UpdateInvocationBody,
-    ) -> Result<
-        UpdateWorkflowResponse,
-        ApiOpError<
-            UpdateWorkflowExecutionV1WorkflowsExecutionsExecutionIdUpdatesPostApiError,
-        >,
-    > {
-        let request_url = format!(
-            "{}{}", self.base_url, format!("/v1/workflows/executions/{}/updates",
-            __pct_encode_path_segment(execution_id.as_ref()))
-        );
-        let mut req = self.http_client.post(request_url);
-        req = req
-            .body(serde_json::to_vec(&request).map_err(HttpError::serialization_error)?)
-            .header("content-type", "application/json");
-        if let Some(api_key) = &self.api_key {
-            req = req.bearer_auth(api_key);
-        }
-        for (name, value) in &self.custom_headers {
-            if !name.eq_ignore_ascii_case("accept") {
-                req = req.header(name, value);
-            }
-        }
-        req = req.header(reqwest::header::ACCEPT, "application/json");
-        let response = req.send().await?;
-        let status = response.status();
-        let status_code = status.as_u16();
-        let headers = response.headers().clone();
-        let body_bytes = __read_bounded_response_body(
-                response,
-                self.max_response_body_bytes,
-            )
-            .await?;
-        let raw_body = body_bytes;
-        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
-        if false || status_code == 200u16 {
-            match serde_json::from_str(&body_text) {
-                Ok(body) => Ok(body),
-                Err(e) => {
-                    Err(
-                        ApiOpError::Api(ApiError {
-                            status: status_code,
-                            headers: headers,
-                            body: body_text,
-                            raw_body,
-                            typed: None,
-                            parse_error: Some(
-                                format!("failed to deserialize 2xx response body: {}", e),
-                            ),
-                        }),
-                    )
-                }
-            }
-        } else if status.is_success() {
-            Err(
-                ApiOpError::Api(ApiError {
-                    status: status_code,
-                    headers,
-                    body: body_text,
-                    raw_body,
-                    typed: None,
-                    parse_error: Some(
-                        format!(
-                            "unexpected successful status {}; generated return type selects `{}`",
-                            status_code, "200",
-                        ),
-                    ),
-                }),
-            )
-        } else {
-            let typed: Option<
-                UpdateWorkflowExecutionV1WorkflowsExecutionsExecutionIdUpdatesPostApiError,
-            >;
-            let parse_error: Option<String>;
-            match status_code {
-                422u16 => {
-                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
-                        Ok(v) => {
-                            typed = Some(
-                                UpdateWorkflowExecutionV1WorkflowsExecutionsExecutionIdUpdatesPostApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(UpdateVoiceApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -63169,14 +60279,11 @@ impl HttpClient {
     /// Update Workflow
     ///
     /// `PUT /v1/workflows/{workflow_identifier}`
-    pub async fn update_workflow_v1_workflows_workflow_identifier_put(
+    pub async fn update_workflow(
         &self,
         workflow_identifier: impl AsRef<str>,
         request: WorkflowUpdateRequest,
-    ) -> Result<
-        WorkflowUpdateResponse,
-        ApiOpError<UpdateWorkflowV1WorkflowsWorkflowIdentifierPutApiError>,
-    > {
+    ) -> Result<WorkflowUpdateResponse, ApiOpError<UpdateWorkflowApiError>> {
         let request_url = format!(
             "{}{}", self.base_url, format!("/v1/workflows/{}",
             __pct_encode_path_segment(workflow_identifier.as_ref()))
@@ -63240,17 +60347,118 @@ impl HttpClient {
                 }),
             )
         } else {
-            let typed: Option<UpdateWorkflowV1WorkflowsWorkflowIdentifierPutApiError>;
+            let typed: Option<UpdateWorkflowApiError>;
             let parse_error: Option<String>;
             match status_code {
                 422u16 => {
                     match serde_json::from_str::<HTTPValidationError>(&body_text) {
                         Ok(v) => {
-                            typed = Some(
-                                UpdateWorkflowV1WorkflowsWorkflowIdentifierPutApiError::Status422(
-                                    v,
-                                ),
-                            );
+                            typed = Some(UpdateWorkflowApiError::Status422(v));
+                            parse_error = None;
+                        }
+                        Err(e) => {
+                            typed = None;
+                            parse_error = Some(e.to_string());
+                        }
+                    }
+                }
+                _ => {
+                    typed = None;
+                    parse_error = None;
+                }
+            }
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed,
+                    parse_error,
+                }),
+            )
+        }
+    }
+    /// Update Workflow Execution
+    ///
+    /// Update Workflow Execution
+    ///
+    /// `POST /v1/workflows/executions/{execution_id}/updates`
+    pub async fn update_workflow_execution(
+        &self,
+        execution_id: impl AsRef<str>,
+        request: UpdateInvocationBody,
+    ) -> Result<UpdateWorkflowResponse, ApiOpError<UpdateWorkflowExecutionApiError>> {
+        let request_url = format!(
+            "{}{}", self.base_url, format!("/v1/workflows/executions/{}/updates",
+            __pct_encode_path_segment(execution_id.as_ref()))
+        );
+        let mut req = self.http_client.post(request_url);
+        req = req
+            .body(serde_json::to_vec(&request).map_err(HttpError::serialization_error)?)
+            .header("content-type", "application/json");
+        if let Some(api_key) = &self.api_key {
+            req = req.bearer_auth(api_key);
+        }
+        for (name, value) in &self.custom_headers {
+            if !name.eq_ignore_ascii_case("accept") {
+                req = req.header(name, value);
+            }
+        }
+        req = req.header(reqwest::header::ACCEPT, "application/json");
+        let response = req.send().await?;
+        let status = response.status();
+        let status_code = status.as_u16();
+        let headers = response.headers().clone();
+        let body_bytes = __read_bounded_response_body(
+                response,
+                self.max_response_body_bytes,
+            )
+            .await?;
+        let raw_body = body_bytes;
+        let body_text = String::from_utf8_lossy(&raw_body).into_owned();
+        if false || status_code == 200u16 {
+            match serde_json::from_str(&body_text) {
+                Ok(body) => Ok(body),
+                Err(e) => {
+                    Err(
+                        ApiOpError::Api(ApiError {
+                            status: status_code,
+                            headers: headers,
+                            body: body_text,
+                            raw_body,
+                            typed: None,
+                            parse_error: Some(
+                                format!("failed to deserialize 2xx response body: {}", e),
+                            ),
+                        }),
+                    )
+                }
+            }
+        } else if status.is_success() {
+            Err(
+                ApiOpError::Api(ApiError {
+                    status: status_code,
+                    headers,
+                    body: body_text,
+                    raw_body,
+                    typed: None,
+                    parse_error: Some(
+                        format!(
+                            "unexpected successful status {}; generated return type selects `{}`",
+                            status_code, "200",
+                        ),
+                    ),
+                }),
+            )
+        } else {
+            let typed: Option<UpdateWorkflowExecutionApiError>;
+            let parse_error: Option<String>;
+            match status_code {
+                422u16 => {
+                    match serde_json::from_str::<HTTPValidationError>(&body_text) {
+                        Ok(v) => {
+                            typed = Some(UpdateWorkflowExecutionApiError::Status422(v));
                             parse_error = None;
                         }
                         Err(e) => {
@@ -68984,62 +66192,49 @@ impl HttpClient {
             request: ConversationStreamRequest::new(inputs),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "agents_completion_v1_agents_completions_post", "`."
-    )]
-    pub fn agents_completion_v1_agents_completions_post_builder(
+    #[doc = concat!("Start an additive builder for `", "agents_completion", "`.")]
+    pub fn agents_completion_builder(
         &self,
         agent_id: String,
         messages: Vec<AgentsCompletionRequestMessagesItemUnion>,
-    ) -> AgentsCompletionV1AgentsCompletionsPostBuilder<'_> {
-        AgentsCompletionV1AgentsCompletionsPostBuilder {
+    ) -> AgentsCompletionBuilder<'_> {
+        AgentsCompletionBuilder {
             client: self,
             request: AgentsCompletionRequest::new(agent_id, messages),
         }
     }
     #[doc = concat!(
-        "Start an additive builder for `",
-        "aggregate_span_evaluations_v1_observability_spans_evaluations_aggregate_post",
-        "`."
+        "Start an additive builder for `", "aggregate_span_evaluations", "`."
     )]
-    pub fn aggregate_span_evaluations_v1_observability_spans_evaluations_aggregate_post_builder(
+    pub fn aggregate_span_evaluations_builder(
         &self,
         metric: MetricDefinition,
-    ) -> AggregateSpanEvaluationsV1ObservabilitySpansEvaluationsAggregatePostBuilder<
-        '_,
-    > {
-        AggregateSpanEvaluationsV1ObservabilitySpansEvaluationsAggregatePostBuilder {
+    ) -> AggregateSpanEvaluationsBuilder<'_> {
+        AggregateSpanEvaluationsBuilder {
             client: self,
             from: None,
             to: None,
             request: AggregationRequest::new(metric),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "aggregate_spans_v1_observability_spans_aggregate_post", "`."
-    )]
-    pub fn aggregate_spans_v1_observability_spans_aggregate_post_builder(
+    #[doc = concat!("Start an additive builder for `", "aggregate_spans", "`.")]
+    pub fn aggregate_spans_builder(
         &self,
         metric: MetricDefinition,
-    ) -> AggregateSpansV1ObservabilitySpansAggregatePostBuilder<'_> {
-        AggregateSpansV1ObservabilitySpansAggregatePostBuilder {
+    ) -> AggregateSpansBuilder<'_> {
+        AggregateSpansBuilder {
             client: self,
             from: None,
             to: None,
             request: AggregationRequest::new(metric),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "aggregate_traces_v1_observability_traces_aggregate_post", "`."
-    )]
-    pub fn aggregate_traces_v1_observability_traces_aggregate_post_builder(
+    #[doc = concat!("Start an additive builder for `", "aggregate_traces", "`.")]
+    pub fn aggregate_traces_builder(
         &self,
         metric: MetricDefinition,
-    ) -> AggregateTracesV1ObservabilityTracesAggregatePostBuilder<'_> {
-        AggregateTracesV1ObservabilityTracesAggregatePostBuilder {
+    ) -> AggregateTracesBuilder<'_> {
+        AggregateTracesBuilder {
             client: self,
             from: None,
             to: None,
@@ -69097,46 +66292,36 @@ impl HttpClient {
             kind: None,
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `", "chat_completion_v1_chat_completions_post",
-        "`."
-    )]
-    pub fn chat_completion_v1_chat_completions_post_builder(
+    #[doc = concat!("Start an additive builder for `", "chat_completion", "`.")]
+    pub fn chat_completion_builder(
         &self,
         messages: Vec<ChatCompletionRequestMessagesItemUnion>,
         model: String,
-    ) -> ChatCompletionV1ChatCompletionsPostBuilder<'_> {
-        ChatCompletionV1ChatCompletionsPostBuilder {
+    ) -> ChatCompletionBuilder<'_> {
+        ChatCompletionBuilder {
+            client: self,
+            request: ChatCompletionRequest::new(messages, model),
+        }
+    }
+    #[doc = concat!("Start an additive builder for `", "chat_completion", "`.")]
+    pub fn chat_completion_sse_builder(
+        &self,
+        messages: Vec<ChatCompletionRequestMessagesItemUnion>,
+        model: String,
+    ) -> ChatCompletionSseBuilder<'_> {
+        ChatCompletionSseBuilder {
             client: self,
             request: ChatCompletionRequest::new(messages, model),
         }
     }
     #[doc = concat!(
-        "Start an additive builder for `", "chat_completion_v1_chat_completions_post",
-        "`."
+        "Start an additive builder for `", "compute_filtered_run_statistics_v2", "`."
     )]
-    pub fn chat_completion_v1_chat_completions_post_sse_builder(
-        &self,
-        messages: Vec<ChatCompletionRequestMessagesItemUnion>,
-        model: String,
-    ) -> ChatCompletionV1ChatCompletionsPostSseBuilder<'_> {
-        ChatCompletionV1ChatCompletionsPostSseBuilder {
-            client: self,
-            request: ChatCompletionRequest::new(messages, model),
-        }
-    }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "compute_filtered_run_statistics_v2_v1_observability_evaluation_runs_v2__run_id__statistics_compute_post",
-        "`."
-    )]
-    pub fn compute_filtered_run_statistics_v2_v1_observability_evaluation_runs_v2_run_id_statistics_compute_post_builder(
+    pub fn compute_filtered_run_statistics_v2_builder(
         &self,
         run_id: impl Into<String>,
-    ) -> ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostBuilder<
-        '_,
-    > {
-        ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostBuilder {
+    ) -> ComputeFilteredRunStatisticsV2Builder<'_> {
+        ComputeFilteredRunStatisticsV2Builder {
             client: self,
             run_id: run_id.into(),
             request: None,
@@ -69173,124 +66358,97 @@ impl HttpClient {
             credentials_name: None,
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "count_input_tokens_v1_responses_input_tokens_post", "`."
-    )]
-    pub fn count_input_tokens_v1_responses_input_tokens_post_builder(
+    #[doc = concat!("Start an additive builder for `", "count_input_tokens", "`.")]
+    pub fn count_input_tokens_builder(
         &self,
         input: CountResponseInputTokensRequestInput,
         model: String,
-    ) -> CountInputTokensV1ResponsesInputTokensPostBuilder<'_> {
-        CountInputTokensV1ResponsesInputTokensPostBuilder {
+    ) -> CountInputTokensBuilder<'_> {
+        CountInputTokensBuilder {
             client: self,
             request: CountResponseInputTokensRequest::new(input, model),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `", "create_response_v1_responses_post", "`."
-    )]
-    pub fn create_response_v1_responses_post_builder(
+    #[doc = concat!("Start an additive builder for `", "create_response", "`.")]
+    pub fn create_response_builder(
         &self,
         input: CreateResponseRequestInput,
         model: String,
-    ) -> CreateResponseV1ResponsesPostBuilder<'_> {
-        CreateResponseV1ResponsesPostBuilder {
+    ) -> CreateResponseBuilder<'_> {
+        CreateResponseBuilder {
             client: self,
             request: CreateResponseRequest::new(input, model),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `", "create_response_v1_responses_post", "`."
-    )]
-    pub fn create_response_v1_responses_post_sse_builder(
+    #[doc = concat!("Start an additive builder for `", "create_response", "`.")]
+    pub fn create_response_sse_builder(
         &self,
         input: CreateResponseRequestInput,
         model: String,
-    ) -> CreateResponseV1ResponsesPostSseBuilder<'_> {
-        CreateResponseV1ResponsesPostSseBuilder {
+    ) -> CreateResponseSseBuilder<'_> {
+        CreateResponseSseBuilder {
             client: self,
             request: CreateResponseRequest::new(input, model),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `", "create_session_v1_audio_sessions_post", "`."
-    )]
-    pub fn create_session_v1_audio_sessions_post_builder(
-        &self,
-    ) -> CreateSessionV1AudioSessionsPostBuilder<'_> {
-        CreateSessionV1AudioSessionsPostBuilder {
+    #[doc = concat!("Start an additive builder for `", "create_session", "`.")]
+    pub fn create_session_builder(&self) -> CreateSessionBuilder<'_> {
+        CreateSessionBuilder {
             client: self,
             request: Default::default(),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `", "create_voice_v1_audio_voices_post", "`."
-    )]
-    pub fn create_voice_v1_audio_voices_post_builder(
-        &self,
-        name: String,
-    ) -> CreateVoiceV1AudioVoicesPostBuilder<'_> {
-        CreateVoiceV1AudioVoicesPostBuilder {
+    #[doc = concat!("Start an additive builder for `", "create_voice", "`.")]
+    pub fn create_voice_builder(&self, name: String) -> CreateVoiceBuilder<'_> {
+        CreateVoiceBuilder {
             client: self,
             request: VoiceCreateRequest::new(name),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `", "create_webhook_v1_webhooks_post", "`."
-    )]
-    pub fn create_webhook_v1_webhooks_post_builder(
+    #[doc = concat!("Start an additive builder for `", "create_webhook", "`.")]
+    pub fn create_webhook_builder(
         &self,
         name: String,
         provider: WebhookProvider,
-    ) -> CreateWebhookV1WebhooksPostBuilder<'_> {
-        CreateWebhookV1WebhooksPostBuilder {
+    ) -> CreateWebhookBuilder2<'_> {
+        CreateWebhookBuilder2 {
             client: self,
             request: CreateWebhook::new(name, provider),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `", "embeddings_v1_embeddings_post", "`."
-    )]
-    pub fn embeddings_v1_embeddings_post_builder(
+    #[doc = concat!("Start an additive builder for `", "embeddings", "`.")]
+    pub fn embeddings_builder(
         &self,
         input: EmbeddingRequestInput,
         model: String,
-    ) -> EmbeddingsV1EmbeddingsPostBuilder<'_> {
-        EmbeddingsV1EmbeddingsPostBuilder {
+    ) -> EmbeddingsBuilder<'_> {
+        EmbeddingsBuilder {
             client: self,
             request: EmbeddingRequest::new(input, model),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "execute_workflow_registration_v1_workflows_registrations__workflow_registration_id__execute_post",
-        "`."
-    )]
-    #[deprecated]
-    pub fn execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_builder(
+    #[doc = concat!("Start an additive builder for `", "execute_workflow", "`.")]
+    pub fn execute_workflow_builder(
         &self,
-        workflow_registration_id: impl Into<String>,
-    ) -> ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostBuilder<
-        '_,
-    > {
-        ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostBuilder {
+        workflow_identifier: impl Into<String>,
+    ) -> ExecuteWorkflowBuilder<'_> {
+        ExecuteWorkflowBuilder {
             client: self,
-            workflow_registration_id: workflow_registration_id.into(),
+            workflow_identifier: workflow_identifier.into(),
             request: Default::default(),
         }
     }
     #[doc = concat!(
-        "Start an additive builder for `",
-        "execute_workflow_v1_workflows__workflow_identifier__execute_post", "`."
+        "Start an additive builder for `", "execute_workflow_registration", "`."
     )]
-    pub fn execute_workflow_v1_workflows_workflow_identifier_execute_post_builder(
+    #[deprecated]
+    pub fn execute_workflow_registration_builder(
         &self,
-        workflow_identifier: impl Into<String>,
-    ) -> ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostBuilder<'_> {
-        ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostBuilder {
+        workflow_registration_id: impl Into<String>,
+    ) -> ExecuteWorkflowRegistrationBuilder<'_> {
+        ExecuteWorkflowRegistrationBuilder {
             client: self,
-            workflow_identifier: workflow_identifier.into(),
+            workflow_registration_id: workflow_registration_id.into(),
             request: Default::default(),
         }
     }
@@ -69312,41 +66470,34 @@ impl HttpClient {
             mimetypes: None,
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `", "fim_completion_v1_fim_completions_post", "`."
-    )]
-    pub fn fim_completion_v1_fim_completions_post_builder(
+    #[doc = concat!("Start an additive builder for `", "fim_completion", "`.")]
+    pub fn fim_completion_builder(
         &self,
         model: String,
         prompt: String,
-    ) -> FimCompletionV1FimCompletionsPostBuilder<'_> {
-        FimCompletionV1FimCompletionsPostBuilder {
+    ) -> FimCompletionBuilder<'_> {
+        FimCompletionBuilder {
             client: self,
             request: FIMCompletionRequest::new(model, prompt),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `", "fim_completion_v1_fim_completions_post", "`."
-    )]
-    pub fn fim_completion_v1_fim_completions_post_sse_builder(
+    #[doc = concat!("Start an additive builder for `", "fim_completion", "`.")]
+    pub fn fim_completion_sse_builder(
         &self,
         model: String,
         prompt: String,
-    ) -> FimCompletionV1FimCompletionsPostSseBuilder<'_> {
-        FimCompletionV1FimCompletionsPostSseBuilder {
+    ) -> FimCompletionSseBuilder<'_> {
+        FimCompletionSseBuilder {
             client: self,
             request: FIMCompletionRequest::new(model, prompt),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "get_dataset_records_v1_observability_datasets__dataset_id__records_get", "`."
-    )]
-    pub fn get_dataset_records_v1_observability_datasets_dataset_id_records_get_builder(
+    #[doc = concat!("Start an additive builder for `", "get_dataset_records", "`.")]
+    pub fn get_dataset_records_builder(
         &self,
         dataset_id: impl Into<String>,
-    ) -> GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetBuilder<'_> {
-        GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetBuilder {
+    ) -> GetDatasetRecordsBuilder<'_> {
+        GetDatasetRecordsBuilder {
             client: self,
             dataset_id: dataset_id.into(),
             split: None,
@@ -69373,14 +66524,9 @@ impl HttpClient {
             limit: None,
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `", "get_schedules_v1_workflows_schedules_get",
-        "`."
-    )]
-    pub fn get_schedules_v1_workflows_schedules_get_builder(
-        &self,
-    ) -> GetSchedulesV1WorkflowsSchedulesGetBuilder<'_> {
-        GetSchedulesV1WorkflowsSchedulesGetBuilder {
+    #[doc = concat!("Start an additive builder for `", "get_schedules", "`.")]
+    pub fn get_schedules_builder(&self) -> GetSchedulesBuilder<'_> {
+        GetSchedulesBuilder {
             client: self,
             workflow_name: None,
             user_id: None,
@@ -69390,14 +66536,9 @@ impl HttpClient {
             next_page_token: None,
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "get_stream_events_v1_workflows_events_stream_get", "`."
-    )]
-    pub fn get_stream_events_v1_workflows_events_stream_get_builder(
-        &self,
-    ) -> GetStreamEventsV1WorkflowsEventsStreamGetBuilder<'_> {
-        GetStreamEventsV1WorkflowsEventsStreamGetBuilder {
+    #[doc = concat!("Start an additive builder for `", "get_stream_events", "`.")]
+    pub fn get_stream_events_builder(&self) -> GetStreamEventsBuilder<'_> {
+        GetStreamEventsBuilder {
             client: self,
             scope: None,
             activity_name: None,
@@ -69413,14 +66554,9 @@ impl HttpClient {
             last_event_id: None,
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "get_stream_events_v1_workflows_events_stream_get", "`."
-    )]
-    pub fn get_stream_events_v1_workflows_events_stream_get_sse_builder(
-        &self,
-    ) -> GetStreamEventsV1WorkflowsEventsStreamGetSseBuilder<'_> {
-        GetStreamEventsV1WorkflowsEventsStreamGetSseBuilder {
+    #[doc = concat!("Start an additive builder for `", "get_stream_events", "`.")]
+    pub fn get_stream_events_sse_builder(&self) -> GetStreamEventsSseBuilder<'_> {
+        GetStreamEventsSseBuilder {
             client: self,
             scope: None,
             activity_name: None,
@@ -69436,15 +66572,12 @@ impl HttpClient {
             last_event_id: None,
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "get_trace_spans_v1_observability_traces__trace_id__spans_get", "`."
-    )]
-    pub fn get_trace_spans_v1_observability_traces_trace_id_spans_get_builder(
+    #[doc = concat!("Start an additive builder for `", "get_trace_spans", "`.")]
+    pub fn get_trace_spans_builder(
         &self,
         trace_id: impl Into<String>,
-    ) -> GetTraceSpansV1ObservabilityTracesTraceIdSpansGetBuilder<'_> {
-        GetTraceSpansV1ObservabilityTracesTraceIdSpansGetBuilder {
+    ) -> GetTraceSpansBuilder<'_> {
+        GetTraceSpansBuilder {
             client: self,
             trace_id: trace_id.into(),
             from: None,
@@ -69453,14 +66586,9 @@ impl HttpClient {
             cursor: None,
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "get_workflow_events_v1_workflows_events_list_get", "`."
-    )]
-    pub fn get_workflow_events_v1_workflows_events_list_get_builder(
-        &self,
-    ) -> GetWorkflowEventsV1WorkflowsEventsListGetBuilder<'_> {
-        GetWorkflowEventsV1WorkflowsEventsListGetBuilder {
+    #[doc = concat!("Start an additive builder for `", "get_workflow_events", "`.")]
+    pub fn get_workflow_events_builder(&self) -> GetWorkflowEventsBuilder<'_> {
+        GetWorkflowEventsBuilder {
             client: self,
             root_workflow_exec_id: None,
             workflow_exec_id: None,
@@ -69489,13 +66617,12 @@ impl HttpClient {
         }
     }
     #[doc = concat!(
-        "Start an additive builder for `",
-        "get_workflow_registrations_v1_workflows_registrations_get", "`."
+        "Start an additive builder for `", "get_workflow_registrations", "`."
     )]
-    pub fn get_workflow_registrations_v1_workflows_registrations_get_builder(
+    pub fn get_workflow_registrations_builder(
         &self,
-    ) -> GetWorkflowRegistrationsV1WorkflowsRegistrationsGetBuilder<'_> {
-        GetWorkflowRegistrationsV1WorkflowsRegistrationsGetBuilder {
+    ) -> GetWorkflowRegistrationsBuilder<'_> {
+        GetWorkflowRegistrationsBuilder {
             client: self,
             workflow_id: None,
             task_queue: None,
@@ -69511,13 +66638,9 @@ impl HttpClient {
             cursor: None,
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `", "get_workflows_v1_workflows_get", "`."
-    )]
-    pub fn get_workflows_v1_workflows_get_builder(
-        &self,
-    ) -> GetWorkflowsV1WorkflowsGetBuilder<'_> {
-        GetWorkflowsV1WorkflowsGetBuilder {
+    #[doc = concat!("Start an additive builder for `", "get_workflows", "`.")]
+    pub fn get_workflows_builder(&self) -> GetWorkflowsBuilder<'_> {
+        GetWorkflowsBuilder {
             client: self,
             status: None,
             include_shared: None,
@@ -69595,14 +66718,9 @@ impl HttpClient {
             filter_owned_by_me: None,
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "list_deployments_v1_workflows_deployments_get", "`."
-    )]
-    pub fn list_deployments_v1_workflows_deployments_get_builder(
-        &self,
-    ) -> ListDeploymentsV1WorkflowsDeploymentsGetBuilder<'_> {
-        ListDeploymentsV1WorkflowsDeploymentsGetBuilder {
+    #[doc = concat!("Start an additive builder for `", "list_deployments", "`.")]
+    pub fn list_deployments_builder(&self) -> ListDeploymentsBuilder<'_> {
+        ListDeploymentsBuilder {
             client: self,
             active_only: None,
             is_hardened: None,
@@ -69620,14 +66738,9 @@ impl HttpClient {
             dockerfile_path: None,
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `", "list_indexes_v1_context_search_indexes_get",
-        "`."
-    )]
-    pub fn list_indexes_v1_context_search_indexes_get_builder(
-        &self,
-    ) -> ListIndexesV1ContextSearchIndexesGetBuilder<'_> {
-        ListIndexesV1ContextSearchIndexesGetBuilder {
+    #[doc = concat!("Start an additive builder for `", "list_indexes", "`.")]
+    pub fn list_indexes_builder(&self) -> ListIndexesBuilder<'_> {
+        ListIndexesBuilder {
             client: self,
             page_size: None,
             page_token: None,
@@ -69636,14 +66749,9 @@ impl HttpClient {
             creator_id: None,
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "list_optimizations_v1_observability_optimizations_get", "`."
-    )]
-    pub fn list_optimizations_v1_observability_optimizations_get_builder(
-        &self,
-    ) -> ListOptimizationsV1ObservabilityOptimizationsGetBuilder<'_> {
-        ListOptimizationsV1ObservabilityOptimizationsGetBuilder {
+    #[doc = concat!("Start an additive builder for `", "list_optimizations", "`.")]
+    pub fn list_optimizations_builder(&self) -> ListOptimizationsBuilder<'_> {
+        ListOptimizationsBuilder {
             client: self,
             project: None,
             evaluation: None,
@@ -69654,14 +66762,9 @@ impl HttpClient {
             page: None,
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "list_pipelines_v1_observability_pipelines_get", "`."
-    )]
-    pub fn list_pipelines_v1_observability_pipelines_get_builder(
-        &self,
-    ) -> ListPipelinesV1ObservabilityPipelinesGetBuilder<'_> {
-        ListPipelinesV1ObservabilityPipelinesGetBuilder {
+    #[doc = concat!("Start an additive builder for `", "list_pipelines", "`.")]
+    pub fn list_pipelines_builder(&self) -> ListPipelinesBuilder<'_> {
+        ListPipelinesBuilder {
             client: self,
             enabled: None,
             from: None,
@@ -69671,13 +66774,9 @@ impl HttpClient {
             q: None,
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `", "list_runs_v1_workflows_runs_get", "`."
-    )]
-    pub fn list_runs_v1_workflows_runs_get_builder(
-        &self,
-    ) -> ListRunsV1WorkflowsRunsGetBuilder<'_> {
-        ListRunsV1WorkflowsRunsGetBuilder {
+    #[doc = concat!("Start an additive builder for `", "list_runs", "`.")]
+    pub fn list_runs_builder(&self) -> ListRunsBuilder<'_> {
+        ListRunsBuilder {
             client: self,
             workflow_identifier: None,
             root_execution_id: None,
@@ -69699,14 +66798,9 @@ impl HttpClient {
             search_key: None,
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `", "list_scorers_v1_observability_scorers_get",
-        "`."
-    )]
-    pub fn list_scorers_v1_observability_scorers_get_builder(
-        &self,
-    ) -> ListScorersV1ObservabilityScorersGetBuilder<'_> {
-        ListScorersV1ObservabilityScorersGetBuilder {
+    #[doc = concat!("Start an additive builder for `", "list_scorers", "`.")]
+    pub fn list_scorers_builder(&self) -> ListScorersBuilder<'_> {
+        ListScorersBuilder {
             client: self,
             created_by_me: None,
             ootb: None,
@@ -69715,16 +66809,13 @@ impl HttpClient {
             page: None,
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "list_service_accounts_v1_service_accounts_get", "`."
-    )]
-    pub fn list_service_accounts_v1_service_accounts_get_builder(
+    #[doc = concat!("Start an additive builder for `", "list_service_accounts", "`.")]
+    pub fn list_service_accounts_builder(
         &self,
         offset: u64,
         limit: i64,
-    ) -> ListServiceAccountsV1ServiceAccountsGetBuilder<'_> {
-        ListServiceAccountsV1ServiceAccountsGetBuilder {
+    ) -> ListServiceAccountsBuilder<'_> {
+        ListServiceAccountsBuilder {
             client: self,
             workspace_id: None,
             include_deleted: None,
@@ -69735,13 +66826,13 @@ impl HttpClient {
             limit: limit,
         }
     }
-    #[doc = concat!("Start an additive builder for `", "ocr_v1_ocr_post", "`.")]
-    pub fn ocr_v1_ocr_post_builder(
+    #[doc = concat!("Start an additive builder for `", "ocr", "`.")]
+    pub fn ocr_builder(
         &self,
         document: OCRRequestDocument,
         model: Option<String>,
-    ) -> OcrV1OcrPostBuilder<'_> {
-        OcrV1OcrPostBuilder {
+    ) -> OcrBuilder<'_> {
+        OcrBuilder {
             client: self,
             request: OCRRequest::new(document, model),
         }
@@ -69783,43 +66874,35 @@ impl HttpClient {
             request: Default::default(),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "read_index_v1_context_search_indexes__index_name__read_post", "`."
-    )]
-    pub fn read_index_v1_context_search_indexes_index_name_read_post_builder(
+    #[doc = concat!("Start an additive builder for `", "read_index", "`.")]
+    pub fn read_index_builder(
         &self,
         index_name: impl Into<String>,
         source_id: String,
-    ) -> ReadIndexV1ContextSearchIndexesIndexNameReadPostBuilder<'_> {
-        ReadIndexV1ContextSearchIndexesIndexNameReadPostBuilder {
+    ) -> ReadIndexBuilder<'_> {
+        ReadIndexBuilder {
             client: self,
             index_name: index_name.into(),
             request: ReadRequest::new(source_id),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "schedule_workflow_v1_workflows_schedules_post", "`."
-    )]
-    pub fn schedule_workflow_v1_workflows_schedules_post_builder(
+    #[doc = concat!("Start an additive builder for `", "schedule_workflow", "`.")]
+    pub fn schedule_workflow_builder(
         &self,
         schedule: ScheduleDefinition,
-    ) -> ScheduleWorkflowV1WorkflowsSchedulesPostBuilder<'_> {
-        ScheduleWorkflowV1WorkflowsSchedulesPostBuilder {
+    ) -> ScheduleWorkflowBuilder<'_> {
+        ScheduleWorkflowBuilder {
             client: self,
             request: WorkflowScheduleRequest::new(schedule),
         }
     }
     #[doc = concat!(
-        "Start an additive builder for `",
-        "search_all_evaluation_runs_v2_v1_observability_evaluation_runs_v2_search_post",
-        "`."
+        "Start an additive builder for `", "search_all_evaluation_runs_v2", "`."
     )]
-    pub fn search_all_evaluation_runs_v2_v1_observability_evaluation_runs_v2_search_post_builder(
+    pub fn search_all_evaluation_runs_v2_builder(
         &self,
-    ) -> SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostBuilder<'_> {
-        SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostBuilder {
+    ) -> SearchAllEvaluationRunsV2Builder<'_> {
+        SearchAllEvaluationRunsV2Builder {
             client: self,
             page_size: None,
             page: None,
@@ -69827,17 +66910,13 @@ impl HttpClient {
         }
     }
     #[doc = concat!(
-        "Start an additive builder for `",
-        "search_evaluation_run_records_v2_v1_observability_evaluation_runs_v2__run_id__records_search_post",
-        "`."
+        "Start an additive builder for `", "search_evaluation_run_records_v2", "`."
     )]
-    pub fn search_evaluation_run_records_v2_v1_observability_evaluation_runs_v2_run_id_records_search_post_builder(
+    pub fn search_evaluation_run_records_v2_builder(
         &self,
         run_id: impl Into<String>,
-    ) -> SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostBuilder<
-        '_,
-    > {
-        SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostBuilder {
+    ) -> SearchEvaluationRunRecordsV2Builder<'_> {
+        SearchEvaluationRunRecordsV2Builder {
             client: self,
             run_id: run_id.into(),
             page_size: None,
@@ -69846,17 +66925,13 @@ impl HttpClient {
         }
     }
     #[doc = concat!(
-        "Start an additive builder for `",
-        "search_evaluation_runs_v2_v1_observability_evaluations_v2__evaluation_slug__runs_search_post",
-        "`."
+        "Start an additive builder for `", "search_evaluation_runs_v2", "`."
     )]
-    pub fn search_evaluation_runs_v2_v1_observability_evaluations_v2_evaluation_slug_runs_search_post_builder(
+    pub fn search_evaluation_runs_v2_builder(
         &self,
         evaluation_slug: impl Into<String>,
-    ) -> SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostBuilder<
-        '_,
-    > {
-        SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostBuilder {
+    ) -> SearchEvaluationRunsV2Builder<'_> {
+        SearchEvaluationRunsV2Builder {
             client: self,
             evaluation_slug: evaluation_slug.into(),
             page_size: None,
@@ -69865,16 +66940,12 @@ impl HttpClient {
         }
     }
     #[doc = concat!(
-        "Start an additive builder for `",
-        "search_latest_span_evaluations_v1_observability_spans_evaluations_search_latest_post",
-        "`."
+        "Start an additive builder for `", "search_latest_span_evaluations", "`."
     )]
-    pub fn search_latest_span_evaluations_v1_observability_spans_evaluations_search_latest_post_builder(
+    pub fn search_latest_span_evaluations_builder(
         &self,
-    ) -> SearchLatestSpanEvaluationsV1ObservabilitySpansEvaluationsSearchLatestPostBuilder<
-        '_,
-    > {
-        SearchLatestSpanEvaluationsV1ObservabilitySpansEvaluationsSearchLatestPostBuilder {
+    ) -> SearchLatestSpanEvaluationsBuilder<'_> {
+        SearchLatestSpanEvaluationsBuilder {
             client: self,
             from: None,
             to: None,
@@ -69883,14 +66954,9 @@ impl HttpClient {
             request: Default::default(),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "search_logs_v1_observability_logs_search_post", "`."
-    )]
-    pub fn search_logs_v1_observability_logs_search_post_builder(
-        &self,
-    ) -> SearchLogsV1ObservabilityLogsSearchPostBuilder<'_> {
-        SearchLogsV1ObservabilityLogsSearchPostBuilder {
+    #[doc = concat!("Start an additive builder for `", "search_logs", "`.")]
+    pub fn search_logs_builder(&self) -> SearchLogsBuilder<'_> {
+        SearchLogsBuilder {
             client: self,
             from: None,
             to: None,
@@ -69899,15 +66965,12 @@ impl HttpClient {
             request: Default::default(),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "search_pipeline_results_v1_observability_pipeline_results_search_post", "`."
-    )]
-    pub fn search_pipeline_results_v1_observability_pipeline_results_search_post_builder(
+    #[doc = concat!("Start an additive builder for `", "search_pipeline_results", "`.")]
+    pub fn search_pipeline_results_builder(
         &self,
         pipeline_config_slugs: Vec<String>,
-    ) -> SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostBuilder<'_> {
-        SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostBuilder {
+    ) -> SearchPipelineResultsBuilder<'_> {
+        SearchPipelineResultsBuilder {
             client: self,
             from: None,
             to: None,
@@ -69916,14 +66979,9 @@ impl HttpClient {
             request: PipelineResultsRequest::new(pipeline_config_slugs),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "search_span_evaluations_v1_observability_spans_evaluations_search_post", "`."
-    )]
-    pub fn search_span_evaluations_v1_observability_spans_evaluations_search_post_builder(
-        &self,
-    ) -> SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostBuilder<'_> {
-        SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostBuilder {
+    #[doc = concat!("Start an additive builder for `", "search_span_evaluations", "`.")]
+    pub fn search_span_evaluations_builder(&self) -> SearchSpanEvaluationsBuilder<'_> {
+        SearchSpanEvaluationsBuilder {
             client: self,
             from: None,
             to: None,
@@ -69932,14 +66990,9 @@ impl HttpClient {
             request: Default::default(),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "search_spans_v1_observability_spans_search_post", "`."
-    )]
-    pub fn search_spans_v1_observability_spans_search_post_builder(
-        &self,
-    ) -> SearchSpansV1ObservabilitySpansSearchPostBuilder<'_> {
-        SearchSpansV1ObservabilitySpansSearchPostBuilder {
+    #[doc = concat!("Start an additive builder for `", "search_spans", "`.")]
+    pub fn search_spans_builder(&self) -> SearchSpansBuilder<'_> {
+        SearchSpansBuilder {
             client: self,
             from: None,
             to: None,
@@ -69948,14 +67001,9 @@ impl HttpClient {
             request: Default::default(),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "search_traces_v1_observability_traces_search_post", "`."
-    )]
-    pub fn search_traces_v1_observability_traces_search_post_builder(
-        &self,
-    ) -> SearchTracesV1ObservabilityTracesSearchPostBuilder<'_> {
-        SearchTracesV1ObservabilityTracesSearchPostBuilder {
+    #[doc = concat!("Start an additive builder for `", "search_traces", "`.")]
+    pub fn search_traces_builder(&self) -> SearchTracesBuilder<'_> {
+        SearchTracesBuilder {
             client: self,
             from: None,
             to: None,
@@ -69989,26 +67037,16 @@ impl HttpClient {
             sort_direction_2: None,
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `", "speech_v1_audio_speech_post", "`."
-    )]
-    pub fn speech_v1_audio_speech_post_builder(
-        &self,
-        input: String,
-    ) -> SpeechV1AudioSpeechPostBuilder<'_> {
-        SpeechV1AudioSpeechPostBuilder {
+    #[doc = concat!("Start an additive builder for `", "speech", "`.")]
+    pub fn speech_builder(&self, input: String) -> SpeechBuilder<'_> {
+        SpeechBuilder {
             client: self,
             request: SpeechRequest::new(input),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `", "speech_v1_audio_speech_post", "`."
-    )]
-    pub fn speech_v1_audio_speech_post_sse_builder(
-        &self,
-        input: String,
-    ) -> SpeechV1AudioSpeechPostSseBuilder<'_> {
-        SpeechV1AudioSpeechPostSseBuilder {
+    #[doc = concat!("Start an additive builder for `", "speech", "`.")]
+    pub fn speech_sse_builder(&self, input: String) -> SpeechSseBuilder<'_> {
+        SpeechSseBuilder {
             client: self,
             request: SpeechRequest::new(input),
         }
@@ -70077,57 +67115,45 @@ impl HttpClient {
             last_event_id_2: None,
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "update_pipeline_v1_observability_pipelines__pipeline_id__put", "`."
-    )]
-    pub fn update_pipeline_v1_observability_pipelines_pipeline_id_put_builder(
+    #[doc = concat!("Start an additive builder for `", "update_pipeline", "`.")]
+    pub fn update_pipeline_builder(
         &self,
         pipeline_id: impl Into<String>,
-    ) -> UpdatePipelineV1ObservabilityPipelinesPipelineIdPutBuilder<'_> {
-        UpdatePipelineV1ObservabilityPipelinesPipelineIdPutBuilder {
+    ) -> UpdatePipelineBuilder<'_> {
+        UpdatePipelineBuilder {
             client: self,
             pipeline_id: pipeline_id.into(),
             request: Default::default(),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "update_session_v1_audio_sessions__session_id__patch", "`."
-    )]
-    pub fn update_session_v1_audio_sessions_session_id_patch_builder(
+    #[doc = concat!("Start an additive builder for `", "update_session", "`.")]
+    pub fn update_session_builder(
         &self,
         session_id: impl Into<String>,
-    ) -> UpdateSessionV1AudioSessionsSessionIdPatchBuilder<'_> {
-        UpdateSessionV1AudioSessionsSessionIdPatchBuilder {
+    ) -> UpdateSessionBuilder<'_> {
+        UpdateSessionBuilder {
             client: self,
             session_id: session_id.into(),
             request: Default::default(),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "update_voice_v1_audio_voices__voice_id__patch", "`."
-    )]
-    pub fn update_voice_v1_audio_voices_voice_id_patch_builder(
+    #[doc = concat!("Start an additive builder for `", "update_voice", "`.")]
+    pub fn update_voice_builder(
         &self,
         voice_id: impl Into<String>,
-    ) -> UpdateVoiceV1AudioVoicesVoiceIdPatchBuilder<'_> {
-        UpdateVoiceV1AudioVoicesVoiceIdPatchBuilder {
+    ) -> UpdateVoiceBuilder<'_> {
+        UpdateVoiceBuilder {
             client: self,
             voice_id: voice_id.into(),
             request: Default::default(),
         }
     }
-    #[doc = concat!(
-        "Start an additive builder for `",
-        "update_workflow_v1_workflows__workflow_identifier__put", "`."
-    )]
-    pub fn update_workflow_v1_workflows_workflow_identifier_put_builder(
+    #[doc = concat!("Start an additive builder for `", "update_workflow", "`.")]
+    pub fn update_workflow_builder(
         &self,
         workflow_identifier: impl Into<String>,
-    ) -> UpdateWorkflowV1WorkflowsWorkflowIdentifierPutBuilder<'_> {
-        UpdateWorkflowV1WorkflowsWorkflowIdentifierPutBuilder {
+    ) -> UpdateWorkflowBuilder<'_> {
+        UpdateWorkflowBuilder {
             client: self,
             workflow_identifier: workflow_identifier.into(),
             request: Default::default(),

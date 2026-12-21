@@ -3,27 +3,30 @@
 #
 #   operationId = "method_name"
 #
+# The operationId is the one after overlays/operation-ids.overlay.yaml, as in
+# the last column of src/generated/FACADE_METHODS.md.
+#
 # The group comes from the operation's tag and cannot be changed here. Every
 # other operation gets a derived name: see src/generated/FACADE_METHODS.md for
 # the result and tools/generate_facade.py for the rules.
 
 [methods]
 	# The operationId only repeats the group: client.chat().chat_completion().
-	agents_completion_v1_agents_completions_post = "complete"
+	agents_completion = "complete"
 	audio_api_v1_transcriptions_post = "complete"
 	audio_api_v1_transcriptions_post_stream = "stream"
-	chat_classifications_v1_chat_classifications_post = "classify_chat"
-	chat_completion_v1_chat_completions_post = "complete"
-	chat_moderations_v1_chat_moderations_post = "moderate_chat"
-	classifications_v1_classifications_post = "classify"
-	detections_v1_watermarking_detect_post = "detect"
-	embeddings_v1_embeddings_post = "create"
-	fim_completion_v1_fim_completions_post = "complete"
-	moderations_v1_moderations_post = "moderate"
-	ocr_v1_ocr_post = "process"
-	schedule_workflow_v1_workflows_schedules_post = "schedule"
-	search_index_v1_context_search_indexes__index_name__search_post = "search"
-	speech_v1_audio_speech_post = "complete"
+	chat_classifications = "classify_chat"
+	chat_completion = "complete"
+	chat_moderations = "moderate_chat"
+	classifications = "classify"
+	detections = "detect"
+	embeddings = "create"
+	fim_completion = "complete"
+	moderations = "moderate"
+	ocr = "process"
+	schedule_workflow = "schedule"
+	search_index = "search"
+	speech = "complete"
 
 	# Named after a backend service rather than the resource.
 	billing_api_public_get_budget = "get_budget"
@@ -37,8 +40,24 @@
 	libraries_share_list_v1 = "list"
 
 	# Other leftovers.
-	generate_managed_index_summary_post_v1_context_search_indexes__index_name__summary_field__language__post = "generate_managed_summary"
-	get_stream_events_v1_workflows_events_stream_get = "stream"
-	get_workflow_events_v1_workflows_events_list_get = "list"
+	generate_managed_index_summary_post = "generate_managed_summary"
+	get_stream_events = "stream"
+	get_workflow_events = "list"
 	users_api_admin_user_groups_assign_users_to_group = "assign_users"
 	users_api_admin_user_groups_remove_users_from_group = "remove_users"
+
+# Examples of the spec that the generated tests (src/generated/spec_examples.rs)
+# leave out, because the example contradicts the schema of its own body.
+#
+#   "{request|response}.{operationId}.{example name}" = "what is wrong"
+#
+# tools/generate_example_tests.py fails on an entry that matches no example.
+[spec_examples.skip]
+	"response.agents_completion.userExample" = "usage.prompt_audio_seconds is {}, not an integer"
+	"response.embeddings.userExample" = "no id"
+	"response.files_api_routes_list_files.userExample" = "bytes is null"
+	"response.files_api_routes_retrieve_file.userExample" = "bytes is null"
+	"response.files_api_routes_upload_file.userExample" = "bytes is null"
+	"response.list_models.userExample" = "an array, not the object with data; TYPE instead of type"
+	"response.ocr.userExample" = "dimensions without dpi"
+	"response.retrieve_model.userExample" = "TYPE instead of type"

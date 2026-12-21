@@ -88,15 +88,18 @@
             #   generate-sdk --check   fail if src/generated is stale, or if
             #                          Cargo.toml lacks a dependency it needs (for CI)
             #
-            # Two steps: openapi-to-rust writes the flat client and the types,
-            # then tools/generate_facade.py groups the client methods by tag
-            # (facade.rs), with the method names of facade.toml.
+            # Three steps: tools/generate_operation_ids.py writes the overlay
+            # that shortens FastAPI operationIds, openapi-to-rust writes the flat
+            # client and the types, then tools/generate_facade.py groups the
+            # client methods by tag (facade.rs), with the method names of
+            # facade.toml. tools/generate_example_tests.py adds the tests of
+            # the examples of the spec (spec_examples.rs).
             generate-sdk = pkgs.writeShellApplication {
               name = "generate-sdk";
               runtimeInputs = [
                 config.packages.openapi-to-rust
                 pkgs.curl
-                pkgs.python3
+                (pkgs.python3.withPackages (ps: [ ps.pyyaml ]))
                 # rustfmt, for the facade.
                 rustToolchain
               ];
@@ -126,6 +129,10 @@
                 work=$(mktemp -d)
                 trap 'rm -rf "$work"' EXIT
                 cp -r openapi.yaml openapi-to-rust.toml overlays "$work"
+                # An overlay too, but derived from the spec.
+                operation_ids=overlays/operation-ids.overlay.yaml
+                python3 tools/generate_operation_ids.py \
+                  --spec openapi.yaml --out "$work/$operation_ids"
                 (
                   cd "$work"
                   openapi-to-rust generate --config openapi-to-rust.toml --quiet \
@@ -135,18 +142,23 @@
                 out="$work/src/generated"
                 python3 tools/generate_facade.py \
                   --spec "$out/effective-spec.json" --bindings "$out/bindings.json" \
-                  --names facade.toml \
+                  --names facade.toml --config openapi-to-rust.toml \
                   --out "$out/facade.rs" --methods "$out/FACADE_METHODS.md"
+                python3 tools/generate_example_tests.py \
+                  --spec "$out/effective-spec.json" --bindings "$out/bindings.json" \
+                  --names facade.toml --out "$out/spec_examples.rs"
                 rm "$out/bindings.json" "$out/effective-spec.json"
 
                 if [ "$check" = true ]; then
-                  if ! diff --recursive --brief "$out" src/generated; then
+                  if ! diff --brief "$work/$operation_ids" "$operation_ids" ||
+                    ! diff --recursive --brief "$out" src/generated; then
                     echo "generate-sdk: src/generated is stale, run generate-sdk" >&2
                     exit 1
                   fi
                   echo "src/generated is up to date"
                   python3 tools/check_deps.py
                 else
+                  cp "$work/$operation_ids" "$operation_ids"
                   rm -rf src/generated
                   cp -r "$out" src/generated
                   echo "Generated src/generated"
@@ -162,6 +174,8 @@
               rustToolchain
               config.packages.openapi-to-rust
               config.packages.generate-sdk
+              # For tools/check_api.py and tools/check_deps.py.
+              pkgs.python3
             ];
           };
 

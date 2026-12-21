@@ -17,6 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The release tags, for tools/check_api.py.
+          fetch-depth: 0
 
       - uses: cachix/install-nix-action@v32.1.1
         with:
@@ -28,6 +31,9 @@ jobs:
       # Also checks that Cargo.toml has the dependencies of the generated code.
       - name: Generated code is up to date
         run: nix develop --command generate-sdk --check
+
+      - name: No call of the last release is gone
+        run: nix develop --command python3 tools/check_api.py
 
       - name: Format
         run: nix develop --command cargo fmt --check

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Prepare a release: set the version, run every check, commit and tag.
-# With the version Cargo.toml already has, only check and tag.
+# Prepare a release: set the version, date the changelog, run every check,
+# commit and tag.
 #
 #   scripts/release.sh 0.2.0
 #
@@ -37,23 +37,31 @@ if git rev-parse --quiet --verify "refs/tags/$tag" >/dev/null; then
   echo "release: tag $tag already exists" >&2
   exit 1
 fi
-# `cargo pkgid` prints path+file:///...#mistral-rs@0.1.0
-current=$(cargo pkgid --offline | sed 's/.*[#@]//')
-
-# Until the commit is made, a failure puts the two files back.
+# Until the commit is made, a failure puts the files back.
 restore() {
-  git checkout --quiet -- Cargo.toml Cargo.lock
-  echo "release: failed, Cargo.toml and Cargo.lock restored" >&2
+  git checkout --quiet -- Cargo.toml Cargo.lock CHANGELOG.md
+  echo "release: failed, Cargo.toml, Cargo.lock and CHANGELOG.md restored" >&2
 }
 trap restore ERR
 
 # The first `version` key of the manifest is the package's. Nothing changes
-# when Cargo.toml is already at that version, as for the first release.
+# when Cargo.toml is already at that version.
 sed -i -E "0,/^([[:space:]]*version[[:space:]]*=[[:space:]]*)\"[^\"]*\"/s//\1\"$version\"/" Cargo.toml
 # Writes the new version to Cargo.lock.
 cargo check --quiet
 
+# What is under "## Unreleased" becomes the section of this release.
+unreleased=$(awk '/^## /{inside = ($0 == "## Unreleased"); next} inside && NF' CHANGELOG.md)
+if [ -n "$unreleased" ]; then
+  sed -i "s/^## Unreleased\$/## Unreleased\n\n## $version - $(date +%F)/" CHANGELOG.md
+elif ! grep --quiet "^## $version " CHANGELOG.md; then
+  echo "release: CHANGELOG.md has nothing under Unreleased and no section for $version" >&2
+  false
+fi
+
 generate-sdk --check
+# Fails if a call of the last release is gone and $version is not a breaking bump.
+python3 tools/check_api.py
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
@@ -61,8 +69,8 @@ cargo check --quiet --target wasm32-unknown-unknown
 # Builds the crate from the packaged files, as crates.io would receive them.
 cargo package --allow-dirty --quiet
 
-if [ "$current" != "$version" ]; then
-  git commit --quiet --message "Release $tag" -- Cargo.toml Cargo.lock
+if [ -n "$(git status --porcelain)" ]; then
+  git commit --quiet --message "Release $tag" -- Cargo.toml Cargo.lock CHANGELOG.md
 fi
 trap - ERR
 git tag --annotate "$tag" --message "Release $tag"

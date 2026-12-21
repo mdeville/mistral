@@ -5392,12 +5392,11 @@ pub struct UpdateInvocationBodyCallContext {
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
 }
 #[derive(Debug, Clone)]
-pub enum UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse404 {
+pub enum UpdateDocumentResponse404 {
     DocumentNotFoundResponse(DocumentNotFoundResponse),
     IndexNotFoundResponse(IndexNotFoundResponse),
 }
-impl Serialize
-for UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse404 {
+impl Serialize for UpdateDocumentResponse404 {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
@@ -5412,8 +5411,7 @@ for UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRespons
         }
     }
 }
-impl<'de> Deserialize<'de>
-for UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse404 {
+impl<'de> Deserialize<'de> for UpdateDocumentResponse404 {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
@@ -5538,8 +5536,7 @@ for UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRespons
         equivalent
             .ok_or_else(|| serde::de::Error::custom(
                 concat!(
-                    "no anyOf branch for ",
-                    stringify!(UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchResponse404),
+                    "no anyOf branch for ", stringify!(UpdateDocumentResponse404),
                     " preserved the complete input",
                 ),
             ))
@@ -10923,11 +10920,9 @@ impl<'de> serde::Deserialize<'de> for SearchRequestRetriever {
         }
     }
 }
-pub type SearchIndexV1ContextSearchIndexesIndexNameSearchPostResponse400 = Vec<
-    SearchIndexV1ContextSearchIndexesIndexNameSearchPostResponse400ItemUnion,
->;
+pub type SearchIndexResponse400 = Vec<SearchIndexResponse400ItemUnion>;
 #[derive(Debug, Clone)]
-pub enum SearchIndexV1ContextSearchIndexesIndexNameSearchPostResponse400ItemUnion {
+pub enum SearchIndexResponse400ItemUnion {
     MissingFieldResponse(MissingFieldResponse),
     MissingEmbeddingResponse(MissingEmbeddingResponse),
     IncorrectFieldTypeResponse(IncorrectFieldTypeResponse),
@@ -10939,8 +10934,7 @@ pub enum SearchIndexV1ContextSearchIndexesIndexNameSearchPostResponse400ItemUnio
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
-impl serde::Serialize
-for SearchIndexV1ContextSearchIndexesIndexNameSearchPostResponse400ItemUnion {
+impl serde::Serialize for SearchIndexResponse400ItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
@@ -11338,8 +11332,7 @@ for SearchIndexV1ContextSearchIndexesIndexNameSearchPostResponse400ItemUnion {
         }
     }
 }
-impl<'de> serde::Deserialize<'de>
-for SearchIndexV1ContextSearchIndexesIndexNameSearchPostResponse400ItemUnion {
+impl<'de> serde::Deserialize<'de> for SearchIndexResponse400ItemUnion {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
@@ -11964,13 +11957,13 @@ pub struct RoleOut {
     pub uuid: uuid::Uuid,
 }
 #[derive(Debug, Clone)]
-pub enum RetrieveModelV1ModelsModelIdGetResponse {
+pub enum RetrieveModelResponse {
     BaseModelCard(BaseModelCard),
     FTModelCard(FTModelCard),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
-impl serde::Serialize for RetrieveModelV1ModelsModelIdGetResponse {
+impl serde::Serialize for RetrieveModelResponse {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
@@ -12074,7 +12067,7 @@ impl serde::Serialize for RetrieveModelV1ModelsModelIdGetResponse {
         }
     }
 }
-impl<'de> serde::Deserialize<'de> for RetrieveModelV1ModelsModelIdGetResponse {
+impl<'de> serde::Deserialize<'de> for RetrieveModelResponse {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
@@ -23153,8 +23146,8 @@ pub struct WorkflowExecutionCanceledAttributes {
     ///Unique identifier for the task within the workflow execution.
     pub task_id: String,
 }
-pub type ListWebhooksV1WebhooksGetResponse = Vec<Webhook>;
-pub type ListTriggersV1TriggersGetResponse = Vec<Trigger>;
+pub type ListWebhooksResponse = Vec<Webhook>;
+pub type ListTriggersResponse = Vec<Trigger>;
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct Trigger {
     pub action: TriggerAction,
@@ -26540,9 +26533,7 @@ pub struct GetFileResponse {
     )]
     pub visibility: Option<Option<FileVisibility>>,
 }
-pub type GetConfigsV1RagIngestionPipelineConfigurationsGetResponse = Vec<
-    IngestionPipelineConfiguration,
->;
+pub type GetConfigsResponse = Vec<IngestionPipelineConfiguration>;
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct IngestionPipelineConfiguration {
     pub author_id: String,
@@ -27664,11 +27655,11 @@ pub struct ExecutionLogRecordLogAttributes {
     pub additional_properties: std::collections::BTreeMap<String, String>,
 }
 #[derive(Debug, Clone)]
-pub enum ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostResponse {
+pub enum ExecuteWorkflowResponse {
     WorkflowExecutionResponse(WorkflowExecutionResponse),
     WorkflowExecutionSyncResponse(WorkflowExecutionSyncResponse),
 }
-impl Serialize for ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostResponse {
+impl Serialize for ExecuteWorkflowResponse {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
@@ -27683,8 +27674,7 @@ impl Serialize for ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostRespon
         }
     }
 }
-impl<'de> Deserialize<'de>
-for ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostResponse {
+impl<'de> Deserialize<'de> for ExecuteWorkflowResponse {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
@@ -27809,20 +27799,18 @@ for ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostResponse {
         equivalent
             .ok_or_else(|| serde::de::Error::custom(
                 concat!(
-                    "no anyOf branch for ",
-                    stringify!(ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostResponse),
+                    "no anyOf branch for ", stringify!(ExecuteWorkflowResponse),
                     " preserved the complete input",
                 ),
             ))
     }
 }
 #[derive(Debug, Clone)]
-pub enum ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostResponse {
+pub enum ExecuteWorkflowRegistrationResponse {
     WorkflowExecutionResponse(WorkflowExecutionResponse),
     WorkflowExecutionSyncResponse(WorkflowExecutionSyncResponse),
 }
-impl Serialize
-for ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostResponse {
+impl Serialize for ExecuteWorkflowRegistrationResponse {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
@@ -27837,8 +27825,7 @@ for ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExe
         }
     }
 }
-impl<'de> Deserialize<'de>
-for ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostResponse {
+impl<'de> Deserialize<'de> for ExecuteWorkflowRegistrationResponse {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
@@ -27964,7 +27951,7 @@ for ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExe
             .ok_or_else(|| serde::de::Error::custom(
                 concat!(
                     "no anyOf branch for ",
-                    stringify!(ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostResponse),
+                    stringify!(ExecuteWorkflowRegistrationResponse),
                     " preserved the complete input",
                 ),
             ))
@@ -32305,19 +32292,18 @@ impl AsRef<str> for ManagedIndexStatus {
         self.as_str()
     }
 }
-pub type DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse400 = Vec<
-    DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse400ItemUnion,
+pub type DeleteDocumentsByFilterResponse400 = Vec<
+    DeleteDocumentsByFilterResponse400ItemUnion,
 >;
 #[derive(Debug, Clone)]
-pub enum DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse400ItemUnion {
+pub enum DeleteDocumentsByFilterResponse400ItemUnion {
     MissingFieldResponse(MissingFieldResponse),
     IncorrectFieldTypeResponse(IncorrectFieldTypeResponse),
     EmptyFilterGroupResponse(EmptyFilterGroupResponse),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
-impl serde::Serialize
-for DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse400ItemUnion {
+impl serde::Serialize for DeleteDocumentsByFilterResponse400ItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
@@ -32473,8 +32459,7 @@ for DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostRes
         }
     }
 }
-impl<'de> serde::Deserialize<'de>
-for DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostResponse400ItemUnion {
+impl<'de> serde::Deserialize<'de> for DeleteDocumentsByFilterResponse400ItemUnion {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
@@ -40758,11 +40743,11 @@ pub struct CreateIngestionPipelineConfigurationRequestPipelineComposition {
     pub additional_properties: std::collections::BTreeMap<String, String>,
 }
 #[derive(Debug, Clone)]
-pub enum CreateIndexV1ContextSearchIndexesPostResponse422 {
+pub enum CreateIndexResponse422 {
     HTTPValidationError(HTTPValidationError),
     IndexRefusedResponse(IndexRefusedResponse),
 }
-impl Serialize for CreateIndexV1ContextSearchIndexesPostResponse422 {
+impl Serialize for CreateIndexResponse422 {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
@@ -40777,7 +40762,7 @@ impl Serialize for CreateIndexV1ContextSearchIndexesPostResponse422 {
         }
     }
 }
-impl<'de> Deserialize<'de> for CreateIndexV1ContextSearchIndexesPostResponse422 {
+impl<'de> Deserialize<'de> for CreateIndexResponse422 {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
@@ -40902,8 +40887,7 @@ impl<'de> Deserialize<'de> for CreateIndexV1ContextSearchIndexesPostResponse422 
         equivalent
             .ok_or_else(|| serde::de::Error::custom(
                 concat!(
-                    "no anyOf branch for ",
-                    stringify!(CreateIndexV1ContextSearchIndexesPostResponse422),
+                    "no anyOf branch for ", stringify!(CreateIndexResponse422),
                     " preserved the complete input",
                 ),
             ))
@@ -86805,7 +86789,7 @@ pub struct BatchExecutionBody {
     ///Constraint: minItems=1, maxItems=100
     pub execution_ids: Vec<String>,
 }
-pub type ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostRequest = EvaluationRunRecordFilterInput;
+pub type ComputeFilteredRunStatisticsV2Request = EvaluationRunRecordFilterInput;
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub enum ConnectorSupportedLanguage {
     #[default]
@@ -86891,7 +86875,7 @@ pub struct ConnectorsQueryFilters {
     )]
     pub supports_mcp: Option<Option<bool>>,
 }
-pub type CreateClientSessionV1ClientSessionsPostRequest = CreateRealtimeSessionRequest;
+pub type CreateClientSessionRequest = CreateRealtimeSessionRequest;
 ///The size of the gzipped tar a managed deployment will build from.
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct CreateDeploymentArchiveRequest {
@@ -87125,7 +87109,7 @@ impl AsRef<str> for DeploymentLogType {
 }
 ///JSON body for text watermark detection.
 #[derive(Debug, Clone, Deserialize, Serialize)]
-pub struct DetectionsV1WatermarkingDetectPostRequest {
+pub struct DetectionsRequest {
     ///Constraint: minLength=1
     pub text: String,
 }
@@ -87211,7 +87195,7 @@ pub struct FunctionCallEntryArgumentsVariant {
 pub struct GetLogFieldOptions {
     pub options: Option<Vec<String>>,
 }
-pub type GetRunHistoryV1WorkflowsRunsRunIdHistoryGetResponse = serde_json::Value;
+pub type GetRunHistoryResponse = serde_json::Value;
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct GetSignedUrlResponse {
     pub url: String,
@@ -87239,7 +87223,7 @@ pub struct GetSubscriptionResponse {
 pub struct GetTraceFieldOptions {
     pub options: Option<Vec<String>>,
 }
-pub type GetWorkflowExecutionHistoryV1WorkflowsExecutionsExecutionIdHistoryGetResponse = serde_json::Value;
+pub type GetWorkflowExecutionHistoryResponse = serde_json::Value;
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct ImportDatasetFromDatasetRequest {
     ///Constraint: minItems=1, maxItems=10000
@@ -87504,7 +87488,7 @@ pub struct OrganizationInvitesCreateOUT {
     )]
     pub invited_members_count: Option<Option<i64>>,
 }
-pub type PauseScheduleV1WorkflowsSchedulesScheduleIdPausePostRequest = WorkflowSchedulePauseRequest;
+pub type PauseScheduleRequest = WorkflowSchedulePauseRequest;
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct PipelineResultsRequest {
     ///Constraint: minItems=1, maxItems=100
@@ -87836,11 +87820,11 @@ impl ResetInvocationBodyBuilder {
         self.value
     }
 }
-pub type ResumeScheduleV1WorkflowsSchedulesScheduleIdResumePostRequest = WorkflowSchedulePauseRequest;
-pub type SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostRequest = EvaluationRunFilterInput;
-pub type SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostRequest = EvaluationRunRecordFilterInput;
-pub type SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostRequest = EvaluationRunFilterInput;
-pub type SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutResponse = serde_json::Value;
+pub type ResumeScheduleRequest = WorkflowSchedulePauseRequest;
+pub type SearchAllEvaluationRunsV2Request = EvaluationRunFilterInput;
+pub type SearchEvaluationRunRecordsV2Request = EvaluationRunRecordFilterInput;
+pub type SearchEvaluationRunsV2Request = EvaluationRunFilterInput;
+pub type SetManagedIndexSummaryResponse = serde_json::Value;
 ///Request body for replacing the workspace roles assigned to a service account.
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct SetServiceAccountRolesRequest {
@@ -87920,6 +87904,11 @@ pub struct SpansRequest {
     )]
     pub search_expression: Option<Option<String>>,
 }
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct SpeechResponse {
+    ///Base64 encoded audio data
+    pub audio_data: String,
+}
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub enum SpeechStreamEventTypes {
     #[default]
@@ -87969,11 +87958,6 @@ impl AsRef<str> for SpeechStreamEventTypes {
     }
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
-pub struct SpeechV1AudioSpeechPostResponse {
-    ///Base64 encoded audio data
-    pub audio_data: String,
-}
-#[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct StreamError {
     pub error: String,
     pub reason: String,
@@ -88003,17 +87987,17 @@ pub struct TracesRequest {
     )]
     pub search_expression: Option<Option<String>>,
 }
-pub type TriggerScheduleV1WorkflowsSchedulesScheduleIdTriggerPostRequest = WorkflowScheduleTriggerRequest;
+pub type TriggerScheduleRequest = WorkflowScheduleTriggerRequest;
+#[derive(Debug, Clone, Deserialize, Serialize, Default)]
+pub struct UpdateDocumentRequestInline {
+    /// Additional properties not explicitly defined in the schema
+    #[serde(flatten)]
+    pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
+}
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct UpdateDocumentResponse {
     pub chunk_count: i64,
     pub document_id: String,
-}
-#[derive(Debug, Clone, Deserialize, Serialize, Default)]
-pub struct UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRequest {
-    /// Additional properties not explicitly defined in the schema
-    #[serde(flatten)]
-    pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
 }
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 pub struct UpdateLibraryRequest {

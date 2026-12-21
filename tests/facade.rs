@@ -3,7 +3,10 @@
 use std::io::{Read, Write};
 use std::net::TcpListener;
 
-use mistral_rs::{ChatCompletionRequestMessagesItemUnion, Client, UserMessage, UserMessageContent};
+use mistral_rs::{
+    ChatCompletionRequestMessagesItemUnion, Client, FilesApiRoutesUploadFileRequest, MultipartFile,
+    UserMessage, UserMessageContent,
+};
 
 /// Answers one HTTP request with `body` and returns the request head.
 fn serve_once(body: &'static str) -> (String, std::thread::JoinHandle<String>) {
@@ -83,4 +86,33 @@ fn builders_and_groups_outlive_the_accessor_call() {
         "mistral-small-latest".to_string(),
     );
     let _builder = builder.max_tokens(10);
+}
+
+/// The default client must not retry: the retry middleware rejects multipart
+/// bodies, which it cannot replay.
+#[tokio::test]
+async fn default_client_uploads_a_file() {
+    let (base_url, server) = serve_once("{}");
+    let client = Client::new().with_base_url(base_url);
+
+    let file = MultipartFile {
+        content: "hello".into(),
+        file_name: Some("hello.txt".to_string()),
+        content_type: None,
+    };
+    // The answer is not a valid upload response; only the request matters.
+    let _ = client
+        .files()
+        .upload(FilesApiRoutesUploadFileRequest::new(file))
+        .await;
+
+    let request = server.join().unwrap().to_ascii_lowercase();
+    assert!(
+        request.starts_with("post /v1/files http/1.1\r\n"),
+        "{request}"
+    );
+    assert!(
+        request.contains("content-type: multipart/form-data; boundary="),
+        "{request}"
+    );
 }

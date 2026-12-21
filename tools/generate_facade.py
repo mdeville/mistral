@@ -10,6 +10,7 @@ Inputs, all produced by `generate-sdk`:
   --bindings  openapi-to-rust's bindings metadata: the exact Rust signature of
               every generated client method
   --names     facade.toml: hand-picked method names, where the derived one is poor
+  --config    openapi-to-rust.toml: the timeout of the clients `Client` builds
 
 Outputs:
   --out       facade.rs: `Client`, one `...Api` struct per tag, delegating methods
@@ -47,6 +48,8 @@ PREPOSITIONS = frozenset({"to", "from", "by", "for", "of", "in", "with"})
 GENERATED = "crate::generated"
 # Read by `Client::from_env`; the name the official Mistral SDKs use.
 API_KEY_VARIABLE = "MISTRAL_API_KEY"
+# Time to establish a connection, for clients that `Client` builds itself.
+CONNECT_TIMEOUT_SECONDS = 10
 
 
 def fail(message):
@@ -149,12 +152,27 @@ def json_pointer(path, http_method):
     return f"/paths/{escaped}/{http_method}"
 
 
+def resolve(spec, node):
+    while isinstance(node, dict) and "$ref" in node:
+        target = spec
+        for part in node["$ref"].removeprefix("#/").split("/"):
+            target = target[part.replace("~1", "/").replace("~0", "~")]
+        node = target
+    return node
+
+
 def load_operations(spec):
     operations = []
     for path, item in spec["paths"].items():
         for http_method, operation in item.items():
             if http_method not in HTTP_METHODS:
                 continue
+            defaults = {}  # query parameter -> default value in the spec
+            for parameter in item.get("parameters", []) + operation.get("parameters", []):
+                parameter = resolve(spec, parameter)
+                schema = resolve(spec, parameter.get("schema", {}))
+                if parameter.get("in") == "query" and "default" in schema:
+                    defaults[snake(parameter["name"])] = schema["default"]
             operations.append(
                 {
                     "id": operation["operationId"],
@@ -166,6 +184,7 @@ def load_operations(spec):
                     "description": (operation.get("description") or "").strip(),
                     "deprecated": bool(operation.get("deprecated")),
                     "deprecation": (operation.get("x-speakeasy-deprecation-message") or "").strip(),
+                    "query_defaults": defaults,
                 }
             )
     return operations
@@ -186,6 +205,7 @@ def load_bindings(bindings):
     constructors = []  # HttpClient methods that are not operations
     client_items = []  # public items of the client module, to re-export
     taken = set()  # every public type name of the generated modules
+    structs = {}  # type of the types module -> the fields of a struct, the target of an alias
     for symbol in bindings["symbols"]:
         path = symbol["path"]
         if path.startswith("client::HttpClient::"):
@@ -200,9 +220,201 @@ def load_bindings(bindings):
             module, name = path.split("::")
             if module in ("client", "types"):
                 taken.add(name)
+            if module == "types" and symbol["kind"] == "struct":
+                structs[name] = symbol["fields"]
+            if module == "types" and symbol["kind"] == "alias":
+                structs[name] = symbol["rust_type"]
             if module == "client" and name != "HttpClient":
                 client_items.append(name)
-    return client_methods, constructors, sorted(set(client_items)), taken
+    return client_methods, constructors, sorted(set(client_items)), taken, structs
+
+
+# --- Pagination --------------------------------------------------------------
+
+# Suffix of the method that streams the pages of a list operation.
+PAGINATED = "_paginated"
+# Request parameter holding the position of a page -> response field holding
+# the position of the next one.
+NEXT_TOKEN = {"cursor": "next_cursor", "page_token": "next_page_token", "next_page_token": "next_page_token"}
+
+
+def compact(rust_type):
+    return re.sub(r"\s+", "", rust_type)
+
+
+def split_result(return_type):
+    """`(T, E)` of `Result < T , E >`, or None."""
+    match = re.fullmatch(r"Result\s*<(.*)>", return_type.strip())
+    if not match:
+        return None
+    depth = 0
+    inner = match.group(1)
+    for index, character in enumerate(inner):
+        if character == "<":
+            depth += 1
+        elif character == ">":
+            depth -= 1
+        elif character == "," and depth == 0:
+            return inner[:index].strip(), inner[index + 1 :].strip()
+    return None
+
+
+def plan_pagination(operation, symbol, structs):
+    """How to walk the pages of an operation, or None if it has none we can follow.
+
+    Three conventions of the API are recognized, from the Rust signature of
+    the plain client method and the fields of its response:
+
+    token   a `cursor` or `page_token` parameter, and a `next_cursor` or
+            `next_page_token` field in the response
+    page    a `page` parameter with a default in the spec, and a response that
+            is a list or has exactly one list field
+    offset  `offset` and `limit` parameters, and such a response
+    """
+    signature = symbol["signature"]
+    if operation["http_method"] != "get" or symbol["operation"]["response_kind"] != "json":
+        return None
+    result = split_result(signature["return_type"])
+    if result is None:
+        return None
+    types = {argument["name"]: compact(argument["rust_type"]) for argument in signature["arguments"]}
+    # Arguments are kept for the following requests, so they must be owned.
+    for rust_type in types.values():
+        if "impl" in rust_type and rust_type not in ("implAsRef<str>", "Option<implAsRef<str>>"):
+            return None
+
+    response = compact(result[0])
+    if isinstance(structs.get(response), str):
+        response = compact(structs[response])
+    if response.startswith("Vec<"):
+        fields, lists = {}, None
+    elif response in structs:
+        fields = {field["name"]: compact(field["rust_type"]) for field in structs[response] if field["public"]}
+        lists = [name for name, rust_type in fields.items() if rust_type.startswith(("Vec<", "Option<Vec<"))]
+    else:
+        return None
+    # The number of items of a page, when it is a list or has one list field.
+    if lists is None:
+        count = "{page}.len()"
+    elif len(lists) == 1 and fields[lists[0]].startswith("Vec<"):
+        count = f"{{page}}.{rust_ident(lists[0])}.len()"
+    elif len(lists) == 1:
+        count = f"{{page}}.{rust_ident(lists[0])}.as_ref().map_or(0, |items| items.len())"
+    else:
+        count = None
+    empty = count and f"{count} == 0"
+
+    plan = {"ok": result[0], "error": result[1]}
+    for parameter, field in NEXT_TOKEN.items():
+        if types.get(parameter) == "Option<implAsRef<str>>" and fields.get(field) in ("Option<String>", "Option<Option<String>>"):
+            flatten = ".flatten()" if fields[field].startswith("Option<Option<") else ""
+            return plan | {"style": "token", "parameter": parameter, "field": field, "flatten": flatten}
+    if types.get("page") == "Option<i64>" and empty and isinstance(operation["query_defaults"].get("page"), int):
+        return plan | {
+            "style": "page",
+            "parameter": "page",
+            "first": operation["query_defaults"]["page"],
+            "empty": empty,
+        }
+    if types.get("offset") == "Option<i64>" and "limit" in types and empty:
+        return plan | {"style": "offset", "parameter": "offset", "empty": empty, "count": count}
+    return None
+
+
+def emit_paginated(name, operation, symbol):
+    plan = symbol["pagination"]
+    signature = symbol["signature"]
+    driver = plan["parameter"]
+    declared, _ = arguments(signature)
+    names = [argument["name"] for argument in signature["arguments"]]
+    for local in ("pagination_client", "pagination_state", "pagination_page"):
+        if local in names:
+            fail(f"HttpClient::{symbol['name']} has an argument named {local}")
+
+    own = []  # statements taking ownership of the borrowed arguments
+    passed = []  # the arguments of one request
+    kept = []  # arguments cloned for each request
+    for argument in signature["arguments"]:
+        argument_name, rust_type = argument["name"], compact(argument["rust_type"])
+        if argument_name == driver:
+            passed.append({"token": f"{driver}.as_deref()", "page": f"Some({driver})", "offset": f"Some({driver})"}[plan["style"]])
+            continue
+        kept.append(argument_name)
+        if rust_type == "Option<implAsRef<str>>":
+            own.append(f"let {argument_name} = {argument_name}.map(|value| value.as_ref().to_owned());")
+            passed.append(f"{argument_name}.as_deref()")
+        elif rust_type == "implAsRef<str>":
+            own.append(f"let {argument_name} = {argument_name}.as_ref().to_owned();")
+            passed.append(f"{argument_name}.as_str()")
+        else:
+            passed.append(argument_name)
+    call = f"pagination_client.{symbol['name']}({', '.join(passed)}).await?"
+    clones = f"let ({', '.join(kept)},) = ({', '.join(f'{kept_name}.clone()' for kept_name in kept)},);" if kept else ""
+
+    page = "pagination_page"
+    if plan["style"] == "token":
+        about = (
+            f"Follows `{plan['field']}` until the response has none. The first request "
+            f"uses the given `{driver}`."
+        )
+        first = f"Some({driver}.map(|value| value.as_ref().to_owned()))"
+        body = [
+            f"let {page} = {call};",
+            f"let next = {page}.{plan['field']}.clone(){plan['flatten']}.filter(|token| !token.is_empty());",
+            f"Ok(Some(({page}, next.map(Some))))",
+        ]
+    elif plan["style"] == "page":
+        about = (
+            f"Requests page after page, from the given `page` (default {plan['first']}), until "
+            "a page is empty. The empty page is not part of the stream."
+        )
+        first = f"Some({driver}.unwrap_or({plan['first']}))"
+        body = [
+            f"let {page} = {call};",
+            f"if {plan['empty'].format(page=page)} {{ return Ok(None); }}",
+            f"Ok(Some(({page}, Some({driver} + 1))))",
+        ]
+    else:
+        about = (
+            "Moves `offset` forward by the size of each page, from the given `offset` "
+            "(default 0), until a page is empty. The empty page is not part of the stream."
+        )
+        first = f"Some({driver}.unwrap_or(0))"
+        body = [
+            f"let {page} = {call};",
+            f"if {plan['empty'].format(page=page)} {{ return Ok(None); }}",
+            f"let next = {driver} + {plan['count'].format(page=page)} as i64;",
+            f"Ok(Some(({page}, Some(next))))",
+        ]
+
+    text = operation["summary"]
+    text += ("\n\n" if text else "") + f"Every page of [`Self::{name[: -len(PAGINATED)]}`], as a stream. {about}"
+    text += " A request is sent when the stream is polled for the next page; an error ends it."
+    text += f"\n\n`{operation['http_method'].upper()} {operation['path']}`"
+    text += f", operation `{operation['id']}`. Calls [`HttpClient::{symbol['name']}`]."
+    deprecated = []
+    if operation["deprecated"]:
+        note = json.dumps(operation["deprecation"], ensure_ascii=False)
+        attribute = f"#[deprecated(note = {note})]" if operation["deprecation"] else "#[deprecated]"
+        deprecated = [f"    {attribute}", "    #[allow(deprecated)]"]
+    ok, error = clean_tokens(plan["ok"]), clean_tokens(plan["error"])
+    return [
+        *doc_lines(text, "    "),
+        *deprecated,
+        f"    pub fn {rust_ident(name)}{signature['generics']}(self, {declared}) -> PageStream<'a, {ok}, {error}> {{",
+        "        let pagination_client = self.client;",
+        *(f"        {statement}" for statement in own),
+        f"        let pages = futures_util::stream::try_unfold({first}, move |pagination_state| {{",
+        f"            {clones}",
+        "            async move {",
+        f"                let Some({driver}) = pagination_state else {{ return Ok(None); }};",
+        *(f"                {statement}" for statement in body),
+        "            }",
+        "        });",
+        "        page_stream(pages)",
+        "    }",
+        "",
+    ]
 
 
 # --- Model -------------------------------------------------------------------
@@ -252,7 +464,7 @@ def build_groups(spec, operations):
     return root
 
 
-def name_methods(group, client_methods, overrides, used_overrides):
+def name_methods(group, client_methods, overrides, used_overrides, structs):
     """Give every method of the group a name that is unique inside it."""
     reserved = set(group.children)  # accessors of the nested groups
 
@@ -266,6 +478,10 @@ def name_methods(group, client_methods, overrides, used_overrides):
             if not symbol["name"].startswith(base):
                 fail(f"unexpected method {symbol['name']} for operation {operation['id']}")
             yield symbol["name"][len(base) :], symbol
+            if symbol["name"] == base:
+                plan = plan_pagination(operation, symbol, structs)
+                if plan:
+                    yield PAGINATED, symbol | {"pagination": plan}
 
     def names_of(operation, name):
         return {name + suffix for suffix, _ in variants(operation)}
@@ -355,6 +571,8 @@ def arguments(signature):
 
 
 def emit_method(name, operation, symbol):
+    if "pagination" in symbol:
+        return emit_paginated(name, operation, symbol)
     signature = symbol["signature"]
     if signature["receiver"] != "& self":
         fail(f"unexpected receiver `{signature['receiver']}` on HttpClient::{symbol['name']}")
@@ -397,6 +615,18 @@ def emit_accessors(group, client_expr, lifetime):
     return lines
 
 
+# Constructor -> the `HttpClient` constructor taking a reqwest client that it
+# calls instead, and its documentation.
+OWN_TRANSPORT = {
+    "new": ("with_client", "Client with the default configuration and no API key."),
+    "with_config": (
+        "with_client_and_config",
+        "Client with the given retry and tracing configuration. See "
+        "[`HttpClient::with_config`].",
+    ),
+}
+
+
 def emit_constructor(symbol):
     signature = symbol["signature"]
     declared, passed = arguments(signature)
@@ -405,6 +635,20 @@ def emit_constructor(symbol):
         fail(f"HttpClient::{symbol['name']} is neither an operation nor a constructor")
     head = f"    pub fn {symbol['name']}{signature['generics']}"
     doc = f"    /// See [`HttpClient::{symbol['name']}`]."
+    # The two constructors that build the reqwest client themselves get the
+    # one with timeouts: the generated ones would use a client without any.
+    if symbol["name"] in OWN_TRANSPORT:
+        target, about = OWN_TRANSPORT[symbol["name"]]
+        passed = ", ".join(filter(None, ["default_transport()", passed]))
+        return [
+            f"    /// {about}",
+            "    ///",
+            "    /// Requests use the default timeouts, see [`Client`].",
+            f"{head}({declared}) -> Self {{",
+            f"        Self {{ inner: HttpClient::{target}({passed}) }}",
+            "    }",
+            "",
+        ]
     if signature["receiver"] is None:
         return [
             doc,
@@ -425,7 +669,11 @@ def emit_constructor(symbol):
     fail(f"unexpected receiver `{signature['receiver']}` on HttpClient::{symbol['name']}")
 
 
-def emit_rust(root, constructors, client_items):
+def emit_rust(root, constructors, client_items, read_timeout):
+    names = {symbol["name"] for symbol in constructors}
+    for name, (target, _) in OWN_TRANSPORT.items():
+        if name not in names or target not in names:
+            fail(f"HttpClient::{name} or HttpClient::{target} is gone, see OWN_TRANSPORT")
     lines = [
         "//! Grouped client: the operations of [`HttpClient`], reachable by OpenAPI tag.",
         "//!",
@@ -447,9 +695,71 @@ def emit_rust(root, constructors, client_items):
         "///",
         "/// Every method calls the method of [`HttpClient`] named in its",
         "/// documentation; [`Client::http`] gives access to that flat client.",
-        "#[derive(Clone, Default)]",
+        "///",
+        "/// # Timeouts",
+        "///",
+        "/// [`Client::new`], [`Client::from_env`] and [`Client::with_config`] give up",
+        f"/// on a connection that takes more than {CONNECT_TIMEOUT_SECONDS} seconds to establish, and on a",
+        f"/// response that sends nothing for {read_timeout} seconds. A streamed response can",
+        "/// last longer, as long as data keeps arriving. For other limits, pass your",
+        "/// own `reqwest::Client` to [`Client::with_client`]. There is no timeout on",
+        "/// wasm, where reqwest does not offer these settings.",
+        "///",
+        "/// # Retries",
+        "///",
+        "/// Requests are not retried unless a [`RetryConfig`] is given to",
+        "/// [`Client::with_config`]. With retries on, multipart requests such as",
+        "/// `files().upload(..)` fail before being sent: the retry middleware cannot",
+        "/// replay their streamed body.",
+        "#[derive(Clone)]",
         "pub struct Client {",
         "    inner: HttpClient,",
+        "}",
+        "",
+        "impl Default for Client {",
+        "    fn default() -> Self {",
+        "        Self::new()",
+        "    }",
+        "}",
+        "",
+        "/// Stream of the pages of a list operation, returned by the `*_paginated`",
+        "/// methods. Use it with `futures_util::StreamExt` or `TryStreamExt`.",
+        '#[cfg(not(target_arch = "wasm32"))]',
+        "pub type PageStream<'a, T, E> = futures_util::stream::BoxStream<'a, Result<T, E>>;",
+        "/// Stream of the pages of a list operation, returned by the `*_paginated`",
+        "/// methods. Use it with `futures_util::StreamExt` or `TryStreamExt`.",
+        '#[cfg(target_arch = "wasm32")]',
+        "pub type PageStream<'a, T, E> = futures_util::stream::LocalBoxStream<'a, Result<T, E>>;",
+        "",
+        '#[cfg(not(target_arch = "wasm32"))]',
+        "fn page_stream<'a, T, E>(",
+        "    pages: impl futures_util::Stream<Item = Result<T, E>> + Send + 'a,",
+        ") -> PageStream<'a, T, E> {",
+        "    Box::pin(pages)",
+        "}",
+        "",
+        '#[cfg(target_arch = "wasm32")]',
+        "fn page_stream<'a, T, E>(",
+        "    pages: impl futures_util::Stream<Item = Result<T, E>> + 'a,",
+        ") -> PageStream<'a, T, E> {",
+        "    Box::pin(pages)",
+        "}",
+        "",
+        "/// The reqwest client of the constructors that do not take one.",
+        "fn default_transport() -> reqwest::Client {",
+        '    #[cfg(not(target_arch = "wasm32"))]',
+        "    {",
+        "        reqwest::Client::builder()",
+        f"            .connect_timeout(std::time::Duration::from_secs({CONNECT_TIMEOUT_SECONDS}))",
+        f"            .read_timeout(std::time::Duration::from_secs({read_timeout}))",
+        "            .build()",
+        "            // As `reqwest::Client::new`, which panics in this case too.",
+        '            .expect("failed to initialize the HTTP client")',
+        "    }",
+        '    #[cfg(target_arch = "wasm32")]',
+        "    {",
+        "        reqwest::Client::new()",
+        "    }",
         "}",
         "",
         "impl Client {",
@@ -543,7 +853,7 @@ def rustfmt(source):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    for flag in ("--spec", "--bindings", "--names", "--out", "--methods"):
+    for flag in ("--spec", "--bindings", "--names", "--config", "--out", "--methods"):
         parser.add_argument(flag, type=Path, required=True)
     args = parser.parse_args()
 
@@ -552,16 +862,16 @@ def main():
     overrides = tomllib.loads(args.names.read_text()).get("methods", {})
 
     operations = load_operations(spec)
-    client_methods, constructors, client_items, taken = load_bindings(bindings)
+    client_methods, constructors, client_items, taken, type_fields = load_bindings(bindings)
     root = build_groups(spec, operations)
 
     used_overrides = set()
-    structs = {"Client"}
+    structs = {"Client", "PageStream"}
     for group in root.walk():
         if group.struct in structs:
             fail(f"two tags map to the struct {group.struct}")
         structs.add(group.struct)
-        name_methods(group, client_methods, overrides, used_overrides)
+        name_methods(group, client_methods, overrides, used_overrides, type_fields)
     clashes = structs & taken
     if clashes:
         fail(f"facade types clash with generated types: {', '.join(sorted(clashes))}")
@@ -571,7 +881,11 @@ def main():
         if not re.fullmatch(r"[a-z][a-z0-9_]*", name):
             fail(f"facade.toml: \"{name}\" is not a snake_case method name")
 
-    args.out.write_text(rustfmt(emit_rust(root, constructors, client_items)))
+    http_client = tomllib.loads(args.config.read_text()).get("http_client", {})
+    read_timeout = http_client.get("timeout_seconds")
+    if not isinstance(read_timeout, int):
+        fail(f"{args.config}: [http_client] timeout_seconds is not set")
+    args.out.write_text(rustfmt(emit_rust(root, constructors, client_items, read_timeout)))
     args.methods.write_text(emit_methods_table(root))
 
 

@@ -12,8 +12,7 @@ use std::collections::BTreeMap;
 // Everything public in the generated client module except the flat
 // `HttpClient`: errors, request builders, parameter enums.
 pub use crate::generated::client::{
-    ActivateTriggerV1TriggersTriggerIdActivatePostApiError,
-    AddWorkflowTagsV1WorkflowsWorkflowIdentifierTagsPostApiError, AdminCreateSpendingLimitApiError,
+    ActivateTriggerApiError, AddWorkflowTagsApiError, AdminCreateSpendingLimitApiError,
     AdminCreateSpendingLimitBuilder, AdminCreateSpendingLimitExemptionApiError,
     AdminDeleteSpendingLimitApiError, AdminDeleteSpendingLimitExemptionApiError,
     AdminGetAppliedSpendingLimitsApiError, AdminGetSpendingLimitApiError,
@@ -40,29 +39,17 @@ pub use crate::generated::client::{
     AgentsApiV1ConversationsRestartStreamSseBuilder, AgentsApiV1ConversationsStartApiError,
     AgentsApiV1ConversationsStartBuilder, AgentsApiV1ConversationsStartStreamApiError,
     AgentsApiV1ConversationsStartStreamBuilder, AgentsApiV1ConversationsStartStreamSseBuilder,
-    AgentsCompletionV1AgentsCompletionsPostApiError,
-    AgentsCompletionV1AgentsCompletionsPostBuilder,
-    AggregateSpanEvaluationsV1ObservabilitySpansEvaluationsAggregatePostApiError,
-    AggregateSpanEvaluationsV1ObservabilitySpansEvaluationsAggregatePostBuilder,
-    AggregateSpansV1ObservabilitySpansAggregatePostApiError,
-    AggregateSpansV1ObservabilitySpansAggregatePostBuilder,
-    AggregateTracesV1ObservabilityTracesAggregatePostApiError,
-    AggregateTracesV1ObservabilityTracesAggregatePostBuilder, ApiError, ApiOpError,
-    ArchiveWorkflowV1WorkflowsWorkflowIdentifierArchivePutApiError,
+    AgentsCompletionApiError, AgentsCompletionBuilder, AggregateSpanEvaluationsApiError,
+    AggregateSpanEvaluationsBuilder, AggregateSpansApiError, AggregateSpansBuilder,
+    AggregateTracesApiError, AggregateTracesBuilder, ApiError, ApiOpError, ArchiveWorkflowApiError,
     AudioApiV1TranscriptionsPostBuilder, AudioApiV1TranscriptionsPostStreamBuilder,
     AudioApiV1TranscriptionsPostStreamSseBuilder, AudioV1SessionsCloseApiError,
     AudioV2VoicesListApiError, AudioV2VoicesListBuilder, AudioV2VoicesListType,
-    BatchCancelWorkflowExecutionsV1WorkflowsExecutionsCancelPostApiError,
-    BatchTerminateWorkflowExecutionsV1WorkflowsExecutionsTerminatePostApiError,
-    BulkArchiveWorkflowsV1WorkflowsArchivePutApiError,
-    BulkUnarchiveWorkflowsV1WorkflowsUnarchivePutApiError,
-    CancelWorkflowExecutionV1WorkflowsExecutionsExecutionIdCancelPostApiError,
-    ChatClassificationsV1ChatClassificationsPostApiError,
-    ChatCompletionV1ChatCompletionsPostApiError, ChatCompletionV1ChatCompletionsPostBuilder,
-    ChatCompletionV1ChatCompletionsPostSseBuilder, ChatModerationsV1ChatModerationsPostApiError,
-    ClassificationsV1ClassificationsPostApiError,
-    ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostApiError,
-    ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostBuilder,
+    BatchCancelWorkflowExecutionsApiError, BatchTerminateWorkflowExecutionsApiError,
+    BulkArchiveWorkflowsApiError, BulkUnarchiveWorkflowsApiError, CancelWorkflowExecutionApiError,
+    ChatClassificationsApiError, ChatCompletionApiError, ChatCompletionBuilder,
+    ChatCompletionSseBuilder, ChatModerationsApiError, ClassificationsApiError,
+    ComputeFilteredRunStatisticsV2ApiError, ComputeFilteredRunStatisticsV2Builder,
     ConnectorActivateForConsumerV1ApiError, ConnectorActivateForConsumerV1ConsumerScope,
     ConnectorCallToolV1ApiError, ConnectorCreateCredentialsV1ApiError,
     ConnectorCreateCredentialsV1ConsumerScope, ConnectorCreateV1ApiError,
@@ -76,122 +63,52 @@ pub use crate::generated::client::{
     ConnectorListWorkspaceCredentialsV1ApiError, ConnectorShareToOrganizationV1ApiError,
     ConnectorShareV1ApiError, ConnectorUnshareFromOrganizationV1ApiError,
     ConnectorUnshareV1ApiError, ConnectorUpdateCredentialsApiError,
-    ConnectorUpdateCredentialsConsumerScope, ConnectorUpdateV1ApiError,
-    CountInputTokensV1ResponsesInputTokensPostBuilder, CreateAgentV1AudioAgentsPostApiError,
-    CreateClientSessionV1ClientSessionsPostApiError,
-    CreateDatasetRecordV1ObservabilityDatasetsDatasetIdRecordsPostApiError,
-    CreateDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsBulkPostApiError,
-    CreateDatasetV1ObservabilityDatasetsPostApiError,
-    CreateDeploymentArchiveV1WorkflowsDeploymentsArchivesPostApiError,
-    CreateDeploymentV1WorkflowsDeploymentsPostApiError,
-    CreateIndexV1ContextSearchIndexesPostApiError,
-    CreatePipelineV1ObservabilityPipelinesPostApiError, CreateResponseV1ResponsesPostBuilder,
-    CreateResponseV1ResponsesPostSseBuilder, CreateScorerV1ObservabilityScorersPostApiError,
-    CreateServiceAccountV1ServiceAccountsPostApiError, CreateSessionV1AudioSessionsPostApiError,
-    CreateSessionV1AudioSessionsPostBuilder, CreateTriggerV1TriggersPostApiError,
-    CreateVoiceV1AudioVoicesPostApiError, CreateVoiceV1AudioVoicesPostBuilder,
-    CreateWebhookV1WebhooksPostApiError, CreateWebhookV1WebhooksPostBuilder,
-    DEFAULT_MAX_RESPONSE_BODY_BYTES, DeactivateTriggerV1TriggersTriggerIdDeactivatePostApiError,
-    DeleteAgentV1AudioAgentsAgentIdDeleteApiError,
-    DeleteDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdDeleteApiError,
-    DeleteDatasetRecordsV1ObservabilityDatasetRecordsBulkDeletePostApiError,
-    DeleteDatasetV1ObservabilityDatasetsDatasetIdDeleteApiError,
-    DeleteDeploymentV1WorkflowsDeploymentsNameDeleteApiError,
-    DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostApiError,
-    DeleteDocumentsV1ContextSearchIndexesIndexNameDocumentsDeleteApiError,
-    DeleteIndexV1ContextSearchIndexesIndexNameDeleteApiError,
-    DeleteModelV1ModelsModelIdDeleteApiError,
-    DeletePipelineV1ObservabilityPipelinesPipelineIdDeleteApiError,
-    DeleteScorerV1ObservabilityScorersScorerSlugDeleteApiError,
-    DeleteServiceAccountV1ServiceAccountsServiceAccountIdDeleteApiError,
-    DeleteSessionV1AudioSessionsSessionIdDeleteApiError,
-    DeleteTriggerV1TriggersTriggerIdDeleteApiError, DeleteVoiceV1AudioVoicesVoiceIdDeleteApiError,
-    DeleteWebhookV1WebhooksWebhookIdDeleteApiError,
-    EditScorerV1ObservabilityScorersScorerSlugPatchApiError, EmbeddingsV1EmbeddingsPostApiError,
-    EmbeddingsV1EmbeddingsPostBuilder,
-    ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostApiError,
-    ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostBuilder,
-    ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostApiError,
-    ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostBuilder,
-    ExportDatasetToJsonlV1ObservabilityDatasetsDatasetIdExportsToJsonlGetApiError,
-    FilesApiRoutesListFilesBuilder, FimCompletionV1FimCompletionsPostApiError,
-    FimCompletionV1FimCompletionsPostBuilder, FimCompletionV1FimCompletionsPostSseBuilder,
-    GenerateManagedIndexSummaryPostV1ContextSearchIndexesIndexNameSummaryFieldLanguagePostApiError,
-    GenerateManagedIndexSummaryPostV1ContextSearchIndexesIndexNameSummaryFieldLanguagePostLanguage,
-    GetAgentV1AudioAgentsAgentIdGetApiError,
-    GetByAgentStatsV1AdminAnalyticsVibeWorkUsageByAgentStatsApiError,
-    GetByTimeStatsV1AdminAnalyticsVibeWorkUsageByTimeStatsApiError,
-    GetByUserStatsV1AdminAnalyticsVibeWorkUsageByUserStatsApiError,
-    GetChunkIndexV1ContextSearchIndexesIndexNameChunksChunkIdGetApiError,
-    GetDatasetByIdV1ObservabilityDatasetsDatasetIdGetApiError,
-    GetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGetApiError,
-    GetDatasetImportTasksV1ObservabilityDatasetsDatasetIdTasksGetApiError,
-    GetDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdGetApiError,
-    GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetApiError,
-    GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetBuilder,
-    GetDatasetsV1ObservabilityDatasetsGetApiError,
-    GetDeploymentArchiveV1WorkflowsDeploymentsNameArchiveGetApiError, GetDeploymentLogsApiError,
-    GetDeploymentLogsBuilder, GetDeploymentLogsOrder,
-    GetDeploymentV1WorkflowsDeploymentsNameGetApiError,
-    GetEvaluationRunRecordV2V1ObservabilityEvaluationRunsV2RunIdRecordsRecordIdGetApiError,
-    GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetApiError,
-    GetEvaluationV2V1ObservabilityEvaluationsV2EvaluationSlugGetApiError,
-    GetIndexV1ContextSearchIndexesIndexNameGetApiError,
-    GetLogFieldOptionsV1ObservabilityLogsFieldsFieldNameOptionsGetApiError,
-    GetLogFieldsV1ObservabilityLogsFieldsGetApiError,
-    GetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguageGetApiError,
-    GetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguageGetLanguage,
-    GetOptimizationV1ObservabilityOptimizationsOptimizationIdGetApiError,
-    GetOrganizationStatsV1AdminAnalyticsVibeCodeUsageByOrganizationApiError,
-    GetPipelineResultFieldsV1ObservabilityPipelinesPipelineIdResultsFieldsGetApiError,
-    GetPipelineV1ObservabilityPipelinesPipelineIdGetApiError,
-    GetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2GetApiError,
-    GetProjectV1ObservabilityProjectsProjectSlugGetApiError,
-    GetProjectsV1ObservabilityProjectsGetApiError,
-    GetRunHistoryV1WorkflowsRunsRunIdHistoryGetApiError, GetRunV1WorkflowsRunsRunIdGetApiError,
-    GetScheduleV1WorkflowsSchedulesScheduleIdGetApiError,
-    GetSchedulesV1WorkflowsSchedulesGetApiError, GetSchedulesV1WorkflowsSchedulesGetBuilder,
-    GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetApiError,
-    GetScorerV1ObservabilityScorersScorerSlugGetApiError,
-    GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetApiError,
-    GetServiceAccountV1ServiceAccountsServiceAccountIdGetApiError,
-    GetSessionV1AudioSessionsSessionIdGetApiError,
-    GetSingleEvaluationRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsGetApiError,
-    GetSpanByIdV1ObservabilityTracesTraceIdSpansSpanIdGetApiError,
-    GetSpanEvaluationFieldOptionsV1ObservabilitySpansEvaluationsFieldsFieldNameOptionsGetApiError,
-    GetSpanEvaluationFieldsV1ObservabilitySpansEvaluationsFieldsGetApiError,
-    GetSpanFieldOptionsV1ObservabilitySpansFieldsFieldNameOptionsGetApiError,
-    GetSpanFieldsV1ObservabilitySpansFieldsGetApiError,
-    GetStreamEventsV1WorkflowsEventsStreamGetApiError,
-    GetStreamEventsV1WorkflowsEventsStreamGetBuilder,
-    GetStreamEventsV1WorkflowsEventsStreamGetScope,
-    GetStreamEventsV1WorkflowsEventsStreamGetSseBuilder,
-    GetTraceByIdV1ObservabilityTracesTraceIdGetApiError,
-    GetTraceFieldOptionsV1ObservabilityTracesFieldsFieldNameOptionsGetApiError,
-    GetTraceFieldsV1ObservabilityTracesFieldsGetApiError,
-    GetTraceSpansV1ObservabilityTracesTraceIdSpansGetApiError,
-    GetTraceSpansV1ObservabilityTracesTraceIdSpansGetBuilder,
-    GetTriggerV1TriggersTriggerIdGetApiError,
-    GetVoiceSampleAudioV1AudioVoicesVoiceIdSampleGetApiError,
-    GetVoiceV1AudioVoicesVoiceIdGetApiError,
-    GetWebhookSigningSecretV1WebhooksWebhookIdSigningSecretGetApiError,
-    GetWebhookV1WebhooksWebhookIdGetApiError, GetWorkflowEventsV1WorkflowsEventsListGetApiError,
-    GetWorkflowEventsV1WorkflowsEventsListGetBuilder,
-    GetWorkflowExecutionHistoryV1WorkflowsExecutionsExecutionIdHistoryGetApiError,
-    GetWorkflowExecutionLogsApiError, GetWorkflowExecutionLogsBuilder,
-    GetWorkflowExecutionLogsOrder, GetWorkflowExecutionTraceEventsApiError,
-    GetWorkflowExecutionTraceInfoApiError, GetWorkflowExecutionTraceOtelApiError,
-    GetWorkflowExecutionTraceSummaryApiError,
-    GetWorkflowExecutionV1WorkflowsExecutionsExecutionIdGetApiError,
-    GetWorkflowMetricsV1WorkflowsWorkflowNameMetricsGetApiError,
-    GetWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdGetApiError,
-    GetWorkflowRegistrationsV1WorkflowsRegistrationsGetApiError,
-    GetWorkflowRegistrationsV1WorkflowsRegistrationsGetBuilder,
-    GetWorkflowV1WorkflowsWorkflowIdentifierGetApiError, GetWorkflowsV1WorkflowsGetApiError,
-    GetWorkflowsV1WorkflowsGetBuilder, GetWorkflowsV1WorkflowsGetOrder,
-    GetWorkspaceStatsV1AdminAnalyticsVibeCodeUsageByWorkspaceApiError,
-    GrepIndexV1ContextSearchIndexesIndexNameGrepPostApiError, HttpError, HttpResult,
-    IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostApiError,
+    ConnectorUpdateCredentialsConsumerScope, ConnectorUpdateV1ApiError, CountInputTokensBuilder,
+    CreateAgentApiError, CreateClientSessionApiError, CreateDatasetApiError,
+    CreateDatasetRecordApiError, CreateDatasetRecordsApiError, CreateDeploymentApiError,
+    CreateDeploymentArchiveApiError, CreateIndexApiError, CreatePipelineApiError,
+    CreateResponseBuilder, CreateResponseSseBuilder, CreateScorerApiError,
+    CreateServiceAccountApiError, CreateSessionApiError, CreateSessionBuilder,
+    CreateTriggerApiError, CreateVoiceApiError, CreateVoiceBuilder, CreateWebhookApiError,
+    CreateWebhookBuilder2, DEFAULT_MAX_RESPONSE_BODY_BYTES, DeactivateTriggerApiError,
+    DeleteAgentApiError, DeleteDatasetApiError, DeleteDatasetRecordApiError,
+    DeleteDatasetRecordsApiError, DeleteDeploymentApiError, DeleteDocumentsApiError,
+    DeleteDocumentsByFilterApiError, DeleteIndexApiError, DeleteModelApiError,
+    DeletePipelineApiError, DeleteScorerApiError, DeleteServiceAccountApiError,
+    DeleteSessionApiError, DeleteTriggerApiError, DeleteVoiceApiError, DeleteWebhookApiError,
+    EditScorerApiError, EmbeddingsApiError, EmbeddingsBuilder, ExecuteWorkflowApiError,
+    ExecuteWorkflowBuilder, ExecuteWorkflowRegistrationApiError,
+    ExecuteWorkflowRegistrationBuilder, ExportDatasetToJsonlApiError,
+    FilesApiRoutesListFilesBuilder, FimCompletionApiError, FimCompletionBuilder,
+    FimCompletionSseBuilder, GenerateManagedIndexSummaryPostApiError,
+    GenerateManagedIndexSummaryPostLanguage, GetAgentApiError, GetByAgentStatsApiError,
+    GetByTimeStatsApiError, GetByUserStatsApiError, GetChunkIndexApiError, GetDatasetByIdApiError,
+    GetDatasetImportTaskApiError, GetDatasetImportTasksApiError, GetDatasetRecordApiError,
+    GetDatasetRecordsApiError, GetDatasetRecordsBuilder, GetDatasetsApiError,
+    GetDeploymentApiError, GetDeploymentArchiveApiError, GetDeploymentLogsApiError,
+    GetDeploymentLogsBuilder, GetDeploymentLogsOrder, GetEvaluationRunRecordV2ApiError,
+    GetEvaluationRunV2ApiError, GetEvaluationV2ApiError, GetIndexApiError,
+    GetLogFieldOptionsApiError, GetLogFieldsApiError, GetManagedIndexSummaryApiError,
+    GetManagedIndexSummaryLanguage, GetOptimizationApiError, GetOrganizationStatsApiError,
+    GetPipelineApiError, GetPipelineResultFieldsApiError, GetProjectApiError,
+    GetProjectEvaluationsV2ApiError, GetProjectsApiError, GetRunApiError, GetRunHistoryApiError,
+    GetScheduleApiError, GetSchedulesApiError, GetSchedulesBuilder, GetScorerApiError,
+    GetScorerTemplateApiError, GetScorerVersionApiError, GetServiceAccountApiError,
+    GetSessionApiError, GetSingleEvaluationRunStatisticsV2ApiError, GetSpanByIdApiError,
+    GetSpanEvaluationFieldOptionsApiError, GetSpanEvaluationFieldsApiError,
+    GetSpanFieldOptionsApiError, GetSpanFieldsApiError, GetStreamEventsApiError,
+    GetStreamEventsBuilder, GetStreamEventsScope, GetStreamEventsSseBuilder, GetTraceByIdApiError,
+    GetTraceFieldOptionsApiError, GetTraceFieldsApiError, GetTraceSpansApiError,
+    GetTraceSpansBuilder, GetTriggerApiError, GetVoiceApiError, GetVoiceSampleAudioApiError,
+    GetWebhookApiError, GetWebhookSigningSecretApiError, GetWorkflowApiError,
+    GetWorkflowEventsApiError, GetWorkflowEventsBuilder, GetWorkflowExecutionApiError,
+    GetWorkflowExecutionHistoryApiError, GetWorkflowExecutionLogsApiError,
+    GetWorkflowExecutionLogsBuilder, GetWorkflowExecutionLogsOrder,
+    GetWorkflowExecutionTraceEventsApiError, GetWorkflowExecutionTraceInfoApiError,
+    GetWorkflowExecutionTraceOtelApiError, GetWorkflowExecutionTraceSummaryApiError,
+    GetWorkflowMetricsApiError, GetWorkflowRegistrationApiError, GetWorkflowRegistrationsApiError,
+    GetWorkflowRegistrationsBuilder, GetWorkflowsApiError, GetWorkflowsBuilder, GetWorkflowsOrder,
+    GetWorkspaceStatsApiError, GrepIndexApiError, HttpError, HttpResult, IngestDocumentsApiError,
     JobsApiRoutesBatchCreateBatchJobBuilder, JobsApiRoutesBatchGetBatchJobsBuilder,
     JobsApiRoutesBatchGetBatchJobsOrderBy, LibrariesCreateV1ApiError, LibrariesDeleteV1ApiError,
     LibrariesDocumentsDeleteV1ApiError, LibrariesDocumentsGetExtractedTextSignedUrlV1ApiError,
@@ -202,98 +119,43 @@ pub use crate::generated::client::{
     LibrariesDocumentsUpdateV1ApiError, LibrariesDocumentsUploadV1ApiError, LibrariesGetV1ApiError,
     LibrariesListV1ApiError, LibrariesListV1Builder, LibrariesPatchV1ApiError,
     LibrariesShareCreateV1ApiError, LibrariesShareDeleteV1ApiError, LibrariesShareListV1ApiError,
-    LibrariesUpdateV1ApiError, ListAgentSessionsV1AudioAgentsAgentIdSessionsGetApiError,
-    ListAgentVersionsV1AudioAgentsAgentIdVersionsGetApiError, ListAgentsV1AudioAgentsGetApiError,
-    ListAssignableServiceAccountRolesV1ServiceAccountsAssignableRolesGetApiError,
-    ListDeploymentWorkersV1WorkflowsDeploymentsNameWorkersGetApiError,
-    ListDeploymentsV1WorkflowsDeploymentsGetApiError,
-    ListDeploymentsV1WorkflowsDeploymentsGetBuilder, ListDeploymentsV1WorkflowsDeploymentsGetOrder,
-    ListIndexesV1ContextSearchIndexesGetApiError, ListIndexesV1ContextSearchIndexesGetBuilder,
-    ListModelsV1ModelsGetApiError,
-    ListOptimizationTrialsV1ObservabilityOptimizationsOptimizationIdTrialsGetApiError,
-    ListOptimizationsV1ObservabilityOptimizationsGetApiError,
-    ListOptimizationsV1ObservabilityOptimizationsGetBuilder,
-    ListPipelinesV1ObservabilityPipelinesGetApiError,
-    ListPipelinesV1ObservabilityPipelinesGetBuilder, ListRunsV1WorkflowsRunsGetApiError,
-    ListRunsV1WorkflowsRunsGetBuilder, ListRunsV1WorkflowsRunsGetOrder,
-    ListScorerTemplatesV1ObservabilityScorerTemplatesGetApiError,
-    ListScorersV1ObservabilityScorersGetApiError, ListScorersV1ObservabilityScorersGetBuilder,
-    ListServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGetApiError,
-    ListServiceAccountsV1ServiceAccountsGetApiError,
-    ListServiceAccountsV1ServiceAccountsGetBuilder,
-    ListTriggerEventsV1TriggersTriggerIdEventsGetApiError, ListTriggersV1TriggersGetApiError,
-    ListVoicesV1AudioVoicesGetApiError, ListVoicesV1AudioVoicesGetType,
-    ModerationsV1ModerationsPostApiError,
-    NavigateIndexV1ContextSearchIndexesIndexNameNavigatePostApiError, OcrV1OcrPostApiError,
-    OcrV1OcrPostBuilder, PauseScheduleV1WorkflowsSchedulesScheduleIdPausePostApiError,
-    PostDatasetRecordsFromDatasetV1ObservabilityDatasetsDatasetIdImportsFromDatasetPostApiError,
-    PostDatasetRecordsFromFileV1ObservabilityDatasetsDatasetIdImportsFromFilePostApiError,
-    PostDatasetRecordsFromSpansV1ObservabilityDatasetsDatasetIdImportsFromSpansPostApiError,
-    PromptsCreateBuilder, PromptsListBuilder, PromptsUpdateBuilder,
-    QueryWorkflowExecutionV1WorkflowsExecutionsExecutionIdQueriesPostApiError,
-    ReadIndexV1ContextSearchIndexesIndexNameReadPostApiError,
-    ReadIndexV1ContextSearchIndexesIndexNameReadPostBuilder,
-    RegisterConfigV1RagIngestionPipelineConfigurationsPutApiError,
-    ResetWorkflowV1WorkflowsExecutionsExecutionIdResetPostApiError,
-    RestartDeploymentV1WorkflowsDeploymentsNameRestartPostApiError,
-    ResumeScheduleV1WorkflowsSchedulesScheduleIdResumePostApiError,
-    ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostApiError,
-    RetrieveModelV1ModelsModelIdGetApiError, RetryConfig,
-    ScheduleWorkflowV1WorkflowsSchedulesPostApiError,
-    ScheduleWorkflowV1WorkflowsSchedulesPostBuilder,
-    SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostApiError,
-    SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostBuilder,
-    SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostApiError,
-    SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostBuilder,
-    SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostApiError,
-    SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostBuilder,
-    SearchIndexV1ContextSearchIndexesIndexNameSearchPostApiError,
-    SearchLatestSpanEvaluationsV1ObservabilitySpansEvaluationsSearchLatestPostApiError,
-    SearchLatestSpanEvaluationsV1ObservabilitySpansEvaluationsSearchLatestPostBuilder,
-    SearchLogsV1ObservabilityLogsSearchPostApiError,
-    SearchLogsV1ObservabilityLogsSearchPostBuilder,
-    SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostApiError,
-    SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostBuilder,
-    SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostApiError,
-    SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostBuilder,
-    SearchSpansV1ObservabilitySpansSearchPostApiError,
-    SearchSpansV1ObservabilitySpansSearchPostBuilder,
-    SearchTracesV1ObservabilityTracesSearchPostApiError,
-    SearchTracesV1ObservabilityTracesSearchPostBuilder,
-    SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutApiError,
-    SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutLanguage,
-    SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPutApiError,
-    SignalWorkflowExecutionV1WorkflowsExecutionsExecutionIdSignalsPostApiError,
-    SkillsCreateBuilder, SkillsListBuilder, SpeechV1AudioSpeechPostApiError,
-    SpeechV1AudioSpeechPostBuilder, SpeechV1AudioSpeechPostSseBuilder,
-    StartDeploymentV1WorkflowsDeploymentsNameStartPostApiError,
-    StopDeploymentV1WorkflowsDeploymentsNameStopPostApiError, StreamDeploymentLogsApiError,
+    LibrariesUpdateV1ApiError, ListAgentSessionsApiError, ListAgentVersionsApiError,
+    ListAgentsApiError, ListAssignableServiceAccountRolesApiError, ListDeploymentWorkersApiError,
+    ListDeploymentsApiError, ListDeploymentsBuilder, ListDeploymentsOrder, ListIndexesApiError,
+    ListIndexesBuilder, ListModelsApiError, ListOptimizationTrialsApiError,
+    ListOptimizationsApiError, ListOptimizationsBuilder, ListPipelinesApiError,
+    ListPipelinesBuilder, ListRunsApiError, ListRunsBuilder, ListRunsOrder,
+    ListScorerTemplatesApiError, ListScorersApiError, ListScorersBuilder,
+    ListServiceAccountRolesApiError, ListServiceAccountsApiError, ListServiceAccountsBuilder,
+    ListTriggerEventsApiError, ListTriggersApiError, ListVoicesApiError, ListVoicesType,
+    ModerationsApiError, NavigateIndexApiError, OcrApiError, OcrBuilder, PauseScheduleApiError,
+    PostDatasetRecordsFromDatasetApiError, PostDatasetRecordsFromFileApiError,
+    PostDatasetRecordsFromSpansApiError, PromptsCreateBuilder, PromptsListBuilder,
+    PromptsUpdateBuilder, QueryWorkflowExecutionApiError, ReadIndexApiError, ReadIndexBuilder,
+    RegisterConfigApiError, ResetWorkflowApiError, RestartDeploymentApiError,
+    ResumeScheduleApiError, ResumeServiceAccountApiError, RetrieveModelApiError, RetryConfig,
+    ScheduleWorkflowApiError, ScheduleWorkflowBuilder, SearchAllEvaluationRunsV2ApiError,
+    SearchAllEvaluationRunsV2Builder, SearchEvaluationRunRecordsV2ApiError,
+    SearchEvaluationRunRecordsV2Builder, SearchEvaluationRunsV2ApiError,
+    SearchEvaluationRunsV2Builder, SearchIndexApiError, SearchLatestSpanEvaluationsApiError,
+    SearchLatestSpanEvaluationsBuilder, SearchLogsApiError, SearchLogsBuilder,
+    SearchPipelineResultsApiError, SearchPipelineResultsBuilder, SearchSpanEvaluationsApiError,
+    SearchSpanEvaluationsBuilder, SearchSpansApiError, SearchSpansBuilder, SearchTracesApiError,
+    SearchTracesBuilder, SetManagedIndexSummaryApiError, SetManagedIndexSummaryLanguage,
+    SetServiceAccountRolesApiError, SignalWorkflowExecutionApiError, SkillsCreateBuilder,
+    SkillsListBuilder, SpeechApiError, SpeechBuilder, SpeechSseBuilder, StartDeploymentApiError,
+    StopDeploymentApiError, StreamApiError, StreamDeploymentLogsApiError,
     StreamDeploymentLogsBuilder, StreamDeploymentLogsSseBuilder, StreamRunHistoryApiError,
-    StreamV1WorkflowsExecutionsExecutionIdStreamGetApiError, StreamWorkflowExecutionLogsApiError,
-    StreamWorkflowExecutionLogsBuilder, StreamWorkflowExecutionLogsSseBuilder,
-    SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostApiError,
-    TerminateWorkflowExecutionV1WorkflowsExecutionsExecutionIdTerminatePostApiError,
-    TriggerScheduleV1WorkflowsSchedulesScheduleIdTriggerPostApiError,
-    UnarchiveWorkflowV1WorkflowsWorkflowIdentifierUnarchivePutApiError,
-    UnscheduleWorkflowV1WorkflowsSchedulesScheduleIdDeleteApiError,
-    UpdateAgentV1AudioAgentsAgentIdPutApiError,
-    UpdateDatasetRecordPayloadV1ObservabilityDatasetRecordsDatasetRecordIdPayloadPutApiError,
-    UpdateDatasetRecordPropertiesV1ObservabilityDatasetRecordsDatasetRecordIdPropertiesPutApiError,
-    UpdateDatasetV1ObservabilityDatasetsDatasetIdPatchApiError,
-    UpdateDeploymentV1WorkflowsDeploymentsNamePatchApiError,
-    UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchApiError,
-    UpdatePipelineV1ObservabilityPipelinesPipelineIdPutApiError,
-    UpdatePipelineV1ObservabilityPipelinesPipelineIdPutBuilder,
-    UpdateRunInfoV1RagIngestionPipelineConfigurationsIdRunInfoPutApiError,
-    UpdateScheduleV1WorkflowsSchedulesScheduleIdPatchApiError,
-    UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatchApiError,
-    UpdateSessionV1AudioSessionsSessionIdPatchApiError,
-    UpdateSessionV1AudioSessionsSessionIdPatchBuilder,
-    UpdateVoiceV1AudioVoicesVoiceIdPatchApiError, UpdateVoiceV1AudioVoicesVoiceIdPatchBuilder,
-    UpdateWorkflowExecutionV1WorkflowsExecutionsExecutionIdUpdatesPostApiError,
-    UpdateWorkflowV1WorkflowsWorkflowIdentifierPutApiError,
-    UpdateWorkflowV1WorkflowsWorkflowIdentifierPutBuilder,
-    UsersAdminUserGroupsGetGroupWorkspaceAssignmentsApiError,
+    StreamWorkflowExecutionLogsApiError, StreamWorkflowExecutionLogsBuilder,
+    StreamWorkflowExecutionLogsSseBuilder, SuspendServiceAccountApiError,
+    TerminateWorkflowExecutionApiError, TriggerScheduleApiError, UnarchiveWorkflowApiError,
+    UnscheduleWorkflowApiError, UpdateAgentApiError, UpdateDatasetApiError,
+    UpdateDatasetRecordPayloadApiError, UpdateDatasetRecordPropertiesApiError,
+    UpdateDeploymentApiError, UpdateDocumentApiError, UpdatePipelineApiError,
+    UpdatePipelineBuilder, UpdateRunInfoApiError, UpdateScheduleApiError,
+    UpdateServiceAccountApiError, UpdateSessionApiError, UpdateSessionBuilder, UpdateVoiceApiError,
+    UpdateVoiceBuilder, UpdateWorkflowApiError, UpdateWorkflowBuilder,
+    UpdateWorkflowExecutionApiError, UsersAdminUserGroupsGetGroupWorkspaceAssignmentsApiError,
     UsersAdminUserGroupsRemoveGroupFromWorkspaceApiError,
     UsersAdminUserGroupsUpdateGroupWorkspaceAssignmentApiError,
     UsersAdminUserGroupsUpdateGroupWorkspaceAssignmentBuilder,
@@ -335,9 +197,71 @@ pub use crate::generated::client::{
 ///
 /// Every method calls the method of [`HttpClient`] named in its
 /// documentation; [`Client::http`] gives access to that flat client.
-#[derive(Clone, Default)]
+///
+/// # Timeouts
+///
+/// [`Client::new`], [`Client::from_env`] and [`Client::with_config`] give up
+/// on a connection that takes more than 10 seconds to establish, and on a
+/// response that sends nothing for 120 seconds. A streamed response can
+/// last longer, as long as data keeps arriving. For other limits, pass your
+/// own `reqwest::Client` to [`Client::with_client`]. There is no timeout on
+/// wasm, where reqwest does not offer these settings.
+///
+/// # Retries
+///
+/// Requests are not retried unless a [`RetryConfig`] is given to
+/// [`Client::with_config`]. With retries on, multipart requests such as
+/// `files().upload(..)` fail before being sent: the retry middleware cannot
+/// replay their streamed body.
+#[derive(Clone)]
 pub struct Client {
     inner: HttpClient,
+}
+
+impl Default for Client {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+/// Stream of the pages of a list operation, returned by the `*_paginated`
+/// methods. Use it with `futures_util::StreamExt` or `TryStreamExt`.
+#[cfg(not(target_arch = "wasm32"))]
+pub type PageStream<'a, T, E> = futures_util::stream::BoxStream<'a, Result<T, E>>;
+/// Stream of the pages of a list operation, returned by the `*_paginated`
+/// methods. Use it with `futures_util::StreamExt` or `TryStreamExt`.
+#[cfg(target_arch = "wasm32")]
+pub type PageStream<'a, T, E> = futures_util::stream::LocalBoxStream<'a, Result<T, E>>;
+
+#[cfg(not(target_arch = "wasm32"))]
+fn page_stream<'a, T, E>(
+    pages: impl futures_util::Stream<Item = Result<T, E>> + Send + 'a,
+) -> PageStream<'a, T, E> {
+    Box::pin(pages)
+}
+
+#[cfg(target_arch = "wasm32")]
+fn page_stream<'a, T, E>(
+    pages: impl futures_util::Stream<Item = Result<T, E>> + 'a,
+) -> PageStream<'a, T, E> {
+    Box::pin(pages)
+}
+
+/// The reqwest client of the constructors that do not take one.
+fn default_transport() -> reqwest::Client {
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        reqwest::Client::builder()
+            .connect_timeout(std::time::Duration::from_secs(10))
+            .read_timeout(std::time::Duration::from_secs(120))
+            .build()
+            // As `reqwest::Client::new`, which panics in this case too.
+            .expect("failed to initialize the HTTP client")
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        reqwest::Client::new()
+    }
 }
 
 impl Client {
@@ -367,10 +291,12 @@ impl From<Client> for HttpClient {
 }
 
 impl Client {
-    /// See [`HttpClient::new`].
+    /// Client with the default configuration and no API key.
+    ///
+    /// Requests use the default timeouts, see [`Client`].
     pub fn new() -> Self {
         Self {
-            inner: HttpClient::new(),
+            inner: HttpClient::with_client(default_transport()),
         }
     }
 
@@ -404,10 +330,16 @@ impl Client {
         }
     }
 
-    /// See [`HttpClient::with_config`].
+    /// Client with the given retry and tracing configuration. See [`HttpClient::with_config`].
+    ///
+    /// Requests use the default timeouts, see [`Client`].
     pub fn with_config(retry_config: Option<RetryConfig>, enable_tracing: bool) -> Self {
         Self {
-            inner: HttpClient::with_config(retry_config, enable_tracing),
+            inner: HttpClient::with_client_and_config(
+                default_transport(),
+                retry_config,
+                enable_tracing,
+            ),
         }
     }
 
@@ -556,27 +488,23 @@ pub struct AgentsApi<'a> {
 impl<'a> AgentsApi<'a> {
     /// Agents Completion
     ///
-    /// `POST /v1/agents/completions`, operation `agents_completion_v1_agents_completions_post`. Calls [`HttpClient::agents_completion_v1_agents_completions_post`].
+    /// `POST /v1/agents/completions`, operation `agents_completion`. Calls [`HttpClient::agents_completion`].
     pub async fn complete(
         self,
         request: AgentsCompletionRequest,
-    ) -> Result<ChatCompletionResponse, ApiOpError<AgentsCompletionV1AgentsCompletionsPostApiError>>
-    {
-        self.client
-            .agents_completion_v1_agents_completions_post(request)
-            .await
+    ) -> Result<ChatCompletionResponse, ApiOpError<AgentsCompletionApiError>> {
+        self.client.agents_completion(request).await
     }
 
     /// Agents Completion
     ///
-    /// `POST /v1/agents/completions`, operation `agents_completion_v1_agents_completions_post`. Calls [`HttpClient::agents_completion_v1_agents_completions_post_builder`].
+    /// `POST /v1/agents/completions`, operation `agents_completion`. Calls [`HttpClient::agents_completion_builder`].
     pub fn complete_builder(
         self,
         agent_id: String,
         messages: Vec<AgentsCompletionRequestMessagesItemUnion>,
-    ) -> AgentsCompletionV1AgentsCompletionsPostBuilder<'a> {
-        self.client
-            .agents_completion_v1_agents_completions_post_builder(agent_id, messages)
+    ) -> AgentsCompletionBuilder<'a> {
+        self.client.agents_completion_builder(agent_id, messages)
     }
 }
 
@@ -632,102 +560,192 @@ pub struct AudioAgentsApi<'a> {
 impl<'a> AudioAgentsApi<'a> {
     /// Create an audio agent
     ///
-    /// `POST /v1/audio/agents`, operation `create_agent_v1_audio_agents_post`. Calls [`HttpClient::create_agent_v1_audio_agents_post`].
+    /// `POST /v1/audio/agents`, operation `create_agent`. Calls [`HttpClient::create_agent`].
     pub async fn create(
         self,
         request: AudioAgentCreateRequest,
-    ) -> Result<AudioAgentResponse, ApiOpError<CreateAgentV1AudioAgentsPostApiError>> {
-        self.client.create_agent_v1_audio_agents_post(request).await
+    ) -> Result<AudioAgentResponse, ApiOpError<CreateAgentApiError>> {
+        self.client.create_agent(request).await
     }
 
     /// Delete an audio agent
     ///
-    /// `DELETE /v1/audio/agents/{agent_id}`, operation `delete_agent_v1_audio_agents__agent_id__delete`. Calls [`HttpClient::delete_agent_v1_audio_agents_agent_id_delete`].
+    /// `DELETE /v1/audio/agents/{agent_id}`, operation `delete_agent`. Calls [`HttpClient::delete_agent`].
     pub async fn delete(
         self,
         agent_id: impl AsRef<str>,
-    ) -> Result<(), ApiOpError<DeleteAgentV1AudioAgentsAgentIdDeleteApiError>> {
-        self.client
-            .delete_agent_v1_audio_agents_agent_id_delete(agent_id)
-            .await
+    ) -> Result<(), ApiOpError<DeleteAgentApiError>> {
+        self.client.delete_agent(agent_id).await
     }
 
     /// Get an audio agent
     ///
-    /// `GET /v1/audio/agents/{agent_id}`, operation `get_agent_v1_audio_agents__agent_id__get`. Calls [`HttpClient::get_agent_v1_audio_agents_agent_id_get`].
+    /// `GET /v1/audio/agents/{agent_id}`, operation `get_agent`. Calls [`HttpClient::get_agent`].
     pub async fn get(
         self,
         agent_id: impl AsRef<str>,
         version: Option<impl AsRef<str>>,
-    ) -> Result<AudioAgentResponse, ApiOpError<GetAgentV1AudioAgentsAgentIdGetApiError>> {
-        self.client
-            .get_agent_v1_audio_agents_agent_id_get(agent_id, version)
-            .await
+    ) -> Result<AudioAgentResponse, ApiOpError<GetAgentApiError>> {
+        self.client.get_agent(agent_id, version).await
     }
 
     /// List audio agents
     ///
-    /// `GET /v1/audio/agents`, operation `list_agents_v1_audio_agents_get`. Calls [`HttpClient::list_agents_v1_audio_agents_get`].
+    /// `GET /v1/audio/agents`, operation `list_agents`. Calls [`HttpClient::list_agents`].
     pub async fn list(
         self,
         page_size: Option<i64>,
         page_token: Option<impl AsRef<str>>,
         search: Option<impl AsRef<str>>,
-    ) -> Result<AudioAgentListPage, ApiOpError<ListAgentsV1AudioAgentsGetApiError>> {
-        self.client
-            .list_agents_v1_audio_agents_get(page_size, page_token, search)
-            .await
+    ) -> Result<AudioAgentListPage, ApiOpError<ListAgentsApiError>> {
+        self.client.list_agents(page_size, page_token, search).await
+    }
+
+    /// List audio agents
+    ///
+    /// Every page of [`Self::list`], as a stream. Follows `next_page_token` until the response has none. The first request uses the given `page_token`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/audio/agents`, operation `list_agents`. Calls [`HttpClient::list_agents`].
+    pub fn list_paginated(
+        self,
+        page_size: Option<i64>,
+        page_token: Option<impl AsRef<str>>,
+        search: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, AudioAgentListPage, ApiOpError<ListAgentsApiError>> {
+        let pagination_client = self.client;
+        let search = search.map(|value| value.as_ref().to_owned());
+        let pages = futures_util::stream::try_unfold(
+            Some(page_token.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (page_size, search) = (page_size.clone(), search.clone());
+                async move {
+                    let Some(page_token) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .list_agents(page_size, page_token.as_deref(), search.as_deref())
+                        .await?;
+                    let next = pagination_page
+                        .next_page_token
+                        .clone()
+                        .flatten()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
     }
 
     /// List audio agent sessions
     ///
-    /// `GET /v1/audio/agents/{agent_id}/sessions`, operation `list_agent_sessions_v1_audio_agents__agent_id__sessions_get`. Calls [`HttpClient::list_agent_sessions_v1_audio_agents_agent_id_sessions_get`].
+    /// `GET /v1/audio/agents/{agent_id}/sessions`, operation `list_agent_sessions`. Calls [`HttpClient::list_agent_sessions`].
     pub async fn list_sessions(
         self,
         agent_id: impl AsRef<str>,
         page_size: Option<i64>,
         page_token: Option<impl AsRef<str>>,
-    ) -> Result<
-        AudioAgentSessionListPage,
-        ApiOpError<ListAgentSessionsV1AudioAgentsAgentIdSessionsGetApiError>,
-    > {
+    ) -> Result<AudioAgentSessionListPage, ApiOpError<ListAgentSessionsApiError>> {
         self.client
-            .list_agent_sessions_v1_audio_agents_agent_id_sessions_get(
-                agent_id, page_size, page_token,
-            )
+            .list_agent_sessions(agent_id, page_size, page_token)
             .await
+    }
+
+    /// List audio agent sessions
+    ///
+    /// Every page of [`Self::list_sessions`], as a stream. Follows `next_page_token` until the response has none. The first request uses the given `page_token`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/audio/agents/{agent_id}/sessions`, operation `list_agent_sessions`. Calls [`HttpClient::list_agent_sessions`].
+    pub fn list_sessions_paginated(
+        self,
+        agent_id: impl AsRef<str>,
+        page_size: Option<i64>,
+        page_token: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, AudioAgentSessionListPage, ApiOpError<ListAgentSessionsApiError>> {
+        let pagination_client = self.client;
+        let agent_id = agent_id.as_ref().to_owned();
+        let pages = futures_util::stream::try_unfold(
+            Some(page_token.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (agent_id, page_size) = (agent_id.clone(), page_size.clone());
+                async move {
+                    let Some(page_token) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .list_agent_sessions(agent_id.as_str(), page_size, page_token.as_deref())
+                        .await?;
+                    let next = pagination_page
+                        .next_page_token
+                        .clone()
+                        .flatten()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
     }
 
     /// List audio agent versions
     ///
-    /// `GET /v1/audio/agents/{agent_id}/versions`, operation `list_agent_versions_v1_audio_agents__agent_id__versions_get`. Calls [`HttpClient::list_agent_versions_v1_audio_agents_agent_id_versions_get`].
+    /// `GET /v1/audio/agents/{agent_id}/versions`, operation `list_agent_versions`. Calls [`HttpClient::list_agent_versions`].
     pub async fn list_versions(
         self,
         agent_id: impl AsRef<str>,
         page_size: Option<i64>,
         page_token: Option<impl AsRef<str>>,
-    ) -> Result<
-        AudioAgentListPage,
-        ApiOpError<ListAgentVersionsV1AudioAgentsAgentIdVersionsGetApiError>,
-    > {
+    ) -> Result<AudioAgentListPage, ApiOpError<ListAgentVersionsApiError>> {
         self.client
-            .list_agent_versions_v1_audio_agents_agent_id_versions_get(
-                agent_id, page_size, page_token,
-            )
+            .list_agent_versions(agent_id, page_size, page_token)
             .await
+    }
+
+    /// List audio agent versions
+    ///
+    /// Every page of [`Self::list_versions`], as a stream. Follows `next_page_token` until the response has none. The first request uses the given `page_token`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/audio/agents/{agent_id}/versions`, operation `list_agent_versions`. Calls [`HttpClient::list_agent_versions`].
+    pub fn list_versions_paginated(
+        self,
+        agent_id: impl AsRef<str>,
+        page_size: Option<i64>,
+        page_token: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, AudioAgentListPage, ApiOpError<ListAgentVersionsApiError>> {
+        let pagination_client = self.client;
+        let agent_id = agent_id.as_ref().to_owned();
+        let pages = futures_util::stream::try_unfold(
+            Some(page_token.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (agent_id, page_size) = (agent_id.clone(), page_size.clone());
+                async move {
+                    let Some(page_token) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .list_agent_versions(agent_id.as_str(), page_size, page_token.as_deref())
+                        .await?;
+                    let next = pagination_page
+                        .next_page_token
+                        .clone()
+                        .flatten()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
     }
 
     /// Update an audio agent
     ///
-    /// `PUT /v1/audio/agents/{agent_id}`, operation `update_agent_v1_audio_agents__agent_id__put`. Calls [`HttpClient::update_agent_v1_audio_agents_agent_id_put`].
+    /// `PUT /v1/audio/agents/{agent_id}`, operation `update_agent`. Calls [`HttpClient::update_agent`].
     pub async fn update(
         self,
         agent_id: impl AsRef<str>,
         request: AudioAgentUpdateRequest,
-    ) -> Result<AudioAgentResponse, ApiOpError<UpdateAgentV1AudioAgentsAgentIdPutApiError>> {
-        self.client
-            .update_agent_v1_audio_agents_agent_id_put(agent_id, request)
-            .await
+    ) -> Result<AudioAgentResponse, ApiOpError<UpdateAgentApiError>> {
+        self.client.update_agent(agent_id, request).await
     }
 }
 
@@ -756,55 +774,47 @@ impl<'a> AudioSessionsApi<'a> {
     ///
     /// Create a real-time audio agent session.
     ///
-    /// `POST /v1/audio/sessions`, operation `create_session_v1_audio_sessions_post`. Calls [`HttpClient::create_session_v1_audio_sessions_post`].
+    /// `POST /v1/audio/sessions`, operation `create_session`. Calls [`HttpClient::create_session`].
     pub async fn create(
         self,
         request: AudioSessionCreateRequest,
-    ) -> Result<AudioSessionCreateResponse, ApiOpError<CreateSessionV1AudioSessionsPostApiError>>
-    {
-        self.client
-            .create_session_v1_audio_sessions_post(request)
-            .await
+    ) -> Result<AudioSessionCreateResponse, ApiOpError<CreateSessionApiError>> {
+        self.client.create_session(request).await
     }
 
     /// Create an agent session
     ///
     /// Create a real-time audio agent session.
     ///
-    /// `POST /v1/audio/sessions`, operation `create_session_v1_audio_sessions_post`. Calls [`HttpClient::create_session_v1_audio_sessions_post_builder`].
-    pub fn create_builder(self) -> CreateSessionV1AudioSessionsPostBuilder<'a> {
-        self.client.create_session_v1_audio_sessions_post_builder()
+    /// `POST /v1/audio/sessions`, operation `create_session`. Calls [`HttpClient::create_session_builder`].
+    pub fn create_builder(self) -> CreateSessionBuilder<'a> {
+        self.client.create_session_builder()
     }
 
     /// Stop an agent session
     ///
     /// Use POST /v1/audio/sessions/{session_id}/close instead.
     ///
-    /// `DELETE /v1/audio/sessions/{session_id}`, operation `delete_session_v1_audio_sessions__session_id__delete`. Calls [`HttpClient::delete_session_v1_audio_sessions_session_id_delete`].
+    /// `DELETE /v1/audio/sessions/{session_id}`, operation `delete_session`. Calls [`HttpClient::delete_session`].
     #[deprecated(note = "Use POST /v1/audio/sessions/{session_id}/close instead.")]
     #[allow(deprecated)]
     pub async fn delete(
         self,
         session_id: impl AsRef<str>,
-    ) -> Result<(), ApiOpError<DeleteSessionV1AudioSessionsSessionIdDeleteApiError>> {
-        self.client
-            .delete_session_v1_audio_sessions_session_id_delete(session_id)
-            .await
+    ) -> Result<(), ApiOpError<DeleteSessionApiError>> {
+        self.client.delete_session(session_id).await
     }
 
     /// Get session status
     ///
     /// Retrieve an audio agent session with the transcript of its conversation.
     ///
-    /// `GET /v1/audio/sessions/{session_id}`, operation `get_session_v1_audio_sessions__session_id__get`. Calls [`HttpClient::get_session_v1_audio_sessions_session_id_get`].
+    /// `GET /v1/audio/sessions/{session_id}`, operation `get_session`. Calls [`HttpClient::get_session`].
     pub async fn get(
         self,
         session_id: impl AsRef<str>,
-    ) -> Result<AudioSessionResponse, ApiOpError<GetSessionV1AudioSessionsSessionIdGetApiError>>
-    {
-        self.client
-            .get_session_v1_audio_sessions_session_id_get(session_id)
-            .await
+    ) -> Result<AudioSessionResponse, ApiOpError<GetSessionApiError>> {
+        self.client.get_session(session_id).await
     }
 
     /// Update a live agent session
@@ -816,18 +826,13 @@ impl<'a> AudioSessionsApi<'a> {
     /// The agent's `session_updated` and `session_update_failed` webhooks report
     /// the outcome to your server.
     ///
-    /// `PATCH /v1/audio/sessions/{session_id}`, operation `update_session_v1_audio_sessions__session_id__patch`. Calls [`HttpClient::update_session_v1_audio_sessions_session_id_patch`].
+    /// `PATCH /v1/audio/sessions/{session_id}`, operation `update_session`. Calls [`HttpClient::update_session`].
     pub async fn update(
         self,
         session_id: impl AsRef<str>,
         request: AudioSessionUpdateRequest,
-    ) -> Result<
-        AudioSessionUpdateResponse,
-        ApiOpError<UpdateSessionV1AudioSessionsSessionIdPatchApiError>,
-    > {
-        self.client
-            .update_session_v1_audio_sessions_session_id_patch(session_id, request)
-            .await
+    ) -> Result<AudioSessionUpdateResponse, ApiOpError<UpdateSessionApiError>> {
+        self.client.update_session(session_id, request).await
     }
 
     /// Update a live agent session
@@ -839,13 +844,9 @@ impl<'a> AudioSessionsApi<'a> {
     /// The agent's `session_updated` and `session_update_failed` webhooks report
     /// the outcome to your server.
     ///
-    /// `PATCH /v1/audio/sessions/{session_id}`, operation `update_session_v1_audio_sessions__session_id__patch`. Calls [`HttpClient::update_session_v1_audio_sessions_session_id_patch_builder`].
-    pub fn update_builder(
-        self,
-        session_id: impl Into<String>,
-    ) -> UpdateSessionV1AudioSessionsSessionIdPatchBuilder<'a> {
-        self.client
-            .update_session_v1_audio_sessions_session_id_patch_builder(session_id)
+    /// `PATCH /v1/audio/sessions/{session_id}`, operation `update_session`. Calls [`HttpClient::update_session_builder`].
+    pub fn update_builder(self, session_id: impl Into<String>) -> UpdateSessionBuilder<'a> {
+        self.client.update_session_builder(session_id)
     }
 }
 
@@ -858,24 +859,24 @@ pub struct AudioSpeechApi<'a> {
 impl<'a> AudioSpeechApi<'a> {
     /// Speech
     ///
-    /// `POST /v1/audio/speech`, operation `speech_v1_audio_speech_post`. Calls [`HttpClient::speech_v1_audio_speech_post`].
+    /// `POST /v1/audio/speech`, operation `speech`. Calls [`HttpClient::speech`].
     pub async fn complete(
         self,
         request: SpeechRequest,
-    ) -> Result<SpeechV1AudioSpeechPostResponse, ApiOpError<SpeechV1AudioSpeechPostApiError>> {
-        self.client.speech_v1_audio_speech_post(request).await
+    ) -> Result<SpeechResponse, ApiOpError<SpeechApiError>> {
+        self.client.speech(request).await
     }
 
     /// Speech
     ///
-    /// `POST /v1/audio/speech`, operation `speech_v1_audio_speech_post`. Calls [`HttpClient::speech_v1_audio_speech_post_builder`].
-    pub fn complete_builder(self, input: String) -> SpeechV1AudioSpeechPostBuilder<'a> {
-        self.client.speech_v1_audio_speech_post_builder(input)
+    /// `POST /v1/audio/speech`, operation `speech`. Calls [`HttpClient::speech_builder`].
+    pub fn complete_builder(self, input: String) -> SpeechBuilder<'a> {
+        self.client.speech_builder(input)
     }
 
     /// Speech
     ///
-    /// `POST /v1/audio/speech`, operation `speech_v1_audio_speech_post`. Calls [`HttpClient::speech_v1_audio_speech_post_sse`].
+    /// `POST /v1/audio/speech`, operation `speech`. Calls [`HttpClient::speech_sse`].
     pub async fn complete_sse(
         self,
         request: SpeechRequest,
@@ -883,16 +884,16 @@ impl<'a> AudioSpeechApi<'a> {
         crate::generated::sse::BoxSseStream<
             Result<crate::generated::sse::SseEvent<String>, crate::generated::sse::StreamingError>,
         >,
-        ApiOpError<SpeechV1AudioSpeechPostApiError>,
+        ApiOpError<SpeechApiError>,
     > {
-        self.client.speech_v1_audio_speech_post_sse(request).await
+        self.client.speech_sse(request).await
     }
 
     /// Speech
     ///
-    /// `POST /v1/audio/speech`, operation `speech_v1_audio_speech_post`. Calls [`HttpClient::speech_v1_audio_speech_post_sse_builder`].
-    pub fn complete_sse_builder(self, input: String) -> SpeechV1AudioSpeechPostSseBuilder<'a> {
-        self.client.speech_v1_audio_speech_post_sse_builder(input)
+    /// `POST /v1/audio/speech`, operation `speech`. Calls [`HttpClient::speech_sse_builder`].
+    pub fn complete_sse_builder(self, input: String) -> SpeechSseBuilder<'a> {
+        self.client.speech_sse_builder(input)
     }
 }
 
@@ -983,78 +984,71 @@ impl<'a> AudioVoicesApi<'a> {
     ///
     /// Create a new voice with a base64-encoded audio sample
     ///
-    /// `POST /v1/audio/voices`, operation `create_voice_v1_audio_voices_post`. Calls [`HttpClient::create_voice_v1_audio_voices_post`].
+    /// `POST /v1/audio/voices`, operation `create_voice`. Calls [`HttpClient::create_voice`].
     pub async fn create(
         self,
         request: VoiceCreateRequest,
-    ) -> Result<VoiceResponse, ApiOpError<CreateVoiceV1AudioVoicesPostApiError>> {
-        self.client.create_voice_v1_audio_voices_post(request).await
+    ) -> Result<VoiceResponse, ApiOpError<CreateVoiceApiError>> {
+        self.client.create_voice(request).await
     }
 
     /// Create a new voice
     ///
     /// Create a new voice with a base64-encoded audio sample
     ///
-    /// `POST /v1/audio/voices`, operation `create_voice_v1_audio_voices_post`. Calls [`HttpClient::create_voice_v1_audio_voices_post_builder`].
-    pub fn create_builder(self, name: String) -> CreateVoiceV1AudioVoicesPostBuilder<'a> {
-        self.client.create_voice_v1_audio_voices_post_builder(name)
+    /// `POST /v1/audio/voices`, operation `create_voice`. Calls [`HttpClient::create_voice_builder`].
+    pub fn create_builder(self, name: String) -> CreateVoiceBuilder<'a> {
+        self.client.create_voice_builder(name)
     }
 
     /// Delete a custom voice
     ///
-    /// `DELETE /v1/audio/voices/{voice_id}`, operation `delete_voice_v1_audio_voices__voice_id__delete`. Calls [`HttpClient::delete_voice_v1_audio_voices_voice_id_delete`].
+    /// `DELETE /v1/audio/voices/{voice_id}`, operation `delete_voice`. Calls [`HttpClient::delete_voice`].
     pub async fn delete(
         self,
         voice_id: impl AsRef<str>,
-    ) -> Result<VoiceResponse, ApiOpError<DeleteVoiceV1AudioVoicesVoiceIdDeleteApiError>> {
-        self.client
-            .delete_voice_v1_audio_voices_voice_id_delete(voice_id)
-            .await
+    ) -> Result<VoiceResponse, ApiOpError<DeleteVoiceApiError>> {
+        self.client.delete_voice(voice_id).await
     }
 
     /// Get voice details
     ///
     /// Get voice details (excluding sample)
     ///
-    /// `GET /v1/audio/voices/{voice_id}`, operation `get_voice_v1_audio_voices__voice_id__get`. Calls [`HttpClient::get_voice_v1_audio_voices_voice_id_get`].
+    /// `GET /v1/audio/voices/{voice_id}`, operation `get_voice`. Calls [`HttpClient::get_voice`].
     pub async fn get(
         self,
         voice_id: impl AsRef<str>,
-    ) -> Result<VoiceResponse, ApiOpError<GetVoiceV1AudioVoicesVoiceIdGetApiError>> {
-        self.client
-            .get_voice_v1_audio_voices_voice_id_get(voice_id)
-            .await
+    ) -> Result<VoiceResponse, ApiOpError<GetVoiceApiError>> {
+        self.client.get_voice(voice_id).await
     }
 
     /// Get voice sample audio
     ///
     /// Get the audio sample for a voice
     ///
-    /// `GET /v1/audio/voices/{voice_id}/sample`, operation `get_voice_sample_audio_v1_audio_voices__voice_id__sample_get`. Calls [`HttpClient::get_voice_sample_audio_v1_audio_voices_voice_id_sample_get`].
+    /// `GET /v1/audio/voices/{voice_id}/sample`, operation `get_voice_sample_audio`. Calls [`HttpClient::get_voice_sample_audio`].
     pub async fn get_sample(
         self,
         voice_id: impl AsRef<str>,
-    ) -> Result<bytes::Bytes, ApiOpError<GetVoiceSampleAudioV1AudioVoicesVoiceIdSampleGetApiError>>
-    {
-        self.client
-            .get_voice_sample_audio_v1_audio_voices_voice_id_sample_get(voice_id)
-            .await
+    ) -> Result<bytes::Bytes, ApiOpError<GetVoiceSampleAudioApiError>> {
+        self.client.get_voice_sample_audio(voice_id).await
     }
 
     /// Get voice sample audio
     ///
     /// Get the audio sample for a voice
     ///
-    /// `GET /v1/audio/voices/{voice_id}/sample`, operation `get_voice_sample_audio_v1_audio_voices__voice_id__sample_get`. Calls [`HttpClient::get_voice_sample_audio_v1_audio_voices_voice_id_sample_get_binary_stream`].
+    /// `GET /v1/audio/voices/{voice_id}/sample`, operation `get_voice_sample_audio`. Calls [`HttpClient::get_voice_sample_audio_binary_stream`].
     pub async fn get_sample_binary_stream<__Param0: AsRef<str>>(
         self,
         voice_id: __Param0,
     ) -> Result<
         impl futures_util::Stream<Item = Result<bytes::Bytes, reqwest::Error>> + 'static + use<__Param0>,
-        ApiOpError<GetVoiceSampleAudioV1AudioVoicesVoiceIdSampleGetApiError>,
+        ApiOpError<GetVoiceSampleAudioApiError>,
     > {
         self.client
-            .get_voice_sample_audio_v1_audio_voices_voice_id_sample_get_binary_stream(voice_id)
+            .get_voice_sample_audio_binary_stream(voice_id)
             .await
     }
 
@@ -1062,7 +1056,7 @@ impl<'a> AudioVoicesApi<'a> {
     ///
     /// Offset pagination will not be supported anymore. Use GET /v2/audio/voices instead.
     ///
-    /// `GET /v1/audio/voices`, operation `list_voices_v1_audio_voices_get`. Calls [`HttpClient::list_voices_v1_audio_voices_get`].
+    /// `GET /v1/audio/voices`, operation `list_voices`. Calls [`HttpClient::list_voices`].
     #[deprecated(
         note = "Offset pagination will not be supported anymore. Use GET /v2/audio/voices instead."
     )]
@@ -1071,39 +1065,67 @@ impl<'a> AudioVoicesApi<'a> {
         self,
         limit: Option<i64>,
         offset: Option<i64>,
-        r#type: Option<ListVoicesV1AudioVoicesGetType>,
-    ) -> Result<VoiceListResponse, ApiOpError<ListVoicesV1AudioVoicesGetApiError>> {
-        self.client
-            .list_voices_v1_audio_voices_get(limit, offset, r#type)
-            .await
+        r#type: Option<ListVoicesType>,
+    ) -> Result<VoiceListResponse, ApiOpError<ListVoicesApiError>> {
+        self.client.list_voices(limit, offset, r#type).await
+    }
+
+    /// List all voices
+    ///
+    /// Every page of [`Self::list`], as a stream. Moves `offset` forward by the size of each page, from the given `offset` (default 0), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/audio/voices`, operation `list_voices`. Calls [`HttpClient::list_voices`].
+    #[deprecated(
+        note = "Offset pagination will not be supported anymore. Use GET /v2/audio/voices instead."
+    )]
+    #[allow(deprecated)]
+    pub fn list_paginated(
+        self,
+        limit: Option<i64>,
+        offset: Option<i64>,
+        r#type: Option<ListVoicesType>,
+    ) -> PageStream<'a, VoiceListResponse, ApiOpError<ListVoicesApiError>> {
+        let pagination_client = self.client;
+        let pages =
+            futures_util::stream::try_unfold(Some(offset.unwrap_or(0)), move |pagination_state| {
+                let (limit, r#type) = (limit.clone(), r#type.clone());
+                async move {
+                    let Some(offset) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .list_voices(limit, Some(offset), r#type)
+                        .await?;
+                    if pagination_page.items.len() == 0 {
+                        return Ok(None);
+                    }
+                    let next = offset + pagination_page.items.len() as i64;
+                    Ok(Some((pagination_page, Some(next))))
+                }
+            });
+        page_stream(pages)
     }
 
     /// Update voice metadata
     ///
     /// Update voice metadata (name, gender, languages, age, tags, retention notice).
     ///
-    /// `PATCH /v1/audio/voices/{voice_id}`, operation `update_voice_v1_audio_voices__voice_id__patch`. Calls [`HttpClient::update_voice_v1_audio_voices_voice_id_patch`].
+    /// `PATCH /v1/audio/voices/{voice_id}`, operation `update_voice`. Calls [`HttpClient::update_voice`].
     pub async fn update(
         self,
         voice_id: impl AsRef<str>,
         request: VoiceUpdateRequest,
-    ) -> Result<VoiceResponse, ApiOpError<UpdateVoiceV1AudioVoicesVoiceIdPatchApiError>> {
-        self.client
-            .update_voice_v1_audio_voices_voice_id_patch(voice_id, request)
-            .await
+    ) -> Result<VoiceResponse, ApiOpError<UpdateVoiceApiError>> {
+        self.client.update_voice(voice_id, request).await
     }
 
     /// Update voice metadata
     ///
     /// Update voice metadata (name, gender, languages, age, tags, retention notice).
     ///
-    /// `PATCH /v1/audio/voices/{voice_id}`, operation `update_voice_v1_audio_voices__voice_id__patch`. Calls [`HttpClient::update_voice_v1_audio_voices_voice_id_patch_builder`].
-    pub fn update_builder(
-        self,
-        voice_id: impl Into<String>,
-    ) -> UpdateVoiceV1AudioVoicesVoiceIdPatchBuilder<'a> {
-        self.client
-            .update_voice_v1_audio_voices_voice_id_patch_builder(voice_id)
+    /// `PATCH /v1/audio/voices/{voice_id}`, operation `update_voice`. Calls [`HttpClient::update_voice_builder`].
+    pub fn update_builder(self, voice_id: impl Into<String>) -> UpdateVoiceBuilder<'a> {
+        self.client.update_voice_builder(voice_id)
     }
 
     /// List voices, cursor-paginated
@@ -1129,6 +1151,64 @@ impl<'a> AudioVoicesApi<'a> {
     /// `GET /v2/audio/voices`, operation `audio_v2_voices_list`. Calls [`HttpClient::audio_v2_voices_list_builder`].
     pub fn v2_list_builder(self) -> AudioV2VoicesListBuilder<'a> {
         self.client.audio_v2_voices_list_builder()
+    }
+
+    /// List voices, cursor-paginated
+    ///
+    /// Every page of [`Self::v2_list`], as a stream. Follows `next_page_token` until the response has none. The first request uses the given `page_token`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v2/audio/voices`, operation `audio_v2_voices_list`. Calls [`HttpClient::audio_v2_voices_list`].
+    pub fn v2_list_paginated(
+        self,
+        page_size: Option<i64>,
+        page_token: Option<impl AsRef<str>>,
+        r#type: Option<AudioV2VoicesListType>,
+        gender: Option<impl AsRef<str>>,
+        language: Option<impl AsRef<str>>,
+        query: Option<impl AsRef<str>>,
+        kind: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, VoiceListPage, ApiOpError<AudioV2VoicesListApiError>> {
+        let pagination_client = self.client;
+        let gender = gender.map(|value| value.as_ref().to_owned());
+        let language = language.map(|value| value.as_ref().to_owned());
+        let query = query.map(|value| value.as_ref().to_owned());
+        let kind = kind.map(|value| value.as_ref().to_owned());
+        let pages = futures_util::stream::try_unfold(
+            Some(page_token.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (page_size, r#type, gender, language, query, kind) = (
+                    page_size.clone(),
+                    r#type.clone(),
+                    gender.clone(),
+                    language.clone(),
+                    query.clone(),
+                    kind.clone(),
+                );
+                async move {
+                    let Some(page_token) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .audio_v2_voices_list(
+                            page_size,
+                            page_token.as_deref(),
+                            r#type,
+                            gender.as_deref(),
+                            language.as_deref(),
+                            query.as_deref(),
+                            kind.as_deref(),
+                        )
+                        .await?;
+                    let next = pagination_page
+                        .next_page_token
+                        .clone()
+                        .flatten()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
     }
 }
 
@@ -1251,6 +1331,76 @@ impl<'a> BatchApi<'a> {
     /// `GET /v1/batch/jobs`, operation `jobs_api_routes_batch_get_batch_jobs`. Calls [`HttpClient::jobs_api_routes_batch_get_batch_jobs_builder`].
     pub fn get_jobs_builder(self) -> JobsApiRoutesBatchGetBatchJobsBuilder<'a> {
         self.client.jobs_api_routes_batch_get_batch_jobs_builder()
+    }
+
+    /// Get Batch Jobs
+    ///
+    /// Every page of [`Self::get_jobs`], as a stream. Requests page after page, from the given `page` (default 0), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/batch/jobs`, operation `jobs_api_routes_batch_get_batch_jobs`. Calls [`HttpClient::jobs_api_routes_batch_get_batch_jobs`].
+    pub fn get_jobs_paginated(
+        self,
+        page: Option<i64>,
+        page_size: Option<i64>,
+        model: Option<impl AsRef<str>>,
+        agent_id: Option<impl AsRef<str>>,
+        metadata: Option<impl AsRef<str>>,
+        created_after: Option<impl AsRef<str>>,
+        created_by_me: Option<bool>,
+        status: Option<impl AsRef<str>>,
+        order_by: Option<JobsApiRoutesBatchGetBatchJobsOrderBy>,
+    ) -> PageStream<'a, ListBatchJobsResponse, ApiOpError<serde_json::Value>> {
+        let pagination_client = self.client;
+        let model = model.map(|value| value.as_ref().to_owned());
+        let agent_id = agent_id.map(|value| value.as_ref().to_owned());
+        let metadata = metadata.map(|value| value.as_ref().to_owned());
+        let created_after = created_after.map(|value| value.as_ref().to_owned());
+        let status = status.map(|value| value.as_ref().to_owned());
+        let pages =
+            futures_util::stream::try_unfold(Some(page.unwrap_or(0)), move |pagination_state| {
+                let (
+                    page_size,
+                    model,
+                    agent_id,
+                    metadata,
+                    created_after,
+                    created_by_me,
+                    status,
+                    order_by,
+                ) = (
+                    page_size.clone(),
+                    model.clone(),
+                    agent_id.clone(),
+                    metadata.clone(),
+                    created_after.clone(),
+                    created_by_me.clone(),
+                    status.clone(),
+                    order_by.clone(),
+                );
+                async move {
+                    let Some(page) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .jobs_api_routes_batch_get_batch_jobs(
+                            Some(page),
+                            page_size,
+                            model.as_deref(),
+                            agent_id.as_deref(),
+                            metadata.as_deref(),
+                            created_after.as_deref(),
+                            created_by_me,
+                            status.as_deref(),
+                            order_by,
+                        )
+                        .await?;
+                    if pagination_page.data.as_ref().map_or(0, |items| items.len()) == 0 {
+                        return Ok(None);
+                    }
+                    Ok(Some((pagination_page, Some(page + 1))))
+                }
+            });
+        page_stream(pages)
     }
 }
 
@@ -1487,6 +1637,39 @@ impl<'a> BetaAdminApiKeysApi<'a> {
         self.client
             .users_api_admin_api_keys_get_api_keys(limit, offset, name)
             .await
+    }
+
+    /// Get Api Keys
+    ///
+    /// Every page of [`Self::list`], as a stream. Moves `offset` forward by the size of each page, from the given `offset` (default 0), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/admin/api-keys`, operation `users_api_admin_api_keys_get_api_keys`. Calls [`HttpClient::users_api_admin_api_keys_get_api_keys`].
+    pub fn list_paginated(
+        self,
+        limit: Option<i64>,
+        offset: Option<i64>,
+        name: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, AdminAPIKeysOut, ApiOpError<UsersApiAdminApiKeysGetApiKeysApiError>> {
+        let pagination_client = self.client;
+        let name = name.map(|value| value.as_ref().to_owned());
+        let pages =
+            futures_util::stream::try_unfold(Some(offset.unwrap_or(0)), move |pagination_state| {
+                let (limit, name) = (limit.clone(), name.clone());
+                async move {
+                    let Some(offset) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .users_api_admin_api_keys_get_api_keys(limit, Some(offset), name.as_deref())
+                        .await?;
+                    if pagination_page.keys.len() == 0 {
+                        return Ok(None);
+                    }
+                    let next = offset + pagination_page.keys.len() as i64;
+                    Ok(Some((pagination_page, Some(next))))
+                }
+            });
+        page_stream(pages)
     }
 }
 
@@ -1749,6 +1932,47 @@ impl<'a> BetaAdminBillingApi<'a> {
             .await
     }
 
+    /// Get Spending Limit Api Keys
+    ///
+    /// Every page of [`Self::get_spending_limit_keys`], as a stream. Requests page after page, from the given `page` (default 1), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/admin/spending-limits/{limit_id}/api-keys`, operation `admin_get_spending_limit_api_keys`. Calls [`HttpClient::admin_get_spending_limit_api_keys`].
+    pub fn get_spending_limit_keys_paginated(
+        self,
+        limit_id: impl AsRef<str>,
+        api_key_id: Option<impl AsRef<str>>,
+        page: Option<i64>,
+        page_size: Option<i64>,
+    ) -> PageStream<'a, AdminApiKeysUsageOut, ApiOpError<AdminGetSpendingLimitApiKeysApiError>>
+    {
+        let pagination_client = self.client;
+        let limit_id = limit_id.as_ref().to_owned();
+        let api_key_id = api_key_id.map(|value| value.as_ref().to_owned());
+        let pages =
+            futures_util::stream::try_unfold(Some(page.unwrap_or(1)), move |pagination_state| {
+                let (limit_id, api_key_id, page_size) =
+                    (limit_id.clone(), api_key_id.clone(), page_size.clone());
+                async move {
+                    let Some(page) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .admin_get_spending_limit_api_keys(
+                            limit_id.as_str(),
+                            api_key_id.as_deref(),
+                            Some(page),
+                            page_size,
+                        )
+                        .await?;
+                    if pagination_page.api_keys.len() == 0 {
+                        return Ok(None);
+                    }
+                    Ok(Some((pagination_page, Some(page + 1))))
+                }
+            });
+        page_stream(pages)
+    }
+
     /// Get Spending Limit Spend
     ///
     /// Get a spending limit's spend in its current window, and when the window resets.
@@ -1779,6 +2003,46 @@ impl<'a> BetaAdminBillingApi<'a> {
         self.client
             .admin_get_spending_limit_users(limit_id, user_id, page, page_size)
             .await
+    }
+
+    /// Get Spending Limit Users
+    ///
+    /// Every page of [`Self::get_spending_limit_users`], as a stream. Requests page after page, from the given `page` (default 1), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/admin/spending-limits/{limit_id}/users`, operation `admin_get_spending_limit_users`. Calls [`HttpClient::admin_get_spending_limit_users`].
+    pub fn get_spending_limit_users_paginated(
+        self,
+        limit_id: impl AsRef<str>,
+        user_id: Option<impl AsRef<str>>,
+        page: Option<i64>,
+        page_size: Option<i64>,
+    ) -> PageStream<'a, AdminUsersUsageOut, ApiOpError<AdminGetSpendingLimitUsersApiError>> {
+        let pagination_client = self.client;
+        let limit_id = limit_id.as_ref().to_owned();
+        let user_id = user_id.map(|value| value.as_ref().to_owned());
+        let pages =
+            futures_util::stream::try_unfold(Some(page.unwrap_or(1)), move |pagination_state| {
+                let (limit_id, user_id, page_size) =
+                    (limit_id.clone(), user_id.clone(), page_size.clone());
+                async move {
+                    let Some(page) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .admin_get_spending_limit_users(
+                            limit_id.as_str(),
+                            user_id.as_deref(),
+                            Some(page),
+                            page_size,
+                        )
+                        .await?;
+                    if pagination_page.users.len() == 0 {
+                        return Ok(None);
+                    }
+                    Ok(Some((pagination_page, Some(page + 1))))
+                }
+            });
+        page_stream(pages)
     }
 
     /// Monthly Usage and Pricing
@@ -1834,6 +2098,38 @@ impl<'a> BetaAdminBillingApi<'a> {
             .await
     }
 
+    /// List Seat Budgets
+    ///
+    /// Every page of [`Self::list_seat_budgets`], as a stream. Requests page after page, from the given `page` (default 1), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/admin/budget/seats`, operation `admin_list_seat_budgets`. Calls [`HttpClient::admin_list_seat_budgets`].
+    pub fn list_seat_budgets_paginated(
+        self,
+        user_id: Option<impl AsRef<str>>,
+        page: Option<i64>,
+        page_size: Option<i64>,
+    ) -> PageStream<'a, AdminSeatBudgetsOut, ApiOpError<AdminListSeatBudgetsApiError>> {
+        let pagination_client = self.client;
+        let user_id = user_id.map(|value| value.as_ref().to_owned());
+        let pages =
+            futures_util::stream::try_unfold(Some(page.unwrap_or(1)), move |pagination_state| {
+                let (user_id, page_size) = (user_id.clone(), page_size.clone());
+                async move {
+                    let Some(page) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .admin_list_seat_budgets(user_id.as_deref(), Some(page), page_size)
+                        .await?;
+                    if pagination_page.seats.len() == 0 {
+                        return Ok(None);
+                    }
+                    Ok(Some((pagination_page, Some(page + 1))))
+                }
+            });
+        page_stream(pages)
+    }
+
     /// List Spending Limit Exemptions
     ///
     /// List the organization's exemptions: the users, API keys and user groups' members freed from the defaults.
@@ -1847,6 +2143,37 @@ impl<'a> BetaAdminBillingApi<'a> {
         self.client
             .admin_list_spending_limit_exemptions(page, page_size)
             .await
+    }
+
+    /// List Spending Limit Exemptions
+    ///
+    /// Every page of [`Self::list_spending_limit_exemptions`], as a stream. Requests page after page, from the given `page` (default 1), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/admin/spending-limits/exemptions`, operation `admin_list_spending_limit_exemptions`. Calls [`HttpClient::admin_list_spending_limit_exemptions`].
+    pub fn list_spending_limit_exemptions_paginated(
+        self,
+        page: Option<i64>,
+        page_size: Option<i64>,
+    ) -> PageStream<'a, AdminExemptionsOut, ApiOpError<AdminListSpendingLimitExemptionsApiError>>
+    {
+        let pagination_client = self.client;
+        let pages =
+            futures_util::stream::try_unfold(Some(page.unwrap_or(1)), move |pagination_state| {
+                let (page_size,) = (page_size.clone(),);
+                async move {
+                    let Some(page) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .admin_list_spending_limit_exemptions(Some(page), page_size)
+                        .await?;
+                    if pagination_page.exemptions.len() == 0 {
+                        return Ok(None);
+                    }
+                    Ok(Some((pagination_page, Some(page + 1))))
+                }
+            });
+        page_stream(pages)
     }
 
     /// List Spending Limits
@@ -1881,6 +2208,46 @@ impl<'a> BetaAdminBillingApi<'a> {
     /// `GET /v1/admin/spending-limits`, operation `admin_list_spending_limits`. Calls [`HttpClient::admin_list_spending_limits_builder`].
     pub fn list_spending_limits_builder(self) -> AdminListSpendingLimitsBuilder<'a> {
         self.client.admin_list_spending_limits_builder()
+    }
+
+    /// List Spending Limits
+    ///
+    /// Every page of [`Self::list_spending_limits`], as a stream. Requests page after page, from the given `page` (default 1), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/admin/spending-limits`, operation `admin_list_spending_limits`. Calls [`HttpClient::admin_list_spending_limits`].
+    pub fn list_spending_limits_paginated(
+        self,
+        scope: Option<impl AsRef<str>>,
+        subject_id: Option<impl AsRef<str>>,
+        page: Option<i64>,
+        page_size: Option<i64>,
+    ) -> PageStream<'a, AdminLimitsOut, ApiOpError<AdminListSpendingLimitsApiError>> {
+        let pagination_client = self.client;
+        let scope = scope.map(|value| value.as_ref().to_owned());
+        let subject_id = subject_id.map(|value| value.as_ref().to_owned());
+        let pages =
+            futures_util::stream::try_unfold(Some(page.unwrap_or(1)), move |pagination_state| {
+                let (scope, subject_id, page_size) =
+                    (scope.clone(), subject_id.clone(), page_size.clone());
+                async move {
+                    let Some(page) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .admin_list_spending_limits(
+                            scope.as_deref(),
+                            subject_id.as_deref(),
+                            Some(page),
+                            page_size,
+                        )
+                        .await?;
+                    if pagination_page.limits.len() == 0 {
+                        return Ok(None);
+                    }
+                    Ok(Some((pagination_page, Some(page + 1))))
+                }
+            });
+        page_stream(pages)
     }
 
     /// Detailed Usage Query
@@ -2113,6 +2480,46 @@ impl<'a> BetaAdminUserGroupsApi<'a> {
             .await
     }
 
+    /// Get User Group Members
+    ///
+    /// Every page of [`Self::get_members`], as a stream. Requests page after page, from the given `page` (default 1), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/admin/user-groups/{group_uuid}/members`, operation `users_api_admin_user_groups_get_user_group_members`. Calls [`HttpClient::users_api_admin_user_groups_get_user_group_members`].
+    pub fn get_members_paginated(
+        self,
+        group_uuid: impl AsRef<str>,
+        page: Option<i64>,
+        page_size: Option<i64>,
+    ) -> PageStream<
+        'a,
+        AdminUserGroupMembersOut,
+        ApiOpError<UsersApiAdminUserGroupsGetUserGroupMembersApiError>,
+    > {
+        let pagination_client = self.client;
+        let group_uuid = group_uuid.as_ref().to_owned();
+        let pages =
+            futures_util::stream::try_unfold(Some(page.unwrap_or(1)), move |pagination_state| {
+                let (group_uuid, page_size) = (group_uuid.clone(), page_size.clone());
+                async move {
+                    let Some(page) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .users_api_admin_user_groups_get_user_group_members(
+                            group_uuid.as_str(),
+                            Some(page),
+                            page_size,
+                        )
+                        .await?;
+                    if pagination_page.members.len() == 0 {
+                        return Ok(None);
+                    }
+                    Ok(Some((pagination_page, Some(page + 1))))
+                }
+            });
+        page_stream(pages)
+    }
+
     /// Get Group Workspace Assignments
     ///
     /// List workspace assignments for a user group.
@@ -2130,6 +2537,46 @@ impl<'a> BetaAdminUserGroupsApi<'a> {
         self.client
             .users_admin_user_groups_get_group_workspace_assignments(group_uuid, page, page_size)
             .await
+    }
+
+    /// Get Group Workspace Assignments
+    ///
+    /// Every page of [`Self::get_workspace_assignments`], as a stream. Requests page after page, from the given `page` (default 1), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/admin/user-groups/{group_uuid}/workspaces`, operation `users_admin_user_groups_get_group_workspace_assignments`. Calls [`HttpClient::users_admin_user_groups_get_group_workspace_assignments`].
+    pub fn get_workspace_assignments_paginated(
+        self,
+        group_uuid: impl AsRef<str>,
+        page: Option<i64>,
+        page_size: Option<i64>,
+    ) -> PageStream<
+        'a,
+        GroupWorkspaceAssignmentsOut,
+        ApiOpError<UsersAdminUserGroupsGetGroupWorkspaceAssignmentsApiError>,
+    > {
+        let pagination_client = self.client;
+        let group_uuid = group_uuid.as_ref().to_owned();
+        let pages =
+            futures_util::stream::try_unfold(Some(page.unwrap_or(1)), move |pagination_state| {
+                let (group_uuid, page_size) = (group_uuid.clone(), page_size.clone());
+                async move {
+                    let Some(page) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .users_admin_user_groups_get_group_workspace_assignments(
+                            group_uuid.as_str(),
+                            Some(page),
+                            page_size,
+                        )
+                        .await?;
+                    if pagination_page.items.len() == 0 {
+                        return Ok(None);
+                    }
+                    Ok(Some((pagination_page, Some(page + 1))))
+                }
+            });
+        page_stream(pages)
     }
 
     /// Get User Groups
@@ -2164,6 +2611,54 @@ impl<'a> BetaAdminUserGroupsApi<'a> {
     pub fn list_builder(self) -> UsersApiAdminUserGroupsGetUserGroupsBuilder<'a> {
         self.client
             .users_api_admin_user_groups_get_user_groups_builder()
+    }
+
+    /// Get User Groups
+    ///
+    /// Every page of [`Self::list`], as a stream. Requests page after page, from the given `page` (default 1), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/admin/user-groups`, operation `users_api_admin_user_groups_get_user_groups`. Calls [`HttpClient::users_api_admin_user_groups_get_user_groups`].
+    pub fn list_paginated(
+        self,
+        page: Option<i64>,
+        page_size: Option<i64>,
+        search: Option<impl AsRef<str>>,
+        workspace_uuid: Option<impl AsRef<str>>,
+        role: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, AdminUserGroupsOut, ApiOpError<UsersApiAdminUserGroupsGetUserGroupsApiError>>
+    {
+        let pagination_client = self.client;
+        let search = search.map(|value| value.as_ref().to_owned());
+        let workspace_uuid = workspace_uuid.map(|value| value.as_ref().to_owned());
+        let role = role.map(|value| value.as_ref().to_owned());
+        let pages =
+            futures_util::stream::try_unfold(Some(page.unwrap_or(1)), move |pagination_state| {
+                let (page_size, search, workspace_uuid, role) = (
+                    page_size.clone(),
+                    search.clone(),
+                    workspace_uuid.clone(),
+                    role.clone(),
+                );
+                async move {
+                    let Some(page) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .users_api_admin_user_groups_get_user_groups(
+                            Some(page),
+                            page_size,
+                            search.as_deref(),
+                            workspace_uuid.as_deref(),
+                            role.as_deref(),
+                        )
+                        .await?;
+                    if pagination_page.items.len() == 0 {
+                        return Ok(None);
+                    }
+                    Ok(Some((pagination_page, Some(page + 1))))
+                }
+            });
+        page_stream(pages)
     }
 
     /// Provision Group To Workspace
@@ -2433,6 +2928,46 @@ impl<'a> BetaAdminUsersApi<'a> {
             .await
     }
 
+    /// Get User Workspaces
+    ///
+    /// Every page of [`Self::get_workspaces`], as a stream. Requests page after page, from the given `page` (default 1), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/admin/users/{user_id}/workspaces`, operation `users_api_admin_users_get_user_workspaces`. Calls [`HttpClient::users_api_admin_users_get_user_workspaces`].
+    pub fn get_workspaces_paginated(
+        self,
+        user_id: impl AsRef<str>,
+        page: Option<i64>,
+        page_size: Option<i64>,
+    ) -> PageStream<
+        'a,
+        AdminUserWorkspacesOUT,
+        ApiOpError<UsersApiAdminUsersGetUserWorkspacesApiError>,
+    > {
+        let pagination_client = self.client;
+        let user_id = user_id.as_ref().to_owned();
+        let pages =
+            futures_util::stream::try_unfold(Some(page.unwrap_or(1)), move |pagination_state| {
+                let (user_id, page_size) = (user_id.clone(), page_size.clone());
+                async move {
+                    let Some(page) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .users_api_admin_users_get_user_workspaces(
+                            user_id.as_str(),
+                            Some(page),
+                            page_size,
+                        )
+                        .await?;
+                    if pagination_page.items.len() == 0 {
+                        return Ok(None);
+                    }
+                    Ok(Some((pagination_page, Some(page + 1))))
+                }
+            });
+        page_stream(pages)
+    }
+
     /// Invite Users
     ///
     /// Invite users to the Organization.
@@ -2543,6 +3078,56 @@ impl<'a> BetaAdminUsersApi<'a> {
         self.client.users_api_admin_users_get_users_builder()
     }
 
+    /// Get Users
+    ///
+    /// Every page of [`Self::list`], as a stream. Follows `next_cursor` until the response has none. The first request uses the given `cursor`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/admin/users`, operation `users_api_admin_users_get_users`. Calls [`HttpClient::users_api_admin_users_get_users`].
+    pub fn list_paginated(
+        self,
+        page: Option<i64>,
+        page_size: Option<i64>,
+        cursor: Option<impl AsRef<str>>,
+        email: Option<impl AsRef<str>>,
+        include_inactive: Option<bool>,
+    ) -> PageStream<'a, OrganizationAdminUsersOUT, ApiOpError<UsersApiAdminUsersGetUsersApiError>>
+    {
+        let pagination_client = self.client;
+        let email = email.map(|value| value.as_ref().to_owned());
+        let pages = futures_util::stream::try_unfold(
+            Some(cursor.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (page, page_size, email, include_inactive) = (
+                    page.clone(),
+                    page_size.clone(),
+                    email.clone(),
+                    include_inactive.clone(),
+                );
+                async move {
+                    let Some(cursor) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .users_api_admin_users_get_users(
+                            page,
+                            page_size,
+                            cursor.as_deref(),
+                            email.as_deref(),
+                            include_inactive,
+                        )
+                        .await?;
+                    let next = pagination_page
+                        .next_cursor
+                        .clone()
+                        .flatten()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
+    }
+
     /// Reactivate User
     ///
     /// Reactivate a deactivated user whose email address is on one of the Organization's verified domains: give
@@ -2598,19 +3183,14 @@ impl<'a> BetaAdminVibeCodeAnalyticsApi<'a> {
     ///
     /// Get Vibe Code usage for the Organization.
     ///
-    /// `GET /v1/admin/analytics/vibe/code/usage/by_organization`, operation `get_organization_stats_v1_admin_analytics_vibe_code_usage_by_organization`. Calls [`HttpClient::get_organization_stats_v1_admin_analytics_vibe_code_usage_by_organization`].
+    /// `GET /v1/admin/analytics/vibe/code/usage/by_organization`, operation `get_organization_stats`. Calls [`HttpClient::get_organization_stats`].
     pub async fn get_organization_stats(
         self,
         start_time: i64,
         end_time: i64,
-    ) -> Result<
-        VibeOrganizationStatsOUT,
-        ApiOpError<GetOrganizationStatsV1AdminAnalyticsVibeCodeUsageByOrganizationApiError>,
-    > {
+    ) -> Result<VibeOrganizationStatsOUT, ApiOpError<GetOrganizationStatsApiError>> {
         self.client
-            .get_organization_stats_v1_admin_analytics_vibe_code_usage_by_organization(
-                start_time, end_time,
-            )
+            .get_organization_stats(start_time, end_time)
             .await
     }
 
@@ -2618,22 +3198,15 @@ impl<'a> BetaAdminVibeCodeAnalyticsApi<'a> {
     ///
     /// Get Vibe Code usage for a Workspace.
     ///
-    /// `GET /v1/admin/analytics/vibe/code/usage/by_workspace`, operation `get_workspace_stats_v1_admin_analytics_vibe_code_usage_by_workspace`. Calls [`HttpClient::get_workspace_stats_v1_admin_analytics_vibe_code_usage_by_workspace`].
+    /// `GET /v1/admin/analytics/vibe/code/usage/by_workspace`, operation `get_workspace_stats`. Calls [`HttpClient::get_workspace_stats`].
     pub async fn get_workspace_stats(
         self,
         start_time: i64,
         end_time: i64,
         workspace_id: Option<impl AsRef<str>>,
-    ) -> Result<
-        VibeWorkspaceStatsOUT,
-        ApiOpError<GetWorkspaceStatsV1AdminAnalyticsVibeCodeUsageByWorkspaceApiError>,
-    > {
+    ) -> Result<VibeWorkspaceStatsOUT, ApiOpError<GetWorkspaceStatsApiError>> {
         self.client
-            .get_workspace_stats_v1_admin_analytics_vibe_code_usage_by_workspace(
-                start_time,
-                end_time,
-                workspace_id,
-            )
+            .get_workspace_stats(start_time, end_time, workspace_id)
             .await
     }
 }
@@ -2649,42 +3222,28 @@ impl<'a> BetaAdminVibeWorkAnalyticsApi<'a> {
     ///
     /// Get Vibe Work usage by agent for a time range.
     ///
-    /// `GET /v1/admin/analytics/vibe/work/usage/by_agent_stats`, operation `get_by_agent_stats_v1_admin_analytics_vibe_work_usage_by_agent_stats`. Calls [`HttpClient::get_by_agent_stats_v1_admin_analytics_vibe_work_usage_by_agent_stats`].
+    /// `GET /v1/admin/analytics/vibe/work/usage/by_agent_stats`, operation `get_by_agent_stats`. Calls [`HttpClient::get_by_agent_stats`].
     pub async fn get_by_agent_stats(
         self,
         start_time: i64,
         end_time: i64,
-    ) -> Result<
-        VibeWorkByAgentStatsOUT,
-        ApiOpError<GetByAgentStatsV1AdminAnalyticsVibeWorkUsageByAgentStatsApiError>,
-    > {
-        self.client
-            .get_by_agent_stats_v1_admin_analytics_vibe_work_usage_by_agent_stats(
-                start_time, end_time,
-            )
-            .await
+    ) -> Result<VibeWorkByAgentStatsOUT, ApiOpError<GetByAgentStatsApiError>> {
+        self.client.get_by_agent_stats(start_time, end_time).await
     }
 
     /// Usage over time
     ///
     /// Get Vibe Work usage over time.
     ///
-    /// `GET /v1/admin/analytics/vibe/work/usage/by_time_stats`, operation `get_by_time_stats_v1_admin_analytics_vibe_work_usage_by_time_stats`. Calls [`HttpClient::get_by_time_stats_v1_admin_analytics_vibe_work_usage_by_time_stats`].
+    /// `GET /v1/admin/analytics/vibe/work/usage/by_time_stats`, operation `get_by_time_stats`. Calls [`HttpClient::get_by_time_stats`].
     pub async fn get_by_time_stats(
         self,
         start_time: i64,
         end_time: i64,
         granularity: Option<impl AsRef<str>>,
-    ) -> Result<
-        VibeWorkByTimeStatsOUT,
-        ApiOpError<GetByTimeStatsV1AdminAnalyticsVibeWorkUsageByTimeStatsApiError>,
-    > {
+    ) -> Result<VibeWorkByTimeStatsOUT, ApiOpError<GetByTimeStatsApiError>> {
         self.client
-            .get_by_time_stats_v1_admin_analytics_vibe_work_usage_by_time_stats(
-                start_time,
-                end_time,
-                granularity,
-            )
+            .get_by_time_stats(start_time, end_time, granularity)
             .await
     }
 
@@ -2692,20 +3251,13 @@ impl<'a> BetaAdminVibeWorkAnalyticsApi<'a> {
     ///
     /// Get Vibe Work usage by user for a time range.
     ///
-    /// `GET /v1/admin/analytics/vibe/work/usage/by_user_stats`, operation `get_by_user_stats_v1_admin_analytics_vibe_work_usage_by_user_stats`. Calls [`HttpClient::get_by_user_stats_v1_admin_analytics_vibe_work_usage_by_user_stats`].
+    /// `GET /v1/admin/analytics/vibe/work/usage/by_user_stats`, operation `get_by_user_stats`. Calls [`HttpClient::get_by_user_stats`].
     pub async fn get_by_user_stats(
         self,
         start_time: i64,
         end_time: i64,
-    ) -> Result<
-        VibeWorkByUserStatsOUT,
-        ApiOpError<GetByUserStatsV1AdminAnalyticsVibeWorkUsageByUserStatsApiError>,
-    > {
-        self.client
-            .get_by_user_stats_v1_admin_analytics_vibe_work_usage_by_user_stats(
-                start_time, end_time,
-            )
-            .await
+    ) -> Result<VibeWorkByUserStatsOUT, ApiOpError<GetByUserStatsApiError>> {
+        self.client.get_by_user_stats(start_time, end_time).await
     }
 }
 
@@ -2810,6 +3362,46 @@ impl<'a> BetaAdminWorkspacesApi<'a> {
             .users_api_admin_workspaces_get_workspaces_builder()
     }
 
+    /// Get Workspaces
+    ///
+    /// Every page of [`Self::list`], as a stream. Requests page after page, from the given `page` (default 1), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/admin/workspaces`, operation `users_api_admin_workspaces_get_workspaces`. Calls [`HttpClient::users_api_admin_workspaces_get_workspaces`].
+    pub fn list_paginated(
+        self,
+        page: Option<i64>,
+        page_size: Option<i64>,
+        is_archived: Option<bool>,
+        search: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, WorkspacesOut, ApiOpError<UsersApiAdminWorkspacesGetWorkspacesApiError>>
+    {
+        let pagination_client = self.client;
+        let search = search.map(|value| value.as_ref().to_owned());
+        let pages =
+            futures_util::stream::try_unfold(Some(page.unwrap_or(1)), move |pagination_state| {
+                let (page_size, is_archived, search) =
+                    (page_size.clone(), is_archived.clone(), search.clone());
+                async move {
+                    let Some(page) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .users_api_admin_workspaces_get_workspaces(
+                            Some(page),
+                            page_size,
+                            is_archived,
+                            search.as_deref(),
+                        )
+                        .await?;
+                    if pagination_page.items.len() == 0 {
+                        return Ok(None);
+                    }
+                    Ok(Some((pagination_page, Some(page + 1))))
+                }
+            });
+        page_stream(pages)
+    }
+
     /// List Workspace Users
     ///
     /// List the members of a Workspace, direct or through a group, with their roles.
@@ -2831,6 +3423,52 @@ impl<'a> BetaAdminWorkspacesApi<'a> {
                 include_inactive,
             )
             .await
+    }
+
+    /// List Workspace Users
+    ///
+    /// Every page of [`Self::list_users`], as a stream. Requests page after page, from the given `page` (default 1), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/admin/workspaces/{workspace_uuid}/users`, operation `users_api_admin_workspaces_list_workspace_users`. Calls [`HttpClient::users_api_admin_workspaces_list_workspace_users`].
+    pub fn list_users_paginated(
+        self,
+        workspace_uuid: impl AsRef<str>,
+        page: Option<i64>,
+        page_size: Option<i64>,
+        include_inactive: Option<bool>,
+    ) -> PageStream<
+        'a,
+        AdminWorkspaceUsersOUT,
+        ApiOpError<UsersApiAdminWorkspacesListWorkspaceUsersApiError>,
+    > {
+        let pagination_client = self.client;
+        let workspace_uuid = workspace_uuid.as_ref().to_owned();
+        let pages =
+            futures_util::stream::try_unfold(Some(page.unwrap_or(1)), move |pagination_state| {
+                let (workspace_uuid, page_size, include_inactive) = (
+                    workspace_uuid.clone(),
+                    page_size.clone(),
+                    include_inactive.clone(),
+                );
+                async move {
+                    let Some(page) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .users_api_admin_workspaces_list_workspace_users(
+                            workspace_uuid.as_str(),
+                            Some(page),
+                            page_size,
+                            include_inactive,
+                        )
+                        .await?;
+                    if pagination_page.items.len() == 0 {
+                        return Ok(None);
+                    }
+                    Ok(Some((pagination_page, Some(page + 1))))
+                }
+            });
+        page_stream(pages)
     }
 
     /// Remove Users Workspaces
@@ -3048,6 +3686,131 @@ impl<'a> BetaAgentsApi<'a> {
         self.client.agents_api_v1_agents_list_pages_builder()
     }
 
+    /// List agent entities, cursor-paginated.
+    ///
+    /// Every page of [`Self::list_pages`], as a stream. Follows `next_page_token` until the response has none. The first request uses the given `page_token`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/agents/pages`, operation `agents_api_v1_agents_list_pages`. Calls [`HttpClient::agents_api_v1_agents_list_pages`].
+    pub fn list_pages_paginated(
+        self,
+        page_size: Option<i64>,
+        deployment_chat: Option<impl AsRef<str>>,
+        sources: Option<impl AsRef<str>>,
+        name: Option<impl AsRef<str>>,
+        search: Option<impl AsRef<str>>,
+        id: Option<impl AsRef<str>>,
+        metadata: Option<impl AsRef<str>>,
+        page_token: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, AgentListPage, ApiOpError<AgentsApiV1AgentsListPagesApiError>> {
+        let pagination_client = self.client;
+        let deployment_chat = deployment_chat.map(|value| value.as_ref().to_owned());
+        let sources = sources.map(|value| value.as_ref().to_owned());
+        let name = name.map(|value| value.as_ref().to_owned());
+        let search = search.map(|value| value.as_ref().to_owned());
+        let id = id.map(|value| value.as_ref().to_owned());
+        let metadata = metadata.map(|value| value.as_ref().to_owned());
+        let pages = futures_util::stream::try_unfold(
+            Some(page_token.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (page_size, deployment_chat, sources, name, search, id, metadata) = (
+                    page_size.clone(),
+                    deployment_chat.clone(),
+                    sources.clone(),
+                    name.clone(),
+                    search.clone(),
+                    id.clone(),
+                    metadata.clone(),
+                );
+                async move {
+                    let Some(page_token) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .agents_api_v1_agents_list_pages(
+                            page_size,
+                            deployment_chat.as_deref(),
+                            sources.as_deref(),
+                            name.as_deref(),
+                            search.as_deref(),
+                            id.as_deref(),
+                            metadata.as_deref(),
+                            page_token.as_deref(),
+                        )
+                        .await?;
+                    let next = pagination_page
+                        .next_page_token
+                        .clone()
+                        .flatten()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
+    }
+
+    /// List agent entities.
+    ///
+    /// Every page of [`Self::list`], as a stream. Requests page after page, from the given `page` (default 0), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/agents`, operation `agents_api_v1_agents_list`. Calls [`HttpClient::agents_api_v1_agents_list`].
+    #[deprecated(note = "Some features such as agent sharing are not supported by this endpoint.")]
+    #[allow(deprecated)]
+    pub fn list_paginated(
+        self,
+        page: Option<i64>,
+        page_size: Option<i64>,
+        deployment_chat: Option<impl AsRef<str>>,
+        sources: Option<impl AsRef<str>>,
+        name: Option<impl AsRef<str>>,
+        search: Option<impl AsRef<str>>,
+        id: Option<impl AsRef<str>>,
+        metadata: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, AgentsApiV1AgentsListResponse, ApiOpError<AgentsApiV1AgentsListApiError>>
+    {
+        let pagination_client = self.client;
+        let deployment_chat = deployment_chat.map(|value| value.as_ref().to_owned());
+        let sources = sources.map(|value| value.as_ref().to_owned());
+        let name = name.map(|value| value.as_ref().to_owned());
+        let search = search.map(|value| value.as_ref().to_owned());
+        let id = id.map(|value| value.as_ref().to_owned());
+        let metadata = metadata.map(|value| value.as_ref().to_owned());
+        let pages =
+            futures_util::stream::try_unfold(Some(page.unwrap_or(0)), move |pagination_state| {
+                let (page_size, deployment_chat, sources, name, search, id, metadata) = (
+                    page_size.clone(),
+                    deployment_chat.clone(),
+                    sources.clone(),
+                    name.clone(),
+                    search.clone(),
+                    id.clone(),
+                    metadata.clone(),
+                );
+                async move {
+                    let Some(page) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .agents_api_v1_agents_list(
+                            Some(page),
+                            page_size,
+                            deployment_chat.as_deref(),
+                            sources.as_deref(),
+                            name.as_deref(),
+                            search.as_deref(),
+                            id.as_deref(),
+                            metadata.as_deref(),
+                        )
+                        .await?;
+                    if pagination_page.len() == 0 {
+                        return Ok(None);
+                    }
+                    Ok(Some((pagination_page, Some(page + 1))))
+                }
+            });
+        page_stream(pages)
+    }
+
     /// List all aliases for an agent.
     ///
     /// Retrieve all version aliases for a specific agent.
@@ -3082,6 +3845,46 @@ impl<'a> BetaAgentsApi<'a> {
         self.client
             .agents_api_v1_agents_list_versions(agent_id, page, page_size)
             .await
+    }
+
+    /// List all versions of an agent.
+    ///
+    /// Every page of [`Self::list_versions`], as a stream. Requests page after page, from the given `page` (default 0), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/agents/{agent_id}/versions`, operation `agents_api_v1_agents_list_versions`. Calls [`HttpClient::agents_api_v1_agents_list_versions`].
+    pub fn list_versions_paginated(
+        self,
+        agent_id: impl AsRef<str>,
+        page: Option<i64>,
+        page_size: Option<i64>,
+    ) -> PageStream<
+        'a,
+        AgentsApiV1AgentsListVersionsResponse,
+        ApiOpError<AgentsApiV1AgentsListVersionsApiError>,
+    > {
+        let pagination_client = self.client;
+        let agent_id = agent_id.as_ref().to_owned();
+        let pages =
+            futures_util::stream::try_unfold(Some(page.unwrap_or(0)), move |pagination_state| {
+                let (agent_id, page_size) = (agent_id.clone(), page_size.clone());
+                async move {
+                    let Some(page) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .agents_api_v1_agents_list_versions(
+                            agent_id.as_str(),
+                            Some(page),
+                            page_size,
+                        )
+                        .await?;
+                    if pagination_page.len() == 0 {
+                        return Ok(None);
+                    }
+                    Ok(Some((pagination_page, Some(page + 1))))
+                }
+            });
+        page_stream(pages)
     }
 
     /// Update an agent entity.
@@ -3583,73 +4386,51 @@ impl<'a> BetaContextSearchIndexesApi<'a> {
     ///
     /// Reserves a managed search index and starts asynchronous backing-table provisioning. Poll the returned Location until status is ready or failed.
     ///
-    /// `POST /v1/context/search-indexes`, operation `create_index_v1_context_search_indexes_post`. Calls [`HttpClient::create_index_v1_context_search_indexes_post`].
+    /// `POST /v1/context/search-indexes`, operation `create_index`. Calls [`HttpClient::create_index`].
     pub async fn create(
         self,
         request: CreateManagedIndexRequest,
-    ) -> Result<ManagedIndexResponse, ApiOpError<CreateIndexV1ContextSearchIndexesPostApiError>>
-    {
-        self.client
-            .create_index_v1_context_search_indexes_post(request)
-            .await
+    ) -> Result<ManagedIndexResponse, ApiOpError<CreateIndexApiError>> {
+        self.client.create_index(request).await
     }
 
     /// Delete a managed index
     ///
     /// Marks the managed search index for deletion and returns it with status deleting. The backing table is dropped asynchronously; poll the index until it returns 404.
     ///
-    /// `DELETE /v1/context/search-indexes/{index_name}`, operation `delete_index_v1_context_search_indexes__index_name__delete`. Calls [`HttpClient::delete_index_v1_context_search_indexes_index_name_delete`].
+    /// `DELETE /v1/context/search-indexes/{index_name}`, operation `delete_index`. Calls [`HttpClient::delete_index`].
     pub async fn delete(
         self,
         index_name: impl AsRef<str>,
-    ) -> Result<
-        DeleteManagedIndexResponse,
-        ApiOpError<DeleteIndexV1ContextSearchIndexesIndexNameDeleteApiError>,
-    > {
-        self.client
-            .delete_index_v1_context_search_indexes_index_name_delete(index_name)
-            .await
+    ) -> Result<DeleteManagedIndexResponse, ApiOpError<DeleteIndexApiError>> {
+        self.client.delete_index(index_name).await
     }
 
     /// Delete documents from a managed index
     ///
     /// Deletes the given documents by id. Returns the ids actually removed and, in `missing`, any requested ids that were not present.
     ///
-    /// `DELETE /v1/context/search-indexes/{index_name}/documents`, operation `delete_documents_v1_context_search_indexes__index_name__documents_delete`. Calls [`HttpClient::delete_documents_v1_context_search_indexes_index_name_documents_delete`].
+    /// `DELETE /v1/context/search-indexes/{index_name}/documents`, operation `delete_documents`. Calls [`HttpClient::delete_documents`].
     pub async fn delete_documents(
         self,
         index_name: impl AsRef<str>,
         request: DeleteDocumentsRequest,
-    ) -> Result<
-        DeleteDocumentsResponse,
-        ApiOpError<DeleteDocumentsV1ContextSearchIndexesIndexNameDocumentsDeleteApiError>,
-    > {
-        self.client
-            .delete_documents_v1_context_search_indexes_index_name_documents_delete(
-                index_name, request,
-            )
-            .await
+    ) -> Result<DeleteDocumentsResponse, ApiOpError<DeleteDocumentsApiError>> {
+        self.client.delete_documents(index_name, request).await
     }
 
     /// Delete the documents of a search index that match a filter
     ///
     /// Deletes every document with at least one chunk matching `filter`, in `document_id` order, up to 1000 documents per request. The filter takes the same form as a search filter. While `has_more` is true, send the request again to delete the next documents.
     ///
-    /// `POST /v1/context/search-indexes/{index_name}/documents/delete`, operation `delete_documents_by_filter_v1_context_search_indexes__index_name__documents_delete_post`. Calls [`HttpClient::delete_documents_by_filter_v1_context_search_indexes_index_name_documents_delete_post`].
+    /// `POST /v1/context/search-indexes/{index_name}/documents/delete`, operation `delete_documents_by_filter`. Calls [`HttpClient::delete_documents_by_filter`].
     pub async fn delete_documents_by_filter(
         self,
         index_name: impl AsRef<str>,
         request: DeleteDocumentsByFilterRequest,
-    ) -> Result<
-        DeleteDocumentsByFilterResponse,
-        ApiOpError<
-            DeleteDocumentsByFilterV1ContextSearchIndexesIndexNameDocumentsDeletePostApiError,
-        >,
-    > {
+    ) -> Result<DeleteDocumentsByFilterResponse, ApiOpError<DeleteDocumentsByFilterApiError>> {
         self.client
-            .delete_documents_by_filter_v1_context_search_indexes_index_name_documents_delete_post(
-                index_name, request,
-            )
+            .delete_documents_by_filter(index_name, request)
             .await
     }
 
@@ -3663,107 +4444,89 @@ impl<'a> BetaContextSearchIndexesApi<'a> {
     /// If force is true, regenerate the requested language even if a summary
     /// already exists.
     ///
-    /// `POST /v1/context/search-indexes/{index_name}/summary_field/{language}`, operation `generate_managed_index_summary_post_v1_context_search_indexes__index_name__summary_field__language__post`. Calls [`HttpClient::generate_managed_index_summary_post_v1_context_search_indexes_index_name_summary_field_language_post`].
-    pub async fn generate_managed_summary(self, language: GenerateManagedIndexSummaryPostV1ContextSearchIndexesIndexNameSummaryFieldLanguagePostLanguage, index_name: impl AsRef < str >, force: Option < bool >) -> Result < () , ApiOpError < GenerateManagedIndexSummaryPostV1ContextSearchIndexesIndexNameSummaryFieldLanguagePostApiError > >{
-        self.client.generate_managed_index_summary_post_v1_context_search_indexes_index_name_summary_field_language_post(language, index_name, force).await
+    /// `POST /v1/context/search-indexes/{index_name}/summary_field/{language}`, operation `generate_managed_index_summary_post`. Calls [`HttpClient::generate_managed_index_summary_post`].
+    pub async fn generate_managed_summary(
+        self,
+        language: GenerateManagedIndexSummaryPostLanguage,
+        index_name: impl AsRef<str>,
+        force: Option<bool>,
+    ) -> Result<(), ApiOpError<GenerateManagedIndexSummaryPostApiError>> {
+        self.client
+            .generate_managed_index_summary_post(language, index_name, force)
+            .await
     }
 
     /// Get a managed index
     ///
     /// Returns the managed search index with the given name.
     ///
-    /// `GET /v1/context/search-indexes/{index_name}`, operation `get_index_v1_context_search_indexes__index_name__get`. Calls [`HttpClient::get_index_v1_context_search_indexes_index_name_get`].
+    /// `GET /v1/context/search-indexes/{index_name}`, operation `get_index`. Calls [`HttpClient::get_index`].
     pub async fn get(
         self,
         index_name: impl AsRef<str>,
-    ) -> Result<ManagedIndexResponse, ApiOpError<GetIndexV1ContextSearchIndexesIndexNameGetApiError>>
-    {
-        self.client
-            .get_index_v1_context_search_indexes_index_name_get(index_name)
-            .await
+    ) -> Result<ManagedIndexResponse, ApiOpError<GetIndexApiError>> {
+        self.client.get_index(index_name).await
     }
 
     /// Get a single chunk by id
     ///
     /// Returns a single chunk by its canonical id. A 404 means no chunk with that id exists in the index.
     ///
-    /// `GET /v1/context/search-indexes/{index_name}/chunks/{chunk_id}`, operation `get_chunk_index_v1_context_search_indexes__index_name__chunks__chunk_id__get`. Calls [`HttpClient::get_chunk_index_v1_context_search_indexes_index_name_chunks_chunk_id_get`].
+    /// `GET /v1/context/search-indexes/{index_name}/chunks/{chunk_id}`, operation `get_chunk_index`. Calls [`HttpClient::get_chunk_index`].
     pub async fn get_chunk(
         self,
         index_name: impl AsRef<str>,
         chunk_id: impl AsRef<str>,
-    ) -> Result<
-        NavigationResponse,
-        ApiOpError<GetChunkIndexV1ContextSearchIndexesIndexNameChunksChunkIdGetApiError>,
-    > {
-        self.client
-            .get_chunk_index_v1_context_search_indexes_index_name_chunks_chunk_id_get(
-                index_name, chunk_id,
-            )
-            .await
+    ) -> Result<NavigationResponse, ApiOpError<GetChunkIndexApiError>> {
+        self.client.get_chunk_index(index_name, chunk_id).await
     }
 
     /// Get Managed Index Summary
     ///
     /// Retrieve the summary field for a managed index if it exists
     ///
-    /// `GET /v1/context/search-indexes/{index_name}/summary_field/{language}`, operation `get_managed_index_summary_v1_context_search_indexes__index_name__summary_field__language__get`. Calls [`HttpClient::get_managed_index_summary_v1_context_search_indexes_index_name_summary_field_language_get`].
+    /// `GET /v1/context/search-indexes/{index_name}/summary_field/{language}`, operation `get_managed_index_summary`. Calls [`HttpClient::get_managed_index_summary`].
     pub async fn get_managed_summary(
         self,
-        language: GetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguageGetLanguage,
+        language: GetManagedIndexSummaryLanguage,
         index_name: impl AsRef<str>,
-    ) -> Result<
-        GetSummaryResponseSummary,
-        ApiOpError<
-            GetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguageGetApiError,
-        >,
-    > {
-        self.client.get_managed_index_summary_v1_context_search_indexes_index_name_summary_field_language_get(language, index_name).await
+    ) -> Result<GetSummaryResponseSummary, ApiOpError<GetManagedIndexSummaryApiError>> {
+        self.client
+            .get_managed_index_summary(language, index_name)
+            .await
     }
 
     /// Grep for a pattern within a source
     ///
     /// Lexical substring match within a single source, in reading order. PHRASE mode matches the pattern literally (whitespace-sensitive, case-insensitive); TERM mode requires every whitespace-split token present in any order. A 200 with an empty list means the source exists but no chunk matched; a 404 means the source has no chunks at all.
     ///
-    /// `POST /v1/context/search-indexes/{index_name}/grep`, operation `grep_index_v1_context_search_indexes__index_name__grep_post`. Calls [`HttpClient::grep_index_v1_context_search_indexes_index_name_grep_post`].
+    /// `POST /v1/context/search-indexes/{index_name}/grep`, operation `grep_index`. Calls [`HttpClient::grep_index`].
     pub async fn grep(
         self,
         index_name: impl AsRef<str>,
         request: GrepRequest,
-    ) -> Result<
-        NavigationResponse,
-        ApiOpError<GrepIndexV1ContextSearchIndexesIndexNameGrepPostApiError>,
-    > {
-        self.client
-            .grep_index_v1_context_search_indexes_index_name_grep_post(index_name, request)
-            .await
+    ) -> Result<NavigationResponse, ApiOpError<GrepIndexApiError>> {
+        self.client.grep_index(index_name, request).await
     }
 
     /// Ingest documents into a managed index
     ///
     /// Validates and persists documents. Returns 200 with each document reported as accepted or rejected in the response body, or 403 once the index holds its limit of chunks.
     ///
-    /// `POST /v1/context/search-indexes/{index_name}/documents`, operation `ingest_documents_v1_context_search_indexes__index_name__documents_post`. Calls [`HttpClient::ingest_documents_v1_context_search_indexes_index_name_documents_post`].
+    /// `POST /v1/context/search-indexes/{index_name}/documents`, operation `ingest_documents`. Calls [`HttpClient::ingest_documents`].
     pub async fn ingest_documents(
         self,
         index_name: impl AsRef<str>,
         request: IngestDocumentsRequest,
-    ) -> Result<
-        IngestDocumentsResponse,
-        ApiOpError<IngestDocumentsV1ContextSearchIndexesIndexNameDocumentsPostApiError>,
-    > {
-        self.client
-            .ingest_documents_v1_context_search_indexes_index_name_documents_post(
-                index_name, request,
-            )
-            .await
+    ) -> Result<IngestDocumentsResponse, ApiOpError<IngestDocumentsApiError>> {
+        self.client.ingest_documents(index_name, request).await
     }
 
     /// List managed indexes
     ///
     /// Lists all managed search indexes for the current workspace.
     ///
-    /// `GET /v1/context/search-indexes`, operation `list_indexes_v1_context_search_indexes_get`. Calls [`HttpClient::list_indexes_v1_context_search_indexes_get`].
+    /// `GET /v1/context/search-indexes`, operation `list_indexes`. Calls [`HttpClient::list_indexes`].
     pub async fn list(
         self,
         page_size: Option<i64>,
@@ -3771,12 +4534,9 @@ impl<'a> BetaContextSearchIndexesApi<'a> {
         name: Option<impl AsRef<str>>,
         status: Option<impl AsRef<str>>,
         creator_id: Option<impl AsRef<str>>,
-    ) -> Result<ListManagedIndexesResponse, ApiOpError<ListIndexesV1ContextSearchIndexesGetApiError>>
-    {
+    ) -> Result<ListManagedIndexesResponse, ApiOpError<ListIndexesApiError>> {
         self.client
-            .list_indexes_v1_context_search_indexes_get(
-                page_size, page_token, name, status, creator_id,
-            )
+            .list_indexes(page_size, page_token, name, status, creator_id)
             .await
     }
 
@@ -3784,136 +4544,156 @@ impl<'a> BetaContextSearchIndexesApi<'a> {
     ///
     /// Lists all managed search indexes for the current workspace.
     ///
-    /// `GET /v1/context/search-indexes`, operation `list_indexes_v1_context_search_indexes_get`. Calls [`HttpClient::list_indexes_v1_context_search_indexes_get_builder`].
-    pub fn list_builder(self) -> ListIndexesV1ContextSearchIndexesGetBuilder<'a> {
-        self.client
-            .list_indexes_v1_context_search_indexes_get_builder()
+    /// `GET /v1/context/search-indexes`, operation `list_indexes`. Calls [`HttpClient::list_indexes_builder`].
+    pub fn list_builder(self) -> ListIndexesBuilder<'a> {
+        self.client.list_indexes_builder()
+    }
+
+    /// List managed indexes
+    ///
+    /// Every page of [`Self::list`], as a stream. Follows `next_page_token` until the response has none. The first request uses the given `page_token`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/context/search-indexes`, operation `list_indexes`. Calls [`HttpClient::list_indexes`].
+    pub fn list_paginated(
+        self,
+        page_size: Option<i64>,
+        page_token: Option<impl AsRef<str>>,
+        name: Option<impl AsRef<str>>,
+        status: Option<impl AsRef<str>>,
+        creator_id: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, ListManagedIndexesResponse, ApiOpError<ListIndexesApiError>> {
+        let pagination_client = self.client;
+        let name = name.map(|value| value.as_ref().to_owned());
+        let status = status.map(|value| value.as_ref().to_owned());
+        let creator_id = creator_id.map(|value| value.as_ref().to_owned());
+        let pages = futures_util::stream::try_unfold(
+            Some(page_token.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (page_size, name, status, creator_id) = (
+                    page_size.clone(),
+                    name.clone(),
+                    status.clone(),
+                    creator_id.clone(),
+                );
+                async move {
+                    let Some(page_token) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .list_indexes(
+                            page_size,
+                            page_token.as_deref(),
+                            name.as_deref(),
+                            status.as_deref(),
+                            creator_id.as_deref(),
+                        )
+                        .await?;
+                    let next = pagination_page
+                        .next_page_token
+                        .clone()
+                        .flatten()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
     }
 
     /// Navigate to adjacent chunks
     ///
     /// Returns the chunks adjacent to a position within a source, in reading order. NEXT fetches chunks at or after the end offset; PREVIOUS fetches chunks before the start offset. A 200 with an empty list means the source exists but no chunk falls in the requested direction; a 404 means the source has no chunks at all.
     ///
-    /// `POST /v1/context/search-indexes/{index_name}/navigate`, operation `navigate_index_v1_context_search_indexes__index_name__navigate_post`. Calls [`HttpClient::navigate_index_v1_context_search_indexes_index_name_navigate_post`].
+    /// `POST /v1/context/search-indexes/{index_name}/navigate`, operation `navigate_index`. Calls [`HttpClient::navigate_index`].
     pub async fn navigate(
         self,
         index_name: impl AsRef<str>,
         request: NavigateRequest,
-    ) -> Result<
-        NavigationResponse,
-        ApiOpError<NavigateIndexV1ContextSearchIndexesIndexNameNavigatePostApiError>,
-    > {
-        self.client
-            .navigate_index_v1_context_search_indexes_index_name_navigate_post(index_name, request)
-            .await
+    ) -> Result<NavigationResponse, ApiOpError<NavigateIndexApiError>> {
+        self.client.navigate_index(index_name, request).await
     }
 
     /// Read chunks within a span
     ///
     /// Returns the chunks of a source whose span falls within [start_offset, end_offset). Either bound may be omitted to leave that side open. A 200 with an empty list means the source exists but no chunk falls in the range; a 404 means the source has no chunks at all.
     ///
-    /// `POST /v1/context/search-indexes/{index_name}/read`, operation `read_index_v1_context_search_indexes__index_name__read_post`. Calls [`HttpClient::read_index_v1_context_search_indexes_index_name_read_post`].
+    /// `POST /v1/context/search-indexes/{index_name}/read`, operation `read_index`. Calls [`HttpClient::read_index`].
     pub async fn read(
         self,
         index_name: impl AsRef<str>,
         request: ReadRequest,
-    ) -> Result<
-        NavigationResponse,
-        ApiOpError<ReadIndexV1ContextSearchIndexesIndexNameReadPostApiError>,
-    > {
-        self.client
-            .read_index_v1_context_search_indexes_index_name_read_post(index_name, request)
-            .await
+    ) -> Result<NavigationResponse, ApiOpError<ReadIndexApiError>> {
+        self.client.read_index(index_name, request).await
     }
 
     /// Read chunks within a span
     ///
     /// Returns the chunks of a source whose span falls within [start_offset, end_offset). Either bound may be omitted to leave that side open. A 200 with an empty list means the source exists but no chunk falls in the range; a 404 means the source has no chunks at all.
     ///
-    /// `POST /v1/context/search-indexes/{index_name}/read`, operation `read_index_v1_context_search_indexes__index_name__read_post`. Calls [`HttpClient::read_index_v1_context_search_indexes_index_name_read_post_builder`].
+    /// `POST /v1/context/search-indexes/{index_name}/read`, operation `read_index`. Calls [`HttpClient::read_index_builder`].
     pub fn read_builder(
         self,
         index_name: impl Into<String>,
         source_id: String,
-    ) -> ReadIndexV1ContextSearchIndexesIndexNameReadPostBuilder<'a> {
-        self.client
-            .read_index_v1_context_search_indexes_index_name_read_post_builder(
-                index_name, source_id,
-            )
+    ) -> ReadIndexBuilder<'a> {
+        self.client.read_index_builder(index_name, source_id)
     }
 
     /// Search a managed index
     ///
     /// Runs an approximate-nearest-neighbor vector search over the index and returns matching chunks, closest-first.
     ///
-    /// `POST /v1/context/search-indexes/{index_name}/search`, operation `search_index_v1_context_search_indexes__index_name__search_post`. Calls [`HttpClient::search_index_v1_context_search_indexes_index_name_search_post`].
+    /// `POST /v1/context/search-indexes/{index_name}/search`, operation `search_index`. Calls [`HttpClient::search_index`].
     pub async fn search(
         self,
         index_name: impl AsRef<str>,
         request: SearchRequest,
-    ) -> Result<
-        SearchResponse,
-        ApiOpError<SearchIndexV1ContextSearchIndexesIndexNameSearchPostApiError>,
-    > {
-        self.client
-            .search_index_v1_context_search_indexes_index_name_search_post(index_name, request)
-            .await
+    ) -> Result<SearchResponse, ApiOpError<SearchIndexApiError>> {
+        self.client.search_index(index_name, request).await
     }
 
     /// Set Managed Index Summary
     ///
     /// Update the summary field for a managed index
     ///
-    /// `PUT /v1/context/search-indexes/{index_name}/summary_field/{language}`, operation `set_managed_index_summary_v1_context_search_indexes__index_name__summary_field__language__put`. Calls [`HttpClient::set_managed_index_summary_v1_context_search_indexes_index_name_summary_field_language_put`].
+    /// `PUT /v1/context/search-indexes/{index_name}/summary_field/{language}`, operation `set_managed_index_summary`. Calls [`HttpClient::set_managed_index_summary`].
     pub async fn set_managed_summary(
         self,
-        language: SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutLanguage,
+        language: SetManagedIndexSummaryLanguage,
         index_name: impl AsRef<str>,
         request: UpdateSummaryRequestSummary,
-    ) -> Result<
-        SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutResponse,
-        ApiOpError<
-            SetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguagePutApiError,
-        >,
-    > {
-        self.client.set_managed_index_summary_v1_context_search_indexes_index_name_summary_field_language_put(language, index_name, request).await
+    ) -> Result<SetManagedIndexSummaryResponse, ApiOpError<SetManagedIndexSummaryApiError>> {
+        self.client
+            .set_managed_index_summary(language, index_name, request)
+            .await
     }
 
     /// Update a managed index schema
     ///
     /// Records a new schema for the managed search index and applies it asynchronously. The index keeps serving its current schema until the new one is on disk; poll it until status is ready. Additive only: the new schema must keep every field the current one has.
     ///
-    /// `PUT /v1/context/search-indexes/{index_name}`, operation `update_index_v1_context_search_indexes__index_name__put`. Calls [`HttpClient::update_index_v1_context_search_indexes_index_name_put`].
+    /// `PUT /v1/context/search-indexes/{index_name}`, operation `update_index`. Calls [`HttpClient::update_index`].
     pub async fn update(
         self,
         index_name: impl AsRef<str>,
         request: UpdateManagedIndexRequest,
     ) -> Result<ManagedIndexResponse, ApiOpError<serde_json::Value>> {
-        self.client
-            .update_index_v1_context_search_indexes_index_name_put(index_name, request)
-            .await
+        self.client.update_index(index_name, request).await
     }
 
     /// Update a document's fields in a managed index
     ///
     /// Sets the given document fields on every chunk of the document, leaving its content, embeddings and other fields as they are. Only fields the index's `document_fields` declare can be set; any other field fails the request with 422, and nothing is written. Ingesting the document again replaces all its chunks, so it drops the values set here unless it carries them.
     ///
-    /// `PATCH /v1/context/search-indexes/{index_name}/documents/{document_id}`, operation `update_document_v1_context_search_indexes__index_name__documents__document_id__patch`. Calls [`HttpClient::update_document_v1_context_search_indexes_index_name_documents_document_id_patch`].
+    /// `PATCH /v1/context/search-indexes/{index_name}/documents/{document_id}`, operation `update_document`. Calls [`HttpClient::update_document`].
     pub async fn update_document(
         self,
         index_name: impl AsRef<str>,
         document_id: impl AsRef<str>,
-        request: UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRequest,
-    ) -> Result<
-        UpdateDocumentResponse,
-        ApiOpError<UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchApiError>,
-    > {
+        request: UpdateDocumentRequestInline,
+    ) -> Result<UpdateDocumentResponse, ApiOpError<UpdateDocumentApiError>> {
         self.client
-            .update_document_v1_context_search_indexes_index_name_documents_document_id_patch(
-                index_name,
-                document_id,
-                request,
-            )
+            .update_document(index_name, document_id, request)
             .await
     }
 }
@@ -4077,6 +4857,46 @@ impl<'a> BetaConversationsApi<'a> {
         self.client
             .agents_api_v1_conversations_list(page, page_size, metadata)
             .await
+    }
+
+    /// List all created conversations.
+    ///
+    /// Every page of [`Self::list`], as a stream. Requests page after page, from the given `page` (default 0), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/conversations`, operation `agents_api_v1_conversations_list`. Calls [`HttpClient::agents_api_v1_conversations_list`].
+    pub fn list_paginated(
+        self,
+        page: Option<i64>,
+        page_size: Option<i64>,
+        metadata: Option<impl AsRef<str>>,
+    ) -> PageStream<
+        'a,
+        AgentsApiV1ConversationsListResponse,
+        ApiOpError<AgentsApiV1ConversationsListApiError>,
+    > {
+        let pagination_client = self.client;
+        let metadata = metadata.map(|value| value.as_ref().to_owned());
+        let pages =
+            futures_util::stream::try_unfold(Some(page.unwrap_or(0)), move |pagination_state| {
+                let (page_size, metadata) = (page_size.clone(), metadata.clone());
+                async move {
+                    let Some(page) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .agents_api_v1_conversations_list(
+                            Some(page),
+                            page_size,
+                            metadata.as_deref(),
+                        )
+                        .await?;
+                    if pagination_page.len() == 0 {
+                        return Ok(None);
+                    }
+                    Ok(Some((pagination_page, Some(page + 1))))
+                }
+            });
+        page_stream(pages)
     }
 
     /// Retrieve all messages in a conversation.
@@ -4360,6 +5180,56 @@ impl<'a> BetaLibrariesApi<'a> {
         self.client.libraries_list_v1_builder()
     }
 
+    /// List all libraries you have access to.
+    ///
+    /// Every page of [`Self::list`], as a stream. Follows `next_page_token` until the response has none. The first request uses the given `page_token`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/libraries`, operation `libraries_list_v1`. Calls [`HttpClient::libraries_list_v1`].
+    pub fn list_paginated(
+        self,
+        page_size: Option<i64>,
+        page_token: Option<impl AsRef<str>>,
+        page: Option<i64>,
+        search: Option<impl AsRef<str>>,
+        filter_owned_by_me: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, ListLibrariesResponse, ApiOpError<LibrariesListV1ApiError>> {
+        let pagination_client = self.client;
+        let search = search.map(|value| value.as_ref().to_owned());
+        let filter_owned_by_me = filter_owned_by_me.map(|value| value.as_ref().to_owned());
+        let pages = futures_util::stream::try_unfold(
+            Some(page_token.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (page_size, page, search, filter_owned_by_me) = (
+                    page_size.clone(),
+                    page.clone(),
+                    search.clone(),
+                    filter_owned_by_me.clone(),
+                );
+                async move {
+                    let Some(page_token) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .libraries_list_v1(
+                            page_size,
+                            page_token.as_deref(),
+                            page,
+                            search.as_deref(),
+                            filter_owned_by_me.as_deref(),
+                        )
+                        .await?;
+                    let next = pagination_page
+                        .next_page_token
+                        .clone()
+                        .flatten()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
+    }
+
     /// Update a library.
     ///
     /// Given a library id, you can update the name and description.
@@ -4586,6 +5456,61 @@ impl<'a> BetaLibrariesDocumentsApi<'a> {
         self.client.libraries_documents_list_v1_builder(library_id)
     }
 
+    /// List documents in a given library.
+    ///
+    /// Every page of [`Self::list`], as a stream. Requests page after page, from the given `page` (default 0), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/libraries/{library_id}/documents`, operation `libraries_documents_list_v1`. Calls [`HttpClient::libraries_documents_list_v1`].
+    pub fn list_paginated(
+        self,
+        library_id: impl AsRef<str>,
+        search: Option<impl AsRef<str>>,
+        page_size: Option<i64>,
+        page: Option<i64>,
+        filters_attributes: Option<impl AsRef<str>>,
+        sort_by: Option<impl AsRef<str>>,
+        sort_order: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, ListDocumentsResponse, ApiOpError<LibrariesDocumentsListV1ApiError>> {
+        let pagination_client = self.client;
+        let library_id = library_id.as_ref().to_owned();
+        let search = search.map(|value| value.as_ref().to_owned());
+        let filters_attributes = filters_attributes.map(|value| value.as_ref().to_owned());
+        let sort_by = sort_by.map(|value| value.as_ref().to_owned());
+        let sort_order = sort_order.map(|value| value.as_ref().to_owned());
+        let pages =
+            futures_util::stream::try_unfold(Some(page.unwrap_or(0)), move |pagination_state| {
+                let (library_id, search, page_size, filters_attributes, sort_by, sort_order) = (
+                    library_id.clone(),
+                    search.clone(),
+                    page_size.clone(),
+                    filters_attributes.clone(),
+                    sort_by.clone(),
+                    sort_order.clone(),
+                );
+                async move {
+                    let Some(page) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .libraries_documents_list_v1(
+                            library_id.as_str(),
+                            search.as_deref(),
+                            page_size,
+                            Some(page),
+                            filters_attributes.as_deref(),
+                            sort_by.as_deref(),
+                            sort_order.as_deref(),
+                        )
+                        .await?;
+                    if pagination_page.data.len() == 0 {
+                        return Ok(None);
+                    }
+                    Ok(Some((pagination_page, Some(page + 1))))
+                }
+            });
+        page_stream(pages)
+    }
+
     /// Update the metadata of a specific document.
     ///
     /// Given a library and a document in that library, update the name and/or attributes of that document.
@@ -4712,136 +5637,100 @@ impl<'a> BetaObservabilityDatasetsApi<'a> {
 
     /// Create a new empty dataset
     ///
-    /// `POST /v1/observability/datasets`, operation `create_dataset_v1_observability_datasets_post`. Calls [`HttpClient::create_dataset_v1_observability_datasets_post`].
+    /// `POST /v1/observability/datasets`, operation `create_dataset`. Calls [`HttpClient::create_dataset`].
     pub async fn create(
         self,
         request: CreateDatasetRequest,
-    ) -> Result<Dataset, ApiOpError<CreateDatasetV1ObservabilityDatasetsPostApiError>> {
-        self.client
-            .create_dataset_v1_observability_datasets_post(request)
-            .await
+    ) -> Result<Dataset, ApiOpError<CreateDatasetApiError>> {
+        self.client.create_dataset(request).await
     }
 
     /// Add a record to the dataset
     ///
-    /// `POST /v1/observability/datasets/{dataset_id}/records`, operation `create_dataset_record_v1_observability_datasets__dataset_id__records_post`. Calls [`HttpClient::create_dataset_record_v1_observability_datasets_dataset_id_records_post`].
+    /// `POST /v1/observability/datasets/{dataset_id}/records`, operation `create_dataset_record`. Calls [`HttpClient::create_dataset_record`].
     pub async fn create_record(
         self,
         dataset_id: impl AsRef<str>,
         request: CreateDatasetRecordRequest,
-    ) -> Result<
-        DatasetRecord,
-        ApiOpError<CreateDatasetRecordV1ObservabilityDatasetsDatasetIdRecordsPostApiError>,
-    > {
-        self.client
-            .create_dataset_record_v1_observability_datasets_dataset_id_records_post(
-                dataset_id, request,
-            )
-            .await
+    ) -> Result<DatasetRecord, ApiOpError<CreateDatasetRecordApiError>> {
+        self.client.create_dataset_record(dataset_id, request).await
     }
 
     /// Add several records to the dataset
     ///
     /// Creates 1 to 100 records in one transaction: if one record is invalid, none is created. Records are returned in the request order.
     ///
-    /// `POST /v1/observability/datasets/{dataset_id}/records/bulk`, operation `create_dataset_records_v1_observability_datasets__dataset_id__records_bulk_post`. Calls [`HttpClient::create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post`].
+    /// `POST /v1/observability/datasets/{dataset_id}/records/bulk`, operation `create_dataset_records`. Calls [`HttpClient::create_dataset_records`].
     pub async fn create_records(
         self,
         dataset_id: impl AsRef<str>,
         request: CreateDatasetRecordsRequest,
-    ) -> Result<
-        CreateDatasetRecordsResponse,
-        ApiOpError<CreateDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsBulkPostApiError>,
-    > {
+    ) -> Result<CreateDatasetRecordsResponse, ApiOpError<CreateDatasetRecordsApiError>> {
         self.client
-            .create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post(
-                dataset_id, request,
-            )
+            .create_dataset_records(dataset_id, request)
             .await
     }
 
     /// Delete a dataset
     ///
-    /// `DELETE /v1/observability/datasets/{dataset_id}`, operation `delete_dataset_v1_observability_datasets__dataset_id__delete`. Calls [`HttpClient::delete_dataset_v1_observability_datasets_dataset_id_delete`].
+    /// `DELETE /v1/observability/datasets/{dataset_id}`, operation `delete_dataset`. Calls [`HttpClient::delete_dataset`].
     pub async fn delete(
         self,
         dataset_id: impl AsRef<str>,
-    ) -> Result<(), ApiOpError<DeleteDatasetV1ObservabilityDatasetsDatasetIdDeleteApiError>> {
-        self.client
-            .delete_dataset_v1_observability_datasets_dataset_id_delete(dataset_id)
-            .await
+    ) -> Result<(), ApiOpError<DeleteDatasetApiError>> {
+        self.client.delete_dataset(dataset_id).await
     }
 
     /// Export to the Files API and retrieve presigned URL to download the resulting JSONL file
     ///
-    /// `GET /v1/observability/datasets/{dataset_id}/exports/to-jsonl`, operation `export_dataset_to_jsonl_v1_observability_datasets__dataset_id__exports_to_jsonl_get`. Calls [`HttpClient::export_dataset_to_jsonl_v1_observability_datasets_dataset_id_exports_to_jsonl_get`].
+    /// `GET /v1/observability/datasets/{dataset_id}/exports/to-jsonl`, operation `export_dataset_to_jsonl`. Calls [`HttpClient::export_dataset_to_jsonl`].
     pub async fn export_to_jsonl(
         self,
         dataset_id: impl AsRef<str>,
-    ) -> Result<
-        ExportDatasetResponse,
-        ApiOpError<ExportDatasetToJsonlV1ObservabilityDatasetsDatasetIdExportsToJsonlGetApiError>,
-    > {
-        self.client
-            .export_dataset_to_jsonl_v1_observability_datasets_dataset_id_exports_to_jsonl_get(
-                dataset_id,
-            )
-            .await
+    ) -> Result<ExportDatasetResponse, ApiOpError<ExportDatasetToJsonlApiError>> {
+        self.client.export_dataset_to_jsonl(dataset_id).await
     }
 
     /// Get dataset by ID or slug
     ///
-    /// `GET /v1/observability/datasets/{dataset_id}`, operation `get_dataset_by_id_v1_observability_datasets__dataset_id__get`. Calls [`HttpClient::get_dataset_by_id_v1_observability_datasets_dataset_id_get`].
+    /// `GET /v1/observability/datasets/{dataset_id}`, operation `get_dataset_by_id`. Calls [`HttpClient::get_dataset_by_id`].
     pub async fn get_by_id(
         self,
         dataset_id: impl AsRef<str>,
-    ) -> Result<DatasetPreview, ApiOpError<GetDatasetByIdV1ObservabilityDatasetsDatasetIdGetApiError>>
-    {
-        self.client
-            .get_dataset_by_id_v1_observability_datasets_dataset_id_get(dataset_id)
-            .await
+    ) -> Result<DatasetPreview, ApiOpError<GetDatasetByIdApiError>> {
+        self.client.get_dataset_by_id(dataset_id).await
     }
 
     /// Get status of a dataset import task
     ///
-    /// `GET /v1/observability/datasets/{dataset_id}/tasks/{task_id}`, operation `get_dataset_import_task_v1_observability_datasets__dataset_id__tasks__task_id__get`. Calls [`HttpClient::get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get`].
+    /// `GET /v1/observability/datasets/{dataset_id}/tasks/{task_id}`, operation `get_dataset_import_task`. Calls [`HttpClient::get_dataset_import_task`].
     pub async fn get_import_task(
         self,
         dataset_id: impl AsRef<str>,
         task_id: impl AsRef<str>,
-    ) -> Result<
-        DatasetImportTask,
-        ApiOpError<GetDatasetImportTaskV1ObservabilityDatasetsDatasetIdTasksTaskIdGetApiError>,
-    > {
+    ) -> Result<DatasetImportTask, ApiOpError<GetDatasetImportTaskApiError>> {
         self.client
-            .get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get(
-                dataset_id, task_id,
-            )
+            .get_dataset_import_task(dataset_id, task_id)
             .await
     }
 
     /// List import tasks for the given dataset
     ///
-    /// `GET /v1/observability/datasets/{dataset_id}/tasks`, operation `get_dataset_import_tasks_v1_observability_datasets__dataset_id__tasks_get`. Calls [`HttpClient::get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get`].
+    /// `GET /v1/observability/datasets/{dataset_id}/tasks`, operation `get_dataset_import_tasks`. Calls [`HttpClient::get_dataset_import_tasks`].
     pub async fn get_import_tasks(
         self,
         dataset_id: impl AsRef<str>,
         page_size: Option<i64>,
         page: Option<i64>,
-    ) -> Result<
-        ListDatasetImportTasksResponse,
-        ApiOpError<GetDatasetImportTasksV1ObservabilityDatasetsDatasetIdTasksGetApiError>,
-    > {
+    ) -> Result<ListDatasetImportTasksResponse, ApiOpError<GetDatasetImportTasksApiError>> {
         self.client
-            .get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get(
-                dataset_id, page_size, page,
-            )
+            .get_dataset_import_tasks(dataset_id, page_size, page)
             .await
     }
 
     /// List existing records in the dataset
     ///
-    /// `GET /v1/observability/datasets/{dataset_id}/records`, operation `get_dataset_records_v1_observability_datasets__dataset_id__records_get`. Calls [`HttpClient::get_dataset_records_v1_observability_datasets_dataset_id_records_get`].
+    /// `GET /v1/observability/datasets/{dataset_id}/records`, operation `get_dataset_records`. Calls [`HttpClient::get_dataset_records`].
     pub async fn get_records(
         self,
         dataset_id: impl AsRef<str>,
@@ -4849,100 +5738,84 @@ impl<'a> BetaObservabilityDatasetsApi<'a> {
         split_path: Option<impl AsRef<str>>,
         page_size: Option<i64>,
         page: Option<i64>,
-    ) -> Result<
-        ListDatasetRecordsResponse,
-        ApiOpError<GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetApiError>,
-    > {
+    ) -> Result<ListDatasetRecordsResponse, ApiOpError<GetDatasetRecordsApiError>> {
         self.client
-            .get_dataset_records_v1_observability_datasets_dataset_id_records_get(
-                dataset_id, split, split_path, page_size, page,
-            )
+            .get_dataset_records(dataset_id, split, split_path, page_size, page)
             .await
     }
 
     /// List existing records in the dataset
     ///
-    /// `GET /v1/observability/datasets/{dataset_id}/records`, operation `get_dataset_records_v1_observability_datasets__dataset_id__records_get`. Calls [`HttpClient::get_dataset_records_v1_observability_datasets_dataset_id_records_get_builder`].
+    /// `GET /v1/observability/datasets/{dataset_id}/records`, operation `get_dataset_records`. Calls [`HttpClient::get_dataset_records_builder`].
     pub fn get_records_builder(
         self,
         dataset_id: impl Into<String>,
-    ) -> GetDatasetRecordsV1ObservabilityDatasetsDatasetIdRecordsGetBuilder<'a> {
-        self.client
-            .get_dataset_records_v1_observability_datasets_dataset_id_records_get_builder(
-                dataset_id,
-            )
+    ) -> GetDatasetRecordsBuilder<'a> {
+        self.client.get_dataset_records_builder(dataset_id)
     }
 
     /// List existing datasets
     ///
-    /// `GET /v1/observability/datasets`, operation `get_datasets_v1_observability_datasets_get`. Calls [`HttpClient::get_datasets_v1_observability_datasets_get`].
+    /// `GET /v1/observability/datasets`, operation `get_datasets`. Calls [`HttpClient::get_datasets`].
     pub async fn list(
         self,
         page_size: Option<i64>,
         page: Option<i64>,
         q: Option<impl AsRef<str>>,
-    ) -> Result<ListDatasetsResponse, ApiOpError<GetDatasetsV1ObservabilityDatasetsGetApiError>>
-    {
-        self.client
-            .get_datasets_v1_observability_datasets_get(page_size, page, q)
-            .await
+    ) -> Result<ListDatasetsResponse, ApiOpError<GetDatasetsApiError>> {
+        self.client.get_datasets(page_size, page, q).await
     }
 
     /// Populate the dataset with records from another dataset
     ///
-    /// `POST /v1/observability/datasets/{dataset_id}/imports/from-dataset`, operation `post_dataset_records_from_dataset_v1_observability_datasets__dataset_id__imports_from_dataset_post`. Calls [`HttpClient::post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post`].
-    pub async fn post_records_from_dataset(self, dataset_id: impl AsRef < str >, request: ImportDatasetFromDatasetRequest) -> Result < DatasetImportTask , ApiOpError < PostDatasetRecordsFromDatasetV1ObservabilityDatasetsDatasetIdImportsFromDatasetPostApiError > >{
-        self.client.post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post(dataset_id, request).await
+    /// `POST /v1/observability/datasets/{dataset_id}/imports/from-dataset`, operation `post_dataset_records_from_dataset`. Calls [`HttpClient::post_dataset_records_from_dataset`].
+    pub async fn post_records_from_dataset(
+        self,
+        dataset_id: impl AsRef<str>,
+        request: ImportDatasetFromDatasetRequest,
+    ) -> Result<DatasetImportTask, ApiOpError<PostDatasetRecordsFromDatasetApiError>> {
+        self.client
+            .post_dataset_records_from_dataset(dataset_id, request)
+            .await
     }
 
     /// Populate the dataset with records from an uploaded file
     ///
-    /// `POST /v1/observability/datasets/{dataset_id}/imports/from-file`, operation `post_dataset_records_from_file_v1_observability_datasets__dataset_id__imports_from_file_post`. Calls [`HttpClient::post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post`].
+    /// `POST /v1/observability/datasets/{dataset_id}/imports/from-file`, operation `post_dataset_records_from_file`. Calls [`HttpClient::post_dataset_records_from_file`].
     pub async fn post_records_from_file(
         self,
         dataset_id: impl AsRef<str>,
         request: ImportDatasetFromFileRequest,
-    ) -> Result<
-        DatasetImportTask,
-        ApiOpError<
-            PostDatasetRecordsFromFileV1ObservabilityDatasetsDatasetIdImportsFromFilePostApiError,
-        >,
-    > {
-        self.client.post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post(dataset_id, request).await
+    ) -> Result<DatasetImportTask, ApiOpError<PostDatasetRecordsFromFileApiError>> {
+        self.client
+            .post_dataset_records_from_file(dataset_id, request)
+            .await
     }
 
     /// Populate the dataset with records mapped from telemetry spans
     ///
     /// Starts an asynchronous import of the requested telemetry spans. References not returned by the tenant-scoped telemetry query are skipped without distinguishing absence from access restrictions.
     ///
-    /// `POST /v1/observability/datasets/{dataset_id}/imports/from-spans`, operation `post_dataset_records_from_spans_v1_observability_datasets__dataset_id__imports_from_spans_post`. Calls [`HttpClient::post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post`].
+    /// `POST /v1/observability/datasets/{dataset_id}/imports/from-spans`, operation `post_dataset_records_from_spans`. Calls [`HttpClient::post_dataset_records_from_spans`].
     pub async fn post_records_from_spans(
         self,
         dataset_id: impl AsRef<str>,
         request: ImportDatasetFromSpansRequest,
-    ) -> Result<
-        DatasetImportTask,
-        ApiOpError<
-            PostDatasetRecordsFromSpansV1ObservabilityDatasetsDatasetIdImportsFromSpansPostApiError,
-        >,
-    > {
-        self.client.post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post(dataset_id, request).await
+    ) -> Result<DatasetImportTask, ApiOpError<PostDatasetRecordsFromSpansApiError>> {
+        self.client
+            .post_dataset_records_from_spans(dataset_id, request)
+            .await
     }
 
     /// Patch dataset
     ///
-    /// `PATCH /v1/observability/datasets/{dataset_id}`, operation `update_dataset_v1_observability_datasets__dataset_id__patch`. Calls [`HttpClient::update_dataset_v1_observability_datasets_dataset_id_patch`].
+    /// `PATCH /v1/observability/datasets/{dataset_id}`, operation `update_dataset`. Calls [`HttpClient::update_dataset`].
     pub async fn update(
         self,
         dataset_id: impl AsRef<str>,
         request: UpdateDatasetRequest,
-    ) -> Result<
-        DatasetPreview,
-        ApiOpError<UpdateDatasetV1ObservabilityDatasetsDatasetIdPatchApiError>,
-    > {
-        self.client
-            .update_dataset_v1_observability_datasets_dataset_id_patch(dataset_id, request)
-            .await
+    ) -> Result<DatasetPreview, ApiOpError<UpdateDatasetApiError>> {
+        self.client.update_dataset(dataset_id, request).await
     }
 }
 
@@ -4955,65 +5828,58 @@ pub struct BetaObservabilityDatasetsRecordsApi<'a> {
 impl<'a> BetaObservabilityDatasetsRecordsApi<'a> {
     /// Delete a record from a dataset
     ///
-    /// `DELETE /v1/observability/dataset-records/{dataset_record_id}`, operation `delete_dataset_record_v1_observability_dataset_records__dataset_record_id__delete`. Calls [`HttpClient::delete_dataset_record_v1_observability_dataset_records_dataset_record_id_delete`].
+    /// `DELETE /v1/observability/dataset-records/{dataset_record_id}`, operation `delete_dataset_record`. Calls [`HttpClient::delete_dataset_record`].
     pub async fn delete_record(
         self,
         dataset_record_id: impl AsRef<str>,
-    ) -> Result<
-        (),
-        ApiOpError<DeleteDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdDeleteApiError>,
-    > {
-        self.client
-            .delete_dataset_record_v1_observability_dataset_records_dataset_record_id_delete(
-                dataset_record_id,
-            )
-            .await
+    ) -> Result<(), ApiOpError<DeleteDatasetRecordApiError>> {
+        self.client.delete_dataset_record(dataset_record_id).await
     }
 
     /// Delete multiple records from datasets
     ///
-    /// `POST /v1/observability/dataset-records/bulk-delete`, operation `delete_dataset_records_v1_observability_dataset_records_bulk_delete_post`. Calls [`HttpClient::delete_dataset_records_v1_observability_dataset_records_bulk_delete_post`].
+    /// `POST /v1/observability/dataset-records/bulk-delete`, operation `delete_dataset_records`. Calls [`HttpClient::delete_dataset_records`].
     pub async fn delete_records(
         self,
         request: DeleteDatasetRecordsRequest,
-    ) -> Result<
-        (),
-        ApiOpError<DeleteDatasetRecordsV1ObservabilityDatasetRecordsBulkDeletePostApiError>,
-    > {
-        self.client
-            .delete_dataset_records_v1_observability_dataset_records_bulk_delete_post(request)
-            .await
+    ) -> Result<(), ApiOpError<DeleteDatasetRecordsApiError>> {
+        self.client.delete_dataset_records(request).await
     }
 
     /// Get the content of a given dataset record
     ///
-    /// `GET /v1/observability/dataset-records/{dataset_record_id}`, operation `get_dataset_record_v1_observability_dataset_records__dataset_record_id__get`. Calls [`HttpClient::get_dataset_record_v1_observability_dataset_records_dataset_record_id_get`].
+    /// `GET /v1/observability/dataset-records/{dataset_record_id}`, operation `get_dataset_record`. Calls [`HttpClient::get_dataset_record`].
     pub async fn get(
         self,
         dataset_record_id: impl AsRef<str>,
-    ) -> Result<
-        DatasetRecord,
-        ApiOpError<GetDatasetRecordV1ObservabilityDatasetRecordsDatasetRecordIdGetApiError>,
-    > {
-        self.client
-            .get_dataset_record_v1_observability_dataset_records_dataset_record_id_get(
-                dataset_record_id,
-            )
-            .await
+    ) -> Result<DatasetRecord, ApiOpError<GetDatasetRecordApiError>> {
+        self.client.get_dataset_record(dataset_record_id).await
     }
 
     /// Update a dataset record payload
     ///
-    /// `PUT /v1/observability/dataset-records/{dataset_record_id}/payload`, operation `update_dataset_record_payload_v1_observability_dataset_records__dataset_record_id__payload_put`. Calls [`HttpClient::update_dataset_record_payload_v1_observability_dataset_records_dataset_record_id_payload_put`].
-    pub async fn update_payload(self, dataset_record_id: impl AsRef < str >, request: UpdateDatasetRecordPayloadRequest) -> Result < () , ApiOpError < UpdateDatasetRecordPayloadV1ObservabilityDatasetRecordsDatasetRecordIdPayloadPutApiError > >{
-        self.client.update_dataset_record_payload_v1_observability_dataset_records_dataset_record_id_payload_put(dataset_record_id, request).await
+    /// `PUT /v1/observability/dataset-records/{dataset_record_id}/payload`, operation `update_dataset_record_payload`. Calls [`HttpClient::update_dataset_record_payload`].
+    pub async fn update_payload(
+        self,
+        dataset_record_id: impl AsRef<str>,
+        request: UpdateDatasetRecordPayloadRequest,
+    ) -> Result<(), ApiOpError<UpdateDatasetRecordPayloadApiError>> {
+        self.client
+            .update_dataset_record_payload(dataset_record_id, request)
+            .await
     }
 
     /// Update dataset record properties
     ///
-    /// `PUT /v1/observability/dataset-records/{dataset_record_id}/properties`, operation `update_dataset_record_properties_v1_observability_dataset_records__dataset_record_id__properties_put`. Calls [`HttpClient::update_dataset_record_properties_v1_observability_dataset_records_dataset_record_id_properties_put`].
-    pub async fn update_properties(self, dataset_record_id: impl AsRef < str >, request: UpdateDatasetRecordPropertiesRequest) -> Result < () , ApiOpError < UpdateDatasetRecordPropertiesV1ObservabilityDatasetRecordsDatasetRecordIdPropertiesPutApiError > >{
-        self.client.update_dataset_record_properties_v1_observability_dataset_records_dataset_record_id_properties_put(dataset_record_id, request).await
+    /// `PUT /v1/observability/dataset-records/{dataset_record_id}/properties`, operation `update_dataset_record_properties`. Calls [`HttpClient::update_dataset_record_properties`].
+    pub async fn update_properties(
+        self,
+        dataset_record_id: impl AsRef<str>,
+        request: UpdateDatasetRecordPropertiesRequest,
+    ) -> Result<(), ApiOpError<UpdateDatasetRecordPropertiesApiError>> {
+        self.client
+            .update_dataset_record_properties(dataset_record_id, request)
+            .await
     }
 }
 
@@ -5061,83 +5927,61 @@ impl<'a> BetaObservabilityEvaluationsApi<'a> {
 
     /// Create a pipeline
     ///
-    /// `POST /v1/observability/pipelines`, operation `create_pipeline_v1_observability_pipelines_post`. Calls [`HttpClient::create_pipeline_v1_observability_pipelines_post`].
+    /// `POST /v1/observability/pipelines`, operation `create_pipeline`. Calls [`HttpClient::create_pipeline`].
     pub async fn create_pipeline(
         self,
         request: CreatePipelineRequest,
-    ) -> Result<Pipeline, ApiOpError<CreatePipelineV1ObservabilityPipelinesPostApiError>> {
-        self.client
-            .create_pipeline_v1_observability_pipelines_post(request)
-            .await
+    ) -> Result<Pipeline, ApiOpError<CreatePipelineApiError>> {
+        self.client.create_pipeline(request).await
     }
 
     /// Delete a pipeline
     ///
-    /// `DELETE /v1/observability/pipelines/{pipeline_id}`, operation `delete_pipeline_v1_observability_pipelines__pipeline_id__delete`. Calls [`HttpClient::delete_pipeline_v1_observability_pipelines_pipeline_id_delete`].
+    /// `DELETE /v1/observability/pipelines/{pipeline_id}`, operation `delete_pipeline`. Calls [`HttpClient::delete_pipeline`].
     pub async fn delete_pipeline(
         self,
         pipeline_id: impl AsRef<str>,
-    ) -> Result<(), ApiOpError<DeletePipelineV1ObservabilityPipelinesPipelineIdDeleteApiError>>
-    {
-        self.client
-            .delete_pipeline_v1_observability_pipelines_pipeline_id_delete(pipeline_id)
-            .await
+    ) -> Result<(), ApiOpError<DeletePipelineApiError>> {
+        self.client.delete_pipeline(pipeline_id).await
     }
 
     /// Get a pipeline
     ///
-    /// `GET /v1/observability/pipelines/{pipeline_id}`, operation `get_pipeline_v1_observability_pipelines__pipeline_id__get`. Calls [`HttpClient::get_pipeline_v1_observability_pipelines_pipeline_id_get`].
+    /// `GET /v1/observability/pipelines/{pipeline_id}`, operation `get_pipeline`. Calls [`HttpClient::get_pipeline`].
     pub async fn get_pipeline(
         self,
         pipeline_id: impl AsRef<str>,
-    ) -> Result<Pipeline, ApiOpError<GetPipelineV1ObservabilityPipelinesPipelineIdGetApiError>>
-    {
-        self.client
-            .get_pipeline_v1_observability_pipelines_pipeline_id_get(pipeline_id)
-            .await
+    ) -> Result<Pipeline, ApiOpError<GetPipelineApiError>> {
+        self.client.get_pipeline(pipeline_id).await
     }
 
     /// List evaluations for a project
     ///
-    /// `GET /v1/observability/projects/{project_slug}/evaluations_v2`, operation `get_project_evaluations_v2_v1_observability_projects__project_slug__evaluations_v2_get`. Calls [`HttpClient::get_project_evaluations_v2_v1_observability_projects_project_slug_evaluations_v2_get`].
+    /// `GET /v1/observability/projects/{project_slug}/evaluations_v2`, operation `get_project_evaluations_v2`. Calls [`HttpClient::get_project_evaluations_v2`].
     pub async fn get_project_v2(
         self,
         project_slug: impl AsRef<str>,
         page_size: Option<i64>,
         page: Option<i64>,
-    ) -> Result<
-        EvaluationsV2,
-        ApiOpError<
-            GetProjectEvaluationsV2V1ObservabilityProjectsProjectSlugEvaluationsV2GetApiError,
-        >,
-    > {
+    ) -> Result<EvaluationsV2, ApiOpError<GetProjectEvaluationsV2ApiError>> {
         self.client
-            .get_project_evaluations_v2_v1_observability_projects_project_slug_evaluations_v2_get(
-                project_slug,
-                page_size,
-                page,
-            )
+            .get_project_evaluations_v2(project_slug, page_size, page)
             .await
     }
 
     /// Get evaluation by slug
     ///
-    /// `GET /v1/observability/evaluations_v2/{evaluation_slug}`, operation `get_evaluation_v2_v1_observability_evaluations_v2__evaluation_slug__get`. Calls [`HttpClient::get_evaluation_v2_v1_observability_evaluations_v2_evaluation_slug_get`].
+    /// `GET /v1/observability/evaluations_v2/{evaluation_slug}`, operation `get_evaluation_v2`. Calls [`HttpClient::get_evaluation_v2`].
     pub async fn get_v2(
         self,
         evaluation_slug: impl AsRef<str>,
-    ) -> Result<
-        EvaluationV2,
-        ApiOpError<GetEvaluationV2V1ObservabilityEvaluationsV2EvaluationSlugGetApiError>,
-    > {
-        self.client
-            .get_evaluation_v2_v1_observability_evaluations_v2_evaluation_slug_get(evaluation_slug)
-            .await
+    ) -> Result<EvaluationV2, ApiOpError<GetEvaluationV2ApiError>> {
+        self.client.get_evaluation_v2(evaluation_slug).await
     }
 
     /// List pipelines
     ///
-    /// `GET /v1/observability/pipelines`, operation `list_pipelines_v1_observability_pipelines_get`. Calls [`HttpClient::list_pipelines_v1_observability_pipelines_get`].
+    /// `GET /v1/observability/pipelines`, operation `list_pipelines`. Calls [`HttpClient::list_pipelines`].
     pub async fn list_pipelines(
         self,
         enabled: Option<impl AsRef<str>>,
@@ -5146,44 +5990,38 @@ impl<'a> BetaObservabilityEvaluationsApi<'a> {
         page_size: Option<i64>,
         page: Option<i64>,
         q: Option<impl AsRef<str>>,
-    ) -> Result<PipelinesResponse, ApiOpError<ListPipelinesV1ObservabilityPipelinesGetApiError>>
-    {
+    ) -> Result<PipelinesResponse, ApiOpError<ListPipelinesApiError>> {
         self.client
-            .list_pipelines_v1_observability_pipelines_get(enabled, from, to, page_size, page, q)
+            .list_pipelines(enabled, from, to, page_size, page, q)
             .await
     }
 
     /// List pipelines
     ///
-    /// `GET /v1/observability/pipelines`, operation `list_pipelines_v1_observability_pipelines_get`. Calls [`HttpClient::list_pipelines_v1_observability_pipelines_get_builder`].
-    pub fn list_pipelines_builder(self) -> ListPipelinesV1ObservabilityPipelinesGetBuilder<'a> {
-        self.client
-            .list_pipelines_v1_observability_pipelines_get_builder()
+    /// `GET /v1/observability/pipelines`, operation `list_pipelines`. Calls [`HttpClient::list_pipelines_builder`].
+    pub fn list_pipelines_builder(self) -> ListPipelinesBuilder<'a> {
+        self.client.list_pipelines_builder()
     }
 
     /// Update a pipeline
     ///
-    /// `PUT /v1/observability/pipelines/{pipeline_id}`, operation `update_pipeline_v1_observability_pipelines__pipeline_id__put`. Calls [`HttpClient::update_pipeline_v1_observability_pipelines_pipeline_id_put`].
+    /// `PUT /v1/observability/pipelines/{pipeline_id}`, operation `update_pipeline`. Calls [`HttpClient::update_pipeline`].
     pub async fn update_pipeline(
         self,
         pipeline_id: impl AsRef<str>,
         request: UpdatePipelineRequest,
-    ) -> Result<Pipeline, ApiOpError<UpdatePipelineV1ObservabilityPipelinesPipelineIdPutApiError>>
-    {
-        self.client
-            .update_pipeline_v1_observability_pipelines_pipeline_id_put(pipeline_id, request)
-            .await
+    ) -> Result<Pipeline, ApiOpError<UpdatePipelineApiError>> {
+        self.client.update_pipeline(pipeline_id, request).await
     }
 
     /// Update a pipeline
     ///
-    /// `PUT /v1/observability/pipelines/{pipeline_id}`, operation `update_pipeline_v1_observability_pipelines__pipeline_id__put`. Calls [`HttpClient::update_pipeline_v1_observability_pipelines_pipeline_id_put_builder`].
+    /// `PUT /v1/observability/pipelines/{pipeline_id}`, operation `update_pipeline`. Calls [`HttpClient::update_pipeline_builder`].
     pub fn update_pipeline_builder(
         self,
         pipeline_id: impl Into<String>,
-    ) -> UpdatePipelineV1ObservabilityPipelinesPipelineIdPutBuilder<'a> {
-        self.client
-            .update_pipeline_v1_observability_pipelines_pipeline_id_put_builder(pipeline_id)
+    ) -> UpdatePipelineBuilder<'a> {
+        self.client.update_pipeline_builder(pipeline_id)
     }
 }
 
@@ -5196,22 +6034,17 @@ pub struct BetaObservabilityEvaluationsOptimizationsApi<'a> {
 impl<'a> BetaObservabilityEvaluationsOptimizationsApi<'a> {
     /// Get an optimization by id (with its anchored evaluation + project)
     ///
-    /// `GET /v1/observability/optimizations/{optimization_id}`, operation `get_optimization_v1_observability_optimizations__optimization_id__get`. Calls [`HttpClient::get_optimization_v1_observability_optimizations_optimization_id_get`].
+    /// `GET /v1/observability/optimizations/{optimization_id}`, operation `get_optimization`. Calls [`HttpClient::get_optimization`].
     pub async fn get(
         self,
         optimization_id: impl AsRef<str>,
-    ) -> Result<
-        OptimizationDetail,
-        ApiOpError<GetOptimizationV1ObservabilityOptimizationsOptimizationIdGetApiError>,
-    > {
-        self.client
-            .get_optimization_v1_observability_optimizations_optimization_id_get(optimization_id)
-            .await
+    ) -> Result<OptimizationDetail, ApiOpError<GetOptimizationApiError>> {
+        self.client.get_optimization(optimization_id).await
     }
 
     /// List optimizations with optional filters
     ///
-    /// `GET /v1/observability/optimizations`, operation `list_optimizations_v1_observability_optimizations_get`. Calls [`HttpClient::list_optimizations_v1_observability_optimizations_get`].
+    /// `GET /v1/observability/optimizations`, operation `list_optimizations`. Calls [`HttpClient::list_optimizations`].
     pub async fn list(
         self,
         project: Option<impl AsRef<str>>,
@@ -5221,12 +6054,9 @@ impl<'a> BetaObservabilityEvaluationsOptimizationsApi<'a> {
         tags: Option<impl AsRef<str>>,
         page_size: Option<i64>,
         page: Option<i64>,
-    ) -> Result<
-        ListOptimizationsResponse,
-        ApiOpError<ListOptimizationsV1ObservabilityOptimizationsGetApiError>,
-    > {
+    ) -> Result<ListOptimizationsResponse, ApiOpError<ListOptimizationsApiError>> {
         self.client
-            .list_optimizations_v1_observability_optimizations_get(
+            .list_optimizations(
                 project, evaluation, status, algorithm, tags, page_size, page,
             )
             .await
@@ -5234,32 +6064,22 @@ impl<'a> BetaObservabilityEvaluationsOptimizationsApi<'a> {
 
     /// List optimizations with optional filters
     ///
-    /// `GET /v1/observability/optimizations`, operation `list_optimizations_v1_observability_optimizations_get`. Calls [`HttpClient::list_optimizations_v1_observability_optimizations_get_builder`].
-    pub fn list_builder(self) -> ListOptimizationsV1ObservabilityOptimizationsGetBuilder<'a> {
-        self.client
-            .list_optimizations_v1_observability_optimizations_get_builder()
+    /// `GET /v1/observability/optimizations`, operation `list_optimizations`. Calls [`HttpClient::list_optimizations_builder`].
+    pub fn list_builder(self) -> ListOptimizationsBuilder<'a> {
+        self.client.list_optimizations_builder()
     }
 
     /// List an optimization's trials with their observation runs (paginated)
     ///
-    /// `GET /v1/observability/optimizations/{optimization_id}/trials`, operation `list_optimization_trials_v1_observability_optimizations__optimization_id__trials_get`. Calls [`HttpClient::list_optimization_trials_v1_observability_optimizations_optimization_id_trials_get`].
+    /// `GET /v1/observability/optimizations/{optimization_id}/trials`, operation `list_optimization_trials`. Calls [`HttpClient::list_optimization_trials`].
     pub async fn list_trials(
         self,
         optimization_id: impl AsRef<str>,
         page_size: Option<i64>,
         page: Option<i64>,
-    ) -> Result<
-        ListOptimizationTrialsResponse,
-        ApiOpError<
-            ListOptimizationTrialsV1ObservabilityOptimizationsOptimizationIdTrialsGetApiError,
-        >,
-    > {
+    ) -> Result<ListOptimizationTrialsResponse, ApiOpError<ListOptimizationTrialsApiError>> {
         self.client
-            .list_optimization_trials_v1_observability_optimizations_optimization_id_trials_get(
-                optimization_id,
-                page_size,
-                page,
-            )
+            .list_optimization_trials(optimization_id, page_size, page)
             .await
     }
 }
@@ -5273,28 +6093,24 @@ pub struct BetaObservabilityEvaluationsProjectsApi<'a> {
 impl<'a> BetaObservabilityEvaluationsProjectsApi<'a> {
     /// Get project by slug
     ///
-    /// `GET /v1/observability/projects/{project_slug}`, operation `get_project_v1_observability_projects__project_slug__get`. Calls [`HttpClient::get_project_v1_observability_projects_project_slug_get`].
+    /// `GET /v1/observability/projects/{project_slug}`, operation `get_project`. Calls [`HttpClient::get_project`].
     pub async fn get(
         self,
         project_slug: impl AsRef<str>,
-    ) -> Result<Project, ApiOpError<GetProjectV1ObservabilityProjectsProjectSlugGetApiError>> {
-        self.client
-            .get_project_v1_observability_projects_project_slug_get(project_slug)
-            .await
+    ) -> Result<Project, ApiOpError<GetProjectApiError>> {
+        self.client.get_project(project_slug).await
     }
 
     /// List projects
     ///
-    /// `GET /v1/observability/projects`, operation `get_projects_v1_observability_projects_get`. Calls [`HttpClient::get_projects_v1_observability_projects_get`].
+    /// `GET /v1/observability/projects`, operation `get_projects`. Calls [`HttpClient::get_projects`].
     pub async fn list(
         self,
         q: Option<impl AsRef<str>>,
         page_size: Option<i64>,
         page: Option<i64>,
-    ) -> Result<Projects, ApiOpError<GetProjectsV1ObservabilityProjectsGetApiError>> {
-        self.client
-            .get_projects_v1_observability_projects_get(q, page_size, page)
-            .await
+    ) -> Result<Projects, ApiOpError<GetProjectsApiError>> {
+        self.client.get_projects(q, page_size, page).await
     }
 }
 
@@ -5307,36 +6123,41 @@ pub struct BetaObservabilityEvaluationsRecordsApi<'a> {
 impl<'a> BetaObservabilityEvaluationsRecordsApi<'a> {
     /// Get a specific record from an evaluation run
     ///
-    /// `GET /v1/observability/evaluation-runs_v2/{run_id}/records/{record_id}`, operation `get_evaluation_run_record_v2_v1_observability_evaluation_runs_v2__run_id__records__record_id__get`. Calls [`HttpClient::get_evaluation_run_record_v2_v1_observability_evaluation_runs_v2_run_id_records_record_id_get`].
+    /// `GET /v1/observability/evaluation-runs_v2/{run_id}/records/{record_id}`, operation `get_evaluation_run_record_v2`. Calls [`HttpClient::get_evaluation_run_record_v2`].
     pub async fn get_run_v2(
         self,
         run_id: impl AsRef<str>,
         record_id: impl AsRef<str>,
-    ) -> Result<
-        EvaluationRunRecordV2Response,
-        ApiOpError<
-            GetEvaluationRunRecordV2V1ObservabilityEvaluationRunsV2RunIdRecordsRecordIdGetApiError,
-        >,
-    > {
-        self.client.get_evaluation_run_record_v2_v1_observability_evaluation_runs_v2_run_id_records_record_id_get(run_id, record_id).await
+    ) -> Result<EvaluationRunRecordV2Response, ApiOpError<GetEvaluationRunRecordV2ApiError>> {
+        self.client
+            .get_evaluation_run_record_v2(run_id, record_id)
+            .await
     }
 
     /// Search records for an evaluation run with content filters
     ///
-    /// `POST /v1/observability/evaluation-runs_v2/{run_id}/records/search`, operation `search_evaluation_run_records_v2_v1_observability_evaluation_runs_v2__run_id__records_search_post`. Calls [`HttpClient::search_evaluation_run_records_v2_v1_observability_evaluation_runs_v2_run_id_records_search_post`].
-    pub async fn search_run_v2(self, run_id: impl AsRef < str >, page_size: Option < i64 >, page: Option < i64 >, request: Option < SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostRequest >) -> Result < ListEvaluationRunRecordsResponse , ApiOpError < SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostApiError > >{
-        self.client.search_evaluation_run_records_v2_v1_observability_evaluation_runs_v2_run_id_records_search_post(run_id, page_size, page, request).await
+    /// `POST /v1/observability/evaluation-runs_v2/{run_id}/records/search`, operation `search_evaluation_run_records_v2`. Calls [`HttpClient::search_evaluation_run_records_v2`].
+    pub async fn search_run_v2(
+        self,
+        run_id: impl AsRef<str>,
+        page_size: Option<i64>,
+        page: Option<i64>,
+        request: Option<SearchEvaluationRunRecordsV2Request>,
+    ) -> Result<ListEvaluationRunRecordsResponse, ApiOpError<SearchEvaluationRunRecordsV2ApiError>>
+    {
+        self.client
+            .search_evaluation_run_records_v2(run_id, page_size, page, request)
+            .await
     }
 
     /// Search records for an evaluation run with content filters
     ///
-    /// `POST /v1/observability/evaluation-runs_v2/{run_id}/records/search`, operation `search_evaluation_run_records_v2_v1_observability_evaluation_runs_v2__run_id__records_search_post`. Calls [`HttpClient::search_evaluation_run_records_v2_v1_observability_evaluation_runs_v2_run_id_records_search_post_builder`].
+    /// `POST /v1/observability/evaluation-runs_v2/{run_id}/records/search`, operation `search_evaluation_run_records_v2`. Calls [`HttpClient::search_evaluation_run_records_v2_builder`].
     pub fn search_run_v2_builder(
         self,
         run_id: impl Into<String>,
-    ) -> SearchEvaluationRunRecordsV2V1ObservabilityEvaluationRunsV2RunIdRecordsSearchPostBuilder<'a>
-    {
-        self.client.search_evaluation_run_records_v2_v1_observability_evaluation_runs_v2_run_id_records_search_post_builder(run_id)
+    ) -> SearchEvaluationRunRecordsV2Builder<'a> {
+        self.client.search_evaluation_run_records_v2_builder(run_id)
     }
 }
 
@@ -5349,98 +6170,96 @@ pub struct BetaObservabilityEvaluationsRunsApi<'a> {
 impl<'a> BetaObservabilityEvaluationsRunsApi<'a> {
     /// Compute statistics for a specific evaluation run with optional filters
     ///
-    /// `POST /v1/observability/evaluation-runs_v2/{run_id}/statistics/compute`, operation `compute_filtered_run_statistics_v2_v1_observability_evaluation_runs_v2__run_id__statistics_compute_post`. Calls [`HttpClient::compute_filtered_run_statistics_v2_v1_observability_evaluation_runs_v2_run_id_statistics_compute_post`].
-    pub async fn compute_filtered_statistics_v2(self, run_id: impl AsRef < str >, request: Option < ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostRequest >) -> Result < RunStatisticsResponse , ApiOpError < ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostApiError > >{
-        self.client.compute_filtered_run_statistics_v2_v1_observability_evaluation_runs_v2_run_id_statistics_compute_post(run_id, request).await
+    /// `POST /v1/observability/evaluation-runs_v2/{run_id}/statistics/compute`, operation `compute_filtered_run_statistics_v2`. Calls [`HttpClient::compute_filtered_run_statistics_v2`].
+    pub async fn compute_filtered_statistics_v2(
+        self,
+        run_id: impl AsRef<str>,
+        request: Option<ComputeFilteredRunStatisticsV2Request>,
+    ) -> Result<RunStatisticsResponse, ApiOpError<ComputeFilteredRunStatisticsV2ApiError>> {
+        self.client
+            .compute_filtered_run_statistics_v2(run_id, request)
+            .await
     }
 
     /// Compute statistics for a specific evaluation run with optional filters
     ///
-    /// `POST /v1/observability/evaluation-runs_v2/{run_id}/statistics/compute`, operation `compute_filtered_run_statistics_v2_v1_observability_evaluation_runs_v2__run_id__statistics_compute_post`. Calls [`HttpClient::compute_filtered_run_statistics_v2_v1_observability_evaluation_runs_v2_run_id_statistics_compute_post_builder`].
-    pub fn compute_filtered_statistics_v2_builder(self, run_id: impl Into < String >) -> ComputeFilteredRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsComputePostBuilder < 'a >{
-        self.client.compute_filtered_run_statistics_v2_v1_observability_evaluation_runs_v2_run_id_statistics_compute_post_builder(run_id)
+    /// `POST /v1/observability/evaluation-runs_v2/{run_id}/statistics/compute`, operation `compute_filtered_run_statistics_v2`. Calls [`HttpClient::compute_filtered_run_statistics_v2_builder`].
+    pub fn compute_filtered_statistics_v2_builder(
+        self,
+        run_id: impl Into<String>,
+    ) -> ComputeFilteredRunStatisticsV2Builder<'a> {
+        self.client
+            .compute_filtered_run_statistics_v2_builder(run_id)
     }
 
     /// Get statistics for a specific evaluation run
     ///
-    /// `GET /v1/observability/evaluation-runs_v2/{run_id}/statistics`, operation `get_single_evaluation_run_statistics_v2_v1_observability_evaluation_runs_v2__run_id__statistics_get`. Calls [`HttpClient::get_single_evaluation_run_statistics_v2_v1_observability_evaluation_runs_v2_run_id_statistics_get`].
-    pub async fn get_single_statistics_v2(self, run_id: impl AsRef < str >) -> Result < RunStatisticsResponse , ApiOpError < GetSingleEvaluationRunStatisticsV2V1ObservabilityEvaluationRunsV2RunIdStatisticsGetApiError > >{
-        self.client.get_single_evaluation_run_statistics_v2_v1_observability_evaluation_runs_v2_run_id_statistics_get(run_id).await
+    /// `GET /v1/observability/evaluation-runs_v2/{run_id}/statistics`, operation `get_single_evaluation_run_statistics_v2`. Calls [`HttpClient::get_single_evaluation_run_statistics_v2`].
+    pub async fn get_single_statistics_v2(
+        self,
+        run_id: impl AsRef<str>,
+    ) -> Result<RunStatisticsResponse, ApiOpError<GetSingleEvaluationRunStatisticsV2ApiError>> {
+        self.client
+            .get_single_evaluation_run_statistics_v2(run_id)
+            .await
     }
 
     /// Get a specific evaluation run by ID
     ///
-    /// `GET /v1/observability/evaluation-runs_v2/{run_id}`, operation `get_evaluation_run_v2_v1_observability_evaluation_runs_v2__run_id__get`. Calls [`HttpClient::get_evaluation_run_v2_v1_observability_evaluation_runs_v2_run_id_get`].
+    /// `GET /v1/observability/evaluation-runs_v2/{run_id}`, operation `get_evaluation_run_v2`. Calls [`HttpClient::get_evaluation_run_v2`].
     pub async fn get_v2(
         self,
         run_id: impl AsRef<str>,
-    ) -> Result<
-        EvaluationRunV2WithRefsResponse,
-        ApiOpError<GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetApiError>,
-    > {
-        self.client
-            .get_evaluation_run_v2_v1_observability_evaluation_runs_v2_run_id_get(run_id)
-            .await
+    ) -> Result<EvaluationRunV2WithRefsResponse, ApiOpError<GetEvaluationRunV2ApiError>> {
+        self.client.get_evaluation_run_v2(run_id).await
     }
 
     /// Search evaluation runs across all evaluations
     ///
-    /// `POST /v1/observability/evaluation-runs_v2/search`, operation `search_all_evaluation_runs_v2_v1_observability_evaluation_runs_v2_search_post`. Calls [`HttpClient::search_all_evaluation_runs_v2_v1_observability_evaluation_runs_v2_search_post`].
+    /// `POST /v1/observability/evaluation-runs_v2/search`, operation `search_all_evaluation_runs_v2`. Calls [`HttpClient::search_all_evaluation_runs_v2`].
     pub async fn search_all_v2(
         self,
         page_size: Option<i64>,
         page: Option<i64>,
-        request: Option<SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostRequest>,
-    ) -> Result<
-        SearchAllEvaluationRunsResponse,
-        ApiOpError<SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostApiError>,
-    > {
+        request: Option<SearchAllEvaluationRunsV2Request>,
+    ) -> Result<SearchAllEvaluationRunsResponse, ApiOpError<SearchAllEvaluationRunsV2ApiError>>
+    {
         self.client
-            .search_all_evaluation_runs_v2_v1_observability_evaluation_runs_v2_search_post(
-                page_size, page, request,
-            )
+            .search_all_evaluation_runs_v2(page_size, page, request)
             .await
     }
 
     /// Search evaluation runs across all evaluations
     ///
-    /// `POST /v1/observability/evaluation-runs_v2/search`, operation `search_all_evaluation_runs_v2_v1_observability_evaluation_runs_v2_search_post`. Calls [`HttpClient::search_all_evaluation_runs_v2_v1_observability_evaluation_runs_v2_search_post_builder`].
-    pub fn search_all_v2_builder(
-        self,
-    ) -> SearchAllEvaluationRunsV2V1ObservabilityEvaluationRunsV2SearchPostBuilder<'a> {
-        self.client
-            .search_all_evaluation_runs_v2_v1_observability_evaluation_runs_v2_search_post_builder()
+    /// `POST /v1/observability/evaluation-runs_v2/search`, operation `search_all_evaluation_runs_v2`. Calls [`HttpClient::search_all_evaluation_runs_v2_builder`].
+    pub fn search_all_v2_builder(self) -> SearchAllEvaluationRunsV2Builder<'a> {
+        self.client.search_all_evaluation_runs_v2_builder()
     }
 
     /// Search evaluation runs with filters
     ///
-    /// `POST /v1/observability/evaluations_v2/{evaluation_slug}/runs/search`, operation `search_evaluation_runs_v2_v1_observability_evaluations_v2__evaluation_slug__runs_search_post`. Calls [`HttpClient::search_evaluation_runs_v2_v1_observability_evaluations_v2_evaluation_slug_runs_search_post`].
+    /// `POST /v1/observability/evaluations_v2/{evaluation_slug}/runs/search`, operation `search_evaluation_runs_v2`. Calls [`HttpClient::search_evaluation_runs_v2`].
     pub async fn search_v2(
         self,
         evaluation_slug: impl AsRef<str>,
         page_size: Option<i64>,
         page: Option<i64>,
-        request: Option<
-            SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostRequest,
-        >,
-    ) -> Result<
-        ListEvaluationRunsResponse,
-        ApiOpError<
-            SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostApiError,
-        >,
-    > {
-        self.client.search_evaluation_runs_v2_v1_observability_evaluations_v2_evaluation_slug_runs_search_post(evaluation_slug, page_size, page, request).await
+        request: Option<SearchEvaluationRunsV2Request>,
+    ) -> Result<ListEvaluationRunsResponse, ApiOpError<SearchEvaluationRunsV2ApiError>> {
+        self.client
+            .search_evaluation_runs_v2(evaluation_slug, page_size, page, request)
+            .await
     }
 
     /// Search evaluation runs with filters
     ///
-    /// `POST /v1/observability/evaluations_v2/{evaluation_slug}/runs/search`, operation `search_evaluation_runs_v2_v1_observability_evaluations_v2__evaluation_slug__runs_search_post`. Calls [`HttpClient::search_evaluation_runs_v2_v1_observability_evaluations_v2_evaluation_slug_runs_search_post_builder`].
+    /// `POST /v1/observability/evaluations_v2/{evaluation_slug}/runs/search`, operation `search_evaluation_runs_v2`. Calls [`HttpClient::search_evaluation_runs_v2_builder`].
     pub fn search_v2_builder(
         self,
         evaluation_slug: impl Into<String>,
-    ) -> SearchEvaluationRunsV2V1ObservabilityEvaluationsV2EvaluationSlugRunsSearchPostBuilder<'a>
-    {
-        self.client.search_evaluation_runs_v2_v1_observability_evaluations_v2_evaluation_slug_runs_search_post_builder(evaluation_slug)
+    ) -> SearchEvaluationRunsV2Builder<'a> {
+        self.client
+            .search_evaluation_runs_v2_builder(evaluation_slug)
     }
 }
 
@@ -5453,90 +6272,69 @@ pub struct BetaObservabilityEvaluationsScorersApi<'a> {
 impl<'a> BetaObservabilityEvaluationsScorersApi<'a> {
     /// Create a scorer
     ///
-    /// `POST /v1/observability/scorers`, operation `create_scorer_v1_observability_scorers_post`. Calls [`HttpClient::create_scorer_v1_observability_scorers_post`].
+    /// `POST /v1/observability/scorers`, operation `create_scorer`. Calls [`HttpClient::create_scorer`].
     pub async fn create(
         self,
         request: CreateScorerRequest,
-    ) -> Result<Scorer, ApiOpError<CreateScorerV1ObservabilityScorersPostApiError>> {
-        self.client
-            .create_scorer_v1_observability_scorers_post(request)
-            .await
+    ) -> Result<Scorer, ApiOpError<CreateScorerApiError>> {
+        self.client.create_scorer(request).await
     }
 
     /// Delete a scorer
     ///
-    /// `DELETE /v1/observability/scorers/{scorer_slug}`, operation `delete_scorer_v1_observability_scorers__scorer_slug__delete`. Calls [`HttpClient::delete_scorer_v1_observability_scorers_scorer_slug_delete`].
+    /// `DELETE /v1/observability/scorers/{scorer_slug}`, operation `delete_scorer`. Calls [`HttpClient::delete_scorer`].
     pub async fn delete(
         self,
         scorer_slug: impl AsRef<str>,
-    ) -> Result<(), ApiOpError<DeleteScorerV1ObservabilityScorersScorerSlugDeleteApiError>> {
-        self.client
-            .delete_scorer_v1_observability_scorers_scorer_slug_delete(scorer_slug)
-            .await
+    ) -> Result<(), ApiOpError<DeleteScorerApiError>> {
+        self.client.delete_scorer(scorer_slug).await
     }
 
     /// Edit a scorer
     ///
-    /// `PATCH /v1/observability/scorers/{scorer_slug}`, operation `edit_scorer_v1_observability_scorers__scorer_slug__patch`. Calls [`HttpClient::edit_scorer_v1_observability_scorers_scorer_slug_patch`].
+    /// `PATCH /v1/observability/scorers/{scorer_slug}`, operation `edit_scorer`. Calls [`HttpClient::edit_scorer`].
     pub async fn edit(
         self,
         scorer_slug: impl AsRef<str>,
         request: EditScorerRequest,
-    ) -> Result<Scorer, ApiOpError<EditScorerV1ObservabilityScorersScorerSlugPatchApiError>> {
-        self.client
-            .edit_scorer_v1_observability_scorers_scorer_slug_patch(scorer_slug, request)
-            .await
+    ) -> Result<Scorer, ApiOpError<EditScorerApiError>> {
+        self.client.edit_scorer(scorer_slug, request).await
     }
 
     /// Get a scorer by slug
     ///
-    /// `GET /v1/observability/scorers/{scorer_slug}`, operation `get_scorer_v1_observability_scorers__scorer_slug__get`. Calls [`HttpClient::get_scorer_v1_observability_scorers_scorer_slug_get`].
+    /// `GET /v1/observability/scorers/{scorer_slug}`, operation `get_scorer`. Calls [`HttpClient::get_scorer`].
     pub async fn get(
         self,
         scorer_slug: impl AsRef<str>,
-    ) -> Result<Scorer, ApiOpError<GetScorerV1ObservabilityScorersScorerSlugGetApiError>> {
-        self.client
-            .get_scorer_v1_observability_scorers_scorer_slug_get(scorer_slug)
-            .await
+    ) -> Result<Scorer, ApiOpError<GetScorerApiError>> {
+        self.client.get_scorer(scorer_slug).await
     }
 
     /// Get a Mistral scorer template by slug
     ///
-    /// `GET /v1/observability/scorer-templates/{slug}`, operation `get_scorer_template_v1_observability_scorer_templates__slug__get`. Calls [`HttpClient::get_scorer_template_v1_observability_scorer_templates_slug_get`].
+    /// `GET /v1/observability/scorer-templates/{slug}`, operation `get_scorer_template`. Calls [`HttpClient::get_scorer_template`].
     pub async fn get_template(
         self,
         slug: impl AsRef<str>,
-    ) -> Result<
-        ScorerTemplate,
-        ApiOpError<GetScorerTemplateV1ObservabilityScorerTemplatesSlugGetApiError>,
-    > {
-        self.client
-            .get_scorer_template_v1_observability_scorer_templates_slug_get(slug)
-            .await
+    ) -> Result<ScorerTemplate, ApiOpError<GetScorerTemplateApiError>> {
+        self.client.get_scorer_template(slug).await
     }
 
     /// Get one version of a scorer
     ///
-    /// `GET /v1/observability/scorers/{scorer_slug}/versions/{version}`, operation `get_scorer_version_v1_observability_scorers__scorer_slug__versions__version__get`. Calls [`HttpClient::get_scorer_version_v1_observability_scorers_scorer_slug_versions_version_get`].
+    /// `GET /v1/observability/scorers/{scorer_slug}/versions/{version}`, operation `get_scorer_version`. Calls [`HttpClient::get_scorer_version`].
     pub async fn get_version(
         self,
         scorer_slug: impl AsRef<str>,
         version: i64,
-    ) -> Result<
-        ScorerVersion,
-        ApiOpError<GetScorerVersionV1ObservabilityScorersScorerSlugVersionsVersionGetApiError>,
-    > {
-        self.client
-            .get_scorer_version_v1_observability_scorers_scorer_slug_versions_version_get(
-                scorer_slug,
-                version,
-            )
-            .await
+    ) -> Result<ScorerVersion, ApiOpError<GetScorerVersionApiError>> {
+        self.client.get_scorer_version(scorer_slug, version).await
     }
 
     /// List scorers
     ///
-    /// `GET /v1/observability/scorers`, operation `list_scorers_v1_observability_scorers_get`. Calls [`HttpClient::list_scorers_v1_observability_scorers_get`].
+    /// `GET /v1/observability/scorers`, operation `list_scorers`. Calls [`HttpClient::list_scorers`].
     pub async fn list(
         self,
         created_by_me: Option<bool>,
@@ -5544,32 +6342,26 @@ impl<'a> BetaObservabilityEvaluationsScorersApi<'a> {
         q: Option<impl AsRef<str>>,
         page_size: Option<i64>,
         page: Option<i64>,
-    ) -> Result<ListScorersResponse, ApiOpError<ListScorersV1ObservabilityScorersGetApiError>> {
+    ) -> Result<ListScorersResponse, ApiOpError<ListScorersApiError>> {
         self.client
-            .list_scorers_v1_observability_scorers_get(created_by_me, ootb, q, page_size, page)
+            .list_scorers(created_by_me, ootb, q, page_size, page)
             .await
     }
 
     /// List scorers
     ///
-    /// `GET /v1/observability/scorers`, operation `list_scorers_v1_observability_scorers_get`. Calls [`HttpClient::list_scorers_v1_observability_scorers_get_builder`].
-    pub fn list_builder(self) -> ListScorersV1ObservabilityScorersGetBuilder<'a> {
-        self.client
-            .list_scorers_v1_observability_scorers_get_builder()
+    /// `GET /v1/observability/scorers`, operation `list_scorers`. Calls [`HttpClient::list_scorers_builder`].
+    pub fn list_builder(self) -> ListScorersBuilder<'a> {
+        self.client.list_scorers_builder()
     }
 
     /// List Mistral scorer templates
     ///
-    /// `GET /v1/observability/scorer-templates`, operation `list_scorer_templates_v1_observability_scorer_templates_get`. Calls [`HttpClient::list_scorer_templates_v1_observability_scorer_templates_get`].
+    /// `GET /v1/observability/scorer-templates`, operation `list_scorer_templates`. Calls [`HttpClient::list_scorer_templates`].
     pub async fn list_templates(
         self,
-    ) -> Result<
-        ListScorerTemplatesResponse,
-        ApiOpError<ListScorerTemplatesV1ObservabilityScorerTemplatesGetApiError>,
-    > {
-        self.client
-            .list_scorer_templates_v1_observability_scorer_templates_get()
-            .await
+    ) -> Result<ListScorerTemplatesResponse, ApiOpError<ListScorerTemplatesApiError>> {
+        self.client.list_scorer_templates().await
     }
 }
 
@@ -5582,37 +6374,28 @@ pub struct BetaObservabilityLogsApi<'a> {
 impl<'a> BetaObservabilityLogsApi<'a> {
     /// Get options for a log field
     ///
-    /// `GET /v1/observability/logs/fields/{field_name}/options`, operation `get_log_field_options_v1_observability_logs_fields__field_name__options_get`. Calls [`HttpClient::get_log_field_options_v1_observability_logs_fields_field_name_options_get`].
+    /// `GET /v1/observability/logs/fields/{field_name}/options`, operation `get_log_field_options`. Calls [`HttpClient::get_log_field_options`].
     pub async fn get_field_options(
         self,
         field_name: impl AsRef<str>,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
-    ) -> Result<
-        GetLogFieldOptions,
-        ApiOpError<GetLogFieldOptionsV1ObservabilityLogsFieldsFieldNameOptionsGetApiError>,
-    > {
+    ) -> Result<GetLogFieldOptions, ApiOpError<GetLogFieldOptionsApiError>> {
         self.client
-            .get_log_field_options_v1_observability_logs_fields_field_name_options_get(
-                field_name, from, to,
-            )
+            .get_log_field_options(field_name, from, to)
             .await
     }
 
     /// Get log field definitions
     ///
-    /// `GET /v1/observability/logs/fields`, operation `get_log_fields_v1_observability_logs_fields_get`. Calls [`HttpClient::get_log_fields_v1_observability_logs_fields_get`].
-    pub async fn get_fields(
-        self,
-    ) -> Result<GetLogFields, ApiOpError<GetLogFieldsV1ObservabilityLogsFieldsGetApiError>> {
-        self.client
-            .get_log_fields_v1_observability_logs_fields_get()
-            .await
+    /// `GET /v1/observability/logs/fields`, operation `get_log_fields`. Calls [`HttpClient::get_log_fields`].
+    pub async fn get_fields(self) -> Result<GetLogFields, ApiOpError<GetLogFieldsApiError>> {
+        self.client.get_log_fields().await
     }
 
     /// Search logs
     ///
-    /// `POST /v1/observability/logs/search`, operation `search_logs_v1_observability_logs_search_post`. Calls [`HttpClient::search_logs_v1_observability_logs_search_post`].
+    /// `POST /v1/observability/logs/search`, operation `search_logs`. Calls [`HttpClient::search_logs`].
     pub async fn search(
         self,
         from: Option<impl AsRef<str>>,
@@ -5620,18 +6403,17 @@ impl<'a> BetaObservabilityLogsApi<'a> {
         page_size: Option<i64>,
         cursor: Option<impl AsRef<str>>,
         request: LogsRequest,
-    ) -> Result<GetLogs, ApiOpError<SearchLogsV1ObservabilityLogsSearchPostApiError>> {
+    ) -> Result<GetLogs, ApiOpError<SearchLogsApiError>> {
         self.client
-            .search_logs_v1_observability_logs_search_post(from, to, page_size, cursor, request)
+            .search_logs(from, to, page_size, cursor, request)
             .await
     }
 
     /// Search logs
     ///
-    /// `POST /v1/observability/logs/search`, operation `search_logs_v1_observability_logs_search_post`. Calls [`HttpClient::search_logs_v1_observability_logs_search_post_builder`].
-    pub fn search_builder(self) -> SearchLogsV1ObservabilityLogsSearchPostBuilder<'a> {
-        self.client
-            .search_logs_v1_observability_logs_search_post_builder()
+    /// `POST /v1/observability/logs/search`, operation `search_logs`. Calls [`HttpClient::search_logs_builder`].
+    pub fn search_builder(self) -> SearchLogsBuilder<'a> {
+        self.client.search_logs_builder()
     }
 }
 
@@ -5644,135 +6426,105 @@ pub struct BetaObservabilitySpansApi<'a> {
 impl<'a> BetaObservabilitySpansApi<'a> {
     /// Aggregate spans
     ///
-    /// `POST /v1/observability/spans/aggregate`, operation `aggregate_spans_v1_observability_spans_aggregate_post`. Calls [`HttpClient::aggregate_spans_v1_observability_spans_aggregate_post`].
+    /// `POST /v1/observability/spans/aggregate`, operation `aggregate_spans`. Calls [`HttpClient::aggregate_spans`].
     pub async fn aggregate(
         self,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
         request: AggregationRequest,
-    ) -> Result<Aggregation, ApiOpError<AggregateSpansV1ObservabilitySpansAggregatePostApiError>>
-    {
-        self.client
-            .aggregate_spans_v1_observability_spans_aggregate_post(from, to, request)
-            .await
+    ) -> Result<Aggregation, ApiOpError<AggregateSpansApiError>> {
+        self.client.aggregate_spans(from, to, request).await
     }
 
     /// Aggregate spans
     ///
-    /// `POST /v1/observability/spans/aggregate`, operation `aggregate_spans_v1_observability_spans_aggregate_post`. Calls [`HttpClient::aggregate_spans_v1_observability_spans_aggregate_post_builder`].
-    pub fn aggregate_builder(
-        self,
-        metric: MetricDefinition,
-    ) -> AggregateSpansV1ObservabilitySpansAggregatePostBuilder<'a> {
-        self.client
-            .aggregate_spans_v1_observability_spans_aggregate_post_builder(metric)
+    /// `POST /v1/observability/spans/aggregate`, operation `aggregate_spans`. Calls [`HttpClient::aggregate_spans_builder`].
+    pub fn aggregate_builder(self, metric: MetricDefinition) -> AggregateSpansBuilder<'a> {
+        self.client.aggregate_spans_builder(metric)
     }
 
     /// Aggregate span evaluations
     ///
-    /// `POST /v1/observability/spans/evaluations/aggregate`, operation `aggregate_span_evaluations_v1_observability_spans_evaluations_aggregate_post`. Calls [`HttpClient::aggregate_span_evaluations_v1_observability_spans_evaluations_aggregate_post`].
+    /// `POST /v1/observability/spans/evaluations/aggregate`, operation `aggregate_span_evaluations`. Calls [`HttpClient::aggregate_span_evaluations`].
     pub async fn aggregate_evaluations(
         self,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
         request: AggregationRequest,
-    ) -> Result<
-        Aggregation,
-        ApiOpError<AggregateSpanEvaluationsV1ObservabilitySpansEvaluationsAggregatePostApiError>,
-    > {
+    ) -> Result<Aggregation, ApiOpError<AggregateSpanEvaluationsApiError>> {
         self.client
-            .aggregate_span_evaluations_v1_observability_spans_evaluations_aggregate_post(
-                from, to, request,
-            )
+            .aggregate_span_evaluations(from, to, request)
             .await
     }
 
     /// Aggregate span evaluations
     ///
-    /// `POST /v1/observability/spans/evaluations/aggregate`, operation `aggregate_span_evaluations_v1_observability_spans_evaluations_aggregate_post`. Calls [`HttpClient::aggregate_span_evaluations_v1_observability_spans_evaluations_aggregate_post_builder`].
+    /// `POST /v1/observability/spans/evaluations/aggregate`, operation `aggregate_span_evaluations`. Calls [`HttpClient::aggregate_span_evaluations_builder`].
     pub fn aggregate_evaluations_builder(
         self,
         metric: MetricDefinition,
-    ) -> AggregateSpanEvaluationsV1ObservabilitySpansEvaluationsAggregatePostBuilder<'a> {
-        self.client
-            .aggregate_span_evaluations_v1_observability_spans_evaluations_aggregate_post_builder(
-                metric,
-            )
+    ) -> AggregateSpanEvaluationsBuilder<'a> {
+        self.client.aggregate_span_evaluations_builder(metric)
     }
 
     /// Get options for a span evaluation field
     ///
-    /// `GET /v1/observability/spans/evaluations/fields/{field_name}/options`, operation `get_span_evaluation_field_options_v1_observability_spans_evaluations_fields__field_name__options_get`. Calls [`HttpClient::get_span_evaluation_field_options_v1_observability_spans_evaluations_fields_field_name_options_get`].
-    pub async fn get_evaluation_field_options(self, field_name: impl AsRef < str >, from: Option < impl AsRef < str > >, to: Option < impl AsRef < str > >) -> Result < GetSpanEvaluationFieldOptions , ApiOpError < GetSpanEvaluationFieldOptionsV1ObservabilitySpansEvaluationsFieldsFieldNameOptionsGetApiError > >{
-        self.client.get_span_evaluation_field_options_v1_observability_spans_evaluations_fields_field_name_options_get(field_name, from, to).await
+    /// `GET /v1/observability/spans/evaluations/fields/{field_name}/options`, operation `get_span_evaluation_field_options`. Calls [`HttpClient::get_span_evaluation_field_options`].
+    pub async fn get_evaluation_field_options(
+        self,
+        field_name: impl AsRef<str>,
+        from: Option<impl AsRef<str>>,
+        to: Option<impl AsRef<str>>,
+    ) -> Result<GetSpanEvaluationFieldOptions, ApiOpError<GetSpanEvaluationFieldOptionsApiError>>
+    {
+        self.client
+            .get_span_evaluation_field_options(field_name, from, to)
+            .await
     }
 
     /// Get span evaluation field definitions
     ///
-    /// `GET /v1/observability/spans/evaluations/fields`, operation `get_span_evaluation_fields_v1_observability_spans_evaluations_fields_get`. Calls [`HttpClient::get_span_evaluation_fields_v1_observability_spans_evaluations_fields_get`].
+    /// `GET /v1/observability/spans/evaluations/fields`, operation `get_span_evaluation_fields`. Calls [`HttpClient::get_span_evaluation_fields`].
     pub async fn get_evaluation_fields(
         self,
-    ) -> Result<
-        GetSpanEvaluationFields,
-        ApiOpError<GetSpanEvaluationFieldsV1ObservabilitySpansEvaluationsFieldsGetApiError>,
-    > {
-        self.client
-            .get_span_evaluation_fields_v1_observability_spans_evaluations_fields_get()
-            .await
+    ) -> Result<GetSpanEvaluationFields, ApiOpError<GetSpanEvaluationFieldsApiError>> {
+        self.client.get_span_evaluation_fields().await
     }
 
     /// Get options for a span field
     ///
-    /// `GET /v1/observability/spans/fields/{field_name}/options`, operation `get_span_field_options_v1_observability_spans_fields__field_name__options_get`. Calls [`HttpClient::get_span_field_options_v1_observability_spans_fields_field_name_options_get`].
+    /// `GET /v1/observability/spans/fields/{field_name}/options`, operation `get_span_field_options`. Calls [`HttpClient::get_span_field_options`].
     pub async fn get_field_options(
         self,
         field_name: impl AsRef<str>,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
-    ) -> Result<
-        GetSpanFieldOptions,
-        ApiOpError<GetSpanFieldOptionsV1ObservabilitySpansFieldsFieldNameOptionsGetApiError>,
-    > {
+    ) -> Result<GetSpanFieldOptions, ApiOpError<GetSpanFieldOptionsApiError>> {
         self.client
-            .get_span_field_options_v1_observability_spans_fields_field_name_options_get(
-                field_name, from, to,
-            )
+            .get_span_field_options(field_name, from, to)
             .await
     }
 
     /// Get span field definitions
     ///
-    /// `GET /v1/observability/spans/fields`, operation `get_span_fields_v1_observability_spans_fields_get`. Calls [`HttpClient::get_span_fields_v1_observability_spans_fields_get`].
-    pub async fn get_fields(
-        self,
-    ) -> Result<GetSpanFields, ApiOpError<GetSpanFieldsV1ObservabilitySpansFieldsGetApiError>> {
-        self.client
-            .get_span_fields_v1_observability_spans_fields_get()
-            .await
+    /// `GET /v1/observability/spans/fields`, operation `get_span_fields`. Calls [`HttpClient::get_span_fields`].
+    pub async fn get_fields(self) -> Result<GetSpanFields, ApiOpError<GetSpanFieldsApiError>> {
+        self.client.get_span_fields().await
     }
 
     /// Get pipeline result field definitions
     ///
-    /// `GET /v1/observability/pipelines/{pipeline_id}/results/fields`, operation `get_pipeline_result_fields_v1_observability_pipelines__pipeline_id__results_fields_get`. Calls [`HttpClient::get_pipeline_result_fields_v1_observability_pipelines_pipeline_id_results_fields_get`].
+    /// `GET /v1/observability/pipelines/{pipeline_id}/results/fields`, operation `get_pipeline_result_fields`. Calls [`HttpClient::get_pipeline_result_fields`].
     pub async fn get_pipeline_result_fields(
         self,
         pipeline_id: impl AsRef<str>,
-    ) -> Result<
-        GetPipelineResultFields,
-        ApiOpError<
-            GetPipelineResultFieldsV1ObservabilityPipelinesPipelineIdResultsFieldsGetApiError,
-        >,
-    > {
-        self.client
-            .get_pipeline_result_fields_v1_observability_pipelines_pipeline_id_results_fields_get(
-                pipeline_id,
-            )
-            .await
+    ) -> Result<GetPipelineResultFields, ApiOpError<GetPipelineResultFieldsApiError>> {
+        self.client.get_pipeline_result_fields(pipeline_id).await
     }
 
     /// Search spans
     ///
-    /// `POST /v1/observability/spans/search`, operation `search_spans_v1_observability_spans_search_post`. Calls [`HttpClient::search_spans_v1_observability_spans_search_post`].
+    /// `POST /v1/observability/spans/search`, operation `search_spans`. Calls [`HttpClient::search_spans`].
     pub async fn search(
         self,
         from: Option<impl AsRef<str>>,
@@ -5780,23 +6532,22 @@ impl<'a> BetaObservabilitySpansApi<'a> {
         page_size: Option<i64>,
         cursor: Option<impl AsRef<str>>,
         request: SpansRequest,
-    ) -> Result<GetSpans, ApiOpError<SearchSpansV1ObservabilitySpansSearchPostApiError>> {
+    ) -> Result<GetSpans, ApiOpError<SearchSpansApiError>> {
         self.client
-            .search_spans_v1_observability_spans_search_post(from, to, page_size, cursor, request)
+            .search_spans(from, to, page_size, cursor, request)
             .await
     }
 
     /// Search spans
     ///
-    /// `POST /v1/observability/spans/search`, operation `search_spans_v1_observability_spans_search_post`. Calls [`HttpClient::search_spans_v1_observability_spans_search_post_builder`].
-    pub fn search_builder(self) -> SearchSpansV1ObservabilitySpansSearchPostBuilder<'a> {
-        self.client
-            .search_spans_v1_observability_spans_search_post_builder()
+    /// `POST /v1/observability/spans/search`, operation `search_spans`. Calls [`HttpClient::search_spans_builder`].
+    pub fn search_builder(self) -> SearchSpansBuilder<'a> {
+        self.client.search_spans_builder()
     }
 
     /// Search span evaluations
     ///
-    /// `POST /v1/observability/spans/evaluations/search`, operation `search_span_evaluations_v1_observability_spans_evaluations_search_post`. Calls [`HttpClient::search_span_evaluations_v1_observability_spans_evaluations_search_post`].
+    /// `POST /v1/observability/spans/evaluations/search`, operation `search_span_evaluations`. Calls [`HttpClient::search_span_evaluations`].
     pub async fn search_evaluations(
         self,
         from: Option<impl AsRef<str>>,
@@ -5804,30 +6555,22 @@ impl<'a> BetaObservabilitySpansApi<'a> {
         page_size: Option<i64>,
         cursor: Option<impl AsRef<str>>,
         request: SpanEvaluationsRequest,
-    ) -> Result<
-        GetSpanEvaluations,
-        ApiOpError<SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostApiError>,
-    > {
+    ) -> Result<GetSpanEvaluations, ApiOpError<SearchSpanEvaluationsApiError>> {
         self.client
-            .search_span_evaluations_v1_observability_spans_evaluations_search_post(
-                from, to, page_size, cursor, request,
-            )
+            .search_span_evaluations(from, to, page_size, cursor, request)
             .await
     }
 
     /// Search span evaluations
     ///
-    /// `POST /v1/observability/spans/evaluations/search`, operation `search_span_evaluations_v1_observability_spans_evaluations_search_post`. Calls [`HttpClient::search_span_evaluations_v1_observability_spans_evaluations_search_post_builder`].
-    pub fn search_evaluations_builder(
-        self,
-    ) -> SearchSpanEvaluationsV1ObservabilitySpansEvaluationsSearchPostBuilder<'a> {
-        self.client
-            .search_span_evaluations_v1_observability_spans_evaluations_search_post_builder()
+    /// `POST /v1/observability/spans/evaluations/search`, operation `search_span_evaluations`. Calls [`HttpClient::search_span_evaluations_builder`].
+    pub fn search_evaluations_builder(self) -> SearchSpanEvaluationsBuilder<'a> {
+        self.client.search_span_evaluations_builder()
     }
 
     /// Search latest span evaluations
     ///
-    /// `POST /v1/observability/spans/evaluations/search/latest`, operation `search_latest_span_evaluations_v1_observability_spans_evaluations_search_latest_post`. Calls [`HttpClient::search_latest_span_evaluations_v1_observability_spans_evaluations_search_latest_post`].
+    /// `POST /v1/observability/spans/evaluations/search/latest`, operation `search_latest_span_evaluations`. Calls [`HttpClient::search_latest_span_evaluations`].
     pub async fn search_latest_evaluations(
         self,
         from: Option<impl AsRef<str>>,
@@ -5835,31 +6578,22 @@ impl<'a> BetaObservabilitySpansApi<'a> {
         page_size: Option<i64>,
         cursor: Option<impl AsRef<str>>,
         request: SpanEvaluationsRequest,
-    ) -> Result<
-        GetSpanEvaluations,
-        ApiOpError<
-            SearchLatestSpanEvaluationsV1ObservabilitySpansEvaluationsSearchLatestPostApiError,
-        >,
-    > {
+    ) -> Result<GetSpanEvaluations, ApiOpError<SearchLatestSpanEvaluationsApiError>> {
         self.client
-            .search_latest_span_evaluations_v1_observability_spans_evaluations_search_latest_post(
-                from, to, page_size, cursor, request,
-            )
+            .search_latest_span_evaluations(from, to, page_size, cursor, request)
             .await
     }
 
     /// Search latest span evaluations
     ///
-    /// `POST /v1/observability/spans/evaluations/search/latest`, operation `search_latest_span_evaluations_v1_observability_spans_evaluations_search_latest_post`. Calls [`HttpClient::search_latest_span_evaluations_v1_observability_spans_evaluations_search_latest_post_builder`].
-    pub fn search_latest_evaluations_builder(
-        self,
-    ) -> SearchLatestSpanEvaluationsV1ObservabilitySpansEvaluationsSearchLatestPostBuilder<'a> {
-        self.client.search_latest_span_evaluations_v1_observability_spans_evaluations_search_latest_post_builder()
+    /// `POST /v1/observability/spans/evaluations/search/latest`, operation `search_latest_span_evaluations`. Calls [`HttpClient::search_latest_span_evaluations_builder`].
+    pub fn search_latest_evaluations_builder(self) -> SearchLatestSpanEvaluationsBuilder<'a> {
+        self.client.search_latest_span_evaluations_builder()
     }
 
     /// Search pipeline results
     ///
-    /// `POST /v1/observability/pipeline-results/search`, operation `search_pipeline_results_v1_observability_pipeline_results_search_post`. Calls [`HttpClient::search_pipeline_results_v1_observability_pipeline_results_search_post`].
+    /// `POST /v1/observability/pipeline-results/search`, operation `search_pipeline_results`. Calls [`HttpClient::search_pipeline_results`].
     pub async fn search_pipeline_results(
         self,
         from: Option<impl AsRef<str>>,
@@ -5867,28 +6601,21 @@ impl<'a> BetaObservabilitySpansApi<'a> {
         page_size: Option<i64>,
         cursor: Option<impl AsRef<str>>,
         request: PipelineResultsRequest,
-    ) -> Result<
-        GetPipelineResults,
-        ApiOpError<SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostApiError>,
-    > {
+    ) -> Result<GetPipelineResults, ApiOpError<SearchPipelineResultsApiError>> {
         self.client
-            .search_pipeline_results_v1_observability_pipeline_results_search_post(
-                from, to, page_size, cursor, request,
-            )
+            .search_pipeline_results(from, to, page_size, cursor, request)
             .await
     }
 
     /// Search pipeline results
     ///
-    /// `POST /v1/observability/pipeline-results/search`, operation `search_pipeline_results_v1_observability_pipeline_results_search_post`. Calls [`HttpClient::search_pipeline_results_v1_observability_pipeline_results_search_post_builder`].
+    /// `POST /v1/observability/pipeline-results/search`, operation `search_pipeline_results`. Calls [`HttpClient::search_pipeline_results_builder`].
     pub fn search_pipeline_results_builder(
         self,
         pipeline_config_slugs: Vec<String>,
-    ) -> SearchPipelineResultsV1ObservabilityPipelineResultsSearchPostBuilder<'a> {
+    ) -> SearchPipelineResultsBuilder<'a> {
         self.client
-            .search_pipeline_results_v1_observability_pipeline_results_search_post_builder(
-                pipeline_config_slugs,
-            )
+            .search_pipeline_results_builder(pipeline_config_slugs)
     }
 }
 
@@ -5901,94 +6628,72 @@ pub struct BetaObservabilityTracesApi<'a> {
 impl<'a> BetaObservabilityTracesApi<'a> {
     /// Aggregate traces
     ///
-    /// `POST /v1/observability/traces/aggregate`, operation `aggregate_traces_v1_observability_traces_aggregate_post`. Calls [`HttpClient::aggregate_traces_v1_observability_traces_aggregate_post`].
+    /// `POST /v1/observability/traces/aggregate`, operation `aggregate_traces`. Calls [`HttpClient::aggregate_traces`].
     pub async fn aggregate(
         self,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
         request: AggregationRequest,
-    ) -> Result<Aggregation, ApiOpError<AggregateTracesV1ObservabilityTracesAggregatePostApiError>>
-    {
-        self.client
-            .aggregate_traces_v1_observability_traces_aggregate_post(from, to, request)
-            .await
+    ) -> Result<Aggregation, ApiOpError<AggregateTracesApiError>> {
+        self.client.aggregate_traces(from, to, request).await
     }
 
     /// Aggregate traces
     ///
-    /// `POST /v1/observability/traces/aggregate`, operation `aggregate_traces_v1_observability_traces_aggregate_post`. Calls [`HttpClient::aggregate_traces_v1_observability_traces_aggregate_post_builder`].
-    pub fn aggregate_builder(
-        self,
-        metric: MetricDefinition,
-    ) -> AggregateTracesV1ObservabilityTracesAggregatePostBuilder<'a> {
-        self.client
-            .aggregate_traces_v1_observability_traces_aggregate_post_builder(metric)
+    /// `POST /v1/observability/traces/aggregate`, operation `aggregate_traces`. Calls [`HttpClient::aggregate_traces_builder`].
+    pub fn aggregate_builder(self, metric: MetricDefinition) -> AggregateTracesBuilder<'a> {
+        self.client.aggregate_traces_builder(metric)
     }
 
     /// Get trace by id
     ///
-    /// `GET /v1/observability/traces/{trace_id}`, operation `get_trace_by_id_v1_observability_traces__trace_id__get`. Calls [`HttpClient::get_trace_by_id_v1_observability_traces_trace_id_get`].
+    /// `GET /v1/observability/traces/{trace_id}`, operation `get_trace_by_id`. Calls [`HttpClient::get_trace_by_id`].
     pub async fn get_by_id(
         self,
         trace_id: impl AsRef<str>,
-    ) -> Result<GetTrace, ApiOpError<GetTraceByIdV1ObservabilityTracesTraceIdGetApiError>> {
-        self.client
-            .get_trace_by_id_v1_observability_traces_trace_id_get(trace_id)
-            .await
+    ) -> Result<GetTrace, ApiOpError<GetTraceByIdApiError>> {
+        self.client.get_trace_by_id(trace_id).await
     }
 
     /// Get options for a trace field
     ///
-    /// `GET /v1/observability/traces/fields/{field_name}/options`, operation `get_trace_field_options_v1_observability_traces_fields__field_name__options_get`. Calls [`HttpClient::get_trace_field_options_v1_observability_traces_fields_field_name_options_get`].
+    /// `GET /v1/observability/traces/fields/{field_name}/options`, operation `get_trace_field_options`. Calls [`HttpClient::get_trace_field_options`].
     pub async fn get_field_options(
         self,
         field_name: impl AsRef<str>,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
-    ) -> Result<
-        GetTraceFieldOptions,
-        ApiOpError<GetTraceFieldOptionsV1ObservabilityTracesFieldsFieldNameOptionsGetApiError>,
-    > {
+    ) -> Result<GetTraceFieldOptions, ApiOpError<GetTraceFieldOptionsApiError>> {
         self.client
-            .get_trace_field_options_v1_observability_traces_fields_field_name_options_get(
-                field_name, from, to,
-            )
+            .get_trace_field_options(field_name, from, to)
             .await
     }
 
     /// Get trace field definitions
     ///
-    /// `GET /v1/observability/traces/fields`, operation `get_trace_fields_v1_observability_traces_fields_get`. Calls [`HttpClient::get_trace_fields_v1_observability_traces_fields_get`].
-    pub async fn get_fields(
-        self,
-    ) -> Result<GetTraceFields, ApiOpError<GetTraceFieldsV1ObservabilityTracesFieldsGetApiError>>
-    {
-        self.client
-            .get_trace_fields_v1_observability_traces_fields_get()
-            .await
+    /// `GET /v1/observability/traces/fields`, operation `get_trace_fields`. Calls [`HttpClient::get_trace_fields`].
+    pub async fn get_fields(self) -> Result<GetTraceFields, ApiOpError<GetTraceFieldsApiError>> {
+        self.client.get_trace_fields().await
     }
 
     /// Get span by id
     ///
-    /// `GET /v1/observability/traces/{trace_id}/spans/{span_id}`, operation `get_span_by_id_v1_observability_traces__trace_id__spans__span_id__get`. Calls [`HttpClient::get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get`].
+    /// `GET /v1/observability/traces/{trace_id}/spans/{span_id}`, operation `get_span_by_id`. Calls [`HttpClient::get_span_by_id`].
     pub async fn get_span_by_id(
         self,
         trace_id: impl AsRef<str>,
         span_id: impl AsRef<str>,
         from: Option<impl AsRef<str>>,
         to: Option<impl AsRef<str>>,
-    ) -> Result<GetSpan, ApiOpError<GetSpanByIdV1ObservabilityTracesTraceIdSpansSpanIdGetApiError>>
-    {
+    ) -> Result<GetSpan, ApiOpError<GetSpanByIdApiError>> {
         self.client
-            .get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get(
-                trace_id, span_id, from, to,
-            )
+            .get_span_by_id(trace_id, span_id, from, to)
             .await
     }
 
     /// Get trace spans
     ///
-    /// `GET /v1/observability/traces/{trace_id}/spans`, operation `get_trace_spans_v1_observability_traces__trace_id__spans_get`. Calls [`HttpClient::get_trace_spans_v1_observability_traces_trace_id_spans_get`].
+    /// `GET /v1/observability/traces/{trace_id}/spans`, operation `get_trace_spans`. Calls [`HttpClient::get_trace_spans`].
     pub async fn get_spans(
         self,
         trace_id: impl AsRef<str>,
@@ -5996,29 +6701,22 @@ impl<'a> BetaObservabilityTracesApi<'a> {
         to: Option<impl AsRef<str>>,
         page_size: Option<i64>,
         cursor: Option<impl AsRef<str>>,
-    ) -> Result<GetSpans, ApiOpError<GetTraceSpansV1ObservabilityTracesTraceIdSpansGetApiError>>
-    {
+    ) -> Result<GetSpans, ApiOpError<GetTraceSpansApiError>> {
         self.client
-            .get_trace_spans_v1_observability_traces_trace_id_spans_get(
-                trace_id, from, to, page_size, cursor,
-            )
+            .get_trace_spans(trace_id, from, to, page_size, cursor)
             .await
     }
 
     /// Get trace spans
     ///
-    /// `GET /v1/observability/traces/{trace_id}/spans`, operation `get_trace_spans_v1_observability_traces__trace_id__spans_get`. Calls [`HttpClient::get_trace_spans_v1_observability_traces_trace_id_spans_get_builder`].
-    pub fn get_spans_builder(
-        self,
-        trace_id: impl Into<String>,
-    ) -> GetTraceSpansV1ObservabilityTracesTraceIdSpansGetBuilder<'a> {
-        self.client
-            .get_trace_spans_v1_observability_traces_trace_id_spans_get_builder(trace_id)
+    /// `GET /v1/observability/traces/{trace_id}/spans`, operation `get_trace_spans`. Calls [`HttpClient::get_trace_spans_builder`].
+    pub fn get_spans_builder(self, trace_id: impl Into<String>) -> GetTraceSpansBuilder<'a> {
+        self.client.get_trace_spans_builder(trace_id)
     }
 
     /// Search traces
     ///
-    /// `POST /v1/observability/traces/search`, operation `search_traces_v1_observability_traces_search_post`. Calls [`HttpClient::search_traces_v1_observability_traces_search_post`].
+    /// `POST /v1/observability/traces/search`, operation `search_traces`. Calls [`HttpClient::search_traces`].
     pub async fn search(
         self,
         from: Option<impl AsRef<str>>,
@@ -6026,18 +6724,17 @@ impl<'a> BetaObservabilityTracesApi<'a> {
         page_size: Option<i64>,
         cursor: Option<impl AsRef<str>>,
         request: TracesRequest,
-    ) -> Result<GetTraces, ApiOpError<SearchTracesV1ObservabilityTracesSearchPostApiError>> {
+    ) -> Result<GetTraces, ApiOpError<SearchTracesApiError>> {
         self.client
-            .search_traces_v1_observability_traces_search_post(from, to, page_size, cursor, request)
+            .search_traces(from, to, page_size, cursor, request)
             .await
     }
 
     /// Search traces
     ///
-    /// `POST /v1/observability/traces/search`, operation `search_traces_v1_observability_traces_search_post`. Calls [`HttpClient::search_traces_v1_observability_traces_search_post_builder`].
-    pub fn search_builder(self) -> SearchTracesV1ObservabilityTracesSearchPostBuilder<'a> {
-        self.client
-            .search_traces_v1_observability_traces_search_post_builder()
+    /// `POST /v1/observability/traces/search`, operation `search_traces`. Calls [`HttpClient::search_traces_builder`].
+    pub fn search_builder(self) -> SearchTracesBuilder<'a> {
+        self.client.search_traces_builder()
     }
 }
 
@@ -6156,6 +6853,78 @@ impl<'a> BetaPromptsApi<'a> {
         self.client.prompts_list_builder()
     }
 
+    /// ListPrompts
+    ///
+    /// Every page of [`Self::list`], as a stream. Follows `next_page_token` until the response has none. The first request uses the given `page_token`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v2/prompts`, operation `prompts_list`. Calls [`HttpClient::prompts_list`].
+    pub fn list_paginated(
+        self,
+        page_size: Option<i32>,
+        page_token: Option<impl AsRef<str>>,
+        alias: Option<impl AsRef<str>>,
+        fields: Option<Vec<String>>,
+        sort_field: Option<ListSortField>,
+        sort_direction: Option<ListSortDirection>,
+        sort_by: Option<impl AsRef<str>>,
+        sort_direction_2: Option<impl AsRef<str>>,
+        search: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, ListPromptsResponse, ApiOpError<serde_json::Value>> {
+        let pagination_client = self.client;
+        let alias = alias.map(|value| value.as_ref().to_owned());
+        let sort_by = sort_by.map(|value| value.as_ref().to_owned());
+        let sort_direction_2 = sort_direction_2.map(|value| value.as_ref().to_owned());
+        let search = search.map(|value| value.as_ref().to_owned());
+        let pages = futures_util::stream::try_unfold(
+            Some(page_token.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (
+                    page_size,
+                    alias,
+                    fields,
+                    sort_field,
+                    sort_direction,
+                    sort_by,
+                    sort_direction_2,
+                    search,
+                ) = (
+                    page_size.clone(),
+                    alias.clone(),
+                    fields.clone(),
+                    sort_field.clone(),
+                    sort_direction.clone(),
+                    sort_by.clone(),
+                    sort_direction_2.clone(),
+                    search.clone(),
+                );
+                async move {
+                    let Some(page_token) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .prompts_list(
+                            page_size,
+                            page_token.as_deref(),
+                            alias.as_deref(),
+                            fields,
+                            sort_field,
+                            sort_direction,
+                            sort_by.as_deref(),
+                            sort_direction_2.as_deref(),
+                            search.as_deref(),
+                        )
+                        .await?;
+                    let next = pagination_page
+                        .next_page_token
+                        .clone()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
+    }
+
     /// ListPromptVersions
     ///
     /// `GET /v2/prompts/{prompt_id}/versions`, operation `prompts_list_versions`. Calls [`HttpClient::prompts_list_versions`].
@@ -6227,49 +6996,32 @@ impl<'a> BetaRagIngestionPipelineConfigurationsApi<'a> {
     ///
     /// For the current workspace, lists all of the registered ingestion pipeline configurations.
     ///
-    /// `GET /v1/rag/ingestion_pipeline_configurations`, operation `get_configs_v1_rag_ingestion_pipeline_configurations_get`. Calls [`HttpClient::get_configs_v1_rag_ingestion_pipeline_configurations_get`].
-    pub async fn get_configs(
-        self,
-    ) -> Result<
-        GetConfigsV1RagIngestionPipelineConfigurationsGetResponse,
-        ApiOpError<serde_json::Value>,
-    > {
-        self.client
-            .get_configs_v1_rag_ingestion_pipeline_configurations_get()
-            .await
+    /// `GET /v1/rag/ingestion_pipeline_configurations`, operation `get_configs`. Calls [`HttpClient::get_configs`].
+    pub async fn get_configs(self) -> Result<GetConfigsResponse, ApiOpError<serde_json::Value>> {
+        self.client.get_configs().await
     }
 
     /// Register Config
     ///
     /// Register an ingestion configuration.
     ///
-    /// `PUT /v1/rag/ingestion_pipeline_configurations`, operation `register_config_v1_rag_ingestion_pipeline_configurations_put`. Calls [`HttpClient::register_config_v1_rag_ingestion_pipeline_configurations_put`].
+    /// `PUT /v1/rag/ingestion_pipeline_configurations`, operation `register_config`. Calls [`HttpClient::register_config`].
     pub async fn register_config(
         self,
         request: CreateIngestionPipelineConfigurationRequest,
-    ) -> Result<
-        IngestionPipelineConfiguration,
-        ApiOpError<RegisterConfigV1RagIngestionPipelineConfigurationsPutApiError>,
-    > {
-        self.client
-            .register_config_v1_rag_ingestion_pipeline_configurations_put(request)
-            .await
+    ) -> Result<IngestionPipelineConfiguration, ApiOpError<RegisterConfigApiError>> {
+        self.client.register_config(request).await
     }
 
     /// Update Run Info
     ///
-    /// `PUT /v1/rag/ingestion_pipeline_configurations/{id}/run_info`, operation `update_run_info_v1_rag_ingestion_pipeline_configurations__id__run_info_put`. Calls [`HttpClient::update_run_info_v1_rag_ingestion_pipeline_configurations_id_run_info_put`].
+    /// `PUT /v1/rag/ingestion_pipeline_configurations/{id}/run_info`, operation `update_run_info`. Calls [`HttpClient::update_run_info`].
     pub async fn update_run_info(
         self,
         id: impl AsRef<str>,
         request: UpdateRunInfo,
-    ) -> Result<
-        IngestionPipelineConfiguration,
-        ApiOpError<UpdateRunInfoV1RagIngestionPipelineConfigurationsIdRunInfoPutApiError>,
-    > {
-        self.client
-            .update_run_info_v1_rag_ingestion_pipeline_configurations_id_run_info_put(id, request)
-            .await
+    ) -> Result<IngestionPipelineConfiguration, ApiOpError<UpdateRunInfoApiError>> {
+        self.client.update_run_info(id, request).await
     }
 }
 
@@ -6284,14 +7036,12 @@ impl<'a> BetaServiceAccountsApi<'a> {
     ///
     /// Create a service account in a workspace. Requires the Workspace admin (`workspace_admin`) role.
     ///
-    /// `POST /v1/service-accounts`, operation `create_service_account_v1_service_accounts_post`. Calls [`HttpClient::create_service_account_v1_service_accounts_post`].
+    /// `POST /v1/service-accounts`, operation `create_service_account`. Calls [`HttpClient::create_service_account`].
     pub async fn create(
         self,
         request: CreateServiceAccountRequest,
-    ) -> Result<ServiceAccount, ApiOpError<CreateServiceAccountV1ServiceAccountsPostApiError>> {
-        self.client
-            .create_service_account_v1_service_accounts_post(request)
-            .await
+    ) -> Result<ServiceAccount, ApiOpError<CreateServiceAccountApiError>> {
+        self.client.create_service_account(request).await
     }
 
     /// Delete Service Account
@@ -6300,17 +7050,12 @@ impl<'a> BetaServiceAccountsApi<'a> {
     ///
     /// Requires the Workspace admin (`workspace_admin`) role.
     ///
-    /// `DELETE /v1/service-accounts/{service_account_id}`, operation `delete_service_account_v1_service_accounts__service_account_id__delete`. Calls [`HttpClient::delete_service_account_v1_service_accounts_service_account_id_delete`].
+    /// `DELETE /v1/service-accounts/{service_account_id}`, operation `delete_service_account`. Calls [`HttpClient::delete_service_account`].
     pub async fn delete(
         self,
         service_account_id: impl AsRef<str>,
-    ) -> Result<(), ApiOpError<DeleteServiceAccountV1ServiceAccountsServiceAccountIdDeleteApiError>>
-    {
-        self.client
-            .delete_service_account_v1_service_accounts_service_account_id_delete(
-                service_account_id,
-            )
-            .await
+    ) -> Result<(), ApiOpError<DeleteServiceAccountApiError>> {
+        self.client.delete_service_account(service_account_id).await
     }
 
     /// Get Service Account
@@ -6320,17 +7065,12 @@ impl<'a> BetaServiceAccountsApi<'a> {
     /// Requires the `see_all_workspace_service_accounts` or `read_workspace_service_account` permission.
     /// Only the former returns the account's `role_ids`.
     ///
-    /// `GET /v1/service-accounts/{service_account_id}`, operation `get_service_account_v1_service_accounts__service_account_id__get`. Calls [`HttpClient::get_service_account_v1_service_accounts_service_account_id_get`].
+    /// `GET /v1/service-accounts/{service_account_id}`, operation `get_service_account`. Calls [`HttpClient::get_service_account`].
     pub async fn get(
         self,
         service_account_id: impl AsRef<str>,
-    ) -> Result<
-        ServiceAccount,
-        ApiOpError<GetServiceAccountV1ServiceAccountsServiceAccountIdGetApiError>,
-    > {
-        self.client
-            .get_service_account_v1_service_accounts_service_account_id_get(service_account_id)
-            .await
+    ) -> Result<ServiceAccount, ApiOpError<GetServiceAccountApiError>> {
+        self.client.get_service_account(service_account_id).await
     }
 
     /// List Service Accounts
@@ -6345,7 +7085,7 @@ impl<'a> BetaServiceAccountsApi<'a> {
     /// sorts by creation time (ascending by default). ``kind`` narrows the list to one
     /// kind of service account; omitted, every kind is returned.
     ///
-    /// `GET /v1/service-accounts`, operation `list_service_accounts_v1_service_accounts_get`. Calls [`HttpClient::list_service_accounts_v1_service_accounts_get`].
+    /// `GET /v1/service-accounts`, operation `list_service_accounts`. Calls [`HttpClient::list_service_accounts`].
     pub async fn list(
         self,
         workspace_id: Option<impl AsRef<str>>,
@@ -6355,20 +7095,9 @@ impl<'a> BetaServiceAccountsApi<'a> {
         kind: Option<impl AsRef<str>>,
         offset: u64,
         limit: i64,
-    ) -> Result<
-        ListServiceAccountsResponse,
-        ApiOpError<ListServiceAccountsV1ServiceAccountsGetApiError>,
-    > {
+    ) -> Result<ListServiceAccountsResponse, ApiOpError<ListServiceAccountsApiError>> {
         self.client
-            .list_service_accounts_v1_service_accounts_get(
-                workspace_id,
-                include_deleted,
-                q,
-                order,
-                kind,
-                offset,
-                limit,
-            )
+            .list_service_accounts(workspace_id, include_deleted, q, order, kind, offset, limit)
             .await
     }
 
@@ -6378,18 +7107,16 @@ impl<'a> BetaServiceAccountsApi<'a> {
     ///
     /// Requires the Workspace admin (`workspace_admin`) role.
     ///
-    /// `GET /v1/service-accounts/assignable-roles`, operation `list_assignable_service_account_roles_v1_service_accounts_assignable_roles_get`. Calls [`HttpClient::list_assignable_service_account_roles_v1_service_accounts_assignable_roles_get`].
+    /// `GET /v1/service-accounts/assignable-roles`, operation `list_assignable_service_account_roles`. Calls [`HttpClient::list_assignable_service_account_roles`].
     pub async fn list_assignable_roles(
         self,
         workspace_id: impl AsRef<str>,
     ) -> Result<
         ListAssignableServiceAccountRolesResponse,
-        ApiOpError<ListAssignableServiceAccountRolesV1ServiceAccountsAssignableRolesGetApiError>,
+        ApiOpError<ListAssignableServiceAccountRolesApiError>,
     > {
         self.client
-            .list_assignable_service_account_roles_v1_service_accounts_assignable_roles_get(
-                workspace_id,
-            )
+            .list_assignable_service_account_roles(workspace_id)
             .await
     }
 
@@ -6405,14 +7132,9 @@ impl<'a> BetaServiceAccountsApi<'a> {
     /// sorts by creation time (ascending by default). ``kind`` narrows the list to one
     /// kind of service account; omitted, every kind is returned.
     ///
-    /// `GET /v1/service-accounts`, operation `list_service_accounts_v1_service_accounts_get`. Calls [`HttpClient::list_service_accounts_v1_service_accounts_get_builder`].
-    pub fn list_builder(
-        self,
-        offset: u64,
-        limit: i64,
-    ) -> ListServiceAccountsV1ServiceAccountsGetBuilder<'a> {
-        self.client
-            .list_service_accounts_v1_service_accounts_get_builder(offset, limit)
+    /// `GET /v1/service-accounts`, operation `list_service_accounts`. Calls [`HttpClient::list_service_accounts_builder`].
+    pub fn list_builder(self, offset: u64, limit: i64) -> ListServiceAccountsBuilder<'a> {
+        self.client.list_service_accounts_builder(offset, limit)
     }
 
     /// List Service Account Roles
@@ -6421,18 +7143,13 @@ impl<'a> BetaServiceAccountsApi<'a> {
     ///
     /// Requires the Workspace admin (`workspace_admin`) role.
     ///
-    /// `GET /v1/service-accounts/{service_account_id}/roles`, operation `list_service_account_roles_v1_service_accounts__service_account_id__roles_get`. Calls [`HttpClient::list_service_account_roles_v1_service_accounts_service_account_id_roles_get`].
+    /// `GET /v1/service-accounts/{service_account_id}/roles`, operation `list_service_account_roles`. Calls [`HttpClient::list_service_account_roles`].
     pub async fn list_roles(
         self,
         service_account_id: impl AsRef<str>,
-    ) -> Result<
-        ListServiceAccountRolesResponse,
-        ApiOpError<ListServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesGetApiError>,
-    > {
+    ) -> Result<ListServiceAccountRolesResponse, ApiOpError<ListServiceAccountRolesApiError>> {
         self.client
-            .list_service_account_roles_v1_service_accounts_service_account_id_roles_get(
-                service_account_id,
-            )
+            .list_service_account_roles(service_account_id)
             .await
     }
 
@@ -6442,19 +7159,12 @@ impl<'a> BetaServiceAccountsApi<'a> {
     ///
     /// Requires the Workspace admin (`workspace_admin`) role.
     ///
-    /// `POST /v1/service-accounts/{service_account_id}/resume`, operation `resume_service_account_v1_service_accounts__service_account_id__resume_post`. Calls [`HttpClient::resume_service_account_v1_service_accounts_service_account_id_resume_post`].
+    /// `POST /v1/service-accounts/{service_account_id}/resume`, operation `resume_service_account`. Calls [`HttpClient::resume_service_account`].
     pub async fn resume(
         self,
         service_account_id: impl AsRef<str>,
-    ) -> Result<
-        ServiceAccount,
-        ApiOpError<ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostApiError>,
-    > {
-        self.client
-            .resume_service_account_v1_service_accounts_service_account_id_resume_post(
-                service_account_id,
-            )
-            .await
+    ) -> Result<ServiceAccount, ApiOpError<ResumeServiceAccountApiError>> {
+        self.client.resume_service_account(service_account_id).await
     }
 
     /// Set Service Account Roles
@@ -6463,20 +7173,14 @@ impl<'a> BetaServiceAccountsApi<'a> {
     ///
     /// Requires the Workspace admin (`workspace_admin`) role.
     ///
-    /// `PUT /v1/service-accounts/{service_account_id}/roles`, operation `set_service_account_roles_v1_service_accounts__service_account_id__roles_put`. Calls [`HttpClient::set_service_account_roles_v1_service_accounts_service_account_id_roles_put`].
+    /// `PUT /v1/service-accounts/{service_account_id}/roles`, operation `set_service_account_roles`. Calls [`HttpClient::set_service_account_roles`].
     pub async fn set_roles(
         self,
         service_account_id: impl AsRef<str>,
         request: SetServiceAccountRolesRequest,
-    ) -> Result<
-        ListServiceAccountRolesResponse,
-        ApiOpError<SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPutApiError>,
-    > {
+    ) -> Result<ListServiceAccountRolesResponse, ApiOpError<SetServiceAccountRolesApiError>> {
         self.client
-            .set_service_account_roles_v1_service_accounts_service_account_id_roles_put(
-                service_account_id,
-                request,
-            )
+            .set_service_account_roles(service_account_id, request)
             .await
     }
 
@@ -6486,18 +7190,13 @@ impl<'a> BetaServiceAccountsApi<'a> {
     ///
     /// Requires the Workspace admin (`workspace_admin`) role.
     ///
-    /// `POST /v1/service-accounts/{service_account_id}/suspend`, operation `suspend_service_account_v1_service_accounts__service_account_id__suspend_post`. Calls [`HttpClient::suspend_service_account_v1_service_accounts_service_account_id_suspend_post`].
+    /// `POST /v1/service-accounts/{service_account_id}/suspend`, operation `suspend_service_account`. Calls [`HttpClient::suspend_service_account`].
     pub async fn suspend(
         self,
         service_account_id: impl AsRef<str>,
-    ) -> Result<
-        ServiceAccount,
-        ApiOpError<SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostApiError>,
-    > {
+    ) -> Result<ServiceAccount, ApiOpError<SuspendServiceAccountApiError>> {
         self.client
-            .suspend_service_account_v1_service_accounts_service_account_id_suspend_post(
-                service_account_id,
-            )
+            .suspend_service_account(service_account_id)
             .await
     }
 
@@ -6508,20 +7207,14 @@ impl<'a> BetaServiceAccountsApi<'a> {
     /// `role_ids`, when set, becomes the account's full set of workspace roles.
     /// Requires the Workspace admin (`workspace_admin`) role.
     ///
-    /// `PATCH /v1/service-accounts/{service_account_id}`, operation `update_service_account_v1_service_accounts__service_account_id__patch`. Calls [`HttpClient::update_service_account_v1_service_accounts_service_account_id_patch`].
+    /// `PATCH /v1/service-accounts/{service_account_id}`, operation `update_service_account`. Calls [`HttpClient::update_service_account`].
     pub async fn update(
         self,
         service_account_id: impl AsRef<str>,
         request: UpdateServiceAccountRequest,
-    ) -> Result<
-        ServiceAccount,
-        ApiOpError<UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatchApiError>,
-    > {
+    ) -> Result<ServiceAccount, ApiOpError<UpdateServiceAccountApiError>> {
         self.client
-            .update_service_account_v1_service_accounts_service_account_id_patch(
-                service_account_id,
-                request,
-            )
+            .update_service_account(service_account_id, request)
             .await
     }
 }
@@ -6639,6 +7332,73 @@ impl<'a> BetaSkillsApi<'a> {
         self.client.skills_list_builder()
     }
 
+    /// ListSkills
+    ///
+    /// Every page of [`Self::list`], as a stream. Follows `next_page_token` until the response has none. The first request uses the given `page_token`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v2/skills`, operation `skills_list`. Calls [`HttpClient::skills_list`].
+    pub fn list_paginated(
+        self,
+        page_size: Option<i32>,
+        page_token: Option<impl AsRef<str>>,
+        alias: Option<impl AsRef<str>>,
+        fields: Option<Vec<String>>,
+        sort_field: Option<ListSortField>,
+        sort_direction: Option<ListSortDirection>,
+        sort_by: Option<impl AsRef<str>>,
+        sort_direction_2: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, ListSkillsResponse, ApiOpError<serde_json::Value>> {
+        let pagination_client = self.client;
+        let alias = alias.map(|value| value.as_ref().to_owned());
+        let sort_by = sort_by.map(|value| value.as_ref().to_owned());
+        let sort_direction_2 = sort_direction_2.map(|value| value.as_ref().to_owned());
+        let pages = futures_util::stream::try_unfold(
+            Some(page_token.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (
+                    page_size,
+                    alias,
+                    fields,
+                    sort_field,
+                    sort_direction,
+                    sort_by,
+                    sort_direction_2,
+                ) = (
+                    page_size.clone(),
+                    alias.clone(),
+                    fields.clone(),
+                    sort_field.clone(),
+                    sort_direction.clone(),
+                    sort_by.clone(),
+                    sort_direction_2.clone(),
+                );
+                async move {
+                    let Some(page_token) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .skills_list(
+                            page_size,
+                            page_token.as_deref(),
+                            alias.as_deref(),
+                            fields,
+                            sort_field,
+                            sort_direction,
+                            sort_by.as_deref(),
+                            sort_direction_2.as_deref(),
+                        )
+                        .await?;
+                    let next = pagination_page
+                        .next_page_token
+                        .clone()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
+    }
+
     /// ListSkillVersions
     ///
     /// `GET /v2/skills/{skill_id}/versions`, operation `skills_list_versions`. Calls [`HttpClient::skills_list_versions`].
@@ -6690,24 +7450,22 @@ impl<'a> BetaTriggersApi<'a> {
     /// A deactivated scheduled trigger is scheduled again from now: runs missed while it was deactivated don't run. An
     /// active trigger is returned unchanged.
     ///
-    /// `POST /v1/triggers/{trigger_id}/activate`, operation `activate_trigger_v1_triggers__trigger_id__activate_post`. Calls [`HttpClient::activate_trigger_v1_triggers_trigger_id_activate_post`].
+    /// `POST /v1/triggers/{trigger_id}/activate`, operation `activate_trigger`. Calls [`HttpClient::activate_trigger`].
     pub async fn activate(
         self,
         trigger_id: impl AsRef<str>,
-    ) -> Result<Trigger, ApiOpError<ActivateTriggerV1TriggersTriggerIdActivatePostApiError>> {
-        self.client
-            .activate_trigger_v1_triggers_trigger_id_activate_post(trigger_id)
-            .await
+    ) -> Result<Trigger, ApiOpError<ActivateTriggerApiError>> {
+        self.client.activate_trigger(trigger_id).await
     }
 
     /// Create Trigger
     ///
-    /// `POST /v1/triggers`, operation `create_trigger_v1_triggers_post`. Calls [`HttpClient::create_trigger_v1_triggers_post`].
+    /// `POST /v1/triggers`, operation `create_trigger`. Calls [`HttpClient::create_trigger`].
     pub async fn create(
         self,
         request: CreateTrigger,
-    ) -> Result<Trigger, ApiOpError<CreateTriggerV1TriggersPostApiError>> {
-        self.client.create_trigger_v1_triggers_post(request).await
+    ) -> Result<Trigger, ApiOpError<CreateTriggerApiError>> {
+        self.client.create_trigger(request).await
     }
 
     /// Deactivate Trigger
@@ -6717,68 +7475,57 @@ impl<'a> BetaTriggersApi<'a> {
     /// Any workspace member who sees the trigger may deactivate it. A trigger already deactivated is returned unchanged,
     /// including one deactivated after repeated failures.
     ///
-    /// `POST /v1/triggers/{trigger_id}/deactivate`, operation `deactivate_trigger_v1_triggers__trigger_id__deactivate_post`. Calls [`HttpClient::deactivate_trigger_v1_triggers_trigger_id_deactivate_post`].
+    /// `POST /v1/triggers/{trigger_id}/deactivate`, operation `deactivate_trigger`. Calls [`HttpClient::deactivate_trigger`].
     pub async fn deactivate(
         self,
         trigger_id: impl AsRef<str>,
-    ) -> Result<Trigger, ApiOpError<DeactivateTriggerV1TriggersTriggerIdDeactivatePostApiError>>
-    {
-        self.client
-            .deactivate_trigger_v1_triggers_trigger_id_deactivate_post(trigger_id)
-            .await
+    ) -> Result<Trigger, ApiOpError<DeactivateTriggerApiError>> {
+        self.client.deactivate_trigger(trigger_id).await
     }
 
     /// Delete Trigger
     ///
-    /// `DELETE /v1/triggers/{trigger_id}`, operation `delete_trigger_v1_triggers__trigger_id__delete`. Calls [`HttpClient::delete_trigger_v1_triggers_trigger_id_delete`].
+    /// `DELETE /v1/triggers/{trigger_id}`, operation `delete_trigger`. Calls [`HttpClient::delete_trigger`].
     pub async fn delete(
         self,
         trigger_id: impl AsRef<str>,
-    ) -> Result<(), ApiOpError<DeleteTriggerV1TriggersTriggerIdDeleteApiError>> {
-        self.client
-            .delete_trigger_v1_triggers_trigger_id_delete(trigger_id)
-            .await
+    ) -> Result<(), ApiOpError<DeleteTriggerApiError>> {
+        self.client.delete_trigger(trigger_id).await
     }
 
     /// Get Trigger
     ///
-    /// `GET /v1/triggers/{trigger_id}`, operation `get_trigger_v1_triggers__trigger_id__get`. Calls [`HttpClient::get_trigger_v1_triggers_trigger_id_get`].
+    /// `GET /v1/triggers/{trigger_id}`, operation `get_trigger`. Calls [`HttpClient::get_trigger`].
     pub async fn get(
         self,
         trigger_id: impl AsRef<str>,
-    ) -> Result<Trigger, ApiOpError<GetTriggerV1TriggersTriggerIdGetApiError>> {
-        self.client
-            .get_trigger_v1_triggers_trigger_id_get(trigger_id)
-            .await
+    ) -> Result<Trigger, ApiOpError<GetTriggerApiError>> {
+        self.client.get_trigger(trigger_id).await
     }
 
     /// List Triggers
     ///
-    /// `GET /v1/triggers`, operation `list_triggers_v1_triggers_get`. Calls [`HttpClient::list_triggers_v1_triggers_get`].
+    /// `GET /v1/triggers`, operation `list_triggers`. Calls [`HttpClient::list_triggers`].
     pub async fn list(
         self,
         handler: Option<impl AsRef<str>>,
         primitive_id: Option<impl AsRef<str>>,
         event_source_id: Option<impl AsRef<str>>,
-    ) -> Result<ListTriggersV1TriggersGetResponse, ApiOpError<ListTriggersV1TriggersGetApiError>>
-    {
+    ) -> Result<ListTriggersResponse, ApiOpError<ListTriggersApiError>> {
         self.client
-            .list_triggers_v1_triggers_get(handler, primitive_id, event_source_id)
+            .list_triggers(handler, primitive_id, event_source_id)
             .await
     }
 
     /// List Trigger Events
     ///
-    /// `GET /v1/triggers/{trigger_id}/events`, operation `list_trigger_events_v1_triggers__trigger_id__events_get`. Calls [`HttpClient::list_trigger_events_v1_triggers_trigger_id_events_get`].
+    /// `GET /v1/triggers/{trigger_id}/events`, operation `list_trigger_events`. Calls [`HttpClient::list_trigger_events`].
     pub async fn list_events(
         self,
         trigger_id: impl AsRef<str>,
         limit: Option<i64>,
-    ) -> Result<TriggerEventList, ApiOpError<ListTriggerEventsV1TriggersTriggerIdEventsGetApiError>>
-    {
-        self.client
-            .list_trigger_events_v1_triggers_trigger_id_events_get(trigger_id, limit)
-            .await
+    ) -> Result<TriggerEventList, ApiOpError<ListTriggerEventsApiError>> {
+        self.client.list_trigger_events(trigger_id, limit).await
     }
 }
 
@@ -6814,6 +7561,37 @@ impl<'a> BetaUsersApi<'a> {
             .await
     }
 
+    /// List Organizations
+    ///
+    /// Every page of [`Self::list_organizations`], as a stream. Moves `offset` forward by the size of each page, from the given `offset` (default 0), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/users/me/organizations`, operation `users_api_list_organizations`. Calls [`HttpClient::users_api_list_organizations`].
+    pub fn list_organizations_paginated(
+        self,
+        offset: Option<i64>,
+        limit: Option<i64>,
+    ) -> PageStream<'a, ListOrganizationsResponse, ApiOpError<serde_json::Value>> {
+        let pagination_client = self.client;
+        let pages =
+            futures_util::stream::try_unfold(Some(offset.unwrap_or(0)), move |pagination_state| {
+                let (limit,) = (limit.clone(),);
+                async move {
+                    let Some(offset) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .users_api_list_organizations(Some(offset), limit)
+                        .await?;
+                    if pagination_page.organizations.len() == 0 {
+                        return Ok(None);
+                    }
+                    let next = offset + pagination_page.organizations.len() as i64;
+                    Ok(Some((pagination_page, Some(next))))
+                }
+            });
+        page_stream(pages)
+    }
+
     /// List Workspaces
     ///
     /// List every workspace the authenticated user can act in, across all their
@@ -6834,6 +7612,39 @@ impl<'a> BetaUsersApi<'a> {
         self.client
             .users_api_list_workspaces(organization_id, offset, limit)
             .await
+    }
+
+    /// List Workspaces
+    ///
+    /// Every page of [`Self::list_workspaces`], as a stream. Moves `offset` forward by the size of each page, from the given `offset` (default 0), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/users/me/workspaces`, operation `users_api_list_workspaces`. Calls [`HttpClient::users_api_list_workspaces`].
+    pub fn list_workspaces_paginated(
+        self,
+        organization_id: Option<impl AsRef<str>>,
+        offset: Option<i64>,
+        limit: Option<i64>,
+    ) -> PageStream<'a, ListWorkspacesResponse, ApiOpError<serde_json::Value>> {
+        let pagination_client = self.client;
+        let organization_id = organization_id.map(|value| value.as_ref().to_owned());
+        let pages =
+            futures_util::stream::try_unfold(Some(offset.unwrap_or(0)), move |pagination_state| {
+                let (organization_id, limit) = (organization_id.clone(), limit.clone());
+                async move {
+                    let Some(offset) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .users_api_list_workspaces(organization_id.as_deref(), Some(offset), limit)
+                        .await?;
+                    if pagination_page.workspaces.len() == 0 {
+                        return Ok(None);
+                    }
+                    let next = offset + pagination_page.workspaces.len() as i64;
+                    Ok(Some((pagination_page, Some(next))))
+                }
+            });
+        page_stream(pages)
     }
 
     /// Whoami
@@ -6857,72 +7668,60 @@ pub struct BetaWebhooksApi<'a> {
 impl<'a> BetaWebhooksApi<'a> {
     /// Create Webhook
     ///
-    /// `POST /v1/webhooks`, operation `create_webhook_v1_webhooks_post`. Calls [`HttpClient::create_webhook_v1_webhooks_post`].
+    /// `POST /v1/webhooks`, operation `create_webhook`. Calls [`HttpClient::create_webhook`].
     pub async fn create(
         self,
         request: CreateWebhook,
-    ) -> Result<Webhook, ApiOpError<CreateWebhookV1WebhooksPostApiError>> {
-        self.client.create_webhook_v1_webhooks_post(request).await
+    ) -> Result<Webhook, ApiOpError<CreateWebhookApiError>> {
+        self.client.create_webhook(request).await
     }
 
     /// Create Webhook
     ///
-    /// `POST /v1/webhooks`, operation `create_webhook_v1_webhooks_post`. Calls [`HttpClient::create_webhook_v1_webhooks_post_builder`].
+    /// `POST /v1/webhooks`, operation `create_webhook`. Calls [`HttpClient::create_webhook_builder`].
     pub fn create_builder(
         self,
         name: String,
         provider: WebhookProvider,
-    ) -> CreateWebhookV1WebhooksPostBuilder<'a> {
-        self.client
-            .create_webhook_v1_webhooks_post_builder(name, provider)
+    ) -> CreateWebhookBuilder2<'a> {
+        self.client.create_webhook_builder(name, provider)
     }
 
     /// Delete Webhook
     ///
-    /// `DELETE /v1/webhooks/{webhook_id}`, operation `delete_webhook_v1_webhooks__webhook_id__delete`. Calls [`HttpClient::delete_webhook_v1_webhooks_webhook_id_delete`].
+    /// `DELETE /v1/webhooks/{webhook_id}`, operation `delete_webhook`. Calls [`HttpClient::delete_webhook`].
     pub async fn delete(
         self,
         webhook_id: impl AsRef<str>,
-    ) -> Result<(), ApiOpError<DeleteWebhookV1WebhooksWebhookIdDeleteApiError>> {
-        self.client
-            .delete_webhook_v1_webhooks_webhook_id_delete(webhook_id)
-            .await
+    ) -> Result<(), ApiOpError<DeleteWebhookApiError>> {
+        self.client.delete_webhook(webhook_id).await
     }
 
     /// Get Webhook
     ///
-    /// `GET /v1/webhooks/{webhook_id}`, operation `get_webhook_v1_webhooks__webhook_id__get`. Calls [`HttpClient::get_webhook_v1_webhooks_webhook_id_get`].
+    /// `GET /v1/webhooks/{webhook_id}`, operation `get_webhook`. Calls [`HttpClient::get_webhook`].
     pub async fn get(
         self,
         webhook_id: impl AsRef<str>,
-    ) -> Result<Webhook, ApiOpError<GetWebhookV1WebhooksWebhookIdGetApiError>> {
-        self.client
-            .get_webhook_v1_webhooks_webhook_id_get(webhook_id)
-            .await
+    ) -> Result<Webhook, ApiOpError<GetWebhookApiError>> {
+        self.client.get_webhook(webhook_id).await
     }
 
     /// Get Webhook Signing Secret
     ///
-    /// `GET /v1/webhooks/{webhook_id}/signing-secret`, operation `get_webhook_signing_secret_v1_webhooks__webhook_id__signing_secret_get`. Calls [`HttpClient::get_webhook_signing_secret_v1_webhooks_webhook_id_signing_secret_get`].
+    /// `GET /v1/webhooks/{webhook_id}/signing-secret`, operation `get_webhook_signing_secret`. Calls [`HttpClient::get_webhook_signing_secret`].
     pub async fn get_signing_secret(
         self,
         webhook_id: impl AsRef<str>,
-    ) -> Result<
-        WebhookSigningSecret,
-        ApiOpError<GetWebhookSigningSecretV1WebhooksWebhookIdSigningSecretGetApiError>,
-    > {
-        self.client
-            .get_webhook_signing_secret_v1_webhooks_webhook_id_signing_secret_get(webhook_id)
-            .await
+    ) -> Result<WebhookSigningSecret, ApiOpError<GetWebhookSigningSecretApiError>> {
+        self.client.get_webhook_signing_secret(webhook_id).await
     }
 
     /// List Webhooks
     ///
-    /// `GET /v1/webhooks`, operation `list_webhooks_v1_webhooks_get`. Calls [`HttpClient::list_webhooks_v1_webhooks_get`].
-    pub async fn list(
-        self,
-    ) -> Result<ListWebhooksV1WebhooksGetResponse, ApiOpError<serde_json::Value>> {
-        self.client.list_webhooks_v1_webhooks_get().await
+    /// `GET /v1/webhooks`, operation `list_webhooks`. Calls [`HttpClient::list_webhooks`].
+    pub async fn list(self) -> Result<ListWebhooksResponse, ApiOpError<serde_json::Value>> {
+        self.client.list_webhooks().await
     }
 }
 
@@ -6935,32 +7734,28 @@ pub struct ChatApi<'a> {
 impl<'a> ChatApi<'a> {
     /// Chat Completion
     ///
-    /// `POST /v1/chat/completions`, operation `chat_completion_v1_chat_completions_post`. Calls [`HttpClient::chat_completion_v1_chat_completions_post`].
+    /// `POST /v1/chat/completions`, operation `chat_completion`. Calls [`HttpClient::chat_completion`].
     pub async fn complete(
         self,
         request: ChatCompletionRequest,
-    ) -> Result<ChatCompletionResponse, ApiOpError<ChatCompletionV1ChatCompletionsPostApiError>>
-    {
-        self.client
-            .chat_completion_v1_chat_completions_post(request)
-            .await
+    ) -> Result<ChatCompletionResponse, ApiOpError<ChatCompletionApiError>> {
+        self.client.chat_completion(request).await
     }
 
     /// Chat Completion
     ///
-    /// `POST /v1/chat/completions`, operation `chat_completion_v1_chat_completions_post`. Calls [`HttpClient::chat_completion_v1_chat_completions_post_builder`].
+    /// `POST /v1/chat/completions`, operation `chat_completion`. Calls [`HttpClient::chat_completion_builder`].
     pub fn complete_builder(
         self,
         messages: Vec<ChatCompletionRequestMessagesItemUnion>,
         model: String,
-    ) -> ChatCompletionV1ChatCompletionsPostBuilder<'a> {
-        self.client
-            .chat_completion_v1_chat_completions_post_builder(messages, model)
+    ) -> ChatCompletionBuilder<'a> {
+        self.client.chat_completion_builder(messages, model)
     }
 
     /// Chat Completion
     ///
-    /// `POST /v1/chat/completions`, operation `chat_completion_v1_chat_completions_post`. Calls [`HttpClient::chat_completion_v1_chat_completions_post_sse`].
+    /// `POST /v1/chat/completions`, operation `chat_completion`. Calls [`HttpClient::chat_completion_sse`].
     pub async fn complete_sse(
         self,
         request: ChatCompletionRequest,
@@ -6968,23 +7763,20 @@ impl<'a> ChatApi<'a> {
         crate::generated::sse::BoxSseStream<
             Result<crate::generated::sse::SseEvent<String>, crate::generated::sse::StreamingError>,
         >,
-        ApiOpError<ChatCompletionV1ChatCompletionsPostApiError>,
+        ApiOpError<ChatCompletionApiError>,
     > {
-        self.client
-            .chat_completion_v1_chat_completions_post_sse(request)
-            .await
+        self.client.chat_completion_sse(request).await
     }
 
     /// Chat Completion
     ///
-    /// `POST /v1/chat/completions`, operation `chat_completion_v1_chat_completions_post`. Calls [`HttpClient::chat_completion_v1_chat_completions_post_sse_builder`].
+    /// `POST /v1/chat/completions`, operation `chat_completion`. Calls [`HttpClient::chat_completion_sse_builder`].
     pub fn complete_sse_builder(
         self,
         messages: Vec<ChatCompletionRequestMessagesItemUnion>,
         model: String,
-    ) -> ChatCompletionV1ChatCompletionsPostSseBuilder<'a> {
-        self.client
-            .chat_completion_v1_chat_completions_post_sse_builder(messages, model)
+    ) -> ChatCompletionSseBuilder<'a> {
+        self.client.chat_completion_sse_builder(messages, model)
     }
 }
 
@@ -6997,52 +7789,42 @@ pub struct ClassifiersApi<'a> {
 impl<'a> ClassifiersApi<'a> {
     /// Classifications
     ///
-    /// `POST /v1/classifications`, operation `classifications_v1_classifications_post`. Calls [`HttpClient::classifications_v1_classifications_post`].
+    /// `POST /v1/classifications`, operation `classifications`. Calls [`HttpClient::classifications`].
     pub async fn classify(
         self,
         request: ClassificationRequest,
-    ) -> Result<ClassificationResponse, ApiOpError<ClassificationsV1ClassificationsPostApiError>>
-    {
-        self.client
-            .classifications_v1_classifications_post(request)
-            .await
+    ) -> Result<ClassificationResponse, ApiOpError<ClassificationsApiError>> {
+        self.client.classifications(request).await
     }
 
     /// Chat Classifications
     ///
-    /// `POST /v1/chat/classifications`, operation `chat_classifications_v1_chat_classifications_post`. Calls [`HttpClient::chat_classifications_v1_chat_classifications_post`].
+    /// `POST /v1/chat/classifications`, operation `chat_classifications`. Calls [`HttpClient::chat_classifications`].
     pub async fn classify_chat(
         self,
         request: ChatClassificationRequest,
-    ) -> Result<
-        ClassificationResponse,
-        ApiOpError<ChatClassificationsV1ChatClassificationsPostApiError>,
-    > {
-        self.client
-            .chat_classifications_v1_chat_classifications_post(request)
-            .await
+    ) -> Result<ClassificationResponse, ApiOpError<ChatClassificationsApiError>> {
+        self.client.chat_classifications(request).await
     }
 
     /// Moderations
     ///
-    /// `POST /v1/moderations`, operation `moderations_v1_moderations_post`. Calls [`HttpClient::moderations_v1_moderations_post`].
+    /// `POST /v1/moderations`, operation `moderations`. Calls [`HttpClient::moderations`].
     pub async fn moderate(
         self,
         request: ModerationRequest,
-    ) -> Result<ModerationResponse, ApiOpError<ModerationsV1ModerationsPostApiError>> {
-        self.client.moderations_v1_moderations_post(request).await
+    ) -> Result<ModerationResponse, ApiOpError<ModerationsApiError>> {
+        self.client.moderations(request).await
     }
 
     /// Chat Moderations
     ///
-    /// `POST /v1/chat/moderations`, operation `chat_moderations_v1_chat_moderations_post`. Calls [`HttpClient::chat_moderations_v1_chat_moderations_post`].
+    /// `POST /v1/chat/moderations`, operation `chat_moderations`. Calls [`HttpClient::chat_moderations`].
     pub async fn moderate_chat(
         self,
         request: ChatModerationRequest,
-    ) -> Result<ModerationResponse, ApiOpError<ChatModerationsV1ChatModerationsPostApiError>> {
-        self.client
-            .chat_moderations_v1_chat_moderations_post(request)
-            .await
+    ) -> Result<ModerationResponse, ApiOpError<ChatModerationsApiError>> {
+        self.client.chat_moderations(request).await
     }
 }
 
@@ -7055,24 +7837,23 @@ pub struct EmbeddingsApi<'a> {
 impl<'a> EmbeddingsApi<'a> {
     /// Embeddings
     ///
-    /// `POST /v1/embeddings`, operation `embeddings_v1_embeddings_post`. Calls [`HttpClient::embeddings_v1_embeddings_post`].
+    /// `POST /v1/embeddings`, operation `embeddings`. Calls [`HttpClient::embeddings`].
     pub async fn create(
         self,
         request: EmbeddingRequest,
-    ) -> Result<EmbeddingResponse, ApiOpError<EmbeddingsV1EmbeddingsPostApiError>> {
-        self.client.embeddings_v1_embeddings_post(request).await
+    ) -> Result<EmbeddingResponse, ApiOpError<EmbeddingsApiError>> {
+        self.client.embeddings(request).await
     }
 
     /// Embeddings
     ///
-    /// `POST /v1/embeddings`, operation `embeddings_v1_embeddings_post`. Calls [`HttpClient::embeddings_v1_embeddings_post_builder`].
+    /// `POST /v1/embeddings`, operation `embeddings`. Calls [`HttpClient::embeddings_builder`].
     pub fn create_builder(
         self,
         input: EmbeddingRequestInput,
         model: String,
-    ) -> EmbeddingsV1EmbeddingsPostBuilder<'a> {
-        self.client
-            .embeddings_v1_embeddings_post_builder(input, model)
+    ) -> EmbeddingsBuilder<'a> {
+        self.client.embeddings_builder(input, model)
     }
 }
 
@@ -7085,7 +7866,7 @@ pub struct EventsApi<'a> {
 impl<'a> EventsApi<'a> {
     /// Get Workflow Events
     ///
-    /// `GET /v1/workflows/events/list`, operation `get_workflow_events_v1_workflows_events_list_get`. Calls [`HttpClient::get_workflow_events_v1_workflows_events_list_get`].
+    /// `GET /v1/workflows/events/list`, operation `get_workflow_events`. Calls [`HttpClient::get_workflow_events`].
     pub async fn list(
         self,
         root_workflow_exec_id: Option<impl AsRef<str>>,
@@ -7093,12 +7874,9 @@ impl<'a> EventsApi<'a> {
         workflow_run_id: Option<impl AsRef<str>>,
         limit: Option<i64>,
         cursor: Option<impl AsRef<str>>,
-    ) -> Result<
-        ListWorkflowEventResponse,
-        ApiOpError<GetWorkflowEventsV1WorkflowsEventsListGetApiError>,
-    > {
+    ) -> Result<ListWorkflowEventResponse, ApiOpError<GetWorkflowEventsApiError>> {
         self.client
-            .get_workflow_events_v1_workflows_events_list_get(
+            .get_workflow_events(
                 root_workflow_exec_id,
                 workflow_exec_id,
                 workflow_run_id,
@@ -7110,10 +7888,60 @@ impl<'a> EventsApi<'a> {
 
     /// Get Workflow Events
     ///
-    /// `GET /v1/workflows/events/list`, operation `get_workflow_events_v1_workflows_events_list_get`. Calls [`HttpClient::get_workflow_events_v1_workflows_events_list_get_builder`].
-    pub fn list_builder(self) -> GetWorkflowEventsV1WorkflowsEventsListGetBuilder<'a> {
-        self.client
-            .get_workflow_events_v1_workflows_events_list_get_builder()
+    /// `GET /v1/workflows/events/list`, operation `get_workflow_events`. Calls [`HttpClient::get_workflow_events_builder`].
+    pub fn list_builder(self) -> GetWorkflowEventsBuilder<'a> {
+        self.client.get_workflow_events_builder()
+    }
+
+    /// Get Workflow Events
+    ///
+    /// Every page of [`Self::list`], as a stream. Follows `next_cursor` until the response has none. The first request uses the given `cursor`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/workflows/events/list`, operation `get_workflow_events`. Calls [`HttpClient::get_workflow_events`].
+    pub fn list_paginated(
+        self,
+        root_workflow_exec_id: Option<impl AsRef<str>>,
+        workflow_exec_id: Option<impl AsRef<str>>,
+        workflow_run_id: Option<impl AsRef<str>>,
+        limit: Option<i64>,
+        cursor: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, ListWorkflowEventResponse, ApiOpError<GetWorkflowEventsApiError>> {
+        let pagination_client = self.client;
+        let root_workflow_exec_id = root_workflow_exec_id.map(|value| value.as_ref().to_owned());
+        let workflow_exec_id = workflow_exec_id.map(|value| value.as_ref().to_owned());
+        let workflow_run_id = workflow_run_id.map(|value| value.as_ref().to_owned());
+        let pages = futures_util::stream::try_unfold(
+            Some(cursor.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (root_workflow_exec_id, workflow_exec_id, workflow_run_id, limit) = (
+                    root_workflow_exec_id.clone(),
+                    workflow_exec_id.clone(),
+                    workflow_run_id.clone(),
+                    limit.clone(),
+                );
+                async move {
+                    let Some(cursor) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .get_workflow_events(
+                            root_workflow_exec_id.as_deref(),
+                            workflow_exec_id.as_deref(),
+                            workflow_run_id.as_deref(),
+                            limit,
+                            cursor.as_deref(),
+                        )
+                        .await?;
+                    let next = pagination_page
+                        .next_cursor
+                        .clone()
+                        .flatten()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
     }
 
     /// Get Stream Events
@@ -7122,7 +7950,7 @@ impl<'a> EventsApi<'a> {
     ///
     /// One of `root_workflow_exec_id`, `parent_workflow_exec_id` or `workflow_exec_id` is required.
     ///
-    /// `GET /v1/workflows/events/stream`, operation `get_stream_events_v1_workflows_events_stream_get`. Calls [`HttpClient::get_stream_events_v1_workflows_events_stream_get`].
+    /// `GET /v1/workflows/events/stream`, operation `get_stream_events`. Calls [`HttpClient::get_stream_events`].
     pub async fn stream<
         __Param0: AsRef<str>,
         __Param1: AsRef<str>,
@@ -7136,7 +7964,7 @@ impl<'a> EventsApi<'a> {
         __Param9: AsRef<str>,
     >(
         self,
-        scope: Option<GetStreamEventsV1WorkflowsEventsStreamGetScope>,
+        scope: Option<GetStreamEventsScope>,
         activity_name: Option<__Param0>,
         activity_id: Option<__Param1>,
         workflow_name: Option<__Param2>,
@@ -7163,10 +7991,10 @@ impl<'a> EventsApi<'a> {
             __Param8,
             __Param9,
         >,
-        ApiOpError<GetStreamEventsV1WorkflowsEventsStreamGetApiError>,
+        ApiOpError<GetStreamEventsApiError>,
     > {
         self.client
-            .get_stream_events_v1_workflows_events_stream_get(
+            .get_stream_events(
                 scope,
                 activity_name,
                 activity_id,
@@ -7189,10 +8017,9 @@ impl<'a> EventsApi<'a> {
     ///
     /// One of `root_workflow_exec_id`, `parent_workflow_exec_id` or `workflow_exec_id` is required.
     ///
-    /// `GET /v1/workflows/events/stream`, operation `get_stream_events_v1_workflows_events_stream_get`. Calls [`HttpClient::get_stream_events_v1_workflows_events_stream_get_builder`].
-    pub fn stream_builder(self) -> GetStreamEventsV1WorkflowsEventsStreamGetBuilder<'a> {
-        self.client
-            .get_stream_events_v1_workflows_events_stream_get_builder()
+    /// `GET /v1/workflows/events/stream`, operation `get_stream_events`. Calls [`HttpClient::get_stream_events_builder`].
+    pub fn stream_builder(self) -> GetStreamEventsBuilder<'a> {
+        self.client.get_stream_events_builder()
     }
 
     /// Get Stream Events
@@ -7201,10 +8028,10 @@ impl<'a> EventsApi<'a> {
     ///
     /// One of `root_workflow_exec_id`, `parent_workflow_exec_id` or `workflow_exec_id` is required.
     ///
-    /// `GET /v1/workflows/events/stream`, operation `get_stream_events_v1_workflows_events_stream_get`. Calls [`HttpClient::get_stream_events_v1_workflows_events_stream_get_sse`].
+    /// `GET /v1/workflows/events/stream`, operation `get_stream_events`. Calls [`HttpClient::get_stream_events_sse`].
     pub async fn stream_sse(
         self,
-        scope: Option<GetStreamEventsV1WorkflowsEventsStreamGetScope>,
+        scope: Option<GetStreamEventsScope>,
         activity_name: Option<impl AsRef<str>>,
         activity_id: Option<impl AsRef<str>>,
         workflow_name: Option<impl AsRef<str>>,
@@ -7220,10 +8047,10 @@ impl<'a> EventsApi<'a> {
         crate::generated::sse::BoxSseStream<
             Result<crate::generated::sse::SseEvent<String>, crate::generated::sse::StreamingError>,
         >,
-        ApiOpError<GetStreamEventsV1WorkflowsEventsStreamGetApiError>,
+        ApiOpError<GetStreamEventsApiError>,
     > {
         self.client
-            .get_stream_events_v1_workflows_events_stream_get_sse(
+            .get_stream_events_sse(
                 scope,
                 activity_name,
                 activity_id,
@@ -7246,10 +8073,9 @@ impl<'a> EventsApi<'a> {
     ///
     /// One of `root_workflow_exec_id`, `parent_workflow_exec_id` or `workflow_exec_id` is required.
     ///
-    /// `GET /v1/workflows/events/stream`, operation `get_stream_events_v1_workflows_events_stream_get`. Calls [`HttpClient::get_stream_events_v1_workflows_events_stream_get_sse_builder`].
-    pub fn stream_sse_builder(self) -> GetStreamEventsV1WorkflowsEventsStreamGetSseBuilder<'a> {
-        self.client
-            .get_stream_events_v1_workflows_events_stream_get_sse_builder()
+    /// `GET /v1/workflows/events/stream`, operation `get_stream_events`. Calls [`HttpClient::get_stream_events_sse_builder`].
+    pub fn stream_sse_builder(self) -> GetStreamEventsSseBuilder<'a> {
+        self.client.get_stream_events_sse_builder()
     }
 }
 
@@ -7353,6 +8179,64 @@ impl<'a> FilesApi<'a> {
         self.client.files_api_routes_list_files_builder()
     }
 
+    /// List Files
+    ///
+    /// Every page of [`Self::list`], as a stream. Requests page after page, from the given `page` (default 0), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/files`, operation `files_api_routes_list_files`. Calls [`HttpClient::files_api_routes_list_files`].
+    pub fn list_paginated(
+        self,
+        page: Option<i64>,
+        page_size: Option<i64>,
+        include_total: Option<bool>,
+        sample_type: Option<impl AsRef<str>>,
+        source: Option<impl AsRef<str>>,
+        search: Option<impl AsRef<str>>,
+        purpose: Option<impl AsRef<str>>,
+        mimetypes: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, ListFilesResponse, ApiOpError<serde_json::Value>> {
+        let pagination_client = self.client;
+        let sample_type = sample_type.map(|value| value.as_ref().to_owned());
+        let source = source.map(|value| value.as_ref().to_owned());
+        let search = search.map(|value| value.as_ref().to_owned());
+        let purpose = purpose.map(|value| value.as_ref().to_owned());
+        let mimetypes = mimetypes.map(|value| value.as_ref().to_owned());
+        let pages =
+            futures_util::stream::try_unfold(Some(page.unwrap_or(0)), move |pagination_state| {
+                let (page_size, include_total, sample_type, source, search, purpose, mimetypes) = (
+                    page_size.clone(),
+                    include_total.clone(),
+                    sample_type.clone(),
+                    source.clone(),
+                    search.clone(),
+                    purpose.clone(),
+                    mimetypes.clone(),
+                );
+                async move {
+                    let Some(page) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .files_api_routes_list_files(
+                            Some(page),
+                            page_size,
+                            include_total,
+                            sample_type.as_deref(),
+                            source.as_deref(),
+                            search.as_deref(),
+                            purpose.as_deref(),
+                            mimetypes.as_deref(),
+                        )
+                        .await?;
+                    if pagination_page.data.len() == 0 {
+                        return Ok(None);
+                    }
+                    Ok(Some((pagination_page, Some(page + 1))))
+                }
+            });
+        page_stream(pages)
+    }
+
     /// Retrieve File
     ///
     /// Returns information about a specific file.
@@ -7393,35 +8277,28 @@ impl<'a> FimApi<'a> {
     ///
     /// FIM completion.
     ///
-    /// `POST /v1/fim/completions`, operation `fim_completion_v1_fim_completions_post`. Calls [`HttpClient::fim_completion_v1_fim_completions_post`].
+    /// `POST /v1/fim/completions`, operation `fim_completion`. Calls [`HttpClient::fim_completion`].
     pub async fn complete(
         self,
         request: FIMCompletionRequest,
-    ) -> Result<FIMCompletionResponse, ApiOpError<FimCompletionV1FimCompletionsPostApiError>> {
-        self.client
-            .fim_completion_v1_fim_completions_post(request)
-            .await
+    ) -> Result<FIMCompletionResponse, ApiOpError<FimCompletionApiError>> {
+        self.client.fim_completion(request).await
     }
 
     /// Fim Completion
     ///
     /// FIM completion.
     ///
-    /// `POST /v1/fim/completions`, operation `fim_completion_v1_fim_completions_post`. Calls [`HttpClient::fim_completion_v1_fim_completions_post_builder`].
-    pub fn complete_builder(
-        self,
-        model: String,
-        prompt: String,
-    ) -> FimCompletionV1FimCompletionsPostBuilder<'a> {
-        self.client
-            .fim_completion_v1_fim_completions_post_builder(model, prompt)
+    /// `POST /v1/fim/completions`, operation `fim_completion`. Calls [`HttpClient::fim_completion_builder`].
+    pub fn complete_builder(self, model: String, prompt: String) -> FimCompletionBuilder<'a> {
+        self.client.fim_completion_builder(model, prompt)
     }
 
     /// Fim Completion
     ///
     /// FIM completion.
     ///
-    /// `POST /v1/fim/completions`, operation `fim_completion_v1_fim_completions_post`. Calls [`HttpClient::fim_completion_v1_fim_completions_post_sse`].
+    /// `POST /v1/fim/completions`, operation `fim_completion`. Calls [`HttpClient::fim_completion_sse`].
     pub async fn complete_sse(
         self,
         request: FIMCompletionRequest,
@@ -7429,25 +8306,22 @@ impl<'a> FimApi<'a> {
         crate::generated::sse::BoxSseStream<
             Result<crate::generated::sse::SseEvent<String>, crate::generated::sse::StreamingError>,
         >,
-        ApiOpError<FimCompletionV1FimCompletionsPostApiError>,
+        ApiOpError<FimCompletionApiError>,
     > {
-        self.client
-            .fim_completion_v1_fim_completions_post_sse(request)
-            .await
+        self.client.fim_completion_sse(request).await
     }
 
     /// Fim Completion
     ///
     /// FIM completion.
     ///
-    /// `POST /v1/fim/completions`, operation `fim_completion_v1_fim_completions_post`. Calls [`HttpClient::fim_completion_v1_fim_completions_post_sse_builder`].
+    /// `POST /v1/fim/completions`, operation `fim_completion`. Calls [`HttpClient::fim_completion_sse_builder`].
     pub fn complete_sse_builder(
         self,
         model: String,
         prompt: String,
-    ) -> FimCompletionV1FimCompletionsPostSseBuilder<'a> {
-        self.client
-            .fim_completion_v1_fim_completions_post_sse_builder(model, prompt)
+    ) -> FimCompletionSseBuilder<'a> {
+        self.client.fim_completion_sse_builder(model, prompt)
     }
 }
 
@@ -7476,44 +8350,37 @@ impl<'a> ModelsApi<'a> {
     ///
     /// Delete a fine-tuned model.
     ///
-    /// `DELETE /v1/models/{model_id}`, operation `delete_model_v1_models__model_id__delete`. Calls [`HttpClient::delete_model_v1_models_model_id_delete`].
+    /// `DELETE /v1/models/{model_id}`, operation `delete_model`. Calls [`HttpClient::delete_model`].
     pub async fn delete(
         self,
         model_id: impl AsRef<str>,
-    ) -> Result<DeleteModelResponse, ApiOpError<DeleteModelV1ModelsModelIdDeleteApiError>> {
-        self.client
-            .delete_model_v1_models_model_id_delete(model_id)
-            .await
+    ) -> Result<DeleteModelResponse, ApiOpError<DeleteModelApiError>> {
+        self.client.delete_model(model_id).await
     }
 
     /// List Models
     ///
     /// List all models available to the user.
     ///
-    /// `GET /v1/models`, operation `list_models_v1_models_get`. Calls [`HttpClient::list_models_v1_models_get`].
+    /// `GET /v1/models`, operation `list_models`. Calls [`HttpClient::list_models`].
     pub async fn list(
         self,
         provider: Option<impl AsRef<str>>,
         model: Option<impl AsRef<str>>,
-    ) -> Result<ModelList, ApiOpError<ListModelsV1ModelsGetApiError>> {
-        self.client.list_models_v1_models_get(provider, model).await
+    ) -> Result<ModelList, ApiOpError<ListModelsApiError>> {
+        self.client.list_models(provider, model).await
     }
 
     /// Retrieve Model
     ///
     /// Retrieve information about a model.
     ///
-    /// `GET /v1/models/{model_id}`, operation `retrieve_model_v1_models__model_id__get`. Calls [`HttpClient::retrieve_model_v1_models_model_id_get`].
+    /// `GET /v1/models/{model_id}`, operation `retrieve_model`. Calls [`HttpClient::retrieve_model`].
     pub async fn retrieve(
         self,
         model_id: impl AsRef<str>,
-    ) -> Result<
-        RetrieveModelV1ModelsModelIdGetResponse,
-        ApiOpError<RetrieveModelV1ModelsModelIdGetApiError>,
-    > {
-        self.client
-            .retrieve_model_v1_models_model_id_get(model_id)
-            .await
+    ) -> Result<RetrieveModelResponse, ApiOpError<RetrieveModelApiError>> {
+        self.client.retrieve_model(model_id).await
     }
 
     /// Unarchive Fine Tuned Model
@@ -7556,23 +8423,23 @@ pub struct OcrApi<'a> {
 impl<'a> OcrApi<'a> {
     /// OCR
     ///
-    /// `POST /v1/ocr`, operation `ocr_v1_ocr_post`. Calls [`HttpClient::ocr_v1_ocr_post`].
+    /// `POST /v1/ocr`, operation `ocr`. Calls [`HttpClient::ocr`].
     pub async fn process(
         self,
         request: OCRRequest,
-    ) -> Result<OCRResponse, ApiOpError<OcrV1OcrPostApiError>> {
-        self.client.ocr_v1_ocr_post(request).await
+    ) -> Result<OCRResponse, ApiOpError<OcrApiError>> {
+        self.client.ocr(request).await
     }
 
     /// OCR
     ///
-    /// `POST /v1/ocr`, operation `ocr_v1_ocr_post`. Calls [`HttpClient::ocr_v1_ocr_post_builder`].
+    /// `POST /v1/ocr`, operation `ocr`. Calls [`HttpClient::ocr_builder`].
     pub fn process_builder(
         self,
         document: OCRRequestDocument,
         model: Option<String>,
-    ) -> OcrV1OcrPostBuilder<'a> {
-        self.client.ocr_v1_ocr_post_builder(document, model)
+    ) -> OcrBuilder<'a> {
+        self.client.ocr_builder(document, model)
     }
 }
 
@@ -7602,17 +8469,12 @@ impl<'a> RealtimeSessionsApi<'a> {
     ///
     /// Create a client session. Requires the `create_client_session` permission.
     ///
-    /// `POST /v1/client/sessions`, operation `create_client_session_v1_client_sessions_post`. Calls [`HttpClient::create_client_session_v1_client_sessions_post`].
+    /// `POST /v1/client/sessions`, operation `create_client_session`. Calls [`HttpClient::create_client_session`].
     pub async fn create_client(
         self,
-        request: CreateClientSessionV1ClientSessionsPostRequest,
-    ) -> Result<
-        CreateRealtimeSessionResponse,
-        ApiOpError<CreateClientSessionV1ClientSessionsPostApiError>,
-    > {
-        self.client
-            .create_client_session_v1_client_sessions_post(request)
-            .await
+        request: CreateClientSessionRequest,
+    ) -> Result<CreateRealtimeSessionResponse, ApiOpError<CreateClientSessionApiError>> {
+        self.client.create_client_session(request).await
     }
 }
 
@@ -7635,14 +8497,12 @@ impl<'a> ResponsesApi<'a> {
     /// creating a response. For multi-turn conversations, include prior output
     /// items and function results in input.
     ///
-    /// `POST /v1/responses/input_tokens`, operation `count_input_tokens_v1_responses_input_tokens_post`. Calls [`HttpClient::count_input_tokens_v1_responses_input_tokens_post`].
+    /// `POST /v1/responses/input_tokens`, operation `count_input_tokens`. Calls [`HttpClient::count_input_tokens`].
     pub async fn count_input_tokens(
         self,
         request: CountResponseInputTokensRequest,
     ) -> Result<CountResponseInputTokensResponse, ApiOpError<serde_json::Value>> {
-        self.client
-            .count_input_tokens_v1_responses_input_tokens_post(request)
-            .await
+        self.client.count_input_tokens(request).await
     }
 
     /// Count Input Tokens
@@ -7657,14 +8517,13 @@ impl<'a> ResponsesApi<'a> {
     /// creating a response. For multi-turn conversations, include prior output
     /// items and function results in input.
     ///
-    /// `POST /v1/responses/input_tokens`, operation `count_input_tokens_v1_responses_input_tokens_post`. Calls [`HttpClient::count_input_tokens_v1_responses_input_tokens_post_builder`].
+    /// `POST /v1/responses/input_tokens`, operation `count_input_tokens`. Calls [`HttpClient::count_input_tokens_builder`].
     pub fn count_input_tokens_builder(
         self,
         input: CountResponseInputTokensRequestInput,
         model: String,
-    ) -> CountInputTokensV1ResponsesInputTokensPostBuilder<'a> {
-        self.client
-            .count_input_tokens_v1_responses_input_tokens_post_builder(input, model)
+    ) -> CountInputTokensBuilder<'a> {
+        self.client.count_input_tokens_builder(input, model)
     }
 
     /// Create Response
@@ -7679,12 +8538,12 @@ impl<'a> ResponsesApi<'a> {
     /// prior output items and function results. Responses are not stored. Only
     /// client-executed function tools are supported.
     ///
-    /// `POST /v1/responses`, operation `create_response_v1_responses_post`. Calls [`HttpClient::create_response_v1_responses_post`].
+    /// `POST /v1/responses`, operation `create_response`. Calls [`HttpClient::create_response`].
     pub async fn create(
         self,
         request: CreateResponseRequest,
     ) -> Result<CreateResponseResponse, ApiOpError<serde_json::Value>> {
-        self.client.create_response_v1_responses_post(request).await
+        self.client.create_response(request).await
     }
 
     /// Create Response
@@ -7699,14 +8558,13 @@ impl<'a> ResponsesApi<'a> {
     /// prior output items and function results. Responses are not stored. Only
     /// client-executed function tools are supported.
     ///
-    /// `POST /v1/responses`, operation `create_response_v1_responses_post`. Calls [`HttpClient::create_response_v1_responses_post_builder`].
+    /// `POST /v1/responses`, operation `create_response`. Calls [`HttpClient::create_response_builder`].
     pub fn create_builder(
         self,
         input: CreateResponseRequestInput,
         model: String,
-    ) -> CreateResponseV1ResponsesPostBuilder<'a> {
-        self.client
-            .create_response_v1_responses_post_builder(input, model)
+    ) -> CreateResponseBuilder<'a> {
+        self.client.create_response_builder(input, model)
     }
 
     /// Create Response
@@ -7721,7 +8579,7 @@ impl<'a> ResponsesApi<'a> {
     /// prior output items and function results. Responses are not stored. Only
     /// client-executed function tools are supported.
     ///
-    /// `POST /v1/responses`, operation `create_response_v1_responses_post`. Calls [`HttpClient::create_response_v1_responses_post_sse`].
+    /// `POST /v1/responses`, operation `create_response`. Calls [`HttpClient::create_response_sse`].
     pub async fn create_sse(
         self,
         request: CreateResponseRequest,
@@ -7731,9 +8589,7 @@ impl<'a> ResponsesApi<'a> {
         >,
         ApiOpError<serde_json::Value>,
     > {
-        self.client
-            .create_response_v1_responses_post_sse(request)
-            .await
+        self.client.create_response_sse(request).await
     }
 
     /// Create Response
@@ -7748,14 +8604,13 @@ impl<'a> ResponsesApi<'a> {
     /// prior output items and function results. Responses are not stored. Only
     /// client-executed function tools are supported.
     ///
-    /// `POST /v1/responses`, operation `create_response_v1_responses_post`. Calls [`HttpClient::create_response_v1_responses_post_sse_builder`].
+    /// `POST /v1/responses`, operation `create_response`. Calls [`HttpClient::create_response_sse_builder`].
     pub fn create_sse_builder(
         self,
         input: CreateResponseRequestInput,
         model: String,
-    ) -> CreateResponseV1ResponsesPostSseBuilder<'a> {
-        self.client
-            .create_response_v1_responses_post_sse_builder(input, model)
+    ) -> CreateResponseSseBuilder<'a> {
+        self.client.create_response_sse_builder(input, model)
     }
 }
 
@@ -7775,14 +8630,12 @@ impl<'a> WatermarkingApi<'a> {
     /// content-metadata verdict (``metadata_valid`` + ``metadata_reason``) separately; each flag is ``"true"`` /
     /// ``"false"`` / ``null`` (null = not tested, see the matching ``*_reason``).
     ///
-    /// `POST /v1/watermarking/detect`, operation `detections_v1_watermarking_detect_post`. Calls [`HttpClient::detections_v1_watermarking_detect_post`].
+    /// `POST /v1/watermarking/detect`, operation `detections`. Calls [`HttpClient::detections`].
     pub async fn detect(
         self,
-        request: DetectionsV1WatermarkingDetectPostRequest,
+        request: DetectionsRequest,
     ) -> Result<DetectionResponse, ApiOpError<serde_json::Value>> {
-        self.client
-            .detections_v1_watermarking_detect_post(request)
-            .await
+        self.client.detections(request).await
     }
 }
 
@@ -7837,154 +8690,126 @@ impl<'a> WorkflowsApi<'a> {
 
     /// Add Workflow Tags
     ///
-    /// `POST /v1/workflows/{workflow_identifier}/tags`, operation `add_workflow_tags_v1_workflows__workflow_identifier__tags_post`. Calls [`HttpClient::add_workflow_tags_v1_workflows_workflow_identifier_tags_post`].
+    /// `POST /v1/workflows/{workflow_identifier}/tags`, operation `add_workflow_tags`. Calls [`HttpClient::add_workflow_tags`].
     pub async fn add_tags(
         self,
         workflow_identifier: impl AsRef<str>,
         request: WorkflowTagsAddRequest,
-    ) -> Result<(), ApiOpError<AddWorkflowTagsV1WorkflowsWorkflowIdentifierTagsPostApiError>> {
+    ) -> Result<(), ApiOpError<AddWorkflowTagsApiError>> {
         self.client
-            .add_workflow_tags_v1_workflows_workflow_identifier_tags_post(
-                workflow_identifier,
-                request,
-            )
+            .add_workflow_tags(workflow_identifier, request)
             .await
     }
 
     /// Archive Workflow
     ///
-    /// `PUT /v1/workflows/{workflow_identifier}/archive`, operation `archive_workflow_v1_workflows__workflow_identifier__archive_put`. Calls [`HttpClient::archive_workflow_v1_workflows_workflow_identifier_archive_put`].
+    /// `PUT /v1/workflows/{workflow_identifier}/archive`, operation `archive_workflow`. Calls [`HttpClient::archive_workflow`].
     pub async fn archive(
         self,
         workflow_identifier: impl AsRef<str>,
-    ) -> Result<
-        WorkflowArchiveResponse,
-        ApiOpError<ArchiveWorkflowV1WorkflowsWorkflowIdentifierArchivePutApiError>,
-    > {
-        self.client
-            .archive_workflow_v1_workflows_workflow_identifier_archive_put(workflow_identifier)
-            .await
+    ) -> Result<WorkflowArchiveResponse, ApiOpError<ArchiveWorkflowApiError>> {
+        self.client.archive_workflow(workflow_identifier).await
     }
 
     /// Bulk Archive Workflows
     ///
-    /// `PUT /v1/workflows/archive`, operation `bulk_archive_workflows_v1_workflows_archive_put`. Calls [`HttpClient::bulk_archive_workflows_v1_workflows_archive_put`].
+    /// `PUT /v1/workflows/archive`, operation `bulk_archive_workflows`. Calls [`HttpClient::bulk_archive_workflows`].
     pub async fn bulk_archive(
         self,
         request: WorkflowBulkArchiveRequest,
-    ) -> Result<
-        WorkflowBulkArchiveResponse,
-        ApiOpError<BulkArchiveWorkflowsV1WorkflowsArchivePutApiError>,
-    > {
-        self.client
-            .bulk_archive_workflows_v1_workflows_archive_put(request)
-            .await
+    ) -> Result<WorkflowBulkArchiveResponse, ApiOpError<BulkArchiveWorkflowsApiError>> {
+        self.client.bulk_archive_workflows(request).await
     }
 
     /// Bulk Unarchive Workflows
     ///
-    /// `PUT /v1/workflows/unarchive`, operation `bulk_unarchive_workflows_v1_workflows_unarchive_put`. Calls [`HttpClient::bulk_unarchive_workflows_v1_workflows_unarchive_put`].
+    /// `PUT /v1/workflows/unarchive`, operation `bulk_unarchive_workflows`. Calls [`HttpClient::bulk_unarchive_workflows`].
     pub async fn bulk_unarchive(
         self,
         request: WorkflowBulkUnarchiveRequest,
-    ) -> Result<
-        WorkflowBulkUnarchiveResponse,
-        ApiOpError<BulkUnarchiveWorkflowsV1WorkflowsUnarchivePutApiError>,
-    > {
-        self.client
-            .bulk_unarchive_workflows_v1_workflows_unarchive_put(request)
-            .await
+    ) -> Result<WorkflowBulkUnarchiveResponse, ApiOpError<BulkUnarchiveWorkflowsApiError>> {
+        self.client.bulk_unarchive_workflows(request).await
     }
 
     /// Execute Workflow
     ///
-    /// `POST /v1/workflows/{workflow_identifier}/execute`, operation `execute_workflow_v1_workflows__workflow_identifier__execute_post`. Calls [`HttpClient::execute_workflow_v1_workflows_workflow_identifier_execute_post`].
+    /// `POST /v1/workflows/{workflow_identifier}/execute`, operation `execute_workflow`. Calls [`HttpClient::execute_workflow`].
     pub async fn execute(
         self,
         workflow_identifier: impl AsRef<str>,
         request: WorkflowExecutionRequest,
-    ) -> Result<
-        ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostResponse,
-        ApiOpError<ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostApiError>,
-    > {
+    ) -> Result<ExecuteWorkflowResponse, ApiOpError<ExecuteWorkflowApiError>> {
         self.client
-            .execute_workflow_v1_workflows_workflow_identifier_execute_post(
-                workflow_identifier,
-                request,
-            )
+            .execute_workflow(workflow_identifier, request)
             .await
     }
 
     /// Execute Workflow
     ///
-    /// `POST /v1/workflows/{workflow_identifier}/execute`, operation `execute_workflow_v1_workflows__workflow_identifier__execute_post`. Calls [`HttpClient::execute_workflow_v1_workflows_workflow_identifier_execute_post_builder`].
+    /// `POST /v1/workflows/{workflow_identifier}/execute`, operation `execute_workflow`. Calls [`HttpClient::execute_workflow_builder`].
     pub fn execute_builder(
         self,
         workflow_identifier: impl Into<String>,
-    ) -> ExecuteWorkflowV1WorkflowsWorkflowIdentifierExecutePostBuilder<'a> {
+    ) -> ExecuteWorkflowBuilder<'a> {
+        self.client.execute_workflow_builder(workflow_identifier)
+    }
+
+    /// Execute Workflow Registration
+    ///
+    /// `POST /v1/workflows/registrations/{workflow_registration_id}/execute`, operation `execute_workflow_registration`. Calls [`HttpClient::execute_workflow_registration`].
+    #[deprecated]
+    #[allow(deprecated)]
+    pub async fn execute_registration(
+        self,
+        workflow_registration_id: impl AsRef<str>,
+        request: WorkflowExecutionRequest,
+    ) -> Result<ExecuteWorkflowRegistrationResponse, ApiOpError<ExecuteWorkflowRegistrationApiError>>
+    {
         self.client
-            .execute_workflow_v1_workflows_workflow_identifier_execute_post_builder(
-                workflow_identifier,
-            )
+            .execute_workflow_registration(workflow_registration_id, request)
+            .await
     }
 
     /// Execute Workflow Registration
     ///
-    /// `POST /v1/workflows/registrations/{workflow_registration_id}/execute`, operation `execute_workflow_registration_v1_workflows_registrations__workflow_registration_id__execute_post`. Calls [`HttpClient::execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post`].
+    /// `POST /v1/workflows/registrations/{workflow_registration_id}/execute`, operation `execute_workflow_registration`. Calls [`HttpClient::execute_workflow_registration_builder`].
     #[deprecated]
     #[allow(deprecated)]
-    pub async fn execute_registration(self, workflow_registration_id: impl AsRef < str >, request: WorkflowExecutionRequest) -> Result < ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostResponse , ApiOpError < ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostApiError > >{
-        self.client.execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post(workflow_registration_id, request).await
-    }
-
-    /// Execute Workflow Registration
-    ///
-    /// `POST /v1/workflows/registrations/{workflow_registration_id}/execute`, operation `execute_workflow_registration_v1_workflows_registrations__workflow_registration_id__execute_post`. Calls [`HttpClient::execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_builder`].
-    #[deprecated]
-    #[allow(deprecated)]
-    pub fn execute_registration_builder(self, workflow_registration_id: impl Into < String >) -> ExecuteWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdExecutePostBuilder < 'a >{
-        self.client.execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_builder(workflow_registration_id)
+    pub fn execute_registration_builder(
+        self,
+        workflow_registration_id: impl Into<String>,
+    ) -> ExecuteWorkflowRegistrationBuilder<'a> {
+        self.client
+            .execute_workflow_registration_builder(workflow_registration_id)
     }
 
     /// Get Workflow
     ///
-    /// `GET /v1/workflows/{workflow_identifier}`, operation `get_workflow_v1_workflows__workflow_identifier__get`. Calls [`HttpClient::get_workflow_v1_workflows_workflow_identifier_get`].
+    /// `GET /v1/workflows/{workflow_identifier}`, operation `get_workflow`. Calls [`HttpClient::get_workflow`].
     pub async fn get(
         self,
         workflow_identifier: impl AsRef<str>,
-    ) -> Result<WorkflowGetResponse, ApiOpError<GetWorkflowV1WorkflowsWorkflowIdentifierGetApiError>>
-    {
-        self.client
-            .get_workflow_v1_workflows_workflow_identifier_get(workflow_identifier)
-            .await
+    ) -> Result<WorkflowGetResponse, ApiOpError<GetWorkflowApiError>> {
+        self.client.get_workflow(workflow_identifier).await
     }
 
     /// Get Workflow Registration
     ///
-    /// `GET /v1/workflows/registrations/{workflow_registration_id}`, operation `get_workflow_registration_v1_workflows_registrations__workflow_registration_id__get`. Calls [`HttpClient::get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get`].
+    /// `GET /v1/workflows/registrations/{workflow_registration_id}`, operation `get_workflow_registration`. Calls [`HttpClient::get_workflow_registration`].
     pub async fn get_registration(
         self,
         workflow_registration_id: impl AsRef<str>,
         with_workflow: Option<bool>,
         include_shared: Option<bool>,
-    ) -> Result<
-        WorkflowRegistrationGetResponse,
-        ApiOpError<
-            GetWorkflowRegistrationV1WorkflowsRegistrationsWorkflowRegistrationIdGetApiError,
-        >,
-    > {
+    ) -> Result<WorkflowRegistrationGetResponse, ApiOpError<GetWorkflowRegistrationApiError>> {
         self.client
-            .get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get(
-                workflow_registration_id,
-                with_workflow,
-                include_shared,
-            )
+            .get_workflow_registration(workflow_registration_id, with_workflow, include_shared)
             .await
     }
 
     /// Get Workflow Registrations
     ///
-    /// `GET /v1/workflows/registrations`, operation `get_workflow_registrations_v1_workflows_registrations_get`. Calls [`HttpClient::get_workflow_registrations_v1_workflows_registrations_get`].
+    /// `GET /v1/workflows/registrations`, operation `get_workflow_registrations`. Calls [`HttpClient::get_workflow_registrations`].
     pub async fn get_registrations(
         self,
         workflow_id: Option<impl AsRef<str>>,
@@ -7999,12 +8824,10 @@ impl<'a> WorkflowsApi<'a> {
         exclude_tags: Option<impl AsRef<str>>,
         limit: Option<i64>,
         cursor: Option<impl AsRef<str>>,
-    ) -> Result<
-        WorkflowRegistrationListResponse,
-        ApiOpError<GetWorkflowRegistrationsV1WorkflowsRegistrationsGetApiError>,
-    > {
+    ) -> Result<WorkflowRegistrationListResponse, ApiOpError<GetWorkflowRegistrationsApiError>>
+    {
         self.client
-            .get_workflow_registrations_v1_workflows_registrations_get(
+            .get_workflow_registrations(
                 workflow_id,
                 task_queue,
                 active_only,
@@ -8023,17 +8846,106 @@ impl<'a> WorkflowsApi<'a> {
 
     /// Get Workflow Registrations
     ///
-    /// `GET /v1/workflows/registrations`, operation `get_workflow_registrations_v1_workflows_registrations_get`. Calls [`HttpClient::get_workflow_registrations_v1_workflows_registrations_get_builder`].
-    pub fn get_registrations_builder(
+    /// `GET /v1/workflows/registrations`, operation `get_workflow_registrations`. Calls [`HttpClient::get_workflow_registrations_builder`].
+    pub fn get_registrations_builder(self) -> GetWorkflowRegistrationsBuilder<'a> {
+        self.client.get_workflow_registrations_builder()
+    }
+
+    /// Get Workflow Registrations
+    ///
+    /// Every page of [`Self::get_registrations`], as a stream. Follows `next_cursor` until the response has none. The first request uses the given `cursor`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/workflows/registrations`, operation `get_workflow_registrations`. Calls [`HttpClient::get_workflow_registrations`].
+    pub fn get_registrations_paginated(
         self,
-    ) -> GetWorkflowRegistrationsV1WorkflowsRegistrationsGetBuilder<'a> {
-        self.client
-            .get_workflow_registrations_v1_workflows_registrations_get_builder()
+        workflow_id: Option<impl AsRef<str>>,
+        task_queue: Option<impl AsRef<str>>,
+        active_only: Option<bool>,
+        include_shared: Option<bool>,
+        workflow_name: Option<impl AsRef<str>>,
+        workflow_search: Option<impl AsRef<str>>,
+        archived: Option<impl AsRef<str>>,
+        with_workflow: Option<bool>,
+        available_in_chat_assistant: Option<impl AsRef<str>>,
+        exclude_tags: Option<impl AsRef<str>>,
+        limit: Option<i64>,
+        cursor: Option<impl AsRef<str>>,
+    ) -> PageStream<
+        'a,
+        WorkflowRegistrationListResponse,
+        ApiOpError<GetWorkflowRegistrationsApiError>,
+    > {
+        let pagination_client = self.client;
+        let workflow_id = workflow_id.map(|value| value.as_ref().to_owned());
+        let task_queue = task_queue.map(|value| value.as_ref().to_owned());
+        let workflow_name = workflow_name.map(|value| value.as_ref().to_owned());
+        let workflow_search = workflow_search.map(|value| value.as_ref().to_owned());
+        let archived = archived.map(|value| value.as_ref().to_owned());
+        let available_in_chat_assistant =
+            available_in_chat_assistant.map(|value| value.as_ref().to_owned());
+        let exclude_tags = exclude_tags.map(|value| value.as_ref().to_owned());
+        let pages = futures_util::stream::try_unfold(
+            Some(cursor.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (
+                    workflow_id,
+                    task_queue,
+                    active_only,
+                    include_shared,
+                    workflow_name,
+                    workflow_search,
+                    archived,
+                    with_workflow,
+                    available_in_chat_assistant,
+                    exclude_tags,
+                    limit,
+                ) = (
+                    workflow_id.clone(),
+                    task_queue.clone(),
+                    active_only.clone(),
+                    include_shared.clone(),
+                    workflow_name.clone(),
+                    workflow_search.clone(),
+                    archived.clone(),
+                    with_workflow.clone(),
+                    available_in_chat_assistant.clone(),
+                    exclude_tags.clone(),
+                    limit.clone(),
+                );
+                async move {
+                    let Some(cursor) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .get_workflow_registrations(
+                            workflow_id.as_deref(),
+                            task_queue.as_deref(),
+                            active_only,
+                            include_shared,
+                            workflow_name.as_deref(),
+                            workflow_search.as_deref(),
+                            archived.as_deref(),
+                            with_workflow,
+                            available_in_chat_assistant.as_deref(),
+                            exclude_tags.as_deref(),
+                            limit,
+                            cursor.as_deref(),
+                        )
+                        .await?;
+                    let next = pagination_page
+                        .next_cursor
+                        .clone()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
     }
 
     /// Get Workflows
     ///
-    /// `GET /v1/workflows`, operation `get_workflows_v1_workflows_get`. Calls [`HttpClient::get_workflows_v1_workflows_get`].
+    /// `GET /v1/workflows`, operation `get_workflows`. Calls [`HttpClient::get_workflows`].
     pub async fn list(
         self,
         status: Option<impl AsRef<str>>,
@@ -8045,14 +8957,14 @@ impl<'a> WorkflowsApi<'a> {
         tags: Option<impl AsRef<str>>,
         exclude_tags: Option<impl AsRef<str>>,
         sort_by: Option<impl AsRef<str>>,
-        order: Option<GetWorkflowsV1WorkflowsGetOrder>,
+        order: Option<GetWorkflowsOrder>,
         cursor: Option<impl AsRef<str>>,
         limit: Option<i64>,
         active_only: Option<bool>,
         search: Option<impl AsRef<str>>,
-    ) -> Result<WorkflowListResponse, ApiOpError<GetWorkflowsV1WorkflowsGetApiError>> {
+    ) -> Result<WorkflowListResponse, ApiOpError<GetWorkflowsApiError>> {
         self.client
-            .get_workflows_v1_workflows_get(
+            .get_workflows(
                 status,
                 include_shared,
                 available_in_chat_assistant,
@@ -8073,51 +8985,140 @@ impl<'a> WorkflowsApi<'a> {
 
     /// Get Workflows
     ///
-    /// `GET /v1/workflows`, operation `get_workflows_v1_workflows_get`. Calls [`HttpClient::get_workflows_v1_workflows_get_builder`].
-    pub fn list_builder(self) -> GetWorkflowsV1WorkflowsGetBuilder<'a> {
-        self.client.get_workflows_v1_workflows_get_builder()
+    /// `GET /v1/workflows`, operation `get_workflows`. Calls [`HttpClient::get_workflows_builder`].
+    pub fn list_builder(self) -> GetWorkflowsBuilder<'a> {
+        self.client.get_workflows_builder()
+    }
+
+    /// Get Workflows
+    ///
+    /// Every page of [`Self::list`], as a stream. Follows `next_cursor` until the response has none. The first request uses the given `cursor`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/workflows`, operation `get_workflows`. Calls [`HttpClient::get_workflows`].
+    pub fn list_paginated(
+        self,
+        status: Option<impl AsRef<str>>,
+        include_shared: Option<bool>,
+        available_in_chat_assistant: Option<impl AsRef<str>>,
+        deployment_name: Option<impl AsRef<str>>,
+        deployment_status: Option<impl AsRef<str>>,
+        archived: Option<impl AsRef<str>>,
+        tags: Option<impl AsRef<str>>,
+        exclude_tags: Option<impl AsRef<str>>,
+        sort_by: Option<impl AsRef<str>>,
+        order: Option<GetWorkflowsOrder>,
+        cursor: Option<impl AsRef<str>>,
+        limit: Option<i64>,
+        active_only: Option<bool>,
+        search: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, WorkflowListResponse, ApiOpError<GetWorkflowsApiError>> {
+        let pagination_client = self.client;
+        let status = status.map(|value| value.as_ref().to_owned());
+        let available_in_chat_assistant =
+            available_in_chat_assistant.map(|value| value.as_ref().to_owned());
+        let deployment_name = deployment_name.map(|value| value.as_ref().to_owned());
+        let deployment_status = deployment_status.map(|value| value.as_ref().to_owned());
+        let archived = archived.map(|value| value.as_ref().to_owned());
+        let tags = tags.map(|value| value.as_ref().to_owned());
+        let exclude_tags = exclude_tags.map(|value| value.as_ref().to_owned());
+        let sort_by = sort_by.map(|value| value.as_ref().to_owned());
+        let search = search.map(|value| value.as_ref().to_owned());
+        let pages = futures_util::stream::try_unfold(
+            Some(cursor.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (
+                    status,
+                    include_shared,
+                    available_in_chat_assistant,
+                    deployment_name,
+                    deployment_status,
+                    archived,
+                    tags,
+                    exclude_tags,
+                    sort_by,
+                    order,
+                    limit,
+                    active_only,
+                    search,
+                ) = (
+                    status.clone(),
+                    include_shared.clone(),
+                    available_in_chat_assistant.clone(),
+                    deployment_name.clone(),
+                    deployment_status.clone(),
+                    archived.clone(),
+                    tags.clone(),
+                    exclude_tags.clone(),
+                    sort_by.clone(),
+                    order.clone(),
+                    limit.clone(),
+                    active_only.clone(),
+                    search.clone(),
+                );
+                async move {
+                    let Some(cursor) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .get_workflows(
+                            status.as_deref(),
+                            include_shared,
+                            available_in_chat_assistant.as_deref(),
+                            deployment_name.as_deref(),
+                            deployment_status.as_deref(),
+                            archived.as_deref(),
+                            tags.as_deref(),
+                            exclude_tags.as_deref(),
+                            sort_by.as_deref(),
+                            order,
+                            cursor.as_deref(),
+                            limit,
+                            active_only,
+                            search.as_deref(),
+                        )
+                        .await?;
+                    let next = pagination_page
+                        .next_cursor
+                        .clone()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
     }
 
     /// Unarchive Workflow
     ///
-    /// `PUT /v1/workflows/{workflow_identifier}/unarchive`, operation `unarchive_workflow_v1_workflows__workflow_identifier__unarchive_put`. Calls [`HttpClient::unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put`].
+    /// `PUT /v1/workflows/{workflow_identifier}/unarchive`, operation `unarchive_workflow`. Calls [`HttpClient::unarchive_workflow`].
     pub async fn unarchive(
         self,
         workflow_identifier: impl AsRef<str>,
-    ) -> Result<
-        WorkflowUnarchiveResponse,
-        ApiOpError<UnarchiveWorkflowV1WorkflowsWorkflowIdentifierUnarchivePutApiError>,
-    > {
-        self.client
-            .unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put(workflow_identifier)
-            .await
+    ) -> Result<WorkflowUnarchiveResponse, ApiOpError<UnarchiveWorkflowApiError>> {
+        self.client.unarchive_workflow(workflow_identifier).await
     }
 
     /// Update Workflow
     ///
-    /// `PUT /v1/workflows/{workflow_identifier}`, operation `update_workflow_v1_workflows__workflow_identifier__put`. Calls [`HttpClient::update_workflow_v1_workflows_workflow_identifier_put`].
+    /// `PUT /v1/workflows/{workflow_identifier}`, operation `update_workflow`. Calls [`HttpClient::update_workflow`].
     pub async fn update(
         self,
         workflow_identifier: impl AsRef<str>,
         request: WorkflowUpdateRequest,
-    ) -> Result<
-        WorkflowUpdateResponse,
-        ApiOpError<UpdateWorkflowV1WorkflowsWorkflowIdentifierPutApiError>,
-    > {
+    ) -> Result<WorkflowUpdateResponse, ApiOpError<UpdateWorkflowApiError>> {
         self.client
-            .update_workflow_v1_workflows_workflow_identifier_put(workflow_identifier, request)
+            .update_workflow(workflow_identifier, request)
             .await
     }
 
     /// Update Workflow
     ///
-    /// `PUT /v1/workflows/{workflow_identifier}`, operation `update_workflow_v1_workflows__workflow_identifier__put`. Calls [`HttpClient::update_workflow_v1_workflows_workflow_identifier_put_builder`].
+    /// `PUT /v1/workflows/{workflow_identifier}`, operation `update_workflow`. Calls [`HttpClient::update_workflow_builder`].
     pub fn update_builder(
         self,
         workflow_identifier: impl Into<String>,
-    ) -> UpdateWorkflowV1WorkflowsWorkflowIdentifierPutBuilder<'a> {
-        self.client
-            .update_workflow_v1_workflows_workflow_identifier_put_builder(workflow_identifier)
+    ) -> UpdateWorkflowBuilder<'a> {
+        self.client.update_workflow_builder(workflow_identifier)
     }
 }
 
@@ -8130,17 +9131,12 @@ pub struct WorkflowsDeploymentsApi<'a> {
 impl<'a> WorkflowsDeploymentsApi<'a> {
     /// Create Deployment
     ///
-    /// `POST /v1/workflows/deployments`, operation `create_deployment_v1_workflows_deployments_post`. Calls [`HttpClient::create_deployment_v1_workflows_deployments_post`].
+    /// `POST /v1/workflows/deployments`, operation `create_deployment`. Calls [`HttpClient::create_deployment`].
     pub async fn create(
         self,
         request: CreateDeploymentRequest,
-    ) -> Result<
-        ManagedDeploymentResponse,
-        ApiOpError<CreateDeploymentV1WorkflowsDeploymentsPostApiError>,
-    > {
-        self.client
-            .create_deployment_v1_workflows_deployments_post(request)
-            .await
+    ) -> Result<ManagedDeploymentResponse, ApiOpError<CreateDeploymentApiError>> {
+        self.client.create_deployment(request).await
     }
 
     /// Create Deployment Archive
@@ -8149,48 +9145,33 @@ impl<'a> WorkflowsDeploymentsApi<'a> {
     ///
     /// PUT the gzipped tar to `upload_url` with `upload_headers`, then pass `archive_id` in the spec on create or update.
     ///
-    /// `POST /v1/workflows/deployments/archives`, operation `create_deployment_archive_v1_workflows_deployments_archives_post`. Calls [`HttpClient::create_deployment_archive_v1_workflows_deployments_archives_post`].
+    /// `POST /v1/workflows/deployments/archives`, operation `create_deployment_archive`. Calls [`HttpClient::create_deployment_archive`].
     pub async fn create_archive(
         self,
         request: CreateDeploymentArchiveRequest,
-    ) -> Result<
-        DeploymentArchiveUploadResponse,
-        ApiOpError<CreateDeploymentArchiveV1WorkflowsDeploymentsArchivesPostApiError>,
-    > {
-        self.client
-            .create_deployment_archive_v1_workflows_deployments_archives_post(request)
-            .await
+    ) -> Result<DeploymentArchiveUploadResponse, ApiOpError<CreateDeploymentArchiveApiError>> {
+        self.client.create_deployment_archive(request).await
     }
 
     /// Delete Deployment
     ///
-    /// `DELETE /v1/workflows/deployments/{name}`, operation `delete_deployment_v1_workflows_deployments__name__delete`. Calls [`HttpClient::delete_deployment_v1_workflows_deployments_name_delete`].
+    /// `DELETE /v1/workflows/deployments/{name}`, operation `delete_deployment`. Calls [`HttpClient::delete_deployment`].
     pub async fn delete(
         self,
         name: impl AsRef<str>,
-    ) -> Result<
-        ManagedDeploymentResponse,
-        ApiOpError<DeleteDeploymentV1WorkflowsDeploymentsNameDeleteApiError>,
-    > {
-        self.client
-            .delete_deployment_v1_workflows_deployments_name_delete(name)
-            .await
+    ) -> Result<ManagedDeploymentResponse, ApiOpError<DeleteDeploymentApiError>> {
+        self.client.delete_deployment(name).await
     }
 
     /// Get Deployment
     ///
-    /// `GET /v1/workflows/deployments/{name}`, operation `get_deployment_v1_workflows_deployments__name__get`. Calls [`HttpClient::get_deployment_v1_workflows_deployments_name_get`].
+    /// `GET /v1/workflows/deployments/{name}`, operation `get_deployment`. Calls [`HttpClient::get_deployment`].
     pub async fn get(
         self,
         name: impl AsRef<str>,
         workflow_name: Option<impl AsRef<str>>,
-    ) -> Result<
-        DeploymentDetailResponse,
-        ApiOpError<GetDeploymentV1WorkflowsDeploymentsNameGetApiError>,
-    > {
-        self.client
-            .get_deployment_v1_workflows_deployments_name_get(name, workflow_name)
-            .await
+    ) -> Result<DeploymentDetailResponse, ApiOpError<GetDeploymentApiError>> {
+        self.client.get_deployment(name, workflow_name).await
     }
 
     /// Get Deployment Archive
@@ -8200,17 +9181,12 @@ impl<'a> WorkflowsDeploymentsApi<'a> {
     /// `download_url` expires within 24 hours, and is null once Mistral Cloud has deleted the archive.
     /// A deployment that builds from a repository answers 404.
     ///
-    /// `GET /v1/workflows/deployments/{name}/archive`, operation `get_deployment_archive_v1_workflows_deployments__name__archive_get`. Calls [`HttpClient::get_deployment_archive_v1_workflows_deployments_name_archive_get`].
+    /// `GET /v1/workflows/deployments/{name}/archive`, operation `get_deployment_archive`. Calls [`HttpClient::get_deployment_archive`].
     pub async fn get_archive(
         self,
         name: impl AsRef<str>,
-    ) -> Result<
-        DeploymentArchiveResponse,
-        ApiOpError<GetDeploymentArchiveV1WorkflowsDeploymentsNameArchiveGetApiError>,
-    > {
-        self.client
-            .get_deployment_archive_v1_workflows_deployments_name_archive_get(name)
-            .await
+    ) -> Result<DeploymentArchiveResponse, ApiOpError<GetDeploymentArchiveApiError>> {
+        self.client.get_deployment_archive(name).await
     }
 
     /// Get Deployment Logs
@@ -8266,9 +9242,74 @@ impl<'a> WorkflowsDeploymentsApi<'a> {
         self.client.get_deployment_logs_builder(name)
     }
 
+    /// Get Deployment Logs
+    ///
+    /// Every page of [`Self::get_logs`], as a stream. Follows `next_cursor` until the response has none. The first request uses the given `cursor`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/workflows/deployments/{name}/logs`, operation `get_deployment_logs`. Calls [`HttpClient::get_deployment_logs`].
+    pub fn get_logs_paginated(
+        self,
+        name: impl AsRef<str>,
+        log_type: Option<DeploymentLogType>,
+        worker_name: Option<impl AsRef<str>>,
+        workflow_name: Option<impl AsRef<str>>,
+        after: Option<impl AsRef<str>>,
+        before: Option<impl AsRef<str>>,
+        order: Option<GetDeploymentLogsOrder>,
+        cursor: Option<impl AsRef<str>>,
+        limit: Option<i64>,
+    ) -> PageStream<'a, DeploymentLogSearchResponse, ApiOpError<GetDeploymentLogsApiError>> {
+        let pagination_client = self.client;
+        let name = name.as_ref().to_owned();
+        let worker_name = worker_name.map(|value| value.as_ref().to_owned());
+        let workflow_name = workflow_name.map(|value| value.as_ref().to_owned());
+        let after = after.map(|value| value.as_ref().to_owned());
+        let before = before.map(|value| value.as_ref().to_owned());
+        let pages = futures_util::stream::try_unfold(
+            Some(cursor.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (name, log_type, worker_name, workflow_name, after, before, order, limit) = (
+                    name.clone(),
+                    log_type.clone(),
+                    worker_name.clone(),
+                    workflow_name.clone(),
+                    after.clone(),
+                    before.clone(),
+                    order.clone(),
+                    limit.clone(),
+                );
+                async move {
+                    let Some(cursor) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .get_deployment_logs(
+                            name.as_str(),
+                            log_type,
+                            worker_name.as_deref(),
+                            workflow_name.as_deref(),
+                            after.as_deref(),
+                            before.as_deref(),
+                            order,
+                            cursor.as_deref(),
+                            limit,
+                        )
+                        .await?;
+                    let next = pagination_page
+                        .next_cursor
+                        .clone()
+                        .flatten()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
+    }
+
     /// List Deployments
     ///
-    /// `GET /v1/workflows/deployments`, operation `list_deployments_v1_workflows_deployments_get`. Calls [`HttpClient::list_deployments_v1_workflows_deployments_get`].
+    /// `GET /v1/workflows/deployments`, operation `list_deployments`. Calls [`HttpClient::list_deployments`].
     pub async fn list(
         self,
         active_only: Option<bool>,
@@ -8279,16 +9320,15 @@ impl<'a> WorkflowsDeploymentsApi<'a> {
         location_types: Option<impl AsRef<str>>,
         search: Option<impl AsRef<str>>,
         order_by: Option<impl AsRef<str>>,
-        order: Option<ListDeploymentsV1WorkflowsDeploymentsGetOrder>,
+        order: Option<ListDeploymentsOrder>,
         limit: Option<i64>,
         cursor: Option<impl AsRef<str>>,
         workspace_id: Option<impl AsRef<str>>,
         repository_url: Option<impl AsRef<str>>,
         dockerfile_path: Option<impl AsRef<str>>,
-    ) -> Result<DeploymentListResponse, ApiOpError<ListDeploymentsV1WorkflowsDeploymentsGetApiError>>
-    {
+    ) -> Result<DeploymentListResponse, ApiOpError<ListDeploymentsApiError>> {
         self.client
-            .list_deployments_v1_workflows_deployments_get(
+            .list_deployments(
                 active_only,
                 is_hardened,
                 workflow_name,
@@ -8309,78 +9349,196 @@ impl<'a> WorkflowsDeploymentsApi<'a> {
 
     /// List Deployments
     ///
-    /// `GET /v1/workflows/deployments`, operation `list_deployments_v1_workflows_deployments_get`. Calls [`HttpClient::list_deployments_v1_workflows_deployments_get_builder`].
-    pub fn list_builder(self) -> ListDeploymentsV1WorkflowsDeploymentsGetBuilder<'a> {
-        self.client
-            .list_deployments_v1_workflows_deployments_get_builder()
+    /// `GET /v1/workflows/deployments`, operation `list_deployments`. Calls [`HttpClient::list_deployments_builder`].
+    pub fn list_builder(self) -> ListDeploymentsBuilder<'a> {
+        self.client.list_deployments_builder()
+    }
+
+    /// List Deployments
+    ///
+    /// Every page of [`Self::list`], as a stream. Follows `next_cursor` until the response has none. The first request uses the given `cursor`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/workflows/deployments`, operation `list_deployments`. Calls [`HttpClient::list_deployments`].
+    pub fn list_paginated(
+        self,
+        active_only: Option<bool>,
+        is_hardened: Option<impl AsRef<str>>,
+        workflow_name: Option<impl AsRef<str>>,
+        created_by: Option<impl AsRef<str>>,
+        owner: Option<impl AsRef<str>>,
+        location_types: Option<impl AsRef<str>>,
+        search: Option<impl AsRef<str>>,
+        order_by: Option<impl AsRef<str>>,
+        order: Option<ListDeploymentsOrder>,
+        limit: Option<i64>,
+        cursor: Option<impl AsRef<str>>,
+        workspace_id: Option<impl AsRef<str>>,
+        repository_url: Option<impl AsRef<str>>,
+        dockerfile_path: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, DeploymentListResponse, ApiOpError<ListDeploymentsApiError>> {
+        let pagination_client = self.client;
+        let is_hardened = is_hardened.map(|value| value.as_ref().to_owned());
+        let workflow_name = workflow_name.map(|value| value.as_ref().to_owned());
+        let created_by = created_by.map(|value| value.as_ref().to_owned());
+        let owner = owner.map(|value| value.as_ref().to_owned());
+        let location_types = location_types.map(|value| value.as_ref().to_owned());
+        let search = search.map(|value| value.as_ref().to_owned());
+        let order_by = order_by.map(|value| value.as_ref().to_owned());
+        let workspace_id = workspace_id.map(|value| value.as_ref().to_owned());
+        let repository_url = repository_url.map(|value| value.as_ref().to_owned());
+        let dockerfile_path = dockerfile_path.map(|value| value.as_ref().to_owned());
+        let pages = futures_util::stream::try_unfold(
+            Some(cursor.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (
+                    active_only,
+                    is_hardened,
+                    workflow_name,
+                    created_by,
+                    owner,
+                    location_types,
+                    search,
+                    order_by,
+                    order,
+                    limit,
+                    workspace_id,
+                    repository_url,
+                    dockerfile_path,
+                ) = (
+                    active_only.clone(),
+                    is_hardened.clone(),
+                    workflow_name.clone(),
+                    created_by.clone(),
+                    owner.clone(),
+                    location_types.clone(),
+                    search.clone(),
+                    order_by.clone(),
+                    order.clone(),
+                    limit.clone(),
+                    workspace_id.clone(),
+                    repository_url.clone(),
+                    dockerfile_path.clone(),
+                );
+                async move {
+                    let Some(cursor) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .list_deployments(
+                            active_only,
+                            is_hardened.as_deref(),
+                            workflow_name.as_deref(),
+                            created_by.as_deref(),
+                            owner.as_deref(),
+                            location_types.as_deref(),
+                            search.as_deref(),
+                            order_by.as_deref(),
+                            order,
+                            limit,
+                            cursor.as_deref(),
+                            workspace_id.as_deref(),
+                            repository_url.as_deref(),
+                            dockerfile_path.as_deref(),
+                        )
+                        .await?;
+                    let next = pagination_page
+                        .next_cursor
+                        .clone()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
     }
 
     /// List Deployment Workers
     ///
-    /// `GET /v1/workflows/deployments/{name}/workers`, operation `list_deployment_workers_v1_workflows_deployments__name__workers_get`. Calls [`HttpClient::list_deployment_workers_v1_workflows_deployments_name_workers_get`].
+    /// `GET /v1/workflows/deployments/{name}/workers`, operation `list_deployment_workers`. Calls [`HttpClient::list_deployment_workers`].
     pub async fn list_workers(
         self,
         name: impl AsRef<str>,
         worker_status: Option<impl AsRef<str>>,
         limit: Option<i64>,
         cursor: Option<impl AsRef<str>>,
-    ) -> Result<
-        DeploymentWorkerListResponse,
-        ApiOpError<ListDeploymentWorkersV1WorkflowsDeploymentsNameWorkersGetApiError>,
-    > {
+    ) -> Result<DeploymentWorkerListResponse, ApiOpError<ListDeploymentWorkersApiError>> {
         self.client
-            .list_deployment_workers_v1_workflows_deployments_name_workers_get(
-                name,
-                worker_status,
-                limit,
-                cursor,
-            )
+            .list_deployment_workers(name, worker_status, limit, cursor)
             .await
+    }
+
+    /// List Deployment Workers
+    ///
+    /// Every page of [`Self::list_workers`], as a stream. Follows `next_cursor` until the response has none. The first request uses the given `cursor`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/workflows/deployments/{name}/workers`, operation `list_deployment_workers`. Calls [`HttpClient::list_deployment_workers`].
+    pub fn list_workers_paginated(
+        self,
+        name: impl AsRef<str>,
+        worker_status: Option<impl AsRef<str>>,
+        limit: Option<i64>,
+        cursor: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, DeploymentWorkerListResponse, ApiOpError<ListDeploymentWorkersApiError>>
+    {
+        let pagination_client = self.client;
+        let name = name.as_ref().to_owned();
+        let worker_status = worker_status.map(|value| value.as_ref().to_owned());
+        let pages = futures_util::stream::try_unfold(
+            Some(cursor.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (name, worker_status, limit) =
+                    (name.clone(), worker_status.clone(), limit.clone());
+                async move {
+                    let Some(cursor) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .list_deployment_workers(
+                            name.as_str(),
+                            worker_status.as_deref(),
+                            limit,
+                            cursor.as_deref(),
+                        )
+                        .await?;
+                    let next = pagination_page
+                        .next_cursor
+                        .clone()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
     }
 
     /// Restart Deployment
     ///
-    /// `POST /v1/workflows/deployments/{name}/restart`, operation `restart_deployment_v1_workflows_deployments__name__restart_post`. Calls [`HttpClient::restart_deployment_v1_workflows_deployments_name_restart_post`].
+    /// `POST /v1/workflows/deployments/{name}/restart`, operation `restart_deployment`. Calls [`HttpClient::restart_deployment`].
     pub async fn restart(
         self,
         name: impl AsRef<str>,
-    ) -> Result<
-        ManagedDeploymentResponse,
-        ApiOpError<RestartDeploymentV1WorkflowsDeploymentsNameRestartPostApiError>,
-    > {
-        self.client
-            .restart_deployment_v1_workflows_deployments_name_restart_post(name)
-            .await
+    ) -> Result<ManagedDeploymentResponse, ApiOpError<RestartDeploymentApiError>> {
+        self.client.restart_deployment(name).await
     }
 
     /// Start Deployment
     ///
-    /// `POST /v1/workflows/deployments/{name}/start`, operation `start_deployment_v1_workflows_deployments__name__start_post`. Calls [`HttpClient::start_deployment_v1_workflows_deployments_name_start_post`].
+    /// `POST /v1/workflows/deployments/{name}/start`, operation `start_deployment`. Calls [`HttpClient::start_deployment`].
     pub async fn start(
         self,
         name: impl AsRef<str>,
-    ) -> Result<
-        ManagedDeploymentResponse,
-        ApiOpError<StartDeploymentV1WorkflowsDeploymentsNameStartPostApiError>,
-    > {
-        self.client
-            .start_deployment_v1_workflows_deployments_name_start_post(name)
-            .await
+    ) -> Result<ManagedDeploymentResponse, ApiOpError<StartDeploymentApiError>> {
+        self.client.start_deployment(name).await
     }
 
     /// Stop Deployment
     ///
-    /// `POST /v1/workflows/deployments/{name}/stop`, operation `stop_deployment_v1_workflows_deployments__name__stop_post`. Calls [`HttpClient::stop_deployment_v1_workflows_deployments_name_stop_post`].
+    /// `POST /v1/workflows/deployments/{name}/stop`, operation `stop_deployment`. Calls [`HttpClient::stop_deployment`].
     pub async fn stop(
         self,
         name: impl AsRef<str>,
-    ) -> Result<
-        ManagedDeploymentResponse,
-        ApiOpError<StopDeploymentV1WorkflowsDeploymentsNameStopPostApiError>,
-    > {
-        self.client
-            .stop_deployment_v1_workflows_deployments_name_stop_post(name)
-            .await
+    ) -> Result<ManagedDeploymentResponse, ApiOpError<StopDeploymentApiError>> {
+        self.client.stop_deployment(name).await
     }
 
     /// Stream Deployment Logs
@@ -8487,34 +9645,26 @@ impl<'a> WorkflowsDeploymentsApi<'a> {
 
     /// Unharden Deployment
     ///
-    /// `POST /v1/workflows/deployments/{deployment_id}/unharden`, operation `unharden_deployment_v1_workflows_deployments__deployment_id__unharden_post`. Calls [`HttpClient::unharden_deployment_v1_workflows_deployments_deployment_id_unharden_post`].
+    /// `POST /v1/workflows/deployments/{deployment_id}/unharden`, operation `unharden_deployment`. Calls [`HttpClient::unharden_deployment`].
     pub async fn unharden(
         self,
         deployment_id: impl AsRef<str>,
         workspace_id: Option<impl AsRef<str>>,
     ) -> Result<(), ApiOpError<serde_json::Value>> {
         self.client
-            .unharden_deployment_v1_workflows_deployments_deployment_id_unharden_post(
-                deployment_id,
-                workspace_id,
-            )
+            .unharden_deployment(deployment_id, workspace_id)
             .await
     }
 
     /// Update Deployment
     ///
-    /// `PATCH /v1/workflows/deployments/{name}`, operation `update_deployment_v1_workflows_deployments__name__patch`. Calls [`HttpClient::update_deployment_v1_workflows_deployments_name_patch`].
+    /// `PATCH /v1/workflows/deployments/{name}`, operation `update_deployment`. Calls [`HttpClient::update_deployment`].
     pub async fn update(
         self,
         name: impl AsRef<str>,
         request: UpdateDeploymentRequest,
-    ) -> Result<
-        ManagedDeploymentResponse,
-        ApiOpError<UpdateDeploymentV1WorkflowsDeploymentsNamePatchApiError>,
-    > {
-        self.client
-            .update_deployment_v1_workflows_deployments_name_patch(name, request)
-            .await
+    ) -> Result<ManagedDeploymentResponse, ApiOpError<UpdateDeploymentApiError>> {
+        self.client.update_deployment(name, request).await
     }
 }
 
@@ -8527,7 +9677,7 @@ pub struct WorkflowsEventsApi<'a> {
 impl<'a> WorkflowsEventsApi<'a> {
     /// Get Workflow Events
     ///
-    /// `GET /v1/workflows/events/list`, operation `get_workflow_events_v1_workflows_events_list_get`. Calls [`HttpClient::get_workflow_events_v1_workflows_events_list_get`].
+    /// `GET /v1/workflows/events/list`, operation `get_workflow_events`. Calls [`HttpClient::get_workflow_events`].
     pub async fn list(
         self,
         root_workflow_exec_id: Option<impl AsRef<str>>,
@@ -8535,12 +9685,9 @@ impl<'a> WorkflowsEventsApi<'a> {
         workflow_run_id: Option<impl AsRef<str>>,
         limit: Option<i64>,
         cursor: Option<impl AsRef<str>>,
-    ) -> Result<
-        ListWorkflowEventResponse,
-        ApiOpError<GetWorkflowEventsV1WorkflowsEventsListGetApiError>,
-    > {
+    ) -> Result<ListWorkflowEventResponse, ApiOpError<GetWorkflowEventsApiError>> {
         self.client
-            .get_workflow_events_v1_workflows_events_list_get(
+            .get_workflow_events(
                 root_workflow_exec_id,
                 workflow_exec_id,
                 workflow_run_id,
@@ -8552,10 +9699,60 @@ impl<'a> WorkflowsEventsApi<'a> {
 
     /// Get Workflow Events
     ///
-    /// `GET /v1/workflows/events/list`, operation `get_workflow_events_v1_workflows_events_list_get`. Calls [`HttpClient::get_workflow_events_v1_workflows_events_list_get_builder`].
-    pub fn list_builder(self) -> GetWorkflowEventsV1WorkflowsEventsListGetBuilder<'a> {
-        self.client
-            .get_workflow_events_v1_workflows_events_list_get_builder()
+    /// `GET /v1/workflows/events/list`, operation `get_workflow_events`. Calls [`HttpClient::get_workflow_events_builder`].
+    pub fn list_builder(self) -> GetWorkflowEventsBuilder<'a> {
+        self.client.get_workflow_events_builder()
+    }
+
+    /// Get Workflow Events
+    ///
+    /// Every page of [`Self::list`], as a stream. Follows `next_cursor` until the response has none. The first request uses the given `cursor`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/workflows/events/list`, operation `get_workflow_events`. Calls [`HttpClient::get_workflow_events`].
+    pub fn list_paginated(
+        self,
+        root_workflow_exec_id: Option<impl AsRef<str>>,
+        workflow_exec_id: Option<impl AsRef<str>>,
+        workflow_run_id: Option<impl AsRef<str>>,
+        limit: Option<i64>,
+        cursor: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, ListWorkflowEventResponse, ApiOpError<GetWorkflowEventsApiError>> {
+        let pagination_client = self.client;
+        let root_workflow_exec_id = root_workflow_exec_id.map(|value| value.as_ref().to_owned());
+        let workflow_exec_id = workflow_exec_id.map(|value| value.as_ref().to_owned());
+        let workflow_run_id = workflow_run_id.map(|value| value.as_ref().to_owned());
+        let pages = futures_util::stream::try_unfold(
+            Some(cursor.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (root_workflow_exec_id, workflow_exec_id, workflow_run_id, limit) = (
+                    root_workflow_exec_id.clone(),
+                    workflow_exec_id.clone(),
+                    workflow_run_id.clone(),
+                    limit.clone(),
+                );
+                async move {
+                    let Some(cursor) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .get_workflow_events(
+                            root_workflow_exec_id.as_deref(),
+                            workflow_exec_id.as_deref(),
+                            workflow_run_id.as_deref(),
+                            limit,
+                            cursor.as_deref(),
+                        )
+                        .await?;
+                    let next = pagination_page
+                        .next_cursor
+                        .clone()
+                        .flatten()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
     }
 
     /// Get Stream Events
@@ -8564,7 +9761,7 @@ impl<'a> WorkflowsEventsApi<'a> {
     ///
     /// One of `root_workflow_exec_id`, `parent_workflow_exec_id` or `workflow_exec_id` is required.
     ///
-    /// `GET /v1/workflows/events/stream`, operation `get_stream_events_v1_workflows_events_stream_get`. Calls [`HttpClient::get_stream_events_v1_workflows_events_stream_get`].
+    /// `GET /v1/workflows/events/stream`, operation `get_stream_events`. Calls [`HttpClient::get_stream_events`].
     pub async fn stream<
         __Param0: AsRef<str>,
         __Param1: AsRef<str>,
@@ -8578,7 +9775,7 @@ impl<'a> WorkflowsEventsApi<'a> {
         __Param9: AsRef<str>,
     >(
         self,
-        scope: Option<GetStreamEventsV1WorkflowsEventsStreamGetScope>,
+        scope: Option<GetStreamEventsScope>,
         activity_name: Option<__Param0>,
         activity_id: Option<__Param1>,
         workflow_name: Option<__Param2>,
@@ -8605,10 +9802,10 @@ impl<'a> WorkflowsEventsApi<'a> {
             __Param8,
             __Param9,
         >,
-        ApiOpError<GetStreamEventsV1WorkflowsEventsStreamGetApiError>,
+        ApiOpError<GetStreamEventsApiError>,
     > {
         self.client
-            .get_stream_events_v1_workflows_events_stream_get(
+            .get_stream_events(
                 scope,
                 activity_name,
                 activity_id,
@@ -8631,10 +9828,9 @@ impl<'a> WorkflowsEventsApi<'a> {
     ///
     /// One of `root_workflow_exec_id`, `parent_workflow_exec_id` or `workflow_exec_id` is required.
     ///
-    /// `GET /v1/workflows/events/stream`, operation `get_stream_events_v1_workflows_events_stream_get`. Calls [`HttpClient::get_stream_events_v1_workflows_events_stream_get_builder`].
-    pub fn stream_builder(self) -> GetStreamEventsV1WorkflowsEventsStreamGetBuilder<'a> {
-        self.client
-            .get_stream_events_v1_workflows_events_stream_get_builder()
+    /// `GET /v1/workflows/events/stream`, operation `get_stream_events`. Calls [`HttpClient::get_stream_events_builder`].
+    pub fn stream_builder(self) -> GetStreamEventsBuilder<'a> {
+        self.client.get_stream_events_builder()
     }
 
     /// Get Stream Events
@@ -8643,10 +9839,10 @@ impl<'a> WorkflowsEventsApi<'a> {
     ///
     /// One of `root_workflow_exec_id`, `parent_workflow_exec_id` or `workflow_exec_id` is required.
     ///
-    /// `GET /v1/workflows/events/stream`, operation `get_stream_events_v1_workflows_events_stream_get`. Calls [`HttpClient::get_stream_events_v1_workflows_events_stream_get_sse`].
+    /// `GET /v1/workflows/events/stream`, operation `get_stream_events`. Calls [`HttpClient::get_stream_events_sse`].
     pub async fn stream_sse(
         self,
-        scope: Option<GetStreamEventsV1WorkflowsEventsStreamGetScope>,
+        scope: Option<GetStreamEventsScope>,
         activity_name: Option<impl AsRef<str>>,
         activity_id: Option<impl AsRef<str>>,
         workflow_name: Option<impl AsRef<str>>,
@@ -8662,10 +9858,10 @@ impl<'a> WorkflowsEventsApi<'a> {
         crate::generated::sse::BoxSseStream<
             Result<crate::generated::sse::SseEvent<String>, crate::generated::sse::StreamingError>,
         >,
-        ApiOpError<GetStreamEventsV1WorkflowsEventsStreamGetApiError>,
+        ApiOpError<GetStreamEventsApiError>,
     > {
         self.client
-            .get_stream_events_v1_workflows_events_stream_get_sse(
+            .get_stream_events_sse(
                 scope,
                 activity_name,
                 activity_id,
@@ -8688,10 +9884,9 @@ impl<'a> WorkflowsEventsApi<'a> {
     ///
     /// One of `root_workflow_exec_id`, `parent_workflow_exec_id` or `workflow_exec_id` is required.
     ///
-    /// `GET /v1/workflows/events/stream`, operation `get_stream_events_v1_workflows_events_stream_get`. Calls [`HttpClient::get_stream_events_v1_workflows_events_stream_get_sse_builder`].
-    pub fn stream_sse_builder(self) -> GetStreamEventsV1WorkflowsEventsStreamGetSseBuilder<'a> {
-        self.client
-            .get_stream_events_v1_workflows_events_stream_get_sse_builder()
+    /// `GET /v1/workflows/events/stream`, operation `get_stream_events`. Calls [`HttpClient::get_stream_events_sse_builder`].
+    pub fn stream_sse_builder(self) -> GetStreamEventsSseBuilder<'a> {
+        self.client.get_stream_events_sse_builder()
     }
 }
 
@@ -8704,86 +9899,60 @@ pub struct WorkflowsExecutionsApi<'a> {
 impl<'a> WorkflowsExecutionsApi<'a> {
     /// Batch Cancel Workflow Executions
     ///
-    /// `POST /v1/workflows/executions/cancel`, operation `batch_cancel_workflow_executions_v1_workflows_executions_cancel_post`. Calls [`HttpClient::batch_cancel_workflow_executions_v1_workflows_executions_cancel_post`].
+    /// `POST /v1/workflows/executions/cancel`, operation `batch_cancel_workflow_executions`. Calls [`HttpClient::batch_cancel_workflow_executions`].
     pub async fn batch_cancel(
         self,
         request: BatchExecutionBody,
-    ) -> Result<
-        BatchExecutionResponse,
-        ApiOpError<BatchCancelWorkflowExecutionsV1WorkflowsExecutionsCancelPostApiError>,
-    > {
-        self.client
-            .batch_cancel_workflow_executions_v1_workflows_executions_cancel_post(request)
-            .await
+    ) -> Result<BatchExecutionResponse, ApiOpError<BatchCancelWorkflowExecutionsApiError>> {
+        self.client.batch_cancel_workflow_executions(request).await
     }
 
     /// Batch Terminate Workflow Executions
     ///
-    /// `POST /v1/workflows/executions/terminate`, operation `batch_terminate_workflow_executions_v1_workflows_executions_terminate_post`. Calls [`HttpClient::batch_terminate_workflow_executions_v1_workflows_executions_terminate_post`].
+    /// `POST /v1/workflows/executions/terminate`, operation `batch_terminate_workflow_executions`. Calls [`HttpClient::batch_terminate_workflow_executions`].
     pub async fn batch_terminate(
         self,
         request: BatchExecutionBody,
-    ) -> Result<
-        BatchExecutionResponse,
-        ApiOpError<BatchTerminateWorkflowExecutionsV1WorkflowsExecutionsTerminatePostApiError>,
-    > {
+    ) -> Result<BatchExecutionResponse, ApiOpError<BatchTerminateWorkflowExecutionsApiError>> {
         self.client
-            .batch_terminate_workflow_executions_v1_workflows_executions_terminate_post(request)
+            .batch_terminate_workflow_executions(request)
             .await
     }
 
     /// Cancel Workflow Execution
     ///
-    /// `POST /v1/workflows/executions/{execution_id}/cancel`, operation `cancel_workflow_execution_v1_workflows_executions__execution_id__cancel_post`. Calls [`HttpClient::cancel_workflow_execution_v1_workflows_executions_execution_id_cancel_post`].
+    /// `POST /v1/workflows/executions/{execution_id}/cancel`, operation `cancel_workflow_execution`. Calls [`HttpClient::cancel_workflow_execution`].
     pub async fn cancel(
         self,
         execution_id: impl AsRef<str>,
-    ) -> Result<
-        (),
-        ApiOpError<CancelWorkflowExecutionV1WorkflowsExecutionsExecutionIdCancelPostApiError>,
-    > {
-        self.client
-            .cancel_workflow_execution_v1_workflows_executions_execution_id_cancel_post(
-                execution_id,
-            )
-            .await
+    ) -> Result<(), ApiOpError<CancelWorkflowExecutionApiError>> {
+        self.client.cancel_workflow_execution(execution_id).await
     }
 
     /// Get Workflow Execution
     ///
-    /// `GET /v1/workflows/executions/{execution_id}`, operation `get_workflow_execution_v1_workflows_executions__execution_id__get`. Calls [`HttpClient::get_workflow_execution_v1_workflows_executions_execution_id_get`].
+    /// `GET /v1/workflows/executions/{execution_id}`, operation `get_workflow_execution`. Calls [`HttpClient::get_workflow_execution`].
     pub async fn get(
         self,
         execution_id: impl AsRef<str>,
         include_search_keys: Option<bool>,
-    ) -> Result<
-        WorkflowExecutionResponse,
-        ApiOpError<GetWorkflowExecutionV1WorkflowsExecutionsExecutionIdGetApiError>,
-    > {
+    ) -> Result<WorkflowExecutionResponse, ApiOpError<GetWorkflowExecutionApiError>> {
         self.client
-            .get_workflow_execution_v1_workflows_executions_execution_id_get(
-                execution_id,
-                include_search_keys,
-            )
+            .get_workflow_execution(execution_id, include_search_keys)
             .await
     }
 
     /// Get Workflow Execution History
     ///
-    /// `GET /v1/workflows/executions/{execution_id}/history`, operation `get_workflow_execution_history_v1_workflows_executions__execution_id__history_get`. Calls [`HttpClient::get_workflow_execution_history_v1_workflows_executions_execution_id_history_get`].
+    /// `GET /v1/workflows/executions/{execution_id}/history`, operation `get_workflow_execution_history`. Calls [`HttpClient::get_workflow_execution_history`].
     pub async fn get_history(
         self,
         execution_id: impl AsRef<str>,
         decode_payloads: Option<bool>,
-    ) -> Result<
-        GetWorkflowExecutionHistoryV1WorkflowsExecutionsExecutionIdHistoryGetResponse,
-        ApiOpError<GetWorkflowExecutionHistoryV1WorkflowsExecutionsExecutionIdHistoryGetApiError>,
-    > {
+    ) -> Result<GetWorkflowExecutionHistoryResponse, ApiOpError<GetWorkflowExecutionHistoryApiError>>
+    {
         self.client
-            .get_workflow_execution_history_v1_workflows_executions_execution_id_history_get(
-                execution_id,
-                decode_payloads,
-            )
+            .get_workflow_execution_history(execution_id, decode_payloads)
             .await
     }
 
@@ -8834,6 +10003,69 @@ impl<'a> WorkflowsExecutionsApi<'a> {
     ) -> GetWorkflowExecutionLogsBuilder<'a> {
         self.client
             .get_workflow_execution_logs_builder(execution_id)
+    }
+
+    /// Get Workflow Execution Logs
+    ///
+    /// Every page of [`Self::get_logs`], as a stream. Follows `next_cursor` until the response has none. The first request uses the given `cursor`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/workflows/executions/{execution_id}/logs`, operation `get_workflow_execution_logs`. Calls [`HttpClient::get_workflow_execution_logs`].
+    pub fn get_logs_paginated(
+        self,
+        execution_id: impl AsRef<str>,
+        run_id: Option<impl AsRef<str>>,
+        activity_id: Option<impl AsRef<str>>,
+        after: Option<impl AsRef<str>>,
+        before: Option<impl AsRef<str>>,
+        order: Option<GetWorkflowExecutionLogsOrder>,
+        cursor: Option<impl AsRef<str>>,
+        limit: Option<i64>,
+    ) -> PageStream<'a, ExecutionLogSearchResponse, ApiOpError<GetWorkflowExecutionLogsApiError>>
+    {
+        let pagination_client = self.client;
+        let execution_id = execution_id.as_ref().to_owned();
+        let run_id = run_id.map(|value| value.as_ref().to_owned());
+        let activity_id = activity_id.map(|value| value.as_ref().to_owned());
+        let after = after.map(|value| value.as_ref().to_owned());
+        let before = before.map(|value| value.as_ref().to_owned());
+        let pages = futures_util::stream::try_unfold(
+            Some(cursor.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (execution_id, run_id, activity_id, after, before, order, limit) = (
+                    execution_id.clone(),
+                    run_id.clone(),
+                    activity_id.clone(),
+                    after.clone(),
+                    before.clone(),
+                    order.clone(),
+                    limit.clone(),
+                );
+                async move {
+                    let Some(cursor) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .get_workflow_execution_logs(
+                            execution_id.as_str(),
+                            run_id.as_deref(),
+                            activity_id.as_deref(),
+                            after.as_deref(),
+                            before.as_deref(),
+                            order,
+                            cursor.as_deref(),
+                            limit,
+                        )
+                        .await?;
+                    let next = pagination_page
+                        .next_cursor
+                        .clone()
+                        .flatten()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
     }
 
     /// Get Workflow Execution Trace Events
@@ -8899,59 +10131,44 @@ impl<'a> WorkflowsExecutionsApi<'a> {
 
     /// Query Workflow Execution
     ///
-    /// `POST /v1/workflows/executions/{execution_id}/queries`, operation `query_workflow_execution_v1_workflows_executions__execution_id__queries_post`. Calls [`HttpClient::query_workflow_execution_v1_workflows_executions_execution_id_queries_post`].
+    /// `POST /v1/workflows/executions/{execution_id}/queries`, operation `query_workflow_execution`. Calls [`HttpClient::query_workflow_execution`].
     pub async fn query(
         self,
         execution_id: impl AsRef<str>,
         request: QueryInvocationBody,
-    ) -> Result<
-        QueryWorkflowResponse,
-        ApiOpError<QueryWorkflowExecutionV1WorkflowsExecutionsExecutionIdQueriesPostApiError>,
-    > {
+    ) -> Result<QueryWorkflowResponse, ApiOpError<QueryWorkflowExecutionApiError>> {
         self.client
-            .query_workflow_execution_v1_workflows_executions_execution_id_queries_post(
-                execution_id,
-                request,
-            )
+            .query_workflow_execution(execution_id, request)
             .await
     }
 
     /// Reset Workflow
     ///
-    /// `POST /v1/workflows/executions/{execution_id}/reset`, operation `reset_workflow_v1_workflows_executions__execution_id__reset_post`. Calls [`HttpClient::reset_workflow_v1_workflows_executions_execution_id_reset_post`].
+    /// `POST /v1/workflows/executions/{execution_id}/reset`, operation `reset_workflow`. Calls [`HttpClient::reset_workflow`].
     pub async fn reset(
         self,
         execution_id: impl AsRef<str>,
         request: ResetInvocationBody,
-    ) -> Result<(), ApiOpError<ResetWorkflowV1WorkflowsExecutionsExecutionIdResetPostApiError>>
-    {
-        self.client
-            .reset_workflow_v1_workflows_executions_execution_id_reset_post(execution_id, request)
-            .await
+    ) -> Result<(), ApiOpError<ResetWorkflowApiError>> {
+        self.client.reset_workflow(execution_id, request).await
     }
 
     /// Signal Workflow Execution
     ///
-    /// `POST /v1/workflows/executions/{execution_id}/signals`, operation `signal_workflow_execution_v1_workflows_executions__execution_id__signals_post`. Calls [`HttpClient::signal_workflow_execution_v1_workflows_executions_execution_id_signals_post`].
+    /// `POST /v1/workflows/executions/{execution_id}/signals`, operation `signal_workflow_execution`. Calls [`HttpClient::signal_workflow_execution`].
     pub async fn signal(
         self,
         execution_id: impl AsRef<str>,
         request: SignalInvocationBody,
-    ) -> Result<
-        SignalWorkflowResponse,
-        ApiOpError<SignalWorkflowExecutionV1WorkflowsExecutionsExecutionIdSignalsPostApiError>,
-    > {
+    ) -> Result<SignalWorkflowResponse, ApiOpError<SignalWorkflowExecutionApiError>> {
         self.client
-            .signal_workflow_execution_v1_workflows_executions_execution_id_signals_post(
-                execution_id,
-                request,
-            )
+            .signal_workflow_execution(execution_id, request)
             .await
     }
 
     /// Stream
     ///
-    /// `GET /v1/workflows/executions/{execution_id}/stream`, operation `stream_v1_workflows_executions__execution_id__stream_get`. Calls [`HttpClient::stream_v1_workflows_executions_execution_id_stream_get`].
+    /// `GET /v1/workflows/executions/{execution_id}/stream`, operation `stream`. Calls [`HttpClient::stream`].
     pub async fn stream<__Param0: AsRef<str>, __Param1: AsRef<str>, __Param2: AsRef<str>>(
         self,
         execution_id: __Param0,
@@ -8961,14 +10178,10 @@ impl<'a> WorkflowsExecutionsApi<'a> {
         impl futures_util::Stream<Item = Result<bytes::Bytes, reqwest::Error>>
         + 'static
         + use<__Param0, __Param1, __Param2>,
-        ApiOpError<StreamV1WorkflowsExecutionsExecutionIdStreamGetApiError>,
+        ApiOpError<StreamApiError>,
     > {
         self.client
-            .stream_v1_workflows_executions_execution_id_stream_get(
-                execution_id,
-                event_source,
-                last_event_id,
-            )
+            .stream(execution_id, event_source, last_event_id)
             .await
     }
 
@@ -9081,7 +10294,7 @@ impl<'a> WorkflowsExecutionsApi<'a> {
 
     /// Stream
     ///
-    /// `GET /v1/workflows/executions/{execution_id}/stream`, operation `stream_v1_workflows_executions__execution_id__stream_get`. Calls [`HttpClient::stream_v1_workflows_executions_execution_id_stream_get_sse`].
+    /// `GET /v1/workflows/executions/{execution_id}/stream`, operation `stream`. Calls [`HttpClient::stream_sse`].
     pub async fn stream_sse(
         self,
         execution_id: impl AsRef<str>,
@@ -9091,50 +10304,33 @@ impl<'a> WorkflowsExecutionsApi<'a> {
         crate::generated::sse::BoxSseStream<
             Result<crate::generated::sse::SseEvent<String>, crate::generated::sse::StreamingError>,
         >,
-        ApiOpError<StreamV1WorkflowsExecutionsExecutionIdStreamGetApiError>,
+        ApiOpError<StreamApiError>,
     > {
         self.client
-            .stream_v1_workflows_executions_execution_id_stream_get_sse(
-                execution_id,
-                event_source,
-                last_event_id,
-            )
+            .stream_sse(execution_id, event_source, last_event_id)
             .await
     }
 
     /// Terminate Workflow Execution
     ///
-    /// `POST /v1/workflows/executions/{execution_id}/terminate`, operation `terminate_workflow_execution_v1_workflows_executions__execution_id__terminate_post`. Calls [`HttpClient::terminate_workflow_execution_v1_workflows_executions_execution_id_terminate_post`].
+    /// `POST /v1/workflows/executions/{execution_id}/terminate`, operation `terminate_workflow_execution`. Calls [`HttpClient::terminate_workflow_execution`].
     pub async fn terminate(
         self,
         execution_id: impl AsRef<str>,
-    ) -> Result<
-        (),
-        ApiOpError<TerminateWorkflowExecutionV1WorkflowsExecutionsExecutionIdTerminatePostApiError>,
-    > {
-        self.client
-            .terminate_workflow_execution_v1_workflows_executions_execution_id_terminate_post(
-                execution_id,
-            )
-            .await
+    ) -> Result<(), ApiOpError<TerminateWorkflowExecutionApiError>> {
+        self.client.terminate_workflow_execution(execution_id).await
     }
 
     /// Update Workflow Execution
     ///
-    /// `POST /v1/workflows/executions/{execution_id}/updates`, operation `update_workflow_execution_v1_workflows_executions__execution_id__updates_post`. Calls [`HttpClient::update_workflow_execution_v1_workflows_executions_execution_id_updates_post`].
+    /// `POST /v1/workflows/executions/{execution_id}/updates`, operation `update_workflow_execution`. Calls [`HttpClient::update_workflow_execution`].
     pub async fn update(
         self,
         execution_id: impl AsRef<str>,
         request: UpdateInvocationBody,
-    ) -> Result<
-        UpdateWorkflowResponse,
-        ApiOpError<UpdateWorkflowExecutionV1WorkflowsExecutionsExecutionIdUpdatesPostApiError>,
-    > {
+    ) -> Result<UpdateWorkflowResponse, ApiOpError<UpdateWorkflowExecutionApiError>> {
         self.client
-            .update_workflow_execution_v1_workflows_executions_execution_id_updates_post(
-                execution_id,
-                request,
-            )
+            .update_workflow_execution(execution_id, request)
             .await
     }
 }
@@ -9169,22 +10365,15 @@ impl<'a> WorkflowsMetricsApi<'a> {
     ///     GET /v1/workflows/MyWorkflow/metrics?start_time=2025-01-01T00:00:00Z
     ///     GET /v1/workflows/MyWorkflow/metrics?start_time=2025-01-01T00:00:00Z&end_time=2025-12-31T23:59:59Z
     ///
-    /// `GET /v1/workflows/{workflow_name}/metrics`, operation `get_workflow_metrics_v1_workflows__workflow_name__metrics_get`. Calls [`HttpClient::get_workflow_metrics_v1_workflows_workflow_name_metrics_get`].
+    /// `GET /v1/workflows/{workflow_name}/metrics`, operation `get_workflow_metrics`. Calls [`HttpClient::get_workflow_metrics`].
     pub async fn get(
         self,
         workflow_name: impl AsRef<str>,
         start_time: Option<impl AsRef<str>>,
         end_time: Option<impl AsRef<str>>,
-    ) -> Result<
-        WorkflowMetrics,
-        ApiOpError<GetWorkflowMetricsV1WorkflowsWorkflowNameMetricsGetApiError>,
-    > {
+    ) -> Result<WorkflowMetrics, ApiOpError<GetWorkflowMetricsApiError>> {
         self.client
-            .get_workflow_metrics_v1_workflows_workflow_name_metrics_get(
-                workflow_name,
-                start_time,
-                end_time,
-            )
+            .get_workflow_metrics(workflow_name, start_time, end_time)
             .await
     }
 }
@@ -9198,35 +10387,28 @@ pub struct WorkflowsRunsApi<'a> {
 impl<'a> WorkflowsRunsApi<'a> {
     /// Get Run
     ///
-    /// `GET /v1/workflows/runs/{run_id}`, operation `get_run_v1_workflows_runs__run_id__get`. Calls [`HttpClient::get_run_v1_workflows_runs_run_id_get`].
+    /// `GET /v1/workflows/runs/{run_id}`, operation `get_run`. Calls [`HttpClient::get_run`].
     pub async fn get(
         self,
         run_id: impl AsRef<str>,
-    ) -> Result<WorkflowExecutionResponse, ApiOpError<GetRunV1WorkflowsRunsRunIdGetApiError>> {
-        self.client
-            .get_run_v1_workflows_runs_run_id_get(run_id)
-            .await
+    ) -> Result<WorkflowExecutionResponse, ApiOpError<GetRunApiError>> {
+        self.client.get_run(run_id).await
     }
 
     /// Get Run History
     ///
-    /// `GET /v1/workflows/runs/{run_id}/history`, operation `get_run_history_v1_workflows_runs__run_id__history_get`. Calls [`HttpClient::get_run_history_v1_workflows_runs_run_id_history_get`].
+    /// `GET /v1/workflows/runs/{run_id}/history`, operation `get_run_history`. Calls [`HttpClient::get_run_history`].
     pub async fn get_history(
         self,
         run_id: impl AsRef<str>,
         decode_payloads: Option<bool>,
-    ) -> Result<
-        GetRunHistoryV1WorkflowsRunsRunIdHistoryGetResponse,
-        ApiOpError<GetRunHistoryV1WorkflowsRunsRunIdHistoryGetApiError>,
-    > {
-        self.client
-            .get_run_history_v1_workflows_runs_run_id_history_get(run_id, decode_payloads)
-            .await
+    ) -> Result<GetRunHistoryResponse, ApiOpError<GetRunHistoryApiError>> {
+        self.client.get_run_history(run_id, decode_payloads).await
     }
 
     /// List Runs
     ///
-    /// `GET /v1/workflows/runs`, operation `list_runs_v1_workflows_runs_get`. Calls [`HttpClient::list_runs_v1_workflows_runs_get`].
+    /// `GET /v1/workflows/runs`, operation `list_runs`. Calls [`HttpClient::list_runs`].
     pub async fn list(
         self,
         workflow_identifier: Option<impl AsRef<str>>,
@@ -9235,7 +10417,7 @@ impl<'a> WorkflowsRunsApi<'a> {
         status: Option<impl AsRef<str>>,
         deployment_name: Option<impl AsRef<str>>,
         sort_by: Option<impl AsRef<str>>,
-        order: Option<ListRunsV1WorkflowsRunsGetOrder>,
+        order: Option<ListRunsOrder>,
         start_time_after: Option<impl AsRef<str>>,
         start_time_before: Option<impl AsRef<str>>,
         end_time_after: Option<impl AsRef<str>>,
@@ -9247,9 +10429,9 @@ impl<'a> WorkflowsRunsApi<'a> {
         page_size: Option<i64>,
         next_page_token: Option<impl AsRef<str>>,
         search_key: Option<impl AsRef<str>>,
-    ) -> Result<WorkflowExecutionListResponse, ApiOpError<ListRunsV1WorkflowsRunsGetApiError>> {
+    ) -> Result<WorkflowExecutionListResponse, ApiOpError<ListRunsApiError>> {
         self.client
-            .list_runs_v1_workflows_runs_get(
+            .list_runs(
                 workflow_identifier,
                 root_execution_id,
                 search,
@@ -9274,9 +10456,128 @@ impl<'a> WorkflowsRunsApi<'a> {
 
     /// List Runs
     ///
-    /// `GET /v1/workflows/runs`, operation `list_runs_v1_workflows_runs_get`. Calls [`HttpClient::list_runs_v1_workflows_runs_get_builder`].
-    pub fn list_builder(self) -> ListRunsV1WorkflowsRunsGetBuilder<'a> {
-        self.client.list_runs_v1_workflows_runs_get_builder()
+    /// `GET /v1/workflows/runs`, operation `list_runs`. Calls [`HttpClient::list_runs_builder`].
+    pub fn list_builder(self) -> ListRunsBuilder<'a> {
+        self.client.list_runs_builder()
+    }
+
+    /// List Runs
+    ///
+    /// Every page of [`Self::list`], as a stream. Follows `next_page_token` until the response has none. The first request uses the given `next_page_token`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/workflows/runs`, operation `list_runs`. Calls [`HttpClient::list_runs`].
+    pub fn list_paginated(
+        self,
+        workflow_identifier: Option<impl AsRef<str>>,
+        root_execution_id: Option<impl AsRef<str>>,
+        search: Option<impl AsRef<str>>,
+        status: Option<impl AsRef<str>>,
+        deployment_name: Option<impl AsRef<str>>,
+        sort_by: Option<impl AsRef<str>>,
+        order: Option<ListRunsOrder>,
+        start_time_after: Option<impl AsRef<str>>,
+        start_time_before: Option<impl AsRef<str>>,
+        end_time_after: Option<impl AsRef<str>>,
+        end_time_before: Option<impl AsRef<str>>,
+        user_id: Option<impl AsRef<str>>,
+        workflow_tags: Option<impl AsRef<str>>,
+        exclude_workflow_tags: Option<impl AsRef<str>>,
+        include_internal: Option<bool>,
+        page_size: Option<i64>,
+        next_page_token: Option<impl AsRef<str>>,
+        search_key: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, WorkflowExecutionListResponse, ApiOpError<ListRunsApiError>> {
+        let pagination_client = self.client;
+        let workflow_identifier = workflow_identifier.map(|value| value.as_ref().to_owned());
+        let root_execution_id = root_execution_id.map(|value| value.as_ref().to_owned());
+        let search = search.map(|value| value.as_ref().to_owned());
+        let status = status.map(|value| value.as_ref().to_owned());
+        let deployment_name = deployment_name.map(|value| value.as_ref().to_owned());
+        let sort_by = sort_by.map(|value| value.as_ref().to_owned());
+        let start_time_after = start_time_after.map(|value| value.as_ref().to_owned());
+        let start_time_before = start_time_before.map(|value| value.as_ref().to_owned());
+        let end_time_after = end_time_after.map(|value| value.as_ref().to_owned());
+        let end_time_before = end_time_before.map(|value| value.as_ref().to_owned());
+        let user_id = user_id.map(|value| value.as_ref().to_owned());
+        let workflow_tags = workflow_tags.map(|value| value.as_ref().to_owned());
+        let exclude_workflow_tags = exclude_workflow_tags.map(|value| value.as_ref().to_owned());
+        let search_key = search_key.map(|value| value.as_ref().to_owned());
+        let pages = futures_util::stream::try_unfold(
+            Some(next_page_token.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (
+                    workflow_identifier,
+                    root_execution_id,
+                    search,
+                    status,
+                    deployment_name,
+                    sort_by,
+                    order,
+                    start_time_after,
+                    start_time_before,
+                    end_time_after,
+                    end_time_before,
+                    user_id,
+                    workflow_tags,
+                    exclude_workflow_tags,
+                    include_internal,
+                    page_size,
+                    search_key,
+                ) = (
+                    workflow_identifier.clone(),
+                    root_execution_id.clone(),
+                    search.clone(),
+                    status.clone(),
+                    deployment_name.clone(),
+                    sort_by.clone(),
+                    order.clone(),
+                    start_time_after.clone(),
+                    start_time_before.clone(),
+                    end_time_after.clone(),
+                    end_time_before.clone(),
+                    user_id.clone(),
+                    workflow_tags.clone(),
+                    exclude_workflow_tags.clone(),
+                    include_internal.clone(),
+                    page_size.clone(),
+                    search_key.clone(),
+                );
+                async move {
+                    let Some(next_page_token) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .list_runs(
+                            workflow_identifier.as_deref(),
+                            root_execution_id.as_deref(),
+                            search.as_deref(),
+                            status.as_deref(),
+                            deployment_name.as_deref(),
+                            sort_by.as_deref(),
+                            order,
+                            start_time_after.as_deref(),
+                            start_time_before.as_deref(),
+                            end_time_after.as_deref(),
+                            end_time_before.as_deref(),
+                            user_id.as_deref(),
+                            workflow_tags.as_deref(),
+                            exclude_workflow_tags.as_deref(),
+                            include_internal,
+                            page_size,
+                            next_page_token.as_deref(),
+                            search_key.as_deref(),
+                        )
+                        .await?;
+                    let next = pagination_page
+                        .next_page_token
+                        .clone()
+                        .flatten()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
     }
 
     /// Stream Run History
@@ -9333,22 +10634,17 @@ pub struct WorkflowsSchedulesApi<'a> {
 impl<'a> WorkflowsSchedulesApi<'a> {
     /// Get Schedule
     ///
-    /// `GET /v1/workflows/schedules/{schedule_id}`, operation `get_schedule_v1_workflows_schedules__schedule_id__get`. Calls [`HttpClient::get_schedule_v1_workflows_schedules_schedule_id_get`].
+    /// `GET /v1/workflows/schedules/{schedule_id}`, operation `get_schedule`. Calls [`HttpClient::get_schedule`].
     pub async fn get(
         self,
         schedule_id: impl AsRef<str>,
-    ) -> Result<
-        ScheduleDefinitionOutput,
-        ApiOpError<GetScheduleV1WorkflowsSchedulesScheduleIdGetApiError>,
-    > {
-        self.client
-            .get_schedule_v1_workflows_schedules_schedule_id_get(schedule_id)
-            .await
+    ) -> Result<ScheduleDefinitionOutput, ApiOpError<GetScheduleApiError>> {
+        self.client.get_schedule(schedule_id).await
     }
 
     /// Get Schedules
     ///
-    /// `GET /v1/workflows/schedules`, operation `get_schedules_v1_workflows_schedules_get`. Calls [`HttpClient::get_schedules_v1_workflows_schedules_get`].
+    /// `GET /v1/workflows/schedules`, operation `get_schedules`. Calls [`HttpClient::get_schedules`].
     pub async fn list(
         self,
         workflow_name: Option<impl AsRef<str>>,
@@ -9357,10 +10653,9 @@ impl<'a> WorkflowsSchedulesApi<'a> {
         search: Option<impl AsRef<str>>,
         page_size: Option<impl AsRef<str>>,
         next_page_token: Option<impl AsRef<str>>,
-    ) -> Result<WorkflowScheduleListResponse, ApiOpError<GetSchedulesV1WorkflowsSchedulesGetApiError>>
-    {
+    ) -> Result<WorkflowScheduleListResponse, ApiOpError<GetSchedulesApiError>> {
         self.client
-            .get_schedules_v1_workflows_schedules_get(
+            .get_schedules(
                 workflow_name,
                 user_id,
                 status,
@@ -9373,105 +10668,135 @@ impl<'a> WorkflowsSchedulesApi<'a> {
 
     /// Get Schedules
     ///
-    /// `GET /v1/workflows/schedules`, operation `get_schedules_v1_workflows_schedules_get`. Calls [`HttpClient::get_schedules_v1_workflows_schedules_get_builder`].
-    pub fn list_builder(self) -> GetSchedulesV1WorkflowsSchedulesGetBuilder<'a> {
-        self.client
-            .get_schedules_v1_workflows_schedules_get_builder()
+    /// `GET /v1/workflows/schedules`, operation `get_schedules`. Calls [`HttpClient::get_schedules_builder`].
+    pub fn list_builder(self) -> GetSchedulesBuilder<'a> {
+        self.client.get_schedules_builder()
+    }
+
+    /// Get Schedules
+    ///
+    /// Every page of [`Self::list`], as a stream. Follows `next_page_token` until the response has none. The first request uses the given `next_page_token`. A request is sent when the stream is polled for the next page; an error ends it.
+    ///
+    /// `GET /v1/workflows/schedules`, operation `get_schedules`. Calls [`HttpClient::get_schedules`].
+    pub fn list_paginated(
+        self,
+        workflow_name: Option<impl AsRef<str>>,
+        user_id: Option<impl AsRef<str>>,
+        status: Option<impl AsRef<str>>,
+        search: Option<impl AsRef<str>>,
+        page_size: Option<impl AsRef<str>>,
+        next_page_token: Option<impl AsRef<str>>,
+    ) -> PageStream<'a, WorkflowScheduleListResponse, ApiOpError<GetSchedulesApiError>> {
+        let pagination_client = self.client;
+        let workflow_name = workflow_name.map(|value| value.as_ref().to_owned());
+        let user_id = user_id.map(|value| value.as_ref().to_owned());
+        let status = status.map(|value| value.as_ref().to_owned());
+        let search = search.map(|value| value.as_ref().to_owned());
+        let page_size = page_size.map(|value| value.as_ref().to_owned());
+        let pages = futures_util::stream::try_unfold(
+            Some(next_page_token.map(|value| value.as_ref().to_owned())),
+            move |pagination_state| {
+                let (workflow_name, user_id, status, search, page_size) = (
+                    workflow_name.clone(),
+                    user_id.clone(),
+                    status.clone(),
+                    search.clone(),
+                    page_size.clone(),
+                );
+                async move {
+                    let Some(next_page_token) = pagination_state else {
+                        return Ok(None);
+                    };
+                    let pagination_page = pagination_client
+                        .get_schedules(
+                            workflow_name.as_deref(),
+                            user_id.as_deref(),
+                            status.as_deref(),
+                            search.as_deref(),
+                            page_size.as_deref(),
+                            next_page_token.as_deref(),
+                        )
+                        .await?;
+                    let next = pagination_page
+                        .next_page_token
+                        .clone()
+                        .flatten()
+                        .filter(|token| !token.is_empty());
+                    Ok(Some((pagination_page, next.map(Some))))
+                }
+            },
+        );
+        page_stream(pages)
     }
 
     /// Pause Schedule
     ///
-    /// `POST /v1/workflows/schedules/{schedule_id}/pause`, operation `pause_schedule_v1_workflows_schedules__schedule_id__pause_post`. Calls [`HttpClient::pause_schedule_v1_workflows_schedules_schedule_id_pause_post`].
+    /// `POST /v1/workflows/schedules/{schedule_id}/pause`, operation `pause_schedule`. Calls [`HttpClient::pause_schedule`].
     pub async fn pause(
         self,
         schedule_id: impl AsRef<str>,
-        request: Option<PauseScheduleV1WorkflowsSchedulesScheduleIdPausePostRequest>,
-    ) -> Result<(), ApiOpError<PauseScheduleV1WorkflowsSchedulesScheduleIdPausePostApiError>> {
-        self.client
-            .pause_schedule_v1_workflows_schedules_schedule_id_pause_post(schedule_id, request)
-            .await
+        request: Option<PauseScheduleRequest>,
+    ) -> Result<(), ApiOpError<PauseScheduleApiError>> {
+        self.client.pause_schedule(schedule_id, request).await
     }
 
     /// Resume Schedule
     ///
-    /// `POST /v1/workflows/schedules/{schedule_id}/resume`, operation `resume_schedule_v1_workflows_schedules__schedule_id__resume_post`. Calls [`HttpClient::resume_schedule_v1_workflows_schedules_schedule_id_resume_post`].
+    /// `POST /v1/workflows/schedules/{schedule_id}/resume`, operation `resume_schedule`. Calls [`HttpClient::resume_schedule`].
     pub async fn resume(
         self,
         schedule_id: impl AsRef<str>,
-        request: Option<ResumeScheduleV1WorkflowsSchedulesScheduleIdResumePostRequest>,
-    ) -> Result<(), ApiOpError<ResumeScheduleV1WorkflowsSchedulesScheduleIdResumePostApiError>>
-    {
-        self.client
-            .resume_schedule_v1_workflows_schedules_schedule_id_resume_post(schedule_id, request)
-            .await
+        request: Option<ResumeScheduleRequest>,
+    ) -> Result<(), ApiOpError<ResumeScheduleApiError>> {
+        self.client.resume_schedule(schedule_id, request).await
     }
 
     /// Schedule Workflow
     ///
-    /// `POST /v1/workflows/schedules`, operation `schedule_workflow_v1_workflows_schedules_post`. Calls [`HttpClient::schedule_workflow_v1_workflows_schedules_post`].
+    /// `POST /v1/workflows/schedules`, operation `schedule_workflow`. Calls [`HttpClient::schedule_workflow`].
     pub async fn schedule(
         self,
         request: WorkflowScheduleRequest,
-    ) -> Result<
-        WorkflowScheduleResponse,
-        ApiOpError<ScheduleWorkflowV1WorkflowsSchedulesPostApiError>,
-    > {
-        self.client
-            .schedule_workflow_v1_workflows_schedules_post(request)
-            .await
+    ) -> Result<WorkflowScheduleResponse, ApiOpError<ScheduleWorkflowApiError>> {
+        self.client.schedule_workflow(request).await
     }
 
     /// Schedule Workflow
     ///
-    /// `POST /v1/workflows/schedules`, operation `schedule_workflow_v1_workflows_schedules_post`. Calls [`HttpClient::schedule_workflow_v1_workflows_schedules_post_builder`].
-    pub fn schedule_builder(
-        self,
-        schedule: ScheduleDefinition,
-    ) -> ScheduleWorkflowV1WorkflowsSchedulesPostBuilder<'a> {
-        self.client
-            .schedule_workflow_v1_workflows_schedules_post_builder(schedule)
+    /// `POST /v1/workflows/schedules`, operation `schedule_workflow`. Calls [`HttpClient::schedule_workflow_builder`].
+    pub fn schedule_builder(self, schedule: ScheduleDefinition) -> ScheduleWorkflowBuilder<'a> {
+        self.client.schedule_workflow_builder(schedule)
     }
 
     /// Trigger Schedule
     ///
-    /// `POST /v1/workflows/schedules/{schedule_id}/trigger`, operation `trigger_schedule_v1_workflows_schedules__schedule_id__trigger_post`. Calls [`HttpClient::trigger_schedule_v1_workflows_schedules_schedule_id_trigger_post`].
+    /// `POST /v1/workflows/schedules/{schedule_id}/trigger`, operation `trigger_schedule`. Calls [`HttpClient::trigger_schedule`].
     pub async fn trigger(
         self,
         schedule_id: impl AsRef<str>,
-        request: Option<TriggerScheduleV1WorkflowsSchedulesScheduleIdTriggerPostRequest>,
-    ) -> Result<(), ApiOpError<TriggerScheduleV1WorkflowsSchedulesScheduleIdTriggerPostApiError>>
-    {
-        self.client
-            .trigger_schedule_v1_workflows_schedules_schedule_id_trigger_post(schedule_id, request)
-            .await
+        request: Option<TriggerScheduleRequest>,
+    ) -> Result<(), ApiOpError<TriggerScheduleApiError>> {
+        self.client.trigger_schedule(schedule_id, request).await
     }
 
     /// Unschedule Workflow
     ///
-    /// `DELETE /v1/workflows/schedules/{schedule_id}`, operation `unschedule_workflow_v1_workflows_schedules__schedule_id__delete`. Calls [`HttpClient::unschedule_workflow_v1_workflows_schedules_schedule_id_delete`].
+    /// `DELETE /v1/workflows/schedules/{schedule_id}`, operation `unschedule_workflow`. Calls [`HttpClient::unschedule_workflow`].
     pub async fn unschedule(
         self,
         schedule_id: impl AsRef<str>,
-    ) -> Result<(), ApiOpError<UnscheduleWorkflowV1WorkflowsSchedulesScheduleIdDeleteApiError>>
-    {
-        self.client
-            .unschedule_workflow_v1_workflows_schedules_schedule_id_delete(schedule_id)
-            .await
+    ) -> Result<(), ApiOpError<UnscheduleWorkflowApiError>> {
+        self.client.unschedule_workflow(schedule_id).await
     }
 
     /// Update Schedule
     ///
-    /// `PATCH /v1/workflows/schedules/{schedule_id}`, operation `update_schedule_v1_workflows_schedules__schedule_id__patch`. Calls [`HttpClient::update_schedule_v1_workflows_schedules_schedule_id_patch`].
+    /// `PATCH /v1/workflows/schedules/{schedule_id}`, operation `update_schedule`. Calls [`HttpClient::update_schedule`].
     pub async fn update(
         self,
         schedule_id: impl AsRef<str>,
         request: WorkflowScheduleUpdateRequest,
-    ) -> Result<
-        WorkflowScheduleResponse,
-        ApiOpError<UpdateScheduleV1WorkflowsSchedulesScheduleIdPatchApiError>,
-    > {
-        self.client
-            .update_schedule_v1_workflows_schedules_schedule_id_patch(schedule_id, request)
-            .await
+    ) -> Result<WorkflowScheduleResponse, ApiOpError<UpdateScheduleApiError>> {
+        self.client.update_schedule(schedule_id, request).await
     }
 }

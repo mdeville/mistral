@@ -3,7 +3,7 @@
 	description = "Unofficial Rust SDK for the Mistral AI API, generated from its OpenAPI spec"
 	edition = "2024"
 	# What a published crate contains: the sources, not the generation inputs.
-	include = ["/LICENSE", "/README.md", "/examples", "/src", "/tests"]
+	include = ["/CHANGELOG.md", "/LICENSE", "/README.md", "/examples", "/src", "/tests"]
 	keywords = ["ai", "api", "llm", "mistral", "sdk"]
 	license = "MIT"
 	name = "mistral-rs"

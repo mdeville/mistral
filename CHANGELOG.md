@@ -1,0 +1,41 @@
+# Changelog
+
+Changes that matter to users of the crate. Updates of the Mistral spec are
+summarized, not listed: `src/generated/FACADE_METHODS.md` has every call.
+
+`scripts/release.sh` turns the `Unreleased` section into the section of the
+release.
+
+## Unreleased
+
+### Added
+
+- `*_paginated` methods on 41 list operations, for example
+  `client.files().list_paginated(..)`: a stream of the pages, which follows
+  the cursor, page number or offset of the operation.
+- `examples/ocr.rs`.
+
+### Changed
+
+- **Breaking**: operations whose operationId had FastAPI's default form are
+  named after their function only. This shortens the methods of the flat
+  `HttpClient` and the builders, parameter enums and error enums derived from
+  them: `OcrV1OcrPostBuilder` becomes `OcrBuilder`, and
+  `GetManagedIndexSummaryV1ContextSearchIndexesIndexNameSummaryFieldLanguageGetLanguage`
+  becomes `GetManagedIndexSummaryLanguage`. The calls of the grouped `Client`
+  keep their names.
+- **Breaking**: `Client::new`, `Client::from_env` and `Client::with_config`
+  give up on a connection that takes more than 10 seconds to establish and on
+  a response that sends nothing for 120 seconds. There was no timeout before.
+  Pass a `reqwest::Client` to `Client::with_client` for other limits.
+
+## 0.1.0 - 2026-12-21
+
+First release.
+
+- `Client`, with the operations of the Mistral API grouped by tag:
+  `client.chat().complete(..)`, `client.files().list(..)`.
+- `Client::from_env`, which reads `MISTRAL_API_KEY`.
+- Request builders, server-sent event streams and binary streams.
+- Open enums and unions: a value the spec does not list yet deserializes to
+  `Custom(String)` or `Unknown(serde_json::Value)`.

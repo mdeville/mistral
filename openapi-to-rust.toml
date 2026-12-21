@@ -6,7 +6,7 @@
 	output_dir = "src/generated"
 	spec_path = "openapi.yaml"
 	# Spec corrections, applied in order before analysis.
-	overlays = ["overlays/fixes.overlay.yaml"]
+	overlays = ["overlays/fixes.overlay.yaml", "overlays/operation-ids.overlay.yaml"]
 	# Values the spec does not list yet must not fail deserialization: unknown
 	# enum strings become `Custom(String)`, unknown union tags `Unknown(Value)`.
 	extensible_enums = true
@@ -28,8 +28,12 @@
 
 [http_client]
 	base_url = "https://api.mistral.ai"
+	# openapi-to-rust does not use this. tools/generate_facade.py does: `Client`
+	# gives up on a response that sends nothing for that long.
 	timeout_seconds = 120
 
+	# Makes retries available (`RetryConfig`), not the default: the generated
+	# `new()` does not retry, and multipart requests cannot be retried.
 	[http_client.retry]
 		max_retries = 3
 
