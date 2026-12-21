@@ -8,6 +8,8 @@ release.
 
 ## Unreleased
 
+## 0.2.0 - 2026-12-21
+
 ### Added
 
 - `*_paginated` methods on 41 list operations, for example
