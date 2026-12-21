@@ -83,6 +83,11 @@ Examples, run with `MISTRAL_API_KEY=... cargo run --example <name>`:
 | --- | --- |
 | [`chat`](https://github.com/mdeville/mistral-rs/blob/main/examples/chat.rs) | Listing the models, then a buffered and a streamed chat completion |
 | [`ocr`](https://github.com/mdeville/mistral-rs/blob/main/examples/ocr.rs) | Extracting the text of a PDF given by URL |
+| [`embeddings`](https://github.com/mdeville/mistral-rs/blob/main/examples/embeddings.rs) | Embedding sentences and ranking them by similarity to a question |
+| [`tools`](https://github.com/mdeville/mistral-rs/blob/main/examples/tools.rs) | Function calling: the model calls a function of the program and answers with its result |
+| [`structured`](https://github.com/mdeville/mistral-rs/blob/main/examples/structured.rs) | An answer that follows a JSON schema, read into a Rust type |
+| [`files`](https://github.com/mdeville/mistral-rs/blob/main/examples/files.rs) | Uploading a file, listing with pagination, downloading and deleting |
+| [`conversation`](https://github.com/mdeville/mistral-rs/blob/main/examples/conversation.rs) | A conversation (beta) streamed as typed events |
 
 A `*_paginated` method takes the arguments of the plain one and requests the
 following pages as the stream is polled. Where the plain method has a
