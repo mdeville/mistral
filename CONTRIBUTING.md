@@ -112,8 +112,10 @@ approval.
 
 - **Spec**: the `Update OpenAPI spec` workflow runs daily and opens a pull
   request when the upstream spec changes. Locally: `generate-sdk --fetch`.
-- **Generator**: bump `version`, `rev`, `hash` and `cargoHash` of
-  `openapi-to-rust` in `flake.nix`, check that the jiff patch still applies, then `generate-sdk`.
+- **Generator**: `nix flake update openapi-to-rust` takes the latest commit of
+  its main branch, then `generate-sdk`. The jiff patch must still apply. The
+  weekly pull request of Renovate updates it with the other inputs, without
+  regenerating: its CI fails when the new generator writes other code.
 - **Toolchain**: bump `channel` in `rust-toolchain.toml`, then
   `nix flake update rust-overlay` if the pinned overlay does not know that version yet.
 - **Lock files and actions**: Renovate (`.github/renovate.json5`) opens a pull
