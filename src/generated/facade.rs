@@ -1263,6 +1263,101 @@ impl<'a> AudioVoicesApi<'a> {
         );
         page_stream(pages)
     }
+
+    /// List voices, cursor-paginated
+    ///
+    /// Starts a builder for [`Self::v2_list_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v2/audio/voices`, operation `audio_v2_voices_list`.
+    pub fn v2_list_paginated_builder(self) -> AudioVoicesV2ListPaginatedBuilder<'a> {
+        AudioVoicesV2ListPaginatedBuilder {
+            api: self,
+            page_size: None,
+            page_token: None,
+            r#type: None,
+            gender: None,
+            language: None,
+            query: None,
+            kind: None,
+        }
+    }
+}
+
+/// Builder of [`AudioVoicesApi::v2_list_paginated`], started by [`AudioVoicesApi::v2_list_paginated_builder`].
+#[must_use]
+pub struct AudioVoicesV2ListPaginatedBuilder<'a> {
+    api: AudioVoicesApi<'a>,
+    page_size: Option<i64>,
+    page_token: Option<String>,
+    r#type: Option<AudioV2VoicesListType>,
+    gender: Option<String>,
+    language: Option<String>,
+    query: Option<String>,
+    kind: Option<String>,
+}
+
+impl<'a> AudioVoicesV2ListPaginatedBuilder<'a> {
+    /// Sets the optional `page_size` parameter.
+    #[must_use]
+    pub fn page_size(mut self, page_size: i64) -> Self {
+        self.page_size = Some(page_size);
+        self
+    }
+
+    /// Sets the optional `page_token` parameter.
+    #[must_use]
+    pub fn page_token(mut self, page_token: impl Into<String>) -> Self {
+        self.page_token = Some(page_token.into());
+        self
+    }
+
+    /// Sets the optional `r#type` parameter.
+    #[must_use]
+    pub fn r#type(mut self, r#type: AudioV2VoicesListType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
+
+    /// Sets the optional `gender` parameter.
+    #[must_use]
+    pub fn gender(mut self, gender: impl Into<String>) -> Self {
+        self.gender = Some(gender.into());
+        self
+    }
+
+    /// Sets the optional `language` parameter.
+    #[must_use]
+    pub fn language(mut self, language: impl Into<String>) -> Self {
+        self.language = Some(language.into());
+        self
+    }
+
+    /// Sets the optional `query` parameter.
+    #[must_use]
+    pub fn query(mut self, query: impl Into<String>) -> Self {
+        self.query = Some(query.into());
+        self
+    }
+
+    /// Sets the optional `kind` parameter.
+    #[must_use]
+    pub fn kind(mut self, kind: impl Into<String>) -> Self {
+        self.kind = Some(kind.into());
+        self
+    }
+
+    /// The pages, as a stream: see [`AudioVoicesApi::v2_list_paginated`].
+    pub fn send(self) -> PageStream<'a, VoiceListPage, ApiOpError<AudioV2VoicesListApiError>> {
+        self.api.v2_list_paginated(
+            self.page_size,
+            self.page_token,
+            self.r#type,
+            self.gender,
+            self.language,
+            self.query,
+            self.kind,
+        )
+    }
 }
 
 /// `client.batch()`. Batch API
@@ -1454,6 +1549,121 @@ impl<'a> BatchApi<'a> {
                 }
             });
         page_stream(pages)
+    }
+
+    /// Get Batch Jobs
+    ///
+    /// Starts a builder for [`Self::get_jobs_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/batch/jobs`, operation `jobs_api_routes_batch_get_batch_jobs`.
+    pub fn get_jobs_paginated_builder(self) -> BatchGetJobsPaginatedBuilder<'a> {
+        BatchGetJobsPaginatedBuilder {
+            api: self,
+            page: None,
+            page_size: None,
+            model: None,
+            agent_id: None,
+            metadata: None,
+            created_after: None,
+            created_by_me: None,
+            status: None,
+            order_by: None,
+        }
+    }
+}
+
+/// Builder of [`BatchApi::get_jobs_paginated`], started by [`BatchApi::get_jobs_paginated_builder`].
+#[must_use]
+pub struct BatchGetJobsPaginatedBuilder<'a> {
+    api: BatchApi<'a>,
+    page: Option<i64>,
+    page_size: Option<i64>,
+    model: Option<String>,
+    agent_id: Option<String>,
+    metadata: Option<String>,
+    created_after: Option<String>,
+    created_by_me: Option<bool>,
+    status: Option<String>,
+    order_by: Option<JobsApiRoutesBatchGetBatchJobsOrderBy>,
+}
+
+impl<'a> BatchGetJobsPaginatedBuilder<'a> {
+    /// Sets the optional `page` parameter.
+    #[must_use]
+    pub fn page(mut self, page: i64) -> Self {
+        self.page = Some(page);
+        self
+    }
+
+    /// Sets the optional `page_size` parameter.
+    #[must_use]
+    pub fn page_size(mut self, page_size: i64) -> Self {
+        self.page_size = Some(page_size);
+        self
+    }
+
+    /// Sets the optional `model` parameter.
+    #[must_use]
+    pub fn model(mut self, model: impl Into<String>) -> Self {
+        self.model = Some(model.into());
+        self
+    }
+
+    /// Sets the optional `agent_id` parameter.
+    #[must_use]
+    pub fn agent_id(mut self, agent_id: impl Into<String>) -> Self {
+        self.agent_id = Some(agent_id.into());
+        self
+    }
+
+    /// Sets the optional `metadata` parameter.
+    #[must_use]
+    pub fn metadata(mut self, metadata: impl Into<String>) -> Self {
+        self.metadata = Some(metadata.into());
+        self
+    }
+
+    /// Sets the optional `created_after` parameter.
+    #[must_use]
+    pub fn created_after(mut self, created_after: impl Into<String>) -> Self {
+        self.created_after = Some(created_after.into());
+        self
+    }
+
+    /// Sets the optional `created_by_me` parameter.
+    #[must_use]
+    pub fn created_by_me(mut self, created_by_me: bool) -> Self {
+        self.created_by_me = Some(created_by_me);
+        self
+    }
+
+    /// Sets the optional `status` parameter.
+    #[must_use]
+    pub fn status(mut self, status: impl Into<String>) -> Self {
+        self.status = Some(status.into());
+        self
+    }
+
+    /// Sets the optional `order_by` parameter.
+    #[must_use]
+    pub fn order_by(mut self, order_by: JobsApiRoutesBatchGetBatchJobsOrderBy) -> Self {
+        self.order_by = Some(order_by);
+        self
+    }
+
+    /// The pages, as a stream: see [`BatchApi::get_jobs_paginated`].
+    pub fn send(self) -> PageStream<'a, ListBatchJobsResponse, ApiOpError<serde_json::Value>> {
+        self.api.get_jobs_paginated(
+            self.page,
+            self.page_size,
+            self.model,
+            self.agent_id,
+            self.metadata,
+            self.created_after,
+            self.created_by_me,
+            self.status,
+            self.order_by,
+        )
     }
 }
 
@@ -2303,6 +2513,23 @@ impl<'a> BetaAdminBillingApi<'a> {
         page_stream(pages)
     }
 
+    /// List Spending Limits
+    ///
+    /// Starts a builder for [`Self::list_spending_limits_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/admin/spending-limits`, operation `admin_list_spending_limits`.
+    pub fn list_spending_limits_paginated_builder(
+        self,
+    ) -> BetaAdminBillingListSpendingLimitsPaginatedBuilder<'a> {
+        BetaAdminBillingListSpendingLimitsPaginatedBuilder {
+            api: self,
+            scope: None,
+            subject_id: None,
+            page: None,
+            page_size: None,
+        }
+    }
+
     /// Detailed Usage Query
     ///
     /// Query the organization's detailed usage for a required time range.
@@ -2387,6 +2614,58 @@ impl<'a> BetaAdminBillingApi<'a> {
         self.client
             .admin_update_spending_limit(limit_id, request)
             .await
+    }
+}
+
+/// Builder of [`BetaAdminBillingApi::list_spending_limits_paginated`], started by [`BetaAdminBillingApi::list_spending_limits_paginated_builder`].
+#[must_use]
+pub struct BetaAdminBillingListSpendingLimitsPaginatedBuilder<'a> {
+    api: BetaAdminBillingApi<'a>,
+    scope: Option<String>,
+    subject_id: Option<String>,
+    page: Option<i64>,
+    page_size: Option<i64>,
+}
+
+impl<'a> BetaAdminBillingListSpendingLimitsPaginatedBuilder<'a> {
+    /// Sets the optional `scope` parameter.
+    #[must_use]
+    pub fn scope(mut self, scope: impl Into<String>) -> Self {
+        self.scope = Some(scope.into());
+        self
+    }
+
+    /// Sets the optional `subject_id` parameter.
+    #[must_use]
+    pub fn subject_id(mut self, subject_id: impl Into<String>) -> Self {
+        self.subject_id = Some(subject_id.into());
+        self
+    }
+
+    /// Sets the optional `page` parameter.
+    #[must_use]
+    pub fn page(mut self, page: i64) -> Self {
+        self.page = Some(page);
+        self
+    }
+
+    /// Sets the optional `page_size` parameter.
+    #[must_use]
+    pub fn page_size(mut self, page_size: i64) -> Self {
+        self.page_size = Some(page_size);
+        self
+    }
+
+    /// The pages, as a stream: see [`BetaAdminBillingApi::list_spending_limits_paginated`].
+    pub fn send(
+        self,
+    ) -> PageStream<'a, AdminLimitsOut, ApiOpError<AdminListSpendingLimitsApiError>> {
+        self.api.list_spending_limits_paginated(
+            self.scope,
+            self.subject_id,
+            self.page,
+            self.page_size,
+        )
     }
 }
 
@@ -2714,6 +2993,22 @@ impl<'a> BetaAdminUserGroupsApi<'a> {
         page_stream(pages)
     }
 
+    /// Get User Groups
+    ///
+    /// Starts a builder for [`Self::list_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/admin/user-groups`, operation `users_api_admin_user_groups_get_user_groups`.
+    pub fn list_paginated_builder(self) -> BetaAdminUserGroupsListPaginatedBuilder<'a> {
+        BetaAdminUserGroupsListPaginatedBuilder {
+            api: self,
+            page: None,
+            page_size: None,
+            search: None,
+            workspace_uuid: None,
+            role: None,
+        }
+    }
+
     /// Provision Group To Workspace
     ///
     /// Deprecated: provision all users from a user group to a workspace with a specific role.
@@ -2834,6 +3129,68 @@ impl<'a> BetaAdminUserGroupsApi<'a> {
                 group_uuid,
                 workspace_uuid,
             )
+    }
+}
+
+/// Builder of [`BetaAdminUserGroupsApi::list_paginated`], started by [`BetaAdminUserGroupsApi::list_paginated_builder`].
+#[must_use]
+pub struct BetaAdminUserGroupsListPaginatedBuilder<'a> {
+    api: BetaAdminUserGroupsApi<'a>,
+    page: Option<i64>,
+    page_size: Option<i64>,
+    search: Option<String>,
+    workspace_uuid: Option<String>,
+    role: Option<String>,
+}
+
+impl<'a> BetaAdminUserGroupsListPaginatedBuilder<'a> {
+    /// Sets the optional `page` parameter.
+    #[must_use]
+    pub fn page(mut self, page: i64) -> Self {
+        self.page = Some(page);
+        self
+    }
+
+    /// Sets the optional `page_size` parameter.
+    #[must_use]
+    pub fn page_size(mut self, page_size: i64) -> Self {
+        self.page_size = Some(page_size);
+        self
+    }
+
+    /// Sets the optional `search` parameter.
+    #[must_use]
+    pub fn search(mut self, search: impl Into<String>) -> Self {
+        self.search = Some(search.into());
+        self
+    }
+
+    /// Sets the optional `workspace_uuid` parameter.
+    #[must_use]
+    pub fn workspace_uuid(mut self, workspace_uuid: impl Into<String>) -> Self {
+        self.workspace_uuid = Some(workspace_uuid.into());
+        self
+    }
+
+    /// Sets the optional `role` parameter.
+    #[must_use]
+    pub fn role(mut self, role: impl Into<String>) -> Self {
+        self.role = Some(role.into());
+        self
+    }
+
+    /// The pages, as a stream: see [`BetaAdminUserGroupsApi::list_paginated`].
+    pub fn send(
+        self,
+    ) -> PageStream<'a, AdminUserGroupsOut, ApiOpError<UsersApiAdminUserGroupsGetUserGroupsApiError>>
+    {
+        self.api.list_paginated(
+            self.page,
+            self.page_size,
+            self.search,
+            self.workspace_uuid,
+            self.role,
+        )
     }
 }
 
@@ -3181,6 +3538,22 @@ impl<'a> BetaAdminUsersApi<'a> {
         page_stream(pages)
     }
 
+    /// Get Users
+    ///
+    /// Starts a builder for [`Self::list_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/admin/users`, operation `users_api_admin_users_get_users`.
+    pub fn list_paginated_builder(self) -> BetaAdminUsersListPaginatedBuilder<'a> {
+        BetaAdminUsersListPaginatedBuilder {
+            api: self,
+            page: None,
+            page_size: None,
+            cursor: None,
+            email: None,
+            include_inactive: None,
+        }
+    }
+
     /// Reactivate User
     ///
     /// Reactivate a deactivated user whose email address is on one of the Organization's verified domains: give
@@ -3222,6 +3595,68 @@ impl<'a> BetaAdminUsersApi<'a> {
     ) -> UsersApiAdminUsersUpdateUserBuilder<'a> {
         self.client
             .users_api_admin_users_update_user_builder(user_id)
+    }
+}
+
+/// Builder of [`BetaAdminUsersApi::list_paginated`], started by [`BetaAdminUsersApi::list_paginated_builder`].
+#[must_use]
+pub struct BetaAdminUsersListPaginatedBuilder<'a> {
+    api: BetaAdminUsersApi<'a>,
+    page: Option<i64>,
+    page_size: Option<i64>,
+    cursor: Option<String>,
+    email: Option<String>,
+    include_inactive: Option<bool>,
+}
+
+impl<'a> BetaAdminUsersListPaginatedBuilder<'a> {
+    /// Sets the optional `page` parameter.
+    #[must_use]
+    pub fn page(mut self, page: i64) -> Self {
+        self.page = Some(page);
+        self
+    }
+
+    /// Sets the optional `page_size` parameter.
+    #[must_use]
+    pub fn page_size(mut self, page_size: i64) -> Self {
+        self.page_size = Some(page_size);
+        self
+    }
+
+    /// Sets the optional `cursor` parameter.
+    #[must_use]
+    pub fn cursor(mut self, cursor: impl Into<String>) -> Self {
+        self.cursor = Some(cursor.into());
+        self
+    }
+
+    /// Sets the optional `email` parameter.
+    #[must_use]
+    pub fn email(mut self, email: impl Into<String>) -> Self {
+        self.email = Some(email.into());
+        self
+    }
+
+    /// Sets the optional `include_inactive` parameter.
+    #[must_use]
+    pub fn include_inactive(mut self, include_inactive: bool) -> Self {
+        self.include_inactive = Some(include_inactive);
+        self
+    }
+
+    /// The pages, as a stream: see [`BetaAdminUsersApi::list_paginated`].
+    pub fn send(
+        self,
+    ) -> PageStream<'a, OrganizationAdminUsersOUT, ApiOpError<UsersApiAdminUsersGetUsersApiError>>
+    {
+        self.api.list_paginated(
+            self.page,
+            self.page_size,
+            self.cursor,
+            self.email,
+            self.include_inactive,
+        )
     }
 }
 
@@ -3455,6 +3890,21 @@ impl<'a> BetaAdminWorkspacesApi<'a> {
         page_stream(pages)
     }
 
+    /// Get Workspaces
+    ///
+    /// Starts a builder for [`Self::list_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/admin/workspaces`, operation `users_api_admin_workspaces_get_workspaces`.
+    pub fn list_paginated_builder(self) -> BetaAdminWorkspacesListPaginatedBuilder<'a> {
+        BetaAdminWorkspacesListPaginatedBuilder {
+            api: self,
+            page: None,
+            page_size: None,
+            is_archived: None,
+            search: None,
+        }
+    }
+
     /// List Workspace Users
     ///
     /// List the members of a Workspace, direct or through a group, with their roles.
@@ -3555,6 +4005,55 @@ impl<'a> BetaAdminWorkspacesApi<'a> {
         self.client
             .users_api_admin_workspaces_update_workspaces(workspace_uuid, request)
             .await
+    }
+}
+
+/// Builder of [`BetaAdminWorkspacesApi::list_paginated`], started by [`BetaAdminWorkspacesApi::list_paginated_builder`].
+#[must_use]
+pub struct BetaAdminWorkspacesListPaginatedBuilder<'a> {
+    api: BetaAdminWorkspacesApi<'a>,
+    page: Option<i64>,
+    page_size: Option<i64>,
+    is_archived: Option<bool>,
+    search: Option<String>,
+}
+
+impl<'a> BetaAdminWorkspacesListPaginatedBuilder<'a> {
+    /// Sets the optional `page` parameter.
+    #[must_use]
+    pub fn page(mut self, page: i64) -> Self {
+        self.page = Some(page);
+        self
+    }
+
+    /// Sets the optional `page_size` parameter.
+    #[must_use]
+    pub fn page_size(mut self, page_size: i64) -> Self {
+        self.page_size = Some(page_size);
+        self
+    }
+
+    /// Sets the optional `is_archived` parameter.
+    #[must_use]
+    pub fn is_archived(mut self, is_archived: bool) -> Self {
+        self.is_archived = Some(is_archived);
+        self
+    }
+
+    /// Sets the optional `search` parameter.
+    #[must_use]
+    pub fn search(mut self, search: impl Into<String>) -> Self {
+        self.search = Some(search.into());
+        self
+    }
+
+    /// The pages, as a stream: see [`BetaAdminWorkspacesApi::list_paginated`].
+    pub fn send(
+        self,
+    ) -> PageStream<'a, WorkspacesOut, ApiOpError<UsersApiAdminWorkspacesGetWorkspacesApiError>>
+    {
+        self.api
+            .list_paginated(self.page, self.page_size, self.is_archived, self.search)
     }
 }
 
@@ -3802,6 +4301,25 @@ impl<'a> BetaAgentsApi<'a> {
         page_stream(pages)
     }
 
+    /// List agent entities, cursor-paginated.
+    ///
+    /// Starts a builder for [`Self::list_pages_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/agents/pages`, operation `agents_api_v1_agents_list_pages`.
+    pub fn list_pages_paginated_builder(self) -> BetaAgentsListPagesPaginatedBuilder<'a> {
+        BetaAgentsListPagesPaginatedBuilder {
+            api: self,
+            page_size: None,
+            deployment_chat: None,
+            sources: None,
+            name: None,
+            search: None,
+            id: None,
+            metadata: None,
+            page_token: None,
+        }
+    }
+
     /// List agent entities.
     ///
     /// Every page of [`Self::list`], as a stream. Requests page after page, from the given `page` (default 0), until a page is empty. The empty page is not part of the stream. A request is sent when the stream is polled for the next page; an error ends it.
@@ -3862,6 +4380,27 @@ impl<'a> BetaAgentsApi<'a> {
                 }
             });
         page_stream(pages)
+    }
+
+    /// List agent entities.
+    ///
+    /// Starts a builder for [`Self::list_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/agents`, operation `agents_api_v1_agents_list`.
+    #[deprecated(note = "Some features such as agent sharing are not supported by this endpoint.")]
+    #[allow(deprecated)]
+    pub fn list_paginated_builder(self) -> BetaAgentsListPaginatedBuilder<'a> {
+        BetaAgentsListPaginatedBuilder {
+            api: self,
+            page: None,
+            page_size: None,
+            deployment_chat: None,
+            sources: None,
+            name: None,
+            search: None,
+            id: None,
+            metadata: None,
+        }
     }
 
     /// List all aliases for an agent.
@@ -3977,6 +4516,184 @@ impl<'a> BetaAgentsApi<'a> {
         self.client
             .agents_api_v1_agents_update_version(agent_id, version)
             .await
+    }
+}
+
+/// Builder of [`BetaAgentsApi::list_pages_paginated`], started by [`BetaAgentsApi::list_pages_paginated_builder`].
+#[must_use]
+pub struct BetaAgentsListPagesPaginatedBuilder<'a> {
+    api: BetaAgentsApi<'a>,
+    page_size: Option<i64>,
+    deployment_chat: Option<String>,
+    sources: Option<String>,
+    name: Option<String>,
+    search: Option<String>,
+    id: Option<String>,
+    metadata: Option<String>,
+    page_token: Option<String>,
+}
+
+impl<'a> BetaAgentsListPagesPaginatedBuilder<'a> {
+    /// Sets the optional `page_size` parameter.
+    #[must_use]
+    pub fn page_size(mut self, page_size: i64) -> Self {
+        self.page_size = Some(page_size);
+        self
+    }
+
+    /// Sets the optional `deployment_chat` parameter.
+    #[must_use]
+    pub fn deployment_chat(mut self, deployment_chat: impl Into<String>) -> Self {
+        self.deployment_chat = Some(deployment_chat.into());
+        self
+    }
+
+    /// Sets the optional `sources` parameter.
+    #[must_use]
+    pub fn sources(mut self, sources: impl Into<String>) -> Self {
+        self.sources = Some(sources.into());
+        self
+    }
+
+    /// Sets the optional `name` parameter.
+    #[must_use]
+    pub fn name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+
+    /// Sets the optional `search` parameter.
+    #[must_use]
+    pub fn search(mut self, search: impl Into<String>) -> Self {
+        self.search = Some(search.into());
+        self
+    }
+
+    /// Sets the optional `id` parameter.
+    #[must_use]
+    pub fn id(mut self, id: impl Into<String>) -> Self {
+        self.id = Some(id.into());
+        self
+    }
+
+    /// Sets the optional `metadata` parameter.
+    #[must_use]
+    pub fn metadata(mut self, metadata: impl Into<String>) -> Self {
+        self.metadata = Some(metadata.into());
+        self
+    }
+
+    /// Sets the optional `page_token` parameter.
+    #[must_use]
+    pub fn page_token(mut self, page_token: impl Into<String>) -> Self {
+        self.page_token = Some(page_token.into());
+        self
+    }
+
+    /// The pages, as a stream: see [`BetaAgentsApi::list_pages_paginated`].
+    pub fn send(
+        self,
+    ) -> PageStream<'a, AgentListPage, ApiOpError<AgentsApiV1AgentsListPagesApiError>> {
+        self.api.list_pages_paginated(
+            self.page_size,
+            self.deployment_chat,
+            self.sources,
+            self.name,
+            self.search,
+            self.id,
+            self.metadata,
+            self.page_token,
+        )
+    }
+}
+
+/// Builder of [`BetaAgentsApi::list_paginated`], started by [`BetaAgentsApi::list_paginated_builder`].
+#[must_use]
+pub struct BetaAgentsListPaginatedBuilder<'a> {
+    api: BetaAgentsApi<'a>,
+    page: Option<i64>,
+    page_size: Option<i64>,
+    deployment_chat: Option<String>,
+    sources: Option<String>,
+    name: Option<String>,
+    search: Option<String>,
+    id: Option<String>,
+    metadata: Option<String>,
+}
+
+impl<'a> BetaAgentsListPaginatedBuilder<'a> {
+    /// Sets the optional `page` parameter.
+    #[must_use]
+    pub fn page(mut self, page: i64) -> Self {
+        self.page = Some(page);
+        self
+    }
+
+    /// Sets the optional `page_size` parameter.
+    #[must_use]
+    pub fn page_size(mut self, page_size: i64) -> Self {
+        self.page_size = Some(page_size);
+        self
+    }
+
+    /// Sets the optional `deployment_chat` parameter.
+    #[must_use]
+    pub fn deployment_chat(mut self, deployment_chat: impl Into<String>) -> Self {
+        self.deployment_chat = Some(deployment_chat.into());
+        self
+    }
+
+    /// Sets the optional `sources` parameter.
+    #[must_use]
+    pub fn sources(mut self, sources: impl Into<String>) -> Self {
+        self.sources = Some(sources.into());
+        self
+    }
+
+    /// Sets the optional `name` parameter.
+    #[must_use]
+    pub fn name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+
+    /// Sets the optional `search` parameter.
+    #[must_use]
+    pub fn search(mut self, search: impl Into<String>) -> Self {
+        self.search = Some(search.into());
+        self
+    }
+
+    /// Sets the optional `id` parameter.
+    #[must_use]
+    pub fn id(mut self, id: impl Into<String>) -> Self {
+        self.id = Some(id.into());
+        self
+    }
+
+    /// Sets the optional `metadata` parameter.
+    #[must_use]
+    pub fn metadata(mut self, metadata: impl Into<String>) -> Self {
+        self.metadata = Some(metadata.into());
+        self
+    }
+
+    /// The pages, as a stream: see [`BetaAgentsApi::list_paginated`].
+    #[allow(deprecated)]
+    pub fn send(
+        self,
+    ) -> PageStream<'a, AgentsApiV1AgentsListResponse, ApiOpError<AgentsApiV1AgentsListApiError>>
+    {
+        self.api.list_paginated(
+            self.page,
+            self.page_size,
+            self.deployment_chat,
+            self.sources,
+            self.name,
+            self.search,
+            self.id,
+            self.metadata,
+        )
     }
 }
 
@@ -4653,6 +5370,22 @@ impl<'a> BetaContextSearchIndexesApi<'a> {
         page_stream(pages)
     }
 
+    /// List managed indexes
+    ///
+    /// Starts a builder for [`Self::list_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/context/search-indexes`, operation `list_indexes`.
+    pub fn list_paginated_builder(self) -> BetaContextSearchIndexesListPaginatedBuilder<'a> {
+        BetaContextSearchIndexesListPaginatedBuilder {
+            api: self,
+            page_size: None,
+            page_token: None,
+            name: None,
+            status: None,
+            creator_id: None,
+        }
+    }
+
     /// Navigate to adjacent chunks
     ///
     /// Returns the chunks adjacent to a position within a source, in reading order. NEXT fetches chunks at or after the end offset; PREVIOUS fetches chunks before the start offset. A 200 with an empty list means the source exists but no chunk falls in the requested direction; a 404 means the source has no chunks at all.
@@ -4748,6 +5481,67 @@ impl<'a> BetaContextSearchIndexesApi<'a> {
         self.client
             .update_document(index_name, document_id, request)
             .await
+    }
+}
+
+/// Builder of [`BetaContextSearchIndexesApi::list_paginated`], started by [`BetaContextSearchIndexesApi::list_paginated_builder`].
+#[must_use]
+pub struct BetaContextSearchIndexesListPaginatedBuilder<'a> {
+    api: BetaContextSearchIndexesApi<'a>,
+    page_size: Option<i64>,
+    page_token: Option<String>,
+    name: Option<String>,
+    status: Option<String>,
+    creator_id: Option<String>,
+}
+
+impl<'a> BetaContextSearchIndexesListPaginatedBuilder<'a> {
+    /// Sets the optional `page_size` parameter.
+    #[must_use]
+    pub fn page_size(mut self, page_size: i64) -> Self {
+        self.page_size = Some(page_size);
+        self
+    }
+
+    /// Sets the optional `page_token` parameter.
+    #[must_use]
+    pub fn page_token(mut self, page_token: impl Into<String>) -> Self {
+        self.page_token = Some(page_token.into());
+        self
+    }
+
+    /// Sets the optional `name` parameter.
+    #[must_use]
+    pub fn name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+
+    /// Sets the optional `status` parameter.
+    #[must_use]
+    pub fn status(mut self, status: impl Into<String>) -> Self {
+        self.status = Some(status.into());
+        self
+    }
+
+    /// Sets the optional `creator_id` parameter.
+    #[must_use]
+    pub fn creator_id(mut self, creator_id: impl Into<String>) -> Self {
+        self.creator_id = Some(creator_id.into());
+        self
+    }
+
+    /// The pages, as a stream: see [`BetaContextSearchIndexesApi::list_paginated`].
+    pub fn send(
+        self,
+    ) -> PageStream<'a, ListManagedIndexesResponse, ApiOpError<ListIndexesApiError>> {
+        self.api.list_paginated(
+            self.page_size,
+            self.page_token,
+            self.name,
+            self.status,
+            self.creator_id,
+        )
     }
 }
 
@@ -5348,6 +6142,22 @@ impl<'a> BetaLibrariesApi<'a> {
         page_stream(pages)
     }
 
+    /// List all libraries you have access to.
+    ///
+    /// Starts a builder for [`Self::list_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/libraries`, operation `libraries_list_v1`.
+    pub fn list_paginated_builder(self) -> BetaLibrariesListPaginatedBuilder<'a> {
+        BetaLibrariesListPaginatedBuilder {
+            api: self,
+            page_size: None,
+            page_token: None,
+            page: None,
+            search: None,
+            filter_owned_by_me: None,
+        }
+    }
+
     /// Update a library.
     ///
     /// Given a library id, you can update the name and description.
@@ -5376,6 +6186,67 @@ impl<'a> BetaLibrariesApi<'a> {
         request: UpdateLibraryRequest,
     ) -> Result<Library, ApiOpError<LibrariesUpdateV1ApiError>> {
         self.client.libraries_update_v1(library_id, request).await
+    }
+}
+
+/// Builder of [`BetaLibrariesApi::list_paginated`], started by [`BetaLibrariesApi::list_paginated_builder`].
+#[must_use]
+pub struct BetaLibrariesListPaginatedBuilder<'a> {
+    api: BetaLibrariesApi<'a>,
+    page_size: Option<i64>,
+    page_token: Option<String>,
+    page: Option<i64>,
+    search: Option<String>,
+    filter_owned_by_me: Option<String>,
+}
+
+impl<'a> BetaLibrariesListPaginatedBuilder<'a> {
+    /// Sets the optional `page_size` parameter.
+    #[must_use]
+    pub fn page_size(mut self, page_size: i64) -> Self {
+        self.page_size = Some(page_size);
+        self
+    }
+
+    /// Sets the optional `page_token` parameter.
+    #[must_use]
+    pub fn page_token(mut self, page_token: impl Into<String>) -> Self {
+        self.page_token = Some(page_token.into());
+        self
+    }
+
+    /// Sets the optional `page` parameter.
+    #[must_use]
+    pub fn page(mut self, page: i64) -> Self {
+        self.page = Some(page);
+        self
+    }
+
+    /// Sets the optional `search` parameter.
+    #[must_use]
+    pub fn search(mut self, search: impl Into<String>) -> Self {
+        self.search = Some(search.into());
+        self
+    }
+
+    /// Sets the optional `filter_owned_by_me` parameter.
+    #[must_use]
+    pub fn filter_owned_by_me(mut self, filter_owned_by_me: impl Into<String>) -> Self {
+        self.filter_owned_by_me = Some(filter_owned_by_me.into());
+        self
+    }
+
+    /// The pages, as a stream: see [`BetaLibrariesApi::list_paginated`].
+    pub fn send(
+        self,
+    ) -> PageStream<'a, ListLibrariesResponse, ApiOpError<LibrariesListV1ApiError>> {
+        self.api.list_paginated(
+            self.page_size,
+            self.page_token,
+            self.page,
+            self.search,
+            self.filter_owned_by_me,
+        )
     }
 }
 
@@ -5629,6 +6500,27 @@ impl<'a> BetaLibrariesDocumentsApi<'a> {
         page_stream(pages)
     }
 
+    /// List documents in a given library.
+    ///
+    /// Starts a builder for [`Self::list_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/libraries/{library_id}/documents`, operation `libraries_documents_list_v1`.
+    pub fn list_paginated_builder(
+        self,
+        library_id: impl Into<String>,
+    ) -> BetaLibrariesDocumentsListPaginatedBuilder<'a> {
+        BetaLibrariesDocumentsListPaginatedBuilder {
+            api: self,
+            library_id: library_id.into(),
+            search: None,
+            page_size: None,
+            page: None,
+            filters_attributes: None,
+            sort_by: None,
+            sort_order: None,
+        }
+    }
+
     /// Update the metadata of a specific document.
     ///
     /// Given a library and a document in that library, update the name and/or attributes of that document.
@@ -5693,6 +6585,78 @@ impl<'a> BetaLibrariesDocumentsApi<'a> {
         self.client
             .libraries_documents_upload_v1(library_id, request)
             .await
+    }
+}
+
+/// Builder of [`BetaLibrariesDocumentsApi::list_paginated`], started by [`BetaLibrariesDocumentsApi::list_paginated_builder`].
+#[must_use]
+pub struct BetaLibrariesDocumentsListPaginatedBuilder<'a> {
+    api: BetaLibrariesDocumentsApi<'a>,
+    library_id: String,
+    search: Option<String>,
+    page_size: Option<i64>,
+    page: Option<i64>,
+    filters_attributes: Option<String>,
+    sort_by: Option<String>,
+    sort_order: Option<String>,
+}
+
+impl<'a> BetaLibrariesDocumentsListPaginatedBuilder<'a> {
+    /// Sets the optional `search` parameter.
+    #[must_use]
+    pub fn search(mut self, search: impl Into<String>) -> Self {
+        self.search = Some(search.into());
+        self
+    }
+
+    /// Sets the optional `page_size` parameter.
+    #[must_use]
+    pub fn page_size(mut self, page_size: i64) -> Self {
+        self.page_size = Some(page_size);
+        self
+    }
+
+    /// Sets the optional `page` parameter.
+    #[must_use]
+    pub fn page(mut self, page: i64) -> Self {
+        self.page = Some(page);
+        self
+    }
+
+    /// Sets the optional `filters_attributes` parameter.
+    #[must_use]
+    pub fn filters_attributes(mut self, filters_attributes: impl Into<String>) -> Self {
+        self.filters_attributes = Some(filters_attributes.into());
+        self
+    }
+
+    /// Sets the optional `sort_by` parameter.
+    #[must_use]
+    pub fn sort_by(mut self, sort_by: impl Into<String>) -> Self {
+        self.sort_by = Some(sort_by.into());
+        self
+    }
+
+    /// Sets the optional `sort_order` parameter.
+    #[must_use]
+    pub fn sort_order(mut self, sort_order: impl Into<String>) -> Self {
+        self.sort_order = Some(sort_order.into());
+        self
+    }
+
+    /// The pages, as a stream: see [`BetaLibrariesDocumentsApi::list_paginated`].
+    pub fn send(
+        self,
+    ) -> PageStream<'a, ListDocumentsResponse, ApiOpError<LibrariesDocumentsListV1ApiError>> {
+        self.api.list_paginated(
+            self.library_id,
+            self.search,
+            self.page_size,
+            self.page,
+            self.filters_attributes,
+            self.sort_by,
+            self.sort_order,
+        )
     }
 }
 
@@ -7043,6 +8007,26 @@ impl<'a> BetaPromptsApi<'a> {
         page_stream(pages)
     }
 
+    /// ListPrompts
+    ///
+    /// Starts a builder for [`Self::list_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v2/prompts`, operation `prompts_list`.
+    pub fn list_paginated_builder(self) -> BetaPromptsListPaginatedBuilder<'a> {
+        BetaPromptsListPaginatedBuilder {
+            api: self,
+            page_size: None,
+            page_token: None,
+            alias: None,
+            fields: None,
+            sort_field: None,
+            sort_direction: None,
+            sort_by: None,
+            sort_direction_2: None,
+            search: None,
+        }
+    }
+
     /// ListPromptVersions
     ///
     /// `GET /v2/prompts/{prompt_id}/versions`, operation `prompts_list_versions`. Calls [`HttpClient::prompts_list_versions`].
@@ -7083,6 +8067,101 @@ impl<'a> BetaPromptsApi<'a> {
         self.client
             .prompts_update_version_metadata(prompt_id, version, request)
             .await
+    }
+}
+
+/// Builder of [`BetaPromptsApi::list_paginated`], started by [`BetaPromptsApi::list_paginated_builder`].
+#[must_use]
+pub struct BetaPromptsListPaginatedBuilder<'a> {
+    api: BetaPromptsApi<'a>,
+    page_size: Option<i32>,
+    page_token: Option<String>,
+    alias: Option<String>,
+    fields: Option<Vec<String>>,
+    sort_field: Option<ListSortField>,
+    sort_direction: Option<ListSortDirection>,
+    sort_by: Option<String>,
+    sort_direction_2: Option<String>,
+    search: Option<String>,
+}
+
+impl<'a> BetaPromptsListPaginatedBuilder<'a> {
+    /// Sets the optional `page_size` parameter.
+    #[must_use]
+    pub fn page_size(mut self, page_size: i32) -> Self {
+        self.page_size = Some(page_size);
+        self
+    }
+
+    /// Sets the optional `page_token` parameter.
+    #[must_use]
+    pub fn page_token(mut self, page_token: impl Into<String>) -> Self {
+        self.page_token = Some(page_token.into());
+        self
+    }
+
+    /// Sets the optional `alias` parameter.
+    #[must_use]
+    pub fn alias(mut self, alias: impl Into<String>) -> Self {
+        self.alias = Some(alias.into());
+        self
+    }
+
+    /// Sets the optional `fields` parameter.
+    #[must_use]
+    pub fn fields(mut self, fields: Vec<String>) -> Self {
+        self.fields = Some(fields);
+        self
+    }
+
+    /// Sets the optional `sort_field` parameter.
+    #[must_use]
+    pub fn sort_field(mut self, sort_field: ListSortField) -> Self {
+        self.sort_field = Some(sort_field);
+        self
+    }
+
+    /// Sets the optional `sort_direction` parameter.
+    #[must_use]
+    pub fn sort_direction(mut self, sort_direction: ListSortDirection) -> Self {
+        self.sort_direction = Some(sort_direction);
+        self
+    }
+
+    /// Sets the optional `sort_by` parameter.
+    #[must_use]
+    pub fn sort_by(mut self, sort_by: impl Into<String>) -> Self {
+        self.sort_by = Some(sort_by.into());
+        self
+    }
+
+    /// Sets the optional `sort_direction_2` parameter.
+    #[must_use]
+    pub fn sort_direction_2(mut self, sort_direction_2: impl Into<String>) -> Self {
+        self.sort_direction_2 = Some(sort_direction_2.into());
+        self
+    }
+
+    /// Sets the optional `search` parameter.
+    #[must_use]
+    pub fn search(mut self, search: impl Into<String>) -> Self {
+        self.search = Some(search.into());
+        self
+    }
+
+    /// The pages, as a stream: see [`BetaPromptsApi::list_paginated`].
+    pub fn send(self) -> PageStream<'a, ListPromptsResponse, ApiOpError<serde_json::Value>> {
+        self.api.list_paginated(
+            self.page_size,
+            self.page_token,
+            self.alias,
+            self.fields,
+            self.sort_field,
+            self.sort_direction,
+            self.sort_by,
+            self.sort_direction_2,
+            self.search,
+        )
     }
 }
 
@@ -7517,6 +8596,25 @@ impl<'a> BetaSkillsApi<'a> {
         page_stream(pages)
     }
 
+    /// ListSkills
+    ///
+    /// Starts a builder for [`Self::list_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v2/skills`, operation `skills_list`.
+    pub fn list_paginated_builder(self) -> BetaSkillsListPaginatedBuilder<'a> {
+        BetaSkillsListPaginatedBuilder {
+            api: self,
+            page_size: None,
+            page_token: None,
+            alias: None,
+            fields: None,
+            sort_field: None,
+            sort_direction: None,
+            sort_by: None,
+            sort_direction_2: None,
+        }
+    }
+
     /// ListSkillVersions
     ///
     /// `GET /v2/skills/{skill_id}/versions`, operation `skills_list_versions`. Calls [`HttpClient::skills_list_versions`].
@@ -7550,6 +8648,92 @@ impl<'a> BetaSkillsApi<'a> {
         self.client
             .skills_update_version_metadata(skill_id, version, request)
             .await
+    }
+}
+
+/// Builder of [`BetaSkillsApi::list_paginated`], started by [`BetaSkillsApi::list_paginated_builder`].
+#[must_use]
+pub struct BetaSkillsListPaginatedBuilder<'a> {
+    api: BetaSkillsApi<'a>,
+    page_size: Option<i32>,
+    page_token: Option<String>,
+    alias: Option<String>,
+    fields: Option<Vec<String>>,
+    sort_field: Option<ListSortField>,
+    sort_direction: Option<ListSortDirection>,
+    sort_by: Option<String>,
+    sort_direction_2: Option<String>,
+}
+
+impl<'a> BetaSkillsListPaginatedBuilder<'a> {
+    /// Sets the optional `page_size` parameter.
+    #[must_use]
+    pub fn page_size(mut self, page_size: i32) -> Self {
+        self.page_size = Some(page_size);
+        self
+    }
+
+    /// Sets the optional `page_token` parameter.
+    #[must_use]
+    pub fn page_token(mut self, page_token: impl Into<String>) -> Self {
+        self.page_token = Some(page_token.into());
+        self
+    }
+
+    /// Sets the optional `alias` parameter.
+    #[must_use]
+    pub fn alias(mut self, alias: impl Into<String>) -> Self {
+        self.alias = Some(alias.into());
+        self
+    }
+
+    /// Sets the optional `fields` parameter.
+    #[must_use]
+    pub fn fields(mut self, fields: Vec<String>) -> Self {
+        self.fields = Some(fields);
+        self
+    }
+
+    /// Sets the optional `sort_field` parameter.
+    #[must_use]
+    pub fn sort_field(mut self, sort_field: ListSortField) -> Self {
+        self.sort_field = Some(sort_field);
+        self
+    }
+
+    /// Sets the optional `sort_direction` parameter.
+    #[must_use]
+    pub fn sort_direction(mut self, sort_direction: ListSortDirection) -> Self {
+        self.sort_direction = Some(sort_direction);
+        self
+    }
+
+    /// Sets the optional `sort_by` parameter.
+    #[must_use]
+    pub fn sort_by(mut self, sort_by: impl Into<String>) -> Self {
+        self.sort_by = Some(sort_by.into());
+        self
+    }
+
+    /// Sets the optional `sort_direction_2` parameter.
+    #[must_use]
+    pub fn sort_direction_2(mut self, sort_direction_2: impl Into<String>) -> Self {
+        self.sort_direction_2 = Some(sort_direction_2.into());
+        self
+    }
+
+    /// The pages, as a stream: see [`BetaSkillsApi::list_paginated`].
+    pub fn send(self) -> PageStream<'a, ListSkillsResponse, ApiOpError<serde_json::Value>> {
+        self.api.list_paginated(
+            self.page_size,
+            self.page_token,
+            self.alias,
+            self.fields,
+            self.sort_field,
+            self.sort_direction,
+            self.sort_by,
+            self.sort_direction_2,
+        )
     }
 }
 
@@ -8078,6 +9262,22 @@ impl<'a> EventsApi<'a> {
         page_stream(pages)
     }
 
+    /// Get Workflow Events
+    ///
+    /// Starts a builder for [`Self::list_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/workflows/events/list`, operation `get_workflow_events`.
+    pub fn list_paginated_builder(self) -> EventsListPaginatedBuilder<'a> {
+        EventsListPaginatedBuilder {
+            api: self,
+            root_workflow_exec_id: None,
+            workflow_exec_id: None,
+            workflow_run_id: None,
+            limit: None,
+            cursor: None,
+        }
+    }
+
     /// Get Stream Events
     ///
     /// Stream workflow events as Server-Sent Events (SSE).
@@ -8210,6 +9410,67 @@ impl<'a> EventsApi<'a> {
     /// `GET /v1/workflows/events/stream`, operation `get_stream_events`. Calls [`HttpClient::get_stream_events_sse_builder`].
     pub fn stream_sse_builder(self) -> GetStreamEventsSseBuilder<'a> {
         self.client.get_stream_events_sse_builder()
+    }
+}
+
+/// Builder of [`EventsApi::list_paginated`], started by [`EventsApi::list_paginated_builder`].
+#[must_use]
+pub struct EventsListPaginatedBuilder<'a> {
+    api: EventsApi<'a>,
+    root_workflow_exec_id: Option<String>,
+    workflow_exec_id: Option<String>,
+    workflow_run_id: Option<String>,
+    limit: Option<i64>,
+    cursor: Option<String>,
+}
+
+impl<'a> EventsListPaginatedBuilder<'a> {
+    /// Sets the optional `root_workflow_exec_id` parameter.
+    #[must_use]
+    pub fn root_workflow_exec_id(mut self, root_workflow_exec_id: impl Into<String>) -> Self {
+        self.root_workflow_exec_id = Some(root_workflow_exec_id.into());
+        self
+    }
+
+    /// Sets the optional `workflow_exec_id` parameter.
+    #[must_use]
+    pub fn workflow_exec_id(mut self, workflow_exec_id: impl Into<String>) -> Self {
+        self.workflow_exec_id = Some(workflow_exec_id.into());
+        self
+    }
+
+    /// Sets the optional `workflow_run_id` parameter.
+    #[must_use]
+    pub fn workflow_run_id(mut self, workflow_run_id: impl Into<String>) -> Self {
+        self.workflow_run_id = Some(workflow_run_id.into());
+        self
+    }
+
+    /// Sets the optional `limit` parameter.
+    #[must_use]
+    pub fn limit(mut self, limit: i64) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+
+    /// Sets the optional `cursor` parameter.
+    #[must_use]
+    pub fn cursor(mut self, cursor: impl Into<String>) -> Self {
+        self.cursor = Some(cursor.into());
+        self
+    }
+
+    /// The pages, as a stream: see [`EventsApi::list_paginated`].
+    pub fn send(
+        self,
+    ) -> PageStream<'a, ListWorkflowEventResponse, ApiOpError<GetWorkflowEventsApiError>> {
+        self.api.list_paginated(
+            self.root_workflow_exec_id,
+            self.workflow_exec_id,
+            self.workflow_run_id,
+            self.limit,
+            self.cursor,
+        )
     }
 }
 
@@ -8371,6 +9632,25 @@ impl<'a> FilesApi<'a> {
         page_stream(pages)
     }
 
+    /// List Files
+    ///
+    /// Starts a builder for [`Self::list_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/files`, operation `files_api_routes_list_files`.
+    pub fn list_paginated_builder(self) -> FilesListPaginatedBuilder<'a> {
+        FilesListPaginatedBuilder {
+            api: self,
+            page: None,
+            page_size: None,
+            include_total: None,
+            sample_type: None,
+            source: None,
+            search: None,
+            purpose: None,
+            mimetypes: None,
+        }
+    }
+
     /// Retrieve File
     ///
     /// Returns information about a specific file.
@@ -8397,6 +9677,92 @@ impl<'a> FilesApi<'a> {
         request: FilesApiRoutesUploadFileRequest,
     ) -> Result<CreateFileResponse, ApiOpError<serde_json::Value>> {
         self.client.files_api_routes_upload_file(request).await
+    }
+}
+
+/// Builder of [`FilesApi::list_paginated`], started by [`FilesApi::list_paginated_builder`].
+#[must_use]
+pub struct FilesListPaginatedBuilder<'a> {
+    api: FilesApi<'a>,
+    page: Option<i64>,
+    page_size: Option<i64>,
+    include_total: Option<bool>,
+    sample_type: Option<String>,
+    source: Option<String>,
+    search: Option<String>,
+    purpose: Option<String>,
+    mimetypes: Option<String>,
+}
+
+impl<'a> FilesListPaginatedBuilder<'a> {
+    /// Sets the optional `page` parameter.
+    #[must_use]
+    pub fn page(mut self, page: i64) -> Self {
+        self.page = Some(page);
+        self
+    }
+
+    /// Sets the optional `page_size` parameter.
+    #[must_use]
+    pub fn page_size(mut self, page_size: i64) -> Self {
+        self.page_size = Some(page_size);
+        self
+    }
+
+    /// Sets the optional `include_total` parameter.
+    #[must_use]
+    pub fn include_total(mut self, include_total: bool) -> Self {
+        self.include_total = Some(include_total);
+        self
+    }
+
+    /// Sets the optional `sample_type` parameter.
+    #[must_use]
+    pub fn sample_type(mut self, sample_type: impl Into<String>) -> Self {
+        self.sample_type = Some(sample_type.into());
+        self
+    }
+
+    /// Sets the optional `source` parameter.
+    #[must_use]
+    pub fn source(mut self, source: impl Into<String>) -> Self {
+        self.source = Some(source.into());
+        self
+    }
+
+    /// Sets the optional `search` parameter.
+    #[must_use]
+    pub fn search(mut self, search: impl Into<String>) -> Self {
+        self.search = Some(search.into());
+        self
+    }
+
+    /// Sets the optional `purpose` parameter.
+    #[must_use]
+    pub fn purpose(mut self, purpose: impl Into<String>) -> Self {
+        self.purpose = Some(purpose.into());
+        self
+    }
+
+    /// Sets the optional `mimetypes` parameter.
+    #[must_use]
+    pub fn mimetypes(mut self, mimetypes: impl Into<String>) -> Self {
+        self.mimetypes = Some(mimetypes.into());
+        self
+    }
+
+    /// The pages, as a stream: see [`FilesApi::list_paginated`].
+    pub fn send(self) -> PageStream<'a, ListFilesResponse, ApiOpError<serde_json::Value>> {
+        self.api.list_paginated(
+            self.page,
+            self.page_size,
+            self.include_total,
+            self.sample_type,
+            self.source,
+            self.search,
+            self.purpose,
+            self.mimetypes,
+        )
     }
 }
 
@@ -9107,6 +10473,31 @@ impl<'a> WorkflowsApi<'a> {
         page_stream(pages)
     }
 
+    /// Get Workflow Registrations
+    ///
+    /// Starts a builder for [`Self::get_registrations_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/workflows/registrations`, operation `get_workflow_registrations`.
+    pub fn get_registrations_paginated_builder(
+        self,
+    ) -> WorkflowsGetRegistrationsPaginatedBuilder<'a> {
+        WorkflowsGetRegistrationsPaginatedBuilder {
+            api: self,
+            workflow_id: None,
+            task_queue: None,
+            active_only: None,
+            include_shared: None,
+            workflow_name: None,
+            workflow_search: None,
+            archived: None,
+            with_workflow: None,
+            available_in_chat_assistant: None,
+            exclude_tags: None,
+            limit: None,
+            cursor: None,
+        }
+    }
+
     /// Get Workflows
     ///
     /// `GET /v1/workflows`, operation `get_workflows`. Calls [`HttpClient::get_workflows`].
@@ -9252,6 +10643,31 @@ impl<'a> WorkflowsApi<'a> {
         page_stream(pages)
     }
 
+    /// Get Workflows
+    ///
+    /// Starts a builder for [`Self::list_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/workflows`, operation `get_workflows`.
+    pub fn list_paginated_builder(self) -> WorkflowsListPaginatedBuilder<'a> {
+        WorkflowsListPaginatedBuilder {
+            api: self,
+            status: None,
+            include_shared: None,
+            available_in_chat_assistant: None,
+            deployment_name: None,
+            deployment_status: None,
+            archived: None,
+            tags: None,
+            exclude_tags: None,
+            sort_by: None,
+            order: None,
+            cursor: None,
+            limit: None,
+            active_only: None,
+            search: None,
+        }
+    }
+
     /// Unarchive Workflow
     ///
     /// `PUT /v1/workflows/{workflow_identifier}/unarchive`, operation `unarchive_workflow`. Calls [`HttpClient::unarchive_workflow`].
@@ -9283,6 +10699,280 @@ impl<'a> WorkflowsApi<'a> {
         workflow_identifier: impl Into<String>,
     ) -> UpdateWorkflowBuilder<'a> {
         self.client.update_workflow_builder(workflow_identifier)
+    }
+}
+
+/// Builder of [`WorkflowsApi::get_registrations_paginated`], started by [`WorkflowsApi::get_registrations_paginated_builder`].
+#[must_use]
+pub struct WorkflowsGetRegistrationsPaginatedBuilder<'a> {
+    api: WorkflowsApi<'a>,
+    workflow_id: Option<String>,
+    task_queue: Option<String>,
+    active_only: Option<bool>,
+    include_shared: Option<bool>,
+    workflow_name: Option<String>,
+    workflow_search: Option<String>,
+    archived: Option<String>,
+    with_workflow: Option<bool>,
+    available_in_chat_assistant: Option<String>,
+    exclude_tags: Option<String>,
+    limit: Option<i64>,
+    cursor: Option<String>,
+}
+
+impl<'a> WorkflowsGetRegistrationsPaginatedBuilder<'a> {
+    /// Sets the optional `workflow_id` parameter.
+    #[must_use]
+    pub fn workflow_id(mut self, workflow_id: impl Into<String>) -> Self {
+        self.workflow_id = Some(workflow_id.into());
+        self
+    }
+
+    /// Sets the optional `task_queue` parameter.
+    #[must_use]
+    pub fn task_queue(mut self, task_queue: impl Into<String>) -> Self {
+        self.task_queue = Some(task_queue.into());
+        self
+    }
+
+    /// Sets the optional `active_only` parameter.
+    #[must_use]
+    pub fn active_only(mut self, active_only: bool) -> Self {
+        self.active_only = Some(active_only);
+        self
+    }
+
+    /// Sets the optional `include_shared` parameter.
+    #[must_use]
+    pub fn include_shared(mut self, include_shared: bool) -> Self {
+        self.include_shared = Some(include_shared);
+        self
+    }
+
+    /// Sets the optional `workflow_name` parameter.
+    #[must_use]
+    pub fn workflow_name(mut self, workflow_name: impl Into<String>) -> Self {
+        self.workflow_name = Some(workflow_name.into());
+        self
+    }
+
+    /// Sets the optional `workflow_search` parameter.
+    #[must_use]
+    pub fn workflow_search(mut self, workflow_search: impl Into<String>) -> Self {
+        self.workflow_search = Some(workflow_search.into());
+        self
+    }
+
+    /// Sets the optional `archived` parameter.
+    #[must_use]
+    pub fn archived(mut self, archived: impl Into<String>) -> Self {
+        self.archived = Some(archived.into());
+        self
+    }
+
+    /// Sets the optional `with_workflow` parameter.
+    #[must_use]
+    pub fn with_workflow(mut self, with_workflow: bool) -> Self {
+        self.with_workflow = Some(with_workflow);
+        self
+    }
+
+    /// Sets the optional `available_in_chat_assistant` parameter.
+    #[must_use]
+    pub fn available_in_chat_assistant(
+        mut self,
+        available_in_chat_assistant: impl Into<String>,
+    ) -> Self {
+        self.available_in_chat_assistant = Some(available_in_chat_assistant.into());
+        self
+    }
+
+    /// Sets the optional `exclude_tags` parameter.
+    #[must_use]
+    pub fn exclude_tags(mut self, exclude_tags: impl Into<String>) -> Self {
+        self.exclude_tags = Some(exclude_tags.into());
+        self
+    }
+
+    /// Sets the optional `limit` parameter.
+    #[must_use]
+    pub fn limit(mut self, limit: i64) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+
+    /// Sets the optional `cursor` parameter.
+    #[must_use]
+    pub fn cursor(mut self, cursor: impl Into<String>) -> Self {
+        self.cursor = Some(cursor.into());
+        self
+    }
+
+    /// The pages, as a stream: see [`WorkflowsApi::get_registrations_paginated`].
+    pub fn send(
+        self,
+    ) -> PageStream<
+        'a,
+        WorkflowRegistrationListResponse,
+        ApiOpError<GetWorkflowRegistrationsApiError>,
+    > {
+        self.api.get_registrations_paginated(
+            self.workflow_id,
+            self.task_queue,
+            self.active_only,
+            self.include_shared,
+            self.workflow_name,
+            self.workflow_search,
+            self.archived,
+            self.with_workflow,
+            self.available_in_chat_assistant,
+            self.exclude_tags,
+            self.limit,
+            self.cursor,
+        )
+    }
+}
+
+/// Builder of [`WorkflowsApi::list_paginated`], started by [`WorkflowsApi::list_paginated_builder`].
+#[must_use]
+pub struct WorkflowsListPaginatedBuilder<'a> {
+    api: WorkflowsApi<'a>,
+    status: Option<String>,
+    include_shared: Option<bool>,
+    available_in_chat_assistant: Option<String>,
+    deployment_name: Option<String>,
+    deployment_status: Option<String>,
+    archived: Option<String>,
+    tags: Option<String>,
+    exclude_tags: Option<String>,
+    sort_by: Option<String>,
+    order: Option<GetWorkflowsOrder>,
+    cursor: Option<String>,
+    limit: Option<i64>,
+    active_only: Option<bool>,
+    search: Option<String>,
+}
+
+impl<'a> WorkflowsListPaginatedBuilder<'a> {
+    /// Sets the optional `status` parameter.
+    #[must_use]
+    pub fn status(mut self, status: impl Into<String>) -> Self {
+        self.status = Some(status.into());
+        self
+    }
+
+    /// Sets the optional `include_shared` parameter.
+    #[must_use]
+    pub fn include_shared(mut self, include_shared: bool) -> Self {
+        self.include_shared = Some(include_shared);
+        self
+    }
+
+    /// Sets the optional `available_in_chat_assistant` parameter.
+    #[must_use]
+    pub fn available_in_chat_assistant(
+        mut self,
+        available_in_chat_assistant: impl Into<String>,
+    ) -> Self {
+        self.available_in_chat_assistant = Some(available_in_chat_assistant.into());
+        self
+    }
+
+    /// Sets the optional `deployment_name` parameter.
+    #[must_use]
+    pub fn deployment_name(mut self, deployment_name: impl Into<String>) -> Self {
+        self.deployment_name = Some(deployment_name.into());
+        self
+    }
+
+    /// Sets the optional `deployment_status` parameter.
+    #[must_use]
+    pub fn deployment_status(mut self, deployment_status: impl Into<String>) -> Self {
+        self.deployment_status = Some(deployment_status.into());
+        self
+    }
+
+    /// Sets the optional `archived` parameter.
+    #[must_use]
+    pub fn archived(mut self, archived: impl Into<String>) -> Self {
+        self.archived = Some(archived.into());
+        self
+    }
+
+    /// Sets the optional `tags` parameter.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<String>) -> Self {
+        self.tags = Some(tags.into());
+        self
+    }
+
+    /// Sets the optional `exclude_tags` parameter.
+    #[must_use]
+    pub fn exclude_tags(mut self, exclude_tags: impl Into<String>) -> Self {
+        self.exclude_tags = Some(exclude_tags.into());
+        self
+    }
+
+    /// Sets the optional `sort_by` parameter.
+    #[must_use]
+    pub fn sort_by(mut self, sort_by: impl Into<String>) -> Self {
+        self.sort_by = Some(sort_by.into());
+        self
+    }
+
+    /// Sets the optional `order` parameter.
+    #[must_use]
+    pub fn order(mut self, order: GetWorkflowsOrder) -> Self {
+        self.order = Some(order);
+        self
+    }
+
+    /// Sets the optional `cursor` parameter.
+    #[must_use]
+    pub fn cursor(mut self, cursor: impl Into<String>) -> Self {
+        self.cursor = Some(cursor.into());
+        self
+    }
+
+    /// Sets the optional `limit` parameter.
+    #[must_use]
+    pub fn limit(mut self, limit: i64) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+
+    /// Sets the optional `active_only` parameter.
+    #[must_use]
+    pub fn active_only(mut self, active_only: bool) -> Self {
+        self.active_only = Some(active_only);
+        self
+    }
+
+    /// Sets the optional `search` parameter.
+    #[must_use]
+    pub fn search(mut self, search: impl Into<String>) -> Self {
+        self.search = Some(search.into());
+        self
+    }
+
+    /// The pages, as a stream: see [`WorkflowsApi::list_paginated`].
+    pub fn send(self) -> PageStream<'a, WorkflowListResponse, ApiOpError<GetWorkflowsApiError>> {
+        self.api.list_paginated(
+            self.status,
+            self.include_shared,
+            self.available_in_chat_assistant,
+            self.deployment_name,
+            self.deployment_status,
+            self.archived,
+            self.tags,
+            self.exclude_tags,
+            self.sort_by,
+            self.order,
+            self.cursor,
+            self.limit,
+            self.active_only,
+            self.search,
+        )
     }
 }
 
@@ -9471,6 +11161,29 @@ impl<'a> WorkflowsDeploymentsApi<'a> {
         page_stream(pages)
     }
 
+    /// Get Deployment Logs
+    ///
+    /// Starts a builder for [`Self::get_logs_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/workflows/deployments/{name}/logs`, operation `get_deployment_logs`.
+    pub fn get_logs_paginated_builder(
+        self,
+        name: impl Into<String>,
+    ) -> WorkflowsDeploymentsGetLogsPaginatedBuilder<'a> {
+        WorkflowsDeploymentsGetLogsPaginatedBuilder {
+            api: self,
+            name: name.into(),
+            log_type: None,
+            worker_name: None,
+            workflow_name: None,
+            after: None,
+            before: None,
+            order: None,
+            cursor: None,
+            limit: None,
+        }
+    }
+
     /// List Deployments
     ///
     /// `GET /v1/workflows/deployments`, operation `list_deployments`. Calls [`HttpClient::list_deployments`].
@@ -9614,6 +11327,31 @@ impl<'a> WorkflowsDeploymentsApi<'a> {
             },
         );
         page_stream(pages)
+    }
+
+    /// List Deployments
+    ///
+    /// Starts a builder for [`Self::list_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/workflows/deployments`, operation `list_deployments`.
+    pub fn list_paginated_builder(self) -> WorkflowsDeploymentsListPaginatedBuilder<'a> {
+        WorkflowsDeploymentsListPaginatedBuilder {
+            api: self,
+            active_only: None,
+            is_hardened: None,
+            workflow_name: None,
+            created_by: None,
+            owner: None,
+            location_types: None,
+            search: None,
+            order_by: None,
+            order: None,
+            limit: None,
+            cursor: None,
+            workspace_id: None,
+            repository_url: None,
+            dockerfile_path: None,
+        }
     }
 
     /// List Deployment Workers
@@ -9832,6 +11570,238 @@ impl<'a> WorkflowsDeploymentsApi<'a> {
     }
 }
 
+/// Builder of [`WorkflowsDeploymentsApi::get_logs_paginated`], started by [`WorkflowsDeploymentsApi::get_logs_paginated_builder`].
+#[must_use]
+pub struct WorkflowsDeploymentsGetLogsPaginatedBuilder<'a> {
+    api: WorkflowsDeploymentsApi<'a>,
+    name: String,
+    log_type: Option<DeploymentLogType>,
+    worker_name: Option<String>,
+    workflow_name: Option<String>,
+    after: Option<String>,
+    before: Option<String>,
+    order: Option<GetDeploymentLogsOrder>,
+    cursor: Option<String>,
+    limit: Option<i64>,
+}
+
+impl<'a> WorkflowsDeploymentsGetLogsPaginatedBuilder<'a> {
+    /// Sets the optional `log_type` parameter.
+    #[must_use]
+    pub fn log_type(mut self, log_type: DeploymentLogType) -> Self {
+        self.log_type = Some(log_type);
+        self
+    }
+
+    /// Sets the optional `worker_name` parameter.
+    #[must_use]
+    pub fn worker_name(mut self, worker_name: impl Into<String>) -> Self {
+        self.worker_name = Some(worker_name.into());
+        self
+    }
+
+    /// Sets the optional `workflow_name` parameter.
+    #[must_use]
+    pub fn workflow_name(mut self, workflow_name: impl Into<String>) -> Self {
+        self.workflow_name = Some(workflow_name.into());
+        self
+    }
+
+    /// Sets the optional `after` parameter.
+    #[must_use]
+    pub fn after(mut self, after: impl Into<String>) -> Self {
+        self.after = Some(after.into());
+        self
+    }
+
+    /// Sets the optional `before` parameter.
+    #[must_use]
+    pub fn before(mut self, before: impl Into<String>) -> Self {
+        self.before = Some(before.into());
+        self
+    }
+
+    /// Sets the optional `order` parameter.
+    #[must_use]
+    pub fn order(mut self, order: GetDeploymentLogsOrder) -> Self {
+        self.order = Some(order);
+        self
+    }
+
+    /// Sets the optional `cursor` parameter.
+    #[must_use]
+    pub fn cursor(mut self, cursor: impl Into<String>) -> Self {
+        self.cursor = Some(cursor.into());
+        self
+    }
+
+    /// Sets the optional `limit` parameter.
+    #[must_use]
+    pub fn limit(mut self, limit: i64) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+
+    /// The pages, as a stream: see [`WorkflowsDeploymentsApi::get_logs_paginated`].
+    pub fn send(
+        self,
+    ) -> PageStream<'a, DeploymentLogSearchResponse, ApiOpError<GetDeploymentLogsApiError>> {
+        self.api.get_logs_paginated(
+            self.name,
+            self.log_type,
+            self.worker_name,
+            self.workflow_name,
+            self.after,
+            self.before,
+            self.order,
+            self.cursor,
+            self.limit,
+        )
+    }
+}
+
+/// Builder of [`WorkflowsDeploymentsApi::list_paginated`], started by [`WorkflowsDeploymentsApi::list_paginated_builder`].
+#[must_use]
+pub struct WorkflowsDeploymentsListPaginatedBuilder<'a> {
+    api: WorkflowsDeploymentsApi<'a>,
+    active_only: Option<bool>,
+    is_hardened: Option<String>,
+    workflow_name: Option<String>,
+    created_by: Option<String>,
+    owner: Option<String>,
+    location_types: Option<String>,
+    search: Option<String>,
+    order_by: Option<String>,
+    order: Option<ListDeploymentsOrder>,
+    limit: Option<i64>,
+    cursor: Option<String>,
+    workspace_id: Option<String>,
+    repository_url: Option<String>,
+    dockerfile_path: Option<String>,
+}
+
+impl<'a> WorkflowsDeploymentsListPaginatedBuilder<'a> {
+    /// Sets the optional `active_only` parameter.
+    #[must_use]
+    pub fn active_only(mut self, active_only: bool) -> Self {
+        self.active_only = Some(active_only);
+        self
+    }
+
+    /// Sets the optional `is_hardened` parameter.
+    #[must_use]
+    pub fn is_hardened(mut self, is_hardened: impl Into<String>) -> Self {
+        self.is_hardened = Some(is_hardened.into());
+        self
+    }
+
+    /// Sets the optional `workflow_name` parameter.
+    #[must_use]
+    pub fn workflow_name(mut self, workflow_name: impl Into<String>) -> Self {
+        self.workflow_name = Some(workflow_name.into());
+        self
+    }
+
+    /// Sets the optional `created_by` parameter.
+    #[must_use]
+    pub fn created_by(mut self, created_by: impl Into<String>) -> Self {
+        self.created_by = Some(created_by.into());
+        self
+    }
+
+    /// Sets the optional `owner` parameter.
+    #[must_use]
+    pub fn owner(mut self, owner: impl Into<String>) -> Self {
+        self.owner = Some(owner.into());
+        self
+    }
+
+    /// Sets the optional `location_types` parameter.
+    #[must_use]
+    pub fn location_types(mut self, location_types: impl Into<String>) -> Self {
+        self.location_types = Some(location_types.into());
+        self
+    }
+
+    /// Sets the optional `search` parameter.
+    #[must_use]
+    pub fn search(mut self, search: impl Into<String>) -> Self {
+        self.search = Some(search.into());
+        self
+    }
+
+    /// Sets the optional `order_by` parameter.
+    #[must_use]
+    pub fn order_by(mut self, order_by: impl Into<String>) -> Self {
+        self.order_by = Some(order_by.into());
+        self
+    }
+
+    /// Sets the optional `order` parameter.
+    #[must_use]
+    pub fn order(mut self, order: ListDeploymentsOrder) -> Self {
+        self.order = Some(order);
+        self
+    }
+
+    /// Sets the optional `limit` parameter.
+    #[must_use]
+    pub fn limit(mut self, limit: i64) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+
+    /// Sets the optional `cursor` parameter.
+    #[must_use]
+    pub fn cursor(mut self, cursor: impl Into<String>) -> Self {
+        self.cursor = Some(cursor.into());
+        self
+    }
+
+    /// Sets the optional `workspace_id` parameter.
+    #[must_use]
+    pub fn workspace_id(mut self, workspace_id: impl Into<String>) -> Self {
+        self.workspace_id = Some(workspace_id.into());
+        self
+    }
+
+    /// Sets the optional `repository_url` parameter.
+    #[must_use]
+    pub fn repository_url(mut self, repository_url: impl Into<String>) -> Self {
+        self.repository_url = Some(repository_url.into());
+        self
+    }
+
+    /// Sets the optional `dockerfile_path` parameter.
+    #[must_use]
+    pub fn dockerfile_path(mut self, dockerfile_path: impl Into<String>) -> Self {
+        self.dockerfile_path = Some(dockerfile_path.into());
+        self
+    }
+
+    /// The pages, as a stream: see [`WorkflowsDeploymentsApi::list_paginated`].
+    pub fn send(
+        self,
+    ) -> PageStream<'a, DeploymentListResponse, ApiOpError<ListDeploymentsApiError>> {
+        self.api.list_paginated(
+            self.active_only,
+            self.is_hardened,
+            self.workflow_name,
+            self.created_by,
+            self.owner,
+            self.location_types,
+            self.search,
+            self.order_by,
+            self.order,
+            self.limit,
+            self.cursor,
+            self.workspace_id,
+            self.repository_url,
+            self.dockerfile_path,
+        )
+    }
+}
+
 /// `client.workflows().events()`. Workflows API - events.
 #[derive(Clone, Copy)]
 pub struct WorkflowsEventsApi<'a> {
@@ -9917,6 +11887,22 @@ impl<'a> WorkflowsEventsApi<'a> {
             },
         );
         page_stream(pages)
+    }
+
+    /// Get Workflow Events
+    ///
+    /// Starts a builder for [`Self::list_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/workflows/events/list`, operation `get_workflow_events`.
+    pub fn list_paginated_builder(self) -> WorkflowsEventsListPaginatedBuilder<'a> {
+        WorkflowsEventsListPaginatedBuilder {
+            api: self,
+            root_workflow_exec_id: None,
+            workflow_exec_id: None,
+            workflow_run_id: None,
+            limit: None,
+            cursor: None,
+        }
     }
 
     /// Get Stream Events
@@ -10051,6 +12037,67 @@ impl<'a> WorkflowsEventsApi<'a> {
     /// `GET /v1/workflows/events/stream`, operation `get_stream_events`. Calls [`HttpClient::get_stream_events_sse_builder`].
     pub fn stream_sse_builder(self) -> GetStreamEventsSseBuilder<'a> {
         self.client.get_stream_events_sse_builder()
+    }
+}
+
+/// Builder of [`WorkflowsEventsApi::list_paginated`], started by [`WorkflowsEventsApi::list_paginated_builder`].
+#[must_use]
+pub struct WorkflowsEventsListPaginatedBuilder<'a> {
+    api: WorkflowsEventsApi<'a>,
+    root_workflow_exec_id: Option<String>,
+    workflow_exec_id: Option<String>,
+    workflow_run_id: Option<String>,
+    limit: Option<i64>,
+    cursor: Option<String>,
+}
+
+impl<'a> WorkflowsEventsListPaginatedBuilder<'a> {
+    /// Sets the optional `root_workflow_exec_id` parameter.
+    #[must_use]
+    pub fn root_workflow_exec_id(mut self, root_workflow_exec_id: impl Into<String>) -> Self {
+        self.root_workflow_exec_id = Some(root_workflow_exec_id.into());
+        self
+    }
+
+    /// Sets the optional `workflow_exec_id` parameter.
+    #[must_use]
+    pub fn workflow_exec_id(mut self, workflow_exec_id: impl Into<String>) -> Self {
+        self.workflow_exec_id = Some(workflow_exec_id.into());
+        self
+    }
+
+    /// Sets the optional `workflow_run_id` parameter.
+    #[must_use]
+    pub fn workflow_run_id(mut self, workflow_run_id: impl Into<String>) -> Self {
+        self.workflow_run_id = Some(workflow_run_id.into());
+        self
+    }
+
+    /// Sets the optional `limit` parameter.
+    #[must_use]
+    pub fn limit(mut self, limit: i64) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+
+    /// Sets the optional `cursor` parameter.
+    #[must_use]
+    pub fn cursor(mut self, cursor: impl Into<String>) -> Self {
+        self.cursor = Some(cursor.into());
+        self
+    }
+
+    /// The pages, as a stream: see [`WorkflowsEventsApi::list_paginated`].
+    pub fn send(
+        self,
+    ) -> PageStream<'a, ListWorkflowEventResponse, ApiOpError<GetWorkflowEventsApiError>> {
+        self.api.list_paginated(
+            self.root_workflow_exec_id,
+            self.workflow_exec_id,
+            self.workflow_run_id,
+            self.limit,
+            self.cursor,
+        )
     }
 }
 
@@ -10230,6 +12277,28 @@ impl<'a> WorkflowsExecutionsApi<'a> {
             },
         );
         page_stream(pages)
+    }
+
+    /// Get Workflow Execution Logs
+    ///
+    /// Starts a builder for [`Self::get_logs_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/workflows/executions/{execution_id}/logs`, operation `get_workflow_execution_logs`.
+    pub fn get_logs_paginated_builder(
+        self,
+        execution_id: impl Into<String>,
+    ) -> WorkflowsExecutionsGetLogsPaginatedBuilder<'a> {
+        WorkflowsExecutionsGetLogsPaginatedBuilder {
+            api: self,
+            execution_id: execution_id.into(),
+            run_id: None,
+            activity_id: None,
+            after: None,
+            before: None,
+            order: None,
+            cursor: None,
+            limit: None,
+        }
     }
 
     /// Get Workflow Execution Trace Events
@@ -10499,6 +12568,88 @@ impl<'a> WorkflowsExecutionsApi<'a> {
     }
 }
 
+/// Builder of [`WorkflowsExecutionsApi::get_logs_paginated`], started by [`WorkflowsExecutionsApi::get_logs_paginated_builder`].
+#[must_use]
+pub struct WorkflowsExecutionsGetLogsPaginatedBuilder<'a> {
+    api: WorkflowsExecutionsApi<'a>,
+    execution_id: String,
+    run_id: Option<String>,
+    activity_id: Option<String>,
+    after: Option<String>,
+    before: Option<String>,
+    order: Option<GetWorkflowExecutionLogsOrder>,
+    cursor: Option<String>,
+    limit: Option<i64>,
+}
+
+impl<'a> WorkflowsExecutionsGetLogsPaginatedBuilder<'a> {
+    /// Sets the optional `run_id` parameter.
+    #[must_use]
+    pub fn run_id(mut self, run_id: impl Into<String>) -> Self {
+        self.run_id = Some(run_id.into());
+        self
+    }
+
+    /// Sets the optional `activity_id` parameter.
+    #[must_use]
+    pub fn activity_id(mut self, activity_id: impl Into<String>) -> Self {
+        self.activity_id = Some(activity_id.into());
+        self
+    }
+
+    /// Sets the optional `after` parameter.
+    #[must_use]
+    pub fn after(mut self, after: impl Into<String>) -> Self {
+        self.after = Some(after.into());
+        self
+    }
+
+    /// Sets the optional `before` parameter.
+    #[must_use]
+    pub fn before(mut self, before: impl Into<String>) -> Self {
+        self.before = Some(before.into());
+        self
+    }
+
+    /// Sets the optional `order` parameter.
+    #[must_use]
+    pub fn order(mut self, order: GetWorkflowExecutionLogsOrder) -> Self {
+        self.order = Some(order);
+        self
+    }
+
+    /// Sets the optional `cursor` parameter.
+    #[must_use]
+    pub fn cursor(mut self, cursor: impl Into<String>) -> Self {
+        self.cursor = Some(cursor.into());
+        self
+    }
+
+    /// Sets the optional `limit` parameter.
+    #[must_use]
+    pub fn limit(mut self, limit: i64) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+
+    /// The pages, as a stream: see [`WorkflowsExecutionsApi::get_logs_paginated`].
+    pub fn send(
+        self,
+    ) -> PageStream<'a, ExecutionLogSearchResponse, ApiOpError<GetWorkflowExecutionLogsApiError>>
+    {
+        self.api.get_logs_paginated(
+            self.execution_id,
+            self.run_id,
+            self.activity_id,
+            self.after,
+            self.before,
+            self.order,
+            self.cursor,
+            self.limit,
+        )
+    }
+}
+
 /// `client.workflows().metrics()`. Workflows API - metrics.
 #[derive(Clone, Copy)]
 pub struct WorkflowsMetricsApi<'a> {
@@ -10744,6 +12895,35 @@ impl<'a> WorkflowsRunsApi<'a> {
         page_stream(pages)
     }
 
+    /// List Runs
+    ///
+    /// Starts a builder for [`Self::list_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/workflows/runs`, operation `list_runs`.
+    pub fn list_paginated_builder(self) -> WorkflowsRunsListPaginatedBuilder<'a> {
+        WorkflowsRunsListPaginatedBuilder {
+            api: self,
+            workflow_identifier: None,
+            root_execution_id: None,
+            search: None,
+            status: None,
+            deployment_name: None,
+            sort_by: None,
+            order: None,
+            start_time_after: None,
+            start_time_before: None,
+            end_time_after: None,
+            end_time_before: None,
+            user_id: None,
+            workflow_tags: None,
+            exclude_workflow_tags: None,
+            include_internal: None,
+            page_size: None,
+            next_page_token: None,
+            search_key: None,
+        }
+    }
+
     /// Stream Run History
     ///
     /// `GET /v1/workflows/runs/{run_id}/history/stream`, operation `stream_run_history`. Calls [`HttpClient::stream_run_history`].
@@ -10786,6 +12966,184 @@ impl<'a> WorkflowsRunsApi<'a> {
         self.client
             .stream_run_history_sse(run_id, decode_payloads, last_event_id, last_event_id_2)
             .await
+    }
+}
+
+/// Builder of [`WorkflowsRunsApi::list_paginated`], started by [`WorkflowsRunsApi::list_paginated_builder`].
+#[must_use]
+pub struct WorkflowsRunsListPaginatedBuilder<'a> {
+    api: WorkflowsRunsApi<'a>,
+    workflow_identifier: Option<String>,
+    root_execution_id: Option<String>,
+    search: Option<String>,
+    status: Option<String>,
+    deployment_name: Option<String>,
+    sort_by: Option<String>,
+    order: Option<ListRunsOrder>,
+    start_time_after: Option<String>,
+    start_time_before: Option<String>,
+    end_time_after: Option<String>,
+    end_time_before: Option<String>,
+    user_id: Option<String>,
+    workflow_tags: Option<String>,
+    exclude_workflow_tags: Option<String>,
+    include_internal: Option<bool>,
+    page_size: Option<i64>,
+    next_page_token: Option<String>,
+    search_key: Option<String>,
+}
+
+impl<'a> WorkflowsRunsListPaginatedBuilder<'a> {
+    /// Sets the optional `workflow_identifier` parameter.
+    #[must_use]
+    pub fn workflow_identifier(mut self, workflow_identifier: impl Into<String>) -> Self {
+        self.workflow_identifier = Some(workflow_identifier.into());
+        self
+    }
+
+    /// Sets the optional `root_execution_id` parameter.
+    #[must_use]
+    pub fn root_execution_id(mut self, root_execution_id: impl Into<String>) -> Self {
+        self.root_execution_id = Some(root_execution_id.into());
+        self
+    }
+
+    /// Sets the optional `search` parameter.
+    #[must_use]
+    pub fn search(mut self, search: impl Into<String>) -> Self {
+        self.search = Some(search.into());
+        self
+    }
+
+    /// Sets the optional `status` parameter.
+    #[must_use]
+    pub fn status(mut self, status: impl Into<String>) -> Self {
+        self.status = Some(status.into());
+        self
+    }
+
+    /// Sets the optional `deployment_name` parameter.
+    #[must_use]
+    pub fn deployment_name(mut self, deployment_name: impl Into<String>) -> Self {
+        self.deployment_name = Some(deployment_name.into());
+        self
+    }
+
+    /// Sets the optional `sort_by` parameter.
+    #[must_use]
+    pub fn sort_by(mut self, sort_by: impl Into<String>) -> Self {
+        self.sort_by = Some(sort_by.into());
+        self
+    }
+
+    /// Sets the optional `order` parameter.
+    #[must_use]
+    pub fn order(mut self, order: ListRunsOrder) -> Self {
+        self.order = Some(order);
+        self
+    }
+
+    /// Sets the optional `start_time_after` parameter.
+    #[must_use]
+    pub fn start_time_after(mut self, start_time_after: impl Into<String>) -> Self {
+        self.start_time_after = Some(start_time_after.into());
+        self
+    }
+
+    /// Sets the optional `start_time_before` parameter.
+    #[must_use]
+    pub fn start_time_before(mut self, start_time_before: impl Into<String>) -> Self {
+        self.start_time_before = Some(start_time_before.into());
+        self
+    }
+
+    /// Sets the optional `end_time_after` parameter.
+    #[must_use]
+    pub fn end_time_after(mut self, end_time_after: impl Into<String>) -> Self {
+        self.end_time_after = Some(end_time_after.into());
+        self
+    }
+
+    /// Sets the optional `end_time_before` parameter.
+    #[must_use]
+    pub fn end_time_before(mut self, end_time_before: impl Into<String>) -> Self {
+        self.end_time_before = Some(end_time_before.into());
+        self
+    }
+
+    /// Sets the optional `user_id` parameter.
+    #[must_use]
+    pub fn user_id(mut self, user_id: impl Into<String>) -> Self {
+        self.user_id = Some(user_id.into());
+        self
+    }
+
+    /// Sets the optional `workflow_tags` parameter.
+    #[must_use]
+    pub fn workflow_tags(mut self, workflow_tags: impl Into<String>) -> Self {
+        self.workflow_tags = Some(workflow_tags.into());
+        self
+    }
+
+    /// Sets the optional `exclude_workflow_tags` parameter.
+    #[must_use]
+    pub fn exclude_workflow_tags(mut self, exclude_workflow_tags: impl Into<String>) -> Self {
+        self.exclude_workflow_tags = Some(exclude_workflow_tags.into());
+        self
+    }
+
+    /// Sets the optional `include_internal` parameter.
+    #[must_use]
+    pub fn include_internal(mut self, include_internal: bool) -> Self {
+        self.include_internal = Some(include_internal);
+        self
+    }
+
+    /// Sets the optional `page_size` parameter.
+    #[must_use]
+    pub fn page_size(mut self, page_size: i64) -> Self {
+        self.page_size = Some(page_size);
+        self
+    }
+
+    /// Sets the optional `next_page_token` parameter.
+    #[must_use]
+    pub fn next_page_token(mut self, next_page_token: impl Into<String>) -> Self {
+        self.next_page_token = Some(next_page_token.into());
+        self
+    }
+
+    /// Sets the optional `search_key` parameter.
+    #[must_use]
+    pub fn search_key(mut self, search_key: impl Into<String>) -> Self {
+        self.search_key = Some(search_key.into());
+        self
+    }
+
+    /// The pages, as a stream: see [`WorkflowsRunsApi::list_paginated`].
+    pub fn send(
+        self,
+    ) -> PageStream<'a, WorkflowExecutionListResponse, ApiOpError<ListRunsApiError>> {
+        self.api.list_paginated(
+            self.workflow_identifier,
+            self.root_execution_id,
+            self.search,
+            self.status,
+            self.deployment_name,
+            self.sort_by,
+            self.order,
+            self.start_time_after,
+            self.start_time_before,
+            self.end_time_after,
+            self.end_time_before,
+            self.user_id,
+            self.workflow_tags,
+            self.exclude_workflow_tags,
+            self.include_internal,
+            self.page_size,
+            self.next_page_token,
+            self.search_key,
+        )
     }
 }
 
@@ -10893,6 +13251,23 @@ impl<'a> WorkflowsSchedulesApi<'a> {
         page_stream(pages)
     }
 
+    /// Get Schedules
+    ///
+    /// Starts a builder for [`Self::list_paginated`]: a setter per optional parameter, then `.send()` for the stream of pages.
+    ///
+    /// `GET /v1/workflows/schedules`, operation `get_schedules`.
+    pub fn list_paginated_builder(self) -> WorkflowsSchedulesListPaginatedBuilder<'a> {
+        WorkflowsSchedulesListPaginatedBuilder {
+            api: self,
+            workflow_name: None,
+            user_id: None,
+            status: None,
+            search: None,
+            page_size: None,
+            next_page_token: None,
+        }
+    }
+
     /// Pause Schedule
     ///
     /// `POST /v1/workflows/schedules/{schedule_id}/pause`, operation `pause_schedule`. Calls [`HttpClient::pause_schedule`].
@@ -10962,6 +13337,76 @@ impl<'a> WorkflowsSchedulesApi<'a> {
         request: WorkflowScheduleUpdateRequest,
     ) -> Result<WorkflowScheduleResponse, ApiOpError<UpdateScheduleApiError>> {
         self.client.update_schedule(schedule_id, request).await
+    }
+}
+
+/// Builder of [`WorkflowsSchedulesApi::list_paginated`], started by [`WorkflowsSchedulesApi::list_paginated_builder`].
+#[must_use]
+pub struct WorkflowsSchedulesListPaginatedBuilder<'a> {
+    api: WorkflowsSchedulesApi<'a>,
+    workflow_name: Option<String>,
+    user_id: Option<String>,
+    status: Option<String>,
+    search: Option<String>,
+    page_size: Option<String>,
+    next_page_token: Option<String>,
+}
+
+impl<'a> WorkflowsSchedulesListPaginatedBuilder<'a> {
+    /// Sets the optional `workflow_name` parameter.
+    #[must_use]
+    pub fn workflow_name(mut self, workflow_name: impl Into<String>) -> Self {
+        self.workflow_name = Some(workflow_name.into());
+        self
+    }
+
+    /// Sets the optional `user_id` parameter.
+    #[must_use]
+    pub fn user_id(mut self, user_id: impl Into<String>) -> Self {
+        self.user_id = Some(user_id.into());
+        self
+    }
+
+    /// Sets the optional `status` parameter.
+    #[must_use]
+    pub fn status(mut self, status: impl Into<String>) -> Self {
+        self.status = Some(status.into());
+        self
+    }
+
+    /// Sets the optional `search` parameter.
+    #[must_use]
+    pub fn search(mut self, search: impl Into<String>) -> Self {
+        self.search = Some(search.into());
+        self
+    }
+
+    /// Sets the optional `page_size` parameter.
+    #[must_use]
+    pub fn page_size(mut self, page_size: impl Into<String>) -> Self {
+        self.page_size = Some(page_size.into());
+        self
+    }
+
+    /// Sets the optional `next_page_token` parameter.
+    #[must_use]
+    pub fn next_page_token(mut self, next_page_token: impl Into<String>) -> Self {
+        self.next_page_token = Some(next_page_token.into());
+        self
+    }
+
+    /// The pages, as a stream: see [`WorkflowsSchedulesApi::list_paginated`].
+    pub fn send(
+        self,
+    ) -> PageStream<'a, WorkflowScheduleListResponse, ApiOpError<GetSchedulesApiError>> {
+        self.api.list_paginated(
+            self.workflow_name,
+            self.user_id,
+            self.status,
+            self.search,
+            self.page_size,
+            self.next_page_token,
+        )
     }
 }
 

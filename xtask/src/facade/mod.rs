@@ -263,6 +263,9 @@ pub struct FacadeMethod<'a> {
     pagination: Option<Plan>,
     /// For a typed streaming method, which decodes the events of `method`.
     events: Option<events::Plan>,
+    /// Whether this is the method that starts the builder of the
+    /// `*_paginated` one.
+    paginated_builder: bool,
 }
 
 impl<'a> Group<'a> {
@@ -354,6 +357,7 @@ struct Variant<'a> {
     method: &'a ClientMethod,
     pagination: Option<Plan>,
     events: Option<events::Plan>,
+    paginated_builder: bool,
 }
 
 impl Variant<'_> {
@@ -395,6 +399,7 @@ fn variants<'a>(operation: &Operation, generated: &'a Generated) -> Result<Vec<V
             method,
             pagination: None,
             events: None,
+            paginated_builder: false,
         });
         if suffix == events::RAW_SUFFIX
             && let Some(plan) = events::plan(operation, method, &generated.shapes)?
@@ -404,16 +409,29 @@ fn variants<'a>(operation: &Operation, generated: &'a Generated) -> Result<Vec<V
                 method,
                 pagination: None,
                 events: Some(plan),
+                paginated_builder: false,
             });
         }
         if method.name == base
             && let Some(plan) = pagination::plan(operation, method, &generated.shapes)?
         {
+            // Where the plain method has a builder, the paginated one too.
+            let builder = format!("{base}_builder");
+            if methods.iter().any(|method| method.name == builder) {
+                found.push(Variant {
+                    suffix: pagination::BUILDER_SUFFIX.to_owned(),
+                    method,
+                    pagination: Some(plan.clone()),
+                    events: None,
+                    paginated_builder: true,
+                });
+            }
             found.push(Variant {
                 suffix: pagination::SUFFIX.to_owned(),
                 method,
                 pagination: Some(plan),
                 events: None,
+                paginated_builder: false,
             });
         }
     }
@@ -515,6 +533,7 @@ fn name_methods<'a>(
                 method: variant.method,
                 pagination: variant.pagination,
                 events: variant.events,
+                paginated_builder: variant.paginated_builder,
             });
         }
     }
@@ -556,7 +575,10 @@ fn group_signature(name: &str, method: &ClientMethod) -> Result<syn::Signature> 
     Ok(signature)
 }
 
-fn emit_method(facade: &FacadeMethod) -> Result<TokenStream> {
+fn emit_method(facade: &FacadeMethod, group: &Group) -> Result<TokenStream> {
+    if facade.paginated_builder {
+        return pagination::emit_builder_start(facade, &group.struct_name());
+    }
     if let Some(plan) = &facade.pagination {
         return pagination::emit(facade, plan);
     }
@@ -769,9 +791,23 @@ Fails if the variable is not set, is empty or is not Unicode."
             group
                 .methods
                 .iter()
-                .map(emit_method)
+                .map(|method| emit_method(method, group))
                 .collect::<Result<Vec<_>>>()?,
         );
+        let mut builders = TokenStream::new();
+        for facade in group
+            .methods
+            .iter()
+            .filter(|method| method.paginated_builder)
+        {
+            if let Some(plan) = &facade.pagination {
+                builders.extend(pagination::emit_builder(
+                    facade,
+                    &group.struct_name(),
+                    plan,
+                )?);
+            }
+        }
         groups.extend(quote! {
             #blank
             #docs
@@ -785,6 +821,8 @@ Fails if the variable is not set, is empty or is not Unicode."
                 #accessors
                 #methods
             }
+
+            #builders
         });
     }
 
@@ -1019,7 +1057,19 @@ pub fn run(arguments: Arguments) -> Result<()> {
             "two tags map to the struct {}",
             group.struct_name()
         );
-        name_methods(group, &generated, &overrides, &mut used_overrides)
+        name_methods(group, &generated, &overrides, &mut used_overrides)?;
+        for facade in group
+            .methods
+            .iter()
+            .filter(|method| method.paginated_builder)
+        {
+            let builder = pagination::builder_name(&group.struct_name(), facade);
+            ensure!(
+                structs.insert(builder.clone()),
+                "two builders are called {builder}"
+            );
+        }
+        Ok(())
     })?;
     let clashes = structs
         .intersection(&generated.taken)

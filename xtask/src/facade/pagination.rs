@@ -11,9 +11,12 @@ use syn::visit_mut::VisitMut;
 use super::{FacadeMethod, Operation, deprecation, group_signature};
 use crate::bindings::ClientMethod;
 use crate::rust::{self, Relocate};
+use crate::spec::pascal;
 
 /// Suffix of the method that streams the pages of a list operation.
 pub const SUFFIX: &str = "_paginated";
+/// Suffix of the method that starts the builder of that one.
+pub const BUILDER_SUFFIX: &str = "_paginated_builder";
 
 /// Request parameter holding the position of a page -> response field holding
 /// the position of the next one.
@@ -31,6 +34,7 @@ pub enum Shape {
 }
 
 /// How to walk the pages of an operation.
+#[derive(Clone)]
 pub struct Plan {
     /// The type of a page, and of the error of a request.
     ok: Type,
@@ -38,6 +42,7 @@ pub struct Plan {
     style: Style,
 }
 
+#[derive(Clone)]
 enum Style {
     /// A `cursor` or `page_token` parameter, and a `next_cursor` or
     /// `next_page_token` field in the response.
@@ -53,6 +58,7 @@ enum Style {
 }
 
 /// Where the items of a page are, to count them.
+#[derive(Clone)]
 enum Items {
     /// The page is a list.
     Page,
@@ -337,4 +343,234 @@ pub fn emit(facade: &FacadeMethod, plan: &Plan) -> Result<TokenStream> {
             page_stream(pages)
         }
     })
+}
+
+// --- Builder -----------------------------------------------------------------
+
+/// The name of the builder that `facade`, a `*_paginated_builder` method of
+/// the group `group`, starts: `FilesApi` and `list_paginated_builder` give
+/// `FilesListPaginatedBuilder`.
+pub fn builder_name(group: &str, facade: &FacadeMethod) -> String {
+    let group = group.strip_suffix("Api").unwrap_or(group);
+    format!("{group}{}", pascal(&facade.name))
+}
+
+/// An argument of a `*_paginated` method, as its builder holds it.
+struct Parameter<'a> {
+    name: &'a Ident,
+    /// The type of the field, which the `*_paginated` method takes as is.
+    field: Type,
+    /// The type the caller gives, and the value of the field made from it.
+    given: Type,
+    stored: TokenStream,
+    optional: bool,
+}
+
+fn parameters(method: &ClientMethod) -> Result<Vec<Parameter<'_>>> {
+    let mut parameters = Vec::new();
+    for (name, rust_type) in method.arguments()? {
+        ensure!(
+            name != "api" && name != "send",
+            "HttpClient::{} has an argument named {name}",
+            method.name
+        );
+        let text = is(rust_type, "impl AsRef<str>");
+        let optional_text = is(rust_type, "Option<impl AsRef<str>>");
+        let optional = rust::inner(rust_type, "Option");
+        let mut parameter = if text || optional_text {
+            Parameter {
+                name,
+                field: if text {
+                    syn::parse_quote!(String)
+                } else {
+                    syn::parse_quote!(Option<String>)
+                },
+                given: syn::parse_quote!(impl Into<String>),
+                stored: quote!(#name.into()),
+                optional: optional_text,
+            }
+        } else {
+            Parameter {
+                name,
+                field: rust_type.clone(),
+                given: optional.unwrap_or(rust_type).clone(),
+                stored: quote!(#name),
+                optional: optional.is_some(),
+            }
+        };
+        Relocate.visit_type_mut(&mut parameter.field);
+        Relocate.visit_type_mut(&mut parameter.given);
+        parameters.push(parameter);
+    }
+    Ok(parameters)
+}
+
+/// The `*_paginated_builder` method of the group `group`.
+pub fn emit_builder_start(facade: &FacadeMethod, group: &str) -> Result<TokenStream> {
+    let FacadeMethod {
+        name,
+        operation,
+        method,
+        ..
+    } = facade;
+    let paginated = name.strip_suffix("_builder").unwrap_or(name);
+    let mut text = operation.summary.clone();
+    if !text.is_empty() {
+        text += "\n\n";
+    }
+    text += &format!(
+        "Starts a builder for [`Self::{paginated}`]: a setter per optional parameter, then `.send()` for the \
+         stream of pages.\n\n`{} {}`, operation `{}`.",
+        operation.http_method.to_uppercase(),
+        operation.path,
+        operation.id,
+    );
+    let docs = rust::docs(&text);
+    let deprecated = deprecation(operation);
+    let name = rust::ident(name)?;
+    let builder = format_ident!("{}", builder_name(group, facade));
+    let parameters = parameters(method)?;
+    let required = parameters.iter().filter(|parameter| !parameter.optional);
+    let taken = required
+        .clone()
+        .map(|Parameter { name, given, .. }| quote!(#name: #given));
+    let fields = parameters.iter().map(|parameter| {
+        let Parameter { name, stored, .. } = parameter;
+        if parameter.optional {
+            quote!(#name: None)
+        } else {
+            quote!(#name: #stored)
+        }
+    });
+    Ok(quote! {
+        #docs
+        #deprecated
+        pub fn #name(self, #(#taken),*) -> #builder<'a> {
+            #builder { api: self, #(#fields),* }
+        }
+    })
+}
+
+/// The builder that the `*_paginated_builder` method `facade` of the group
+/// `group` starts.
+pub fn emit_builder(facade: &FacadeMethod, group: &str, plan: &Plan) -> Result<TokenStream> {
+    let FacadeMethod {
+        name,
+        operation,
+        method,
+        ..
+    } = facade;
+    let paginated = name.strip_suffix("_builder").unwrap_or(name);
+    let docs = rust::docs(&format!(
+        "Builder of [`{group}::{paginated}`], started by [`{group}::{name}`]."
+    ));
+    let send = rust::docs(&format!(
+        "The pages, as a stream: see [`{group}::{paginated}`]."
+    ));
+    let allowed = operation.deprecated.then(|| quote!(#[allow(deprecated)]));
+    let paginated = rust::ident(paginated)?;
+    let builder = format_ident!("{}", builder_name(group, facade));
+    let group = format_ident!("{group}");
+    let parameters = parameters(method)?;
+    let fields = parameters
+        .iter()
+        .map(|Parameter { name, field, .. }| quote!(#name: #field));
+    let setters = parameters
+        .iter()
+        .filter(|parameter| parameter.optional)
+        .map(|parameter| {
+            let Parameter {
+                name,
+                given,
+                stored,
+                ..
+            } = parameter;
+            let docs = rust::docs(&format!("Sets the optional `{name}` parameter."));
+            quote! {
+                #docs
+                #[must_use]
+                pub fn #name(mut self, #name: #given) -> Self {
+                    self.#name = Some(#stored);
+                    self
+                }
+            }
+        });
+    let setters = rust::spaced(setters);
+    let passed = parameters.iter().map(|Parameter { name, .. }| name);
+    let (ok, error) = (&plan.ok, &plan.error);
+    let mut output: syn::ReturnType = syn::parse_quote!(-> PageStream<'a, #ok, #error>);
+    Relocate.visit_return_type_mut(&mut output);
+    let blank = rust::blank_line();
+    Ok(quote! {
+        #blank
+        #docs
+        #[must_use]
+        pub struct #builder<'a> {
+            api: #group<'a>,
+            #(#fields),*
+        }
+
+        #blank
+        impl<'a> #builder<'a> {
+            #setters
+
+            #blank
+            #send
+            #allowed
+            pub fn send(self) #output {
+                self.api.#paginated(#(self.#passed),*)
+            }
+        }
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn method(signature: &str) -> ClientMethod {
+        ClientMethod {
+            name: "list".to_owned(),
+            signature: syn::parse_str(signature).unwrap(),
+            operation: None,
+        }
+    }
+
+    #[test]
+    fn builder_holds_owned_parameters() {
+        let method = method(
+            "async fn list(&self, id: impl AsRef<str>, page: Option<i64>, search: Option<impl AsRef<str>>, \
+             kind: Kind) -> Result<Page, Error>",
+        );
+        let found = parameters(&method)
+            .unwrap()
+            .iter()
+            .map(|parameter| {
+                let Parameter {
+                    name, field, given, ..
+                } = parameter;
+                let text = quote!(#name: #field, from #given).to_string();
+                (text, parameter.optional)
+            })
+            .collect::<Vec<_>>();
+        let expected = [
+            ("id : String , from impl Into < String >", false),
+            ("page : Option < i64 > , from i64", true),
+            (
+                "search : Option < String > , from impl Into < String >",
+                true,
+            ),
+            ("kind : Kind , from Kind", false),
+        ];
+        assert_eq!(found.len(), expected.len());
+        for ((text, optional), (expected_text, expected_optional)) in found.iter().zip(expected) {
+            assert_eq!(text, expected_text);
+            assert_eq!(*optional, expected_optional);
+        }
+    }
+
+    #[test]
+    fn a_parameter_cannot_hide_the_builder() {
+        assert!(parameters(&method("fn list(&self, send: Option<bool>) -> Page")).is_err());
+    }
 }
