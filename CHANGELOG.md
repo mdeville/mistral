@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1](https://github.com/mdeville/mistral-rs/compare/v0.2.0...v0.2.1) - 2026-12-21
+
+### Other
+
+- Raise the minimum Rust version to 1.89 ([#4](https://github.com/mdeville/mistral-rs/pull/4))
+- Make the releases with release-plz ([#1](https://github.com/mdeville/mistral-rs/pull/1))
+- Port the generators and checks from Python to an xtask crate
+
 ## [0.2.0] - 2026-12-21
 
 ### Added
