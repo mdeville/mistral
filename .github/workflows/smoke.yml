@@ -38,3 +38,18 @@ jobs:
 
       - name: OCR
         run: nix develop --command cargo run --example ocr -- https://arxiv.org/pdf/2201.04234
+
+      - name: Embeddings
+        run: nix develop --command cargo run --example embeddings
+
+      - name: Tools
+        run: nix develop --command cargo run --example tools
+
+      - name: Structured output
+        run: nix develop --command cargo run --example structured
+
+      - name: Files
+        run: nix develop --command cargo run --example files
+
+      - name: Conversation
+        run: nix develop --command cargo run --example conversation
