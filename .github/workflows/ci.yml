@@ -16,40 +16,73 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  check:
+  # Also checks that Cargo.toml has the dependencies of the generated code.
+  generated:
+    name: generate-sdk --check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
       - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: nix develop --command generate-sdk --check
 
-      - name: Flake
-        run: nix flake check
+  flake:
+    name: nix flake check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - run: nix flake check
 
-      # Also checks that Cargo.toml has the dependencies of the generated code.
-      - name: Generated code is up to date
-        run: nix develop --command generate-sdk --check
+  # One job, so one status on the pull request, per command. They run in the
+  # `rust` shell of the flake, which has the toolchain without the generator.
+  cargo:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: cargo fmt
+            run: cargo fmt --all --check
+          - name: cargo clippy
+            run: cargo clippy --workspace --all-targets -- -D warnings
+          - name: cargo test
+            run: cargo test --all-targets
+          # Apart from the SDK: built together, the SDK would get the
+          # serde_json features xtask asks for.
+          - name: cargo test (xtask)
+            run: cargo test --package xtask
+          - name: cargo check (wasm)
+            run: cargo check --target wasm32-unknown-unknown
+          # With the toolchain of `rust-version` in Cargo.toml, not the pinned
+          # one. The SDK alone: xtask is not published.
+          - name: cargo check (minimum Rust version)
+            shell: msrv
+            run: cargo check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          # A cache per command: they do not build the same things.
+          key: ${{ matrix.name }}
+      - run: nix develop .#${{ matrix.shell || 'rust' }} --command ${{ matrix.run }}
 
-      - name: Format
-        run: nix develop --command cargo fmt --all --check
-
-      - name: Clippy
-        run: nix develop --command cargo clippy --workspace --all-targets -- -D warnings
-
-      - name: Test
-        run: nix develop --command cargo test --all-targets
-
-      # Apart from the SDK: built together, the SDK would get the serde_json
-      # features xtask asks for.
-      - name: Test the generators
-        run: nix develop --command cargo test --package xtask
-
-      - name: Build for wasm
-        run: nix develop --command cargo check --target wasm32-unknown-unknown
-
-      # With the toolchain of `rust-version` in Cargo.toml, not the pinned one.
-      # The SDK alone: xtask is not published.
-      - name: Build with the minimum Rust version
-        run: nix develop .#msrv --command cargo check
+  # The status the ruleset of main requires. It succeeds when every job above
+  # did, so a job added here is required without a change to the ruleset.
+  check:
+    if: always()
+    needs: [generated, flake, cargo]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every check passed
+        run: jq --exit-status 'all(.result == "success")' <<< "$NEEDS"
+        env:
+          NEEDS: ${{ toJSON(needs) }}
