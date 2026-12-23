@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.3](https://github.com/mdeville/mistral-rs/compare/v0.2.2...v0.2.3) - 2026-12-23
+
+### Fixed
+
+- send multipart requests when retries are on ([#20](https://github.com/mdeville/mistral-rs/pull/20))
+
+### Other
+
+- add examples for embeddings, tools, structured output, files and conversations ([#18](https://github.com/mdeville/mistral-rs/pull/18))
+
 ## [0.2.2](https://github.com/mdeville/mistral-rs/compare/v0.2.1...v0.2.2) - 2026-12-21
 
 ### Other
