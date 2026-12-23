@@ -27,6 +27,10 @@ use pagination::{Plan, Shape};
 const API_KEY_VARIABLE: &str = "MISTRAL_API_KEY";
 /// Time to establish a connection, for clients that `Client` builds itself.
 const CONNECT_TIMEOUT_SECONDS: u64 = 10;
+/// Time a response can send nothing, for the same clients. Not
+/// `timeout_seconds` of openapi-to-rust.toml, which limits a whole buffered
+/// call and leaves the streams without a limit.
+const READ_TIMEOUT_SECONDS: u64 = 120;
 
 /// Constructor -> the `HttpClient` constructor taking a reqwest client that it
 /// calls instead, and its documentation.
@@ -55,9 +59,6 @@ pub struct Arguments {
     /// facade.toml: hand-picked method names, where the derived one is poor
     #[arg(long)]
     names: PathBuf,
-    /// openapi-to-rust.toml: the timeout of the clients `Client` builds
-    #[arg(long)]
-    config: PathBuf,
     /// facade.rs: `Client`, one `...Api` struct per tag, delegating methods
     #[arg(long)]
     out: PathBuf,
@@ -662,7 +663,7 @@ fn emit_constructor(method: &ClientMethod) -> Result<TokenStream> {
         .map(|(argument, _)| argument)
         .collect::<Vec<_>>();
     // The two constructors that build the reqwest client themselves get the
-    // one with timeouts: the generated ones would use a client without any.
+    // one with timeouts: the generated ones use a client without any.
     if let Some((_, target, about)) = OWN_TRANSPORT.iter().find(|(name, ..)| *name == method.name) {
         let docs = rust::docs(&format!(
             "{about}\n\nRequests use the default timeouts, see [`Client`]."
@@ -698,7 +699,7 @@ fn emit_constructor(method: &ClientMethod) -> Result<TokenStream> {
     }
 }
 
-fn emit_rust(root: &Group, generated: &Generated, read_timeout: u64) -> Result<TokenStream> {
+fn emit_rust(root: &Group, generated: &Generated) -> Result<TokenStream> {
     for (name, target, _) in OWN_TRANSPORT {
         let exists = |name| {
             generated
@@ -731,7 +732,7 @@ documentation; [`Client::http`] gives access to that flat client.
 
 [`Client::new`], [`Client::from_env`] and [`Client::with_config`] give up
 on a connection that takes more than {CONNECT_TIMEOUT_SECONDS} seconds to establish, and on a
-response that sends nothing for {read_timeout} seconds. A streamed response can
+response that sends nothing for {READ_TIMEOUT_SECONDS} seconds. A streamed response can
 last longer, as long as data keeps arriving. For other limits, pass your
 own `reqwest::Client` to [`Client::with_client`]. There is no timeout on
 wasm, where reqwest does not offer these settings.
@@ -739,9 +740,8 @@ wasm, where reqwest does not offer these settings.
 # Retries
 
 Requests are not retried unless a [`RetryConfig`] is given to
-[`Client::with_config`]. With retries on, multipart requests such as
-`files().upload(..)` fail before being sent: the retry middleware cannot
-replay their streamed body."
+[`Client::with_config`]. Multipart requests such as `files().upload(..)`
+are sent once even then: their streamed body cannot be replayed."
     ));
     let from_env = rust::docs(&format!(
         "Client authenticated with the API key in the `{API_KEY_VARIABLE}`
@@ -763,7 +763,7 @@ Fails if the variable is not set, is empty or is not Unicode."
     let constructors = rust::spaced(constructors);
     let blank = rust::blank_line();
     let connect_timeout = Literal::u64_unsuffixed(CONNECT_TIMEOUT_SECONDS);
-    let read_timeout = Literal::u64_unsuffixed(read_timeout);
+    let read_timeout = Literal::u64_unsuffixed(READ_TIMEOUT_SECONDS);
 
     // An operation can be in several groups; its builder is extended once.
     let mut terminals = BTreeMap::new();
@@ -1087,22 +1087,7 @@ pub fn run(arguments: Arguments) -> Result<()> {
         bail!("facade.toml: no operation is called {unused}");
     }
 
-    let config: toml::Table = read(&arguments.config)?.parse()?;
-    let read_timeout = (|| {
-        config
-            .get("http_client")?
-            .get("timeout_seconds")?
-            .as_integer()
-    })()
-    .and_then(|seconds| u64::try_from(seconds).ok())
-    .with_context(|| {
-        format!(
-            "{}: [http_client] timeout_seconds is not set",
-            arguments.config.display()
-        )
-    })?;
-
-    let facade = rust::format(emit_rust(&root, &generated, read_timeout)?)?;
+    let facade = rust::format(emit_rust(&root, &generated)?)?;
     std::fs::write(&arguments.out, facade)
         .with_context(|| format!("cannot write {}", arguments.out.display()))?;
     std::fs::write(&arguments.methods, emit_methods_table(&root))

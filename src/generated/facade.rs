@@ -211,9 +211,8 @@ pub use crate::generated::client::{
 /// # Retries
 ///
 /// Requests are not retried unless a [`RetryConfig`] is given to
-/// [`Client::with_config`]. With retries on, multipart requests such as
-/// `files().upload(..)` fail before being sent: the retry middleware cannot
-/// replay their streamed body.
+/// [`Client::with_config`]. Multipart requests such as `files().upload(..)`
+/// are sent once even then: their streamed body cannot be replayed.
 #[derive(Clone)]
 pub struct Client {
     inner: HttpClient,

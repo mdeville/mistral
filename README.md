@@ -113,8 +113,8 @@ page, so it sends one request more than there are pages.
 more than 10 seconds to establish and on a response that sends nothing for 120
 seconds; pass your own `reqwest::Client` to `Client::with_client` for other
 limits. Requests are not retried unless `Client::with_config` gets a
-`RetryConfig`, and multipart requests such as `files().upload(..)` fail when
-retries are on.
+`RetryConfig`, and multipart requests such as `files().upload(..)` are sent
+once even then.
 
 Enums and tagged unions are open: a value the spec does not list yet
 deserializes to `Custom(String)` or `Unknown(serde_json::Value)` instead of

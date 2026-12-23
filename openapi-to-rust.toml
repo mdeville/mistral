@@ -11,9 +11,11 @@
 	# enum strings become `Custom(String)`, unknown union tags `Unknown(Value)`.
 	extensible_enums = true
 	extensible_unions = true
+	# `value.into()` instead of `Union::Variant(value)`: a `From` per variant
+	# whose type no other variant of the union has.
+	union_from_impls = true
 
 	[generator.types]
-		# "jiff" comes from nix/openapi-to-rust-jiff.patch (not an upstream strategy):
 		# date-time -> jiff::Timestamp, date -> jiff::civil::Date.
 		date = "jiff"
 		date_time = "jiff"
@@ -28,12 +30,12 @@
 
 [http_client]
 	base_url = "https://api.mistral.ai"
-	# openapi-to-rust does not use this. `cargo xtask facade` does: `Client`
-	# gives up on a response that sends nothing for that long.
-	timeout_seconds = 120
+	# No `timeout_seconds`: it would limit a whole buffered call, a long
+	# download included, and no stream. `Client` has a connect and a read
+	# timeout instead, see `cargo xtask facade`.
 
 	# Makes retries available (`RetryConfig`), not the default: the generated
-	# `new()` does not retry, and multipart requests cannot be retried.
+	# `new()` does not retry. Multipart requests are sent once even with retries.
 	[http_client.retry]
 		max_retries = 3
 

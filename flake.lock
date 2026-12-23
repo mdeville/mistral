@@ -37,13 +37,17 @@
       }
     },
     "openapi-to-rust": {
-      "flake": false,
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1796414886,
-        "narHash": "sha256-5Wr2A6n2AprRTopXQYH59KepKhtaXhOjER0buTIzRIk=",
+        "lastModified": 1798024749,
+        "narHash": "sha256-ulRuM0Bk4qQCLCPp9uZudcsI3Sc0fkG7hMnoLveD90Q=",
         "owner": "gpu-cli",
         "repo": "openapi-to-rust",
-        "rev": "76608eaea60160b0bb2a79cca364b13e8180cf5e",
+        "rev": "911035510506987b4f99165d287d536ebfa3c6b9",
         "type": "github"
       },
       "original": {

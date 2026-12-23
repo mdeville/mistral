@@ -225,7 +225,10 @@ pub const DEFAULT_MAX_RESPONSE_BODY_BYTES: usize = 8 * 1024 * 1024;
 pub struct HttpClient {
     base_url: String,
     api_key: Option<String>,
+    #[allow(dead_code)]
     http_client: ClientWithMiddleware,
+    #[allow(dead_code)]
+    single_attempt_client: ClientWithMiddleware,
     custom_headers: BTreeMap<String, String>,
     max_response_body_bytes: usize,
 }
@@ -283,6 +286,10 @@ impl HttpClient {
             use reqwest_tracing::TracingMiddleware;
             client_builder = client_builder.with(TracingMiddleware::default());
         }
+        let single_attempt_client = client_builder.build();
+        let mut client_builder = ClientBuilder::from_client(
+            single_attempt_client.clone(),
+        );
         if let Some(config) = retry_config {
             use reqwest_retry::{RetryTransientMiddleware, policies::ExponentialBackoff};
             let retry_policy = ExponentialBackoff::builder()
@@ -301,6 +308,7 @@ impl HttpClient {
             base_url: "https://api.mistral.ai".to_string(),
             api_key: None,
             http_client,
+            single_attempt_client,
             custom_headers: BTreeMap::new(),
             max_response_body_bytes: 8388608usize,
         }
@@ -23763,7 +23771,7 @@ impl HttpClient {
         request: AudioTranscriptionRequest,
     ) -> Result<TranscriptionResponse, ApiOpError<serde_json::Value>> {
         let request_url = format!("{}{}", self.base_url, "/v1/audio/transcriptions");
-        let mut req = self.http_client.post(request_url);
+        let mut req = self.single_attempt_client.post(request_url);
         let mut form = reqwest::multipart::Form::new();
         if let Some(value) = &request.context_bias {
             for value in value {
@@ -23929,7 +23937,7 @@ impl HttpClient {
         ApiOpError<serde_json::Value>,
     > {
         let request_url = format!("{}{}", self.base_url, "/v1/audio/transcriptions");
-        let mut req = self.http_client.post(request_url);
+        let mut req = self.single_attempt_client.post(request_url);
         let mut form = reqwest::multipart::Form::new();
         if let Some(value) = &request.context_bias {
             for value in value {
@@ -24081,7 +24089,7 @@ impl HttpClient {
         ApiOpError<serde_json::Value>,
     > {
         let request_url = format!("{}{}", self.base_url, "/v1/audio/transcriptions");
-        let mut req = self.http_client.post(request_url);
+        let mut req = self.single_attempt_client.post(request_url);
         let mut form = reqwest::multipart::Form::new();
         if let Some(value) = &request.context_bias {
             for value in value {
@@ -34250,7 +34258,7 @@ impl HttpClient {
         request: FilesApiRoutesUploadFileRequest,
     ) -> Result<CreateFileResponse, ApiOpError<serde_json::Value>> {
         let request_url = format!("{}{}", self.base_url, "/v1/files");
-        let mut req = self.http_client.post(request_url);
+        let mut req = self.single_attempt_client.post(request_url);
         let mut form = reqwest::multipart::Form::new();
         if let Some(Some(value)) = &request.expiry {
             form = form.text("expiry", value.to_string());
@@ -46724,7 +46732,7 @@ impl HttpClient {
             "{}{}", self.base_url, format!("/v1/libraries/{}/documents",
             __pct_encode_path_segment(library_id.as_ref()))
         );
-        let mut req = self.http_client.post(request_url);
+        let mut req = self.single_attempt_client.post(request_url);
         let mut form = reqwest::multipart::Form::new();
         let value = &request.file;
         let mut part = reqwest::multipart::Part::bytes(value.content.to_vec());
