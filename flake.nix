@@ -149,6 +149,12 @@
             ];
           };
 
+          # The toolchain alone, for the jobs of the CI that only run cargo:
+          # entering it does not build the generator.
+          devShells.rust = pkgs.mkShell {
+            packages = [ rustToolchain ];
+          };
+
           # The oldest toolchain the crate supports, to check that it still
           # builds with it: `nix develop .#msrv --command cargo check`.
           devShells.msrv = pkgs.mkShell {
