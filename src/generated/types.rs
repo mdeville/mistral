@@ -953,6 +953,18 @@ pub enum WorkflowExecutionTraceEventsResponseEventsItemUnion {
     WorkflowExecutionTraceEvent(WorkflowExecutionTraceEvent),
     WorkflowExecutionProgressTraceEvent(WorkflowExecutionProgressTraceEvent),
 }
+impl From<WorkflowExecutionTraceEvent>
+for WorkflowExecutionTraceEventsResponseEventsItemUnion {
+    fn from(value: WorkflowExecutionTraceEvent) -> Self {
+        Self::WorkflowExecutionTraceEvent(value)
+    }
+}
+impl From<WorkflowExecutionProgressTraceEvent>
+for WorkflowExecutionTraceEventsResponseEventsItemUnion {
+    fn from(value: WorkflowExecutionProgressTraceEvent) -> Self {
+        Self::WorkflowExecutionProgressTraceEvent(value)
+    }
+}
 impl Serialize for WorkflowExecutionTraceEventsResponseEventsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -1209,6 +1221,16 @@ pub enum WorkflowExecutionRequestInput {
     WorkflowExecutionRequestVariant(WorkflowExecutionRequestVariant),
     WorkflowExecutionRequestVariant2(WorkflowExecutionRequestVariant2),
 }
+impl From<WorkflowExecutionRequestVariant> for WorkflowExecutionRequestInput {
+    fn from(value: WorkflowExecutionRequestVariant) -> Self {
+        Self::WorkflowExecutionRequestVariant(value)
+    }
+}
+impl From<WorkflowExecutionRequestVariant2> for WorkflowExecutionRequestInput {
+    fn from(value: WorkflowExecutionRequestVariant2) -> Self {
+        Self::WorkflowExecutionRequestVariant2(value)
+    }
+}
 pub type WorkflowExecutionRequestVariant2 = std::collections::BTreeMap<
     String,
     serde_json::Value,
@@ -1294,6 +1316,37 @@ pub enum WorkflowExecutionTraceSummaryAttributesValues {
     WorkflowExecutionTraceSummaryAttributesValuesArray(
         WorkflowExecutionTraceSummaryAttributesValuesArray,
     ),
+}
+impl From<String> for WorkflowExecutionTraceSummaryAttributesValues {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for WorkflowExecutionTraceSummaryAttributesValues {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<i64> for WorkflowExecutionTraceSummaryAttributesValues {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
+impl From<f64> for WorkflowExecutionTraceSummaryAttributesValues {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
+impl From<bool> for WorkflowExecutionTraceSummaryAttributesValues {
+    fn from(value: bool) -> Self {
+        Self::Boolean(value)
+    }
+}
+impl From<WorkflowExecutionTraceSummaryAttributesValuesArray>
+for WorkflowExecutionTraceSummaryAttributesValues {
+    fn from(value: WorkflowExecutionTraceSummaryAttributesValuesArray) -> Self {
+        Self::WorkflowExecutionTraceSummaryAttributesValuesArray(value)
+    }
 }
 ///Array variant in union
 pub type WorkflowExecutionTraceSummaryAttributesValuesArray = Vec<serde_json::Value>;
@@ -1792,6 +1845,16 @@ pub enum WhoamiResponsePrincipal {
     WhoamiServiceAccountPrincipal(WhoamiServiceAccountPrincipal),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<WhoamiUserPrincipal> for WhoamiResponsePrincipal {
+    fn from(value: WhoamiUserPrincipal) -> Self {
+        Self::WhoamiUserPrincipal(value)
+    }
+}
+impl From<WhoamiServiceAccountPrincipal> for WhoamiResponsePrincipal {
+    fn from(value: WhoamiServiceAccountPrincipal) -> Self {
+        Self::WhoamiServiceAccountPrincipal(value)
+    }
 }
 impl serde::Serialize for WhoamiResponsePrincipal {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -2524,6 +2587,31 @@ pub enum VoiceAgentEvent {
     VoiceAgentStateChanged(VoiceAgentStateChangedEvent),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<VoiceAgentToolCallStartedEvent> for VoiceAgentEvent {
+    fn from(value: VoiceAgentToolCallStartedEvent) -> Self {
+        Self::VoiceAgentToolCallStarted(value)
+    }
+}
+impl From<VoiceAgentToolCallEndedEvent> for VoiceAgentEvent {
+    fn from(value: VoiceAgentToolCallEndedEvent) -> Self {
+        Self::VoiceAgentToolCallEnded(value)
+    }
+}
+impl From<VoiceAgentErrorEvent> for VoiceAgentEvent {
+    fn from(value: VoiceAgentErrorEvent) -> Self {
+        Self::VoiceAgentError(value)
+    }
+}
+impl From<VoiceAgentTranscriptEvent> for VoiceAgentEvent {
+    fn from(value: VoiceAgentTranscriptEvent) -> Self {
+        Self::VoiceAgentTranscript(value)
+    }
+}
+impl From<VoiceAgentStateChangedEvent> for VoiceAgentEvent {
+    fn from(value: VoiceAgentStateChangedEvent) -> Self {
+        Self::VoiceAgentStateChanged(value)
+    }
 }
 impl serde::Serialize for VoiceAgentEvent {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -5232,6 +5320,16 @@ pub enum UpdateInvocationBodyInput {
     NetworkEncodedInput(NetworkEncodedInput),
     UpdateInvocationBodyVariant2(UpdateInvocationBodyVariant2),
 }
+impl From<NetworkEncodedInput> for UpdateInvocationBodyInput {
+    fn from(value: NetworkEncodedInput) -> Self {
+        Self::NetworkEncodedInput(value)
+    }
+}
+impl From<UpdateInvocationBodyVariant2> for UpdateInvocationBodyInput {
+    fn from(value: UpdateInvocationBodyVariant2) -> Self {
+        Self::UpdateInvocationBodyVariant2(value)
+    }
+}
 impl Serialize for UpdateInvocationBodyInput {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -5395,6 +5493,16 @@ pub struct UpdateInvocationBodyCallContext {
 pub enum UpdateDocumentResponse404 {
     DocumentNotFoundResponse(DocumentNotFoundResponse),
     IndexNotFoundResponse(IndexNotFoundResponse),
+}
+impl From<DocumentNotFoundResponse> for UpdateDocumentResponse404 {
+    fn from(value: DocumentNotFoundResponse) -> Self {
+        Self::DocumentNotFoundResponse(value)
+    }
+}
+impl From<IndexNotFoundResponse> for UpdateDocumentResponse404 {
+    fn from(value: IndexNotFoundResponse) -> Self {
+        Self::IndexNotFoundResponse(value)
+    }
 }
 impl Serialize for UpdateDocumentResponse404 {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -5842,6 +5950,41 @@ pub enum UpdateAgentRequestToolsItemUnion {
     CustomConnector(CustomConnector),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<FunctionTool> for UpdateAgentRequestToolsItemUnion {
+    fn from(value: FunctionTool) -> Self {
+        Self::FunctionTool(value)
+    }
+}
+impl From<WebSearchTool> for UpdateAgentRequestToolsItemUnion {
+    fn from(value: WebSearchTool) -> Self {
+        Self::WebSearchTool(value)
+    }
+}
+impl From<WebSearchPremiumTool> for UpdateAgentRequestToolsItemUnion {
+    fn from(value: WebSearchPremiumTool) -> Self {
+        Self::WebSearchPremiumTool(value)
+    }
+}
+impl From<CodeInterpreterTool> for UpdateAgentRequestToolsItemUnion {
+    fn from(value: CodeInterpreterTool) -> Self {
+        Self::CodeInterpreterTool(value)
+    }
+}
+impl From<ImageGenerationTool> for UpdateAgentRequestToolsItemUnion {
+    fn from(value: ImageGenerationTool) -> Self {
+        Self::ImageGenerationTool(value)
+    }
+}
+impl From<DocumentLibraryTool> for UpdateAgentRequestToolsItemUnion {
+    fn from(value: DocumentLibraryTool) -> Self {
+        Self::DocumentLibraryTool(value)
+    }
+}
+impl From<CustomConnector> for UpdateAgentRequestToolsItemUnion {
+    fn from(value: CustomConnector) -> Self {
+        Self::CustomConnector(value)
+    }
 }
 impl serde::Serialize for UpdateAgentRequestToolsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -6804,6 +6947,51 @@ pub enum TranscriptionStreamEventsData {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<TranscriptionStreamTextDelta> for TranscriptionStreamEventsData {
+    fn from(value: TranscriptionStreamTextDelta) -> Self {
+        Self::TranscriptionStreamTextDelta(value)
+    }
+}
+impl From<TranscriptionStreamLanguage> for TranscriptionStreamEventsData {
+    fn from(value: TranscriptionStreamLanguage) -> Self {
+        Self::TranscriptionStreamLanguage(value)
+    }
+}
+impl From<TranscriptionStreamSegmentDelta> for TranscriptionStreamEventsData {
+    fn from(value: TranscriptionStreamSegmentDelta) -> Self {
+        Self::TranscriptionStreamSegmentDelta(value)
+    }
+}
+impl From<TranscriptionStreamDone> for TranscriptionStreamEventsData {
+    fn from(value: TranscriptionStreamDone) -> Self {
+        Self::TranscriptionStreamDone(value)
+    }
+}
+impl From<TranscriptionStreamFlushDone> for TranscriptionStreamEventsData {
+    fn from(value: TranscriptionStreamFlushDone) -> Self {
+        Self::TranscriptionStreamFlushDone(value)
+    }
+}
+impl From<TurnDetectionStartEvent> for TranscriptionStreamEventsData {
+    fn from(value: TurnDetectionStartEvent) -> Self {
+        Self::TurnDetectionStart(value)
+    }
+}
+impl From<TurnDetectionEagerEndEvent> for TranscriptionStreamEventsData {
+    fn from(value: TurnDetectionEagerEndEvent) -> Self {
+        Self::TurnDetectionEagerEnd(value)
+    }
+}
+impl From<TurnDetectionResumeEvent> for TranscriptionStreamEventsData {
+    fn from(value: TurnDetectionResumeEvent) -> Self {
+        Self::TurnDetectionResume(value)
+    }
+}
+impl From<TurnDetectionEndEvent> for TranscriptionStreamEventsData {
+    fn from(value: TurnDetectionEndEvent) -> Self {
+        Self::TurnDetectionEnd(value)
+    }
+}
 impl serde::Serialize for TranscriptionStreamEventsData {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -7685,6 +7873,16 @@ pub enum TimeSeriesMetricValueItem2Union {
     Integer(i64),
     Number(f64),
 }
+impl From<i64> for TimeSeriesMetricValueItem2Union {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
+impl From<f64> for TimeSeriesMetricValueItem2Union {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
 /**Trace response in OpenTelemetry format.
 
 This is the unified trace format used across all trace providers (Tempo, ClickHouse, etc.).
@@ -7830,6 +8028,31 @@ pub enum TempoTraceAttributeValue {
     TempoTraceAttributeDoubleValue(TempoTraceAttributeDoubleValue),
     TempoTraceAttributeBoolValue(TempoTraceAttributeBoolValue),
     TempoTraceAttributeArrayValue(TempoTraceAttributeArrayValue),
+}
+impl From<TempoTraceAttributeStringValue> for TempoTraceAttributeValue {
+    fn from(value: TempoTraceAttributeStringValue) -> Self {
+        Self::TempoTraceAttributeStringValue(value)
+    }
+}
+impl From<TempoTraceAttributeIntValue> for TempoTraceAttributeValue {
+    fn from(value: TempoTraceAttributeIntValue) -> Self {
+        Self::TempoTraceAttributeIntValue(value)
+    }
+}
+impl From<TempoTraceAttributeDoubleValue> for TempoTraceAttributeValue {
+    fn from(value: TempoTraceAttributeDoubleValue) -> Self {
+        Self::TempoTraceAttributeDoubleValue(value)
+    }
+}
+impl From<TempoTraceAttributeBoolValue> for TempoTraceAttributeValue {
+    fn from(value: TempoTraceAttributeBoolValue) -> Self {
+        Self::TempoTraceAttributeBoolValue(value)
+    }
+}
+impl From<TempoTraceAttributeArrayValue> for TempoTraceAttributeValue {
+    fn from(value: TempoTraceAttributeArrayValue) -> Self {
+        Self::TempoTraceAttributeArrayValue(value)
+    }
 }
 impl Serialize for TempoTraceAttributeValue {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -8227,6 +8450,91 @@ pub enum StreamEventSsePayloadData {
     ActivityTaskCompletedResponse(ActivityTaskCompletedResponse),
     ActivityTaskRetryingResponse(ActivityTaskRetryingResponse),
     ActivityTaskFailedResponse(ActivityTaskFailedResponse),
+}
+impl From<WorkflowExecutionStartedResponse> for StreamEventSsePayloadData {
+    fn from(value: WorkflowExecutionStartedResponse) -> Self {
+        Self::WorkflowExecutionStartedResponse(value)
+    }
+}
+impl From<WorkflowExecutionCompletedResponse> for StreamEventSsePayloadData {
+    fn from(value: WorkflowExecutionCompletedResponse) -> Self {
+        Self::WorkflowExecutionCompletedResponse(value)
+    }
+}
+impl From<WorkflowExecutionFailedResponse> for StreamEventSsePayloadData {
+    fn from(value: WorkflowExecutionFailedResponse) -> Self {
+        Self::WorkflowExecutionFailedResponse(value)
+    }
+}
+impl From<WorkflowExecutionCanceledResponse> for StreamEventSsePayloadData {
+    fn from(value: WorkflowExecutionCanceledResponse) -> Self {
+        Self::WorkflowExecutionCanceledResponse(value)
+    }
+}
+impl From<WorkflowExecutionContinuedAsNewResponse> for StreamEventSsePayloadData {
+    fn from(value: WorkflowExecutionContinuedAsNewResponse) -> Self {
+        Self::WorkflowExecutionContinuedAsNewResponse(value)
+    }
+}
+impl From<WorkflowTaskTimedOutResponse> for StreamEventSsePayloadData {
+    fn from(value: WorkflowTaskTimedOutResponse) -> Self {
+        Self::WorkflowTaskTimedOutResponse(value)
+    }
+}
+impl From<WorkflowTaskFailedResponse> for StreamEventSsePayloadData {
+    fn from(value: WorkflowTaskFailedResponse) -> Self {
+        Self::WorkflowTaskFailedResponse(value)
+    }
+}
+impl From<CustomTaskStartedResponse> for StreamEventSsePayloadData {
+    fn from(value: CustomTaskStartedResponse) -> Self {
+        Self::CustomTaskStartedResponse(value)
+    }
+}
+impl From<CustomTaskInProgressResponse> for StreamEventSsePayloadData {
+    fn from(value: CustomTaskInProgressResponse) -> Self {
+        Self::CustomTaskInProgressResponse(value)
+    }
+}
+impl From<CustomTaskCompletedResponse> for StreamEventSsePayloadData {
+    fn from(value: CustomTaskCompletedResponse) -> Self {
+        Self::CustomTaskCompletedResponse(value)
+    }
+}
+impl From<CustomTaskFailedResponse> for StreamEventSsePayloadData {
+    fn from(value: CustomTaskFailedResponse) -> Self {
+        Self::CustomTaskFailedResponse(value)
+    }
+}
+impl From<CustomTaskTimedOutResponse> for StreamEventSsePayloadData {
+    fn from(value: CustomTaskTimedOutResponse) -> Self {
+        Self::CustomTaskTimedOutResponse(value)
+    }
+}
+impl From<CustomTaskCanceledResponse> for StreamEventSsePayloadData {
+    fn from(value: CustomTaskCanceledResponse) -> Self {
+        Self::CustomTaskCanceledResponse(value)
+    }
+}
+impl From<ActivityTaskStartedResponse> for StreamEventSsePayloadData {
+    fn from(value: ActivityTaskStartedResponse) -> Self {
+        Self::ActivityTaskStartedResponse(value)
+    }
+}
+impl From<ActivityTaskCompletedResponse> for StreamEventSsePayloadData {
+    fn from(value: ActivityTaskCompletedResponse) -> Self {
+        Self::ActivityTaskCompletedResponse(value)
+    }
+}
+impl From<ActivityTaskRetryingResponse> for StreamEventSsePayloadData {
+    fn from(value: ActivityTaskRetryingResponse) -> Self {
+        Self::ActivityTaskRetryingResponse(value)
+    }
+}
+impl From<ActivityTaskFailedResponse> for StreamEventSsePayloadData {
+    fn from(value: ActivityTaskFailedResponse) -> Self {
+        Self::ActivityTaskFailedResponse(value)
+    }
 }
 impl Serialize for StreamEventSsePayloadData {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -9735,6 +10043,16 @@ pub enum SpeechRequestConversationHistoryItemUnion {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<SpeechUserTurn> for SpeechRequestConversationHistoryItemUnion {
+    fn from(value: SpeechUserTurn) -> Self {
+        Self::SpeechUserTurn(value)
+    }
+}
+impl From<SpeechAssistantTurn> for SpeechRequestConversationHistoryItemUnion {
+    fn from(value: SpeechAssistantTurn) -> Self {
+        Self::SpeechAssistantTurn(value)
+    }
+}
 impl serde::Serialize for SpeechRequestConversationHistoryItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -10196,6 +10514,16 @@ impl SignalInvocationBodyBuilder {
 pub enum SignalInvocationBodyInput {
     NetworkEncodedInput(NetworkEncodedInput),
     SignalInvocationBodyVariant2(SignalInvocationBodyVariant2),
+}
+impl From<NetworkEncodedInput> for SignalInvocationBodyInput {
+    fn from(value: NetworkEncodedInput) -> Self {
+        Self::NetworkEncodedInput(value)
+    }
+}
+impl From<SignalInvocationBodyVariant2> for SignalInvocationBodyInput {
+    fn from(value: SignalInvocationBodyVariant2) -> Self {
+        Self::SignalInvocationBodyVariant2(value)
+    }
 }
 impl Serialize for SignalInvocationBodyInput {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -10659,6 +10987,21 @@ pub enum SearchRequestRetriever {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<KeywordRetriever> for SearchRequestRetriever {
+    fn from(value: KeywordRetriever) -> Self {
+        Self::KeywordRetriever(value)
+    }
+}
+impl From<NearestNeighbourRetriever> for SearchRequestRetriever {
+    fn from(value: NearestNeighbourRetriever) -> Self {
+        Self::NearestNeighbourRetriever(value)
+    }
+}
+impl From<RRFRetriever> for SearchRequestRetriever {
+    fn from(value: RRFRetriever) -> Self {
+        Self::RRFRetriever(value)
+    }
+}
 impl serde::Serialize for SearchRequestRetriever {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -10933,6 +11276,46 @@ pub enum SearchIndexResponse400ItemUnion {
     ValueOutOfRangeResponse(ValueOutOfRangeResponse),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<MissingFieldResponse> for SearchIndexResponse400ItemUnion {
+    fn from(value: MissingFieldResponse) -> Self {
+        Self::MissingFieldResponse(value)
+    }
+}
+impl From<MissingEmbeddingResponse> for SearchIndexResponse400ItemUnion {
+    fn from(value: MissingEmbeddingResponse) -> Self {
+        Self::MissingEmbeddingResponse(value)
+    }
+}
+impl From<IncorrectFieldTypeResponse> for SearchIndexResponse400ItemUnion {
+    fn from(value: IncorrectFieldTypeResponse) -> Self {
+        Self::IncorrectFieldTypeResponse(value)
+    }
+}
+impl From<EmbeddingMismatchResponse> for SearchIndexResponse400ItemUnion {
+    fn from(value: EmbeddingMismatchResponse) -> Self {
+        Self::EmbeddingMismatchResponse(value)
+    }
+}
+impl From<ZeroEmbeddingResponse> for SearchIndexResponse400ItemUnion {
+    fn from(value: ZeroEmbeddingResponse) -> Self {
+        Self::ZeroEmbeddingResponse(value)
+    }
+}
+impl From<MaxCandidatesTooSmallResponse> for SearchIndexResponse400ItemUnion {
+    fn from(value: MaxCandidatesTooSmallResponse) -> Self {
+        Self::MaxCandidatesTooSmallResponse(value)
+    }
+}
+impl From<TopKTooLargeResponse> for SearchIndexResponse400ItemUnion {
+    fn from(value: TopKTooLargeResponse) -> Self {
+        Self::TopKTooLargeResponse(value)
+    }
+}
+impl From<ValueOutOfRangeResponse> for SearchIndexResponse400ItemUnion {
+    fn from(value: ValueOutOfRangeResponse) -> Self {
+        Self::ValueOutOfRangeResponse(value)
+    }
 }
 impl serde::Serialize for SearchIndexResponse400ItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -11621,11 +12004,31 @@ pub enum ValueOutOfRangeResponseMin {
     Integer(i64),
     Number(f64),
 }
+impl From<i64> for ValueOutOfRangeResponseMin {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
+impl From<f64> for ValueOutOfRangeResponseMin {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(untagged)]
 pub enum ValueOutOfRangeResponseMax {
     Integer(i64),
     Number(f64),
+}
+impl From<i64> for ValueOutOfRangeResponseMax {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
+impl From<f64> for ValueOutOfRangeResponseMax {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct TopKTooLargeResponse {
@@ -11911,6 +12314,16 @@ pub enum ScalarMetricValue {
     Integer(i64),
     Number(f64),
 }
+impl From<i64> for ScalarMetricValue {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
+impl From<f64> for ScalarMetricValue {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct RunStatisticsResponse {
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -11962,6 +12375,16 @@ pub enum RetrieveModelResponse {
     FTModelCard(FTModelCard),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<BaseModelCard> for RetrieveModelResponse {
+    fn from(value: BaseModelCard) -> Self {
+        Self::BaseModelCard(value)
+    }
+}
+impl From<FTModelCard> for RetrieveModelResponse {
+    fn from(value: FTModelCard) -> Self {
+        Self::FTModelCard(value)
+    }
 }
 impl serde::Serialize for RetrieveModelResponse {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -12313,6 +12736,86 @@ pub enum ResponsesStreamFrameData {
     SFunctionCallArgumentsDone(ResponsesFunctionCallArgumentsDoneEvent),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<ResponsesCreatedEvent> for ResponsesStreamFrameData {
+    fn from(value: ResponsesCreatedEvent) -> Self {
+        Self::SCreated(value)
+    }
+}
+impl From<ResponsesInProgressEvent> for ResponsesStreamFrameData {
+    fn from(value: ResponsesInProgressEvent) -> Self {
+        Self::SInProgress(value)
+    }
+}
+impl From<ResponsesCompletedEvent> for ResponsesStreamFrameData {
+    fn from(value: ResponsesCompletedEvent) -> Self {
+        Self::SCompleted(value)
+    }
+}
+impl From<ResponsesIncompleteEvent> for ResponsesStreamFrameData {
+    fn from(value: ResponsesIncompleteEvent) -> Self {
+        Self::SIncomplete(value)
+    }
+}
+impl From<ResponsesFailedEvent> for ResponsesStreamFrameData {
+    fn from(value: ResponsesFailedEvent) -> Self {
+        Self::SFailed(value)
+    }
+}
+impl From<ResponsesErrorEvent> for ResponsesStreamFrameData {
+    fn from(value: ResponsesErrorEvent) -> Self {
+        Self::SError(value)
+    }
+}
+impl From<ResponsesOutputItemAddedEvent> for ResponsesStreamFrameData {
+    fn from(value: ResponsesOutputItemAddedEvent) -> Self {
+        Self::SOutputItemAdded(value)
+    }
+}
+impl From<ResponsesOutputItemDoneEvent> for ResponsesStreamFrameData {
+    fn from(value: ResponsesOutputItemDoneEvent) -> Self {
+        Self::SOutputItemDone(value)
+    }
+}
+impl From<ResponsesContentPartAddedEvent> for ResponsesStreamFrameData {
+    fn from(value: ResponsesContentPartAddedEvent) -> Self {
+        Self::SContentPartAdded(value)
+    }
+}
+impl From<ResponsesContentPartDoneEvent> for ResponsesStreamFrameData {
+    fn from(value: ResponsesContentPartDoneEvent) -> Self {
+        Self::SContentPartDone(value)
+    }
+}
+impl From<ResponsesTextDeltaEvent> for ResponsesStreamFrameData {
+    fn from(value: ResponsesTextDeltaEvent) -> Self {
+        Self::STextDelta(value)
+    }
+}
+impl From<ResponsesTextDoneEvent> for ResponsesStreamFrameData {
+    fn from(value: ResponsesTextDoneEvent) -> Self {
+        Self::STextDone(value)
+    }
+}
+impl From<ResponsesReasoningTextDeltaEvent> for ResponsesStreamFrameData {
+    fn from(value: ResponsesReasoningTextDeltaEvent) -> Self {
+        Self::SReasoningTextDelta(value)
+    }
+}
+impl From<ResponsesReasoningTextDoneEvent> for ResponsesStreamFrameData {
+    fn from(value: ResponsesReasoningTextDoneEvent) -> Self {
+        Self::SReasoningTextDone(value)
+    }
+}
+impl From<ResponsesFunctionCallArgumentsDeltaEvent> for ResponsesStreamFrameData {
+    fn from(value: ResponsesFunctionCallArgumentsDeltaEvent) -> Self {
+        Self::SFunctionCallArgumentsDelta(value)
+    }
+}
+impl From<ResponsesFunctionCallArgumentsDoneEvent> for ResponsesStreamFrameData {
+    fn from(value: ResponsesFunctionCallArgumentsDoneEvent) -> Self {
+        Self::SFunctionCallArgumentsDone(value)
+    }
 }
 impl serde::Serialize for ResponsesStreamFrameData {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -13340,6 +13843,21 @@ pub enum ResponsesOutputItemDoneEventItem {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<ResponsesOutputMessage> for ResponsesOutputItemDoneEventItem {
+    fn from(value: ResponsesOutputMessage) -> Self {
+        Self::SOutputMessage(value)
+    }
+}
+impl From<ResponsesFunctionToolCall> for ResponsesOutputItemDoneEventItem {
+    fn from(value: ResponsesFunctionToolCall) -> Self {
+        Self::SFunctionToolCall(value)
+    }
+}
+impl From<ResponsesReasoningItem> for ResponsesOutputItemDoneEventItem {
+    fn from(value: ResponsesReasoningItem) -> Self {
+        Self::SReasoningItem(value)
+    }
+}
 impl serde::Serialize for ResponsesOutputItemDoneEventItem {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -13582,6 +14100,21 @@ pub enum ResponsesOutputItemAddedEventItem {
     SReasoningItem(ResponsesReasoningItem),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<ResponsesOutputMessage> for ResponsesOutputItemAddedEventItem {
+    fn from(value: ResponsesOutputMessage) -> Self {
+        Self::SOutputMessage(value)
+    }
+}
+impl From<ResponsesFunctionToolCall> for ResponsesOutputItemAddedEventItem {
+    fn from(value: ResponsesFunctionToolCall) -> Self {
+        Self::SFunctionToolCall(value)
+    }
+}
+impl From<ResponsesReasoningItem> for ResponsesOutputItemAddedEventItem {
+    fn from(value: ResponsesReasoningItem) -> Self {
+        Self::SReasoningItem(value)
+    }
 }
 impl serde::Serialize for ResponsesOutputItemAddedEventItem {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -14072,6 +14605,21 @@ pub enum ResponsesContentPartDoneEventPart {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<ResponsesOutputText> for ResponsesContentPartDoneEventPart {
+    fn from(value: ResponsesOutputText) -> Self {
+        Self::SOutputText(value)
+    }
+}
+impl From<ResponsesOutputRefusal> for ResponsesContentPartDoneEventPart {
+    fn from(value: ResponsesOutputRefusal) -> Self {
+        Self::SOutputRefusal(value)
+    }
+}
+impl From<ResponsesPartReasoningText> for ResponsesContentPartDoneEventPart {
+    fn from(value: ResponsesPartReasoningText) -> Self {
+        Self::SPartReasoningText(value)
+    }
+}
 impl serde::Serialize for ResponsesContentPartDoneEventPart {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -14316,6 +14864,21 @@ pub enum ResponsesContentPartAddedEventPart {
     SPartReasoningText(ResponsesPartReasoningText),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<ResponsesOutputText> for ResponsesContentPartAddedEventPart {
+    fn from(value: ResponsesOutputText) -> Self {
+        Self::SOutputText(value)
+    }
+}
+impl From<ResponsesOutputRefusal> for ResponsesContentPartAddedEventPart {
+    fn from(value: ResponsesOutputRefusal) -> Self {
+        Self::SOutputRefusal(value)
+    }
+}
+impl From<ResponsesPartReasoningText> for ResponsesContentPartAddedEventPart {
+    fn from(value: ResponsesPartReasoningText) -> Self {
+        Self::SPartReasoningText(value)
+    }
 }
 impl serde::Serialize for ResponsesContentPartAddedEventPart {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -14675,6 +15238,16 @@ pub enum RRFRetrieverRetrieversItemUnion {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<KeywordRetriever> for RRFRetrieverRetrieversItemUnion {
+    fn from(value: KeywordRetriever) -> Self {
+        Self::KeywordRetriever(value)
+    }
+}
+impl From<NearestNeighbourRetriever> for RRFRetrieverRetrieversItemUnion {
+    fn from(value: NearestNeighbourRetriever) -> Self {
+        Self::NearestNeighbourRetriever(value)
+    }
+}
 impl serde::Serialize for RRFRetrieverRetrieversItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -14877,6 +15450,41 @@ pub enum RRFRetrieverFilterInline {
     Not(Box<Not>),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<Equal> for RRFRetrieverFilterInline {
+    fn from(value: Equal) -> Self {
+        Self::Equal(value)
+    }
+}
+impl From<In> for RRFRetrieverFilterInline {
+    fn from(value: In) -> Self {
+        Self::In(value)
+    }
+}
+impl From<Contains> for RRFRetrieverFilterInline {
+    fn from(value: Contains) -> Self {
+        Self::Contains(value)
+    }
+}
+impl From<Range> for RRFRetrieverFilterInline {
+    fn from(value: Range) -> Self {
+        Self::Range(value)
+    }
+}
+impl From<And> for RRFRetrieverFilterInline {
+    fn from(value: And) -> Self {
+        Self::And(Box::new(value))
+    }
+}
+impl From<Or> for RRFRetrieverFilterInline {
+    fn from(value: Or) -> Self {
+        Self::Or(Box::new(value))
+    }
+}
+impl From<Not> for RRFRetrieverFilterInline {
+    fn from(value: Not) -> Self {
+        Self::Not(Box::new(value))
+    }
 }
 impl serde::Serialize for RRFRetrieverFilterInline {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -15449,6 +16057,16 @@ impl QueryInvocationBodyBuilder {
 pub enum QueryInvocationBodyInput {
     NetworkEncodedInput(NetworkEncodedInput),
     QueryInvocationBodyVariant2(QueryInvocationBodyVariant2),
+}
+impl From<NetworkEncodedInput> for QueryInvocationBodyInput {
+    fn from(value: NetworkEncodedInput) -> Self {
+        Self::NetworkEncodedInput(value)
+    }
+}
+impl From<QueryInvocationBodyVariant2> for QueryInvocationBodyInput {
+    fn from(value: QueryInvocationBodyVariant2) -> Self {
+        Self::QueryInvocationBodyVariant2(value)
+    }
 }
 impl Serialize for QueryInvocationBodyInput {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -16329,6 +16947,26 @@ pub enum PipelineConfigDefinition {
     JudgeDefinitionV1(JudgeDefinitionV1),
     ExportDefinitionV1(ExportDefinitionV1),
 }
+impl From<DetectionDefinitionV1> for PipelineConfigDefinition {
+    fn from(value: DetectionDefinitionV1) -> Self {
+        Self::DetectionDefinitionV1(value)
+    }
+}
+impl From<ModerationDefinitionV1> for PipelineConfigDefinition {
+    fn from(value: ModerationDefinitionV1) -> Self {
+        Self::ModerationDefinitionV1(value)
+    }
+}
+impl From<JudgeDefinitionV1> for PipelineConfigDefinition {
+    fn from(value: JudgeDefinitionV1) -> Self {
+        Self::JudgeDefinitionV1(value)
+    }
+}
+impl From<ExportDefinitionV1> for PipelineConfigDefinition {
+    fn from(value: ExportDefinitionV1) -> Self {
+        Self::ExportDefinitionV1(value)
+    }
+}
 impl Serialize for PipelineConfigDefinition {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -16642,6 +17280,17 @@ pub enum OrganizationMemberCreateRoles {
         StaticOrganizationRolesArrayInline0320025B93925EAF,
     ),
 }
+impl From<UserRoleArrayInlineEB716221517F5DFB> for OrganizationMemberCreateRoles {
+    fn from(value: UserRoleArrayInlineEB716221517F5DFB) -> Self {
+        Self::UserRoleArrayInlineEB716221517F5DFB(value)
+    }
+}
+impl From<StaticOrganizationRolesArrayInline0320025B93925EAF>
+for OrganizationMemberCreateRoles {
+    fn from(value: StaticOrganizationRolesArrayInline0320025B93925EAF) -> Self {
+        Self::StaticOrganizationRolesArrayInline0320025B93925EAF(value)
+    }
+}
 ///Array variant in union
 pub type UserRoleArrayInlineEB716221517F5DFB = Vec<UserRole>;
 ///Array variant in union
@@ -16764,6 +17413,16 @@ impl AsRef<str> for OrganizationMemberCreateRoleName {
 pub enum OrganizationMemberCreateRole {
     UserRole(UserRole),
     StaticOrganizationRoles(StaticOrganizationRoles),
+}
+impl From<UserRole> for OrganizationMemberCreateRole {
+    fn from(value: UserRole) -> Self {
+        Self::UserRole(value)
+    }
+}
+impl From<StaticOrganizationRoles> for OrganizationMemberCreateRole {
+    fn from(value: StaticOrganizationRoles) -> Self {
+        Self::StaticOrganizationRoles(value)
+    }
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct OrganizationInviteIN {
@@ -17058,6 +17717,17 @@ pub enum OrganizationInviteINRoles {
         StaticOrganizationRolesArrayInline7BAEE18B88C29E53,
     ),
 }
+impl From<UserRoleArrayInlineB58E0AD6F9C149B7> for OrganizationInviteINRoles {
+    fn from(value: UserRoleArrayInlineB58E0AD6F9C149B7) -> Self {
+        Self::UserRoleArrayInlineB58E0AD6F9C149B7(value)
+    }
+}
+impl From<StaticOrganizationRolesArrayInline7BAEE18B88C29E53>
+for OrganizationInviteINRoles {
+    fn from(value: StaticOrganizationRolesArrayInline7BAEE18B88C29E53) -> Self {
+        Self::StaticOrganizationRolesArrayInline7BAEE18B88C29E53(value)
+    }
+}
 ///Array variant in union
 pub type UserRoleArrayInlineB58E0AD6F9C149B7 = Vec<UserRole>;
 ///Array variant in union
@@ -17174,6 +17844,16 @@ impl AsRef<str> for OrganizationInviteINRoleName {
 pub enum OrganizationInviteINRole {
     UserRole(UserRole),
     StaticOrganizationRoles(StaticOrganizationRoles),
+}
+impl From<UserRole> for OrganizationInviteINRole {
+    fn from(value: UserRole) -> Self {
+        Self::UserRole(value)
+    }
+}
+impl From<StaticOrganizationRoles> for OrganizationInviteINRole {
+    fn from(value: StaticOrganizationRoles) -> Self {
+        Self::StaticOrganizationRoles(value)
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub enum OrganizationInviteINEmailLanguage {
@@ -18160,6 +18840,21 @@ pub enum OCRRequestPages {
     String(String),
     OCRRequestPagesArray(OCRRequestPagesArray),
 }
+impl From<String> for OCRRequestPages {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for OCRRequestPages {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<OCRRequestPagesArray> for OCRRequestPages {
+    fn from(value: OCRRequestPagesArray) -> Self {
+        Self::OCRRequestPagesArray(value)
+    }
+}
 ///Array variant in union
 pub type OCRRequestPagesArray = Vec<i64>;
 ///Document to run OCR on
@@ -18170,6 +18865,21 @@ pub enum OCRRequestDocument {
     ImageURLChunk(ImageURLChunk),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<FileChunk> for OCRRequestDocument {
+    fn from(value: FileChunk) -> Self {
+        Self::FileChunk(value)
+    }
+}
+impl From<DocumentURLChunk> for OCRRequestDocument {
+    fn from(value: DocumentURLChunk) -> Self {
+        Self::DocumentURLChunk(value)
+    }
+}
+impl From<ImageURLChunk> for OCRRequestDocument {
+    fn from(value: ImageURLChunk) -> Self {
+        Self::ImageURLChunk(value)
+    }
 }
 impl serde::Serialize for OCRRequestDocument {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -18568,6 +19278,71 @@ pub enum OCRPageObjectBlocksItemUnion {
     OCRSignatureBlock(OCRSignatureBlock),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<OCRTextBlock> for OCRPageObjectBlocksItemUnion {
+    fn from(value: OCRTextBlock) -> Self {
+        Self::OCRTextBlock(value)
+    }
+}
+impl From<OCRListBlock> for OCRPageObjectBlocksItemUnion {
+    fn from(value: OCRListBlock) -> Self {
+        Self::OCRListBlock(value)
+    }
+}
+impl From<OCRImageBlock> for OCRPageObjectBlocksItemUnion {
+    fn from(value: OCRImageBlock) -> Self {
+        Self::OCRImageBlock(value)
+    }
+}
+impl From<OCRTableBlock> for OCRPageObjectBlocksItemUnion {
+    fn from(value: OCRTableBlock) -> Self {
+        Self::OCRTableBlock(value)
+    }
+}
+impl From<OCRTitleBlock> for OCRPageObjectBlocksItemUnion {
+    fn from(value: OCRTitleBlock) -> Self {
+        Self::OCRTitleBlock(value)
+    }
+}
+impl From<OCREquationBlock> for OCRPageObjectBlocksItemUnion {
+    fn from(value: OCREquationBlock) -> Self {
+        Self::OCREquationBlock(value)
+    }
+}
+impl From<OCRCaptionBlock> for OCRPageObjectBlocksItemUnion {
+    fn from(value: OCRCaptionBlock) -> Self {
+        Self::OCRCaptionBlock(value)
+    }
+}
+impl From<OCRCodeBlock> for OCRPageObjectBlocksItemUnion {
+    fn from(value: OCRCodeBlock) -> Self {
+        Self::OCRCodeBlock(value)
+    }
+}
+impl From<OCRReferencesBlock> for OCRPageObjectBlocksItemUnion {
+    fn from(value: OCRReferencesBlock) -> Self {
+        Self::OCRReferencesBlock(value)
+    }
+}
+impl From<OCRAsideTextBlock> for OCRPageObjectBlocksItemUnion {
+    fn from(value: OCRAsideTextBlock) -> Self {
+        Self::OCRAsideTextBlock(value)
+    }
+}
+impl From<OCRHeaderBlock> for OCRPageObjectBlocksItemUnion {
+    fn from(value: OCRHeaderBlock) -> Self {
+        Self::OCRHeaderBlock(value)
+    }
+}
+impl From<OCRFooterBlock> for OCRPageObjectBlocksItemUnion {
+    fn from(value: OCRFooterBlock) -> Self {
+        Self::OCRFooterBlock(value)
+    }
+}
+impl From<OCRSignatureBlock> for OCRPageObjectBlocksItemUnion {
+    fn from(value: OCRSignatureBlock) -> Self {
+        Self::OCRSignatureBlock(value)
+    }
 }
 impl serde::Serialize for OCRPageObjectBlocksItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -20316,6 +21091,41 @@ pub enum NearestNeighbourRetrieverFilterInline {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<Equal> for NearestNeighbourRetrieverFilterInline {
+    fn from(value: Equal) -> Self {
+        Self::Equal(value)
+    }
+}
+impl From<In> for NearestNeighbourRetrieverFilterInline {
+    fn from(value: In) -> Self {
+        Self::In(value)
+    }
+}
+impl From<Contains> for NearestNeighbourRetrieverFilterInline {
+    fn from(value: Contains) -> Self {
+        Self::Contains(value)
+    }
+}
+impl From<Range> for NearestNeighbourRetrieverFilterInline {
+    fn from(value: Range) -> Self {
+        Self::Range(value)
+    }
+}
+impl From<And> for NearestNeighbourRetrieverFilterInline {
+    fn from(value: And) -> Self {
+        Self::And(Box::new(value))
+    }
+}
+impl From<Or> for NearestNeighbourRetrieverFilterInline {
+    fn from(value: Or) -> Self {
+        Self::Or(Box::new(value))
+    }
+}
+impl From<Not> for NearestNeighbourRetrieverFilterInline {
+    fn from(value: Not) -> Self {
+        Self::Not(Box::new(value))
+    }
+}
 impl serde::Serialize for NearestNeighbourRetrieverFilterInline {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -21096,6 +21906,21 @@ pub enum ModerationRequestInput {
     String(String),
     ModerationRequestInputStringArray(ModerationRequestInputStringArray),
 }
+impl From<String> for ModerationRequestInput {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ModerationRequestInput {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<ModerationRequestInputStringArray> for ModerationRequestInput {
+    fn from(value: ModerationRequestInputStringArray) -> Self {
+        Self::ModerationRequestInputStringArray(value)
+    }
+}
 ///Array variant in union
 pub type ModerationRequestInputStringArray = Vec<String>;
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
@@ -21136,6 +21961,16 @@ pub enum ModelListDataItemUnion {
     FTModelCard(FTModelCard),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<BaseModelCard> for ModelListDataItemUnion {
+    fn from(value: BaseModelCard) -> Self {
+        Self::BaseModelCard(value)
+    }
+}
+impl From<FTModelCard> for ModelListDataItemUnion {
+    fn from(value: FTModelCard) -> Self {
+        Self::FTModelCard(value)
+    }
 }
 impl serde::Serialize for ModelListDataItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -21488,6 +22323,95 @@ pub enum ListWorkflowEventResponseEventsItemUnion {
     ActivityTaskCompletedResponse(ActivityTaskCompletedResponse),
     ActivityTaskRetryingResponse(ActivityTaskRetryingResponse),
     ActivityTaskFailedResponse(ActivityTaskFailedResponse),
+}
+impl From<WorkflowExecutionStartedResponse>
+for ListWorkflowEventResponseEventsItemUnion {
+    fn from(value: WorkflowExecutionStartedResponse) -> Self {
+        Self::WorkflowExecutionStartedResponse(value)
+    }
+}
+impl From<WorkflowExecutionCompletedResponse>
+for ListWorkflowEventResponseEventsItemUnion {
+    fn from(value: WorkflowExecutionCompletedResponse) -> Self {
+        Self::WorkflowExecutionCompletedResponse(value)
+    }
+}
+impl From<WorkflowExecutionFailedResponse> for ListWorkflowEventResponseEventsItemUnion {
+    fn from(value: WorkflowExecutionFailedResponse) -> Self {
+        Self::WorkflowExecutionFailedResponse(value)
+    }
+}
+impl From<WorkflowExecutionCanceledResponse>
+for ListWorkflowEventResponseEventsItemUnion {
+    fn from(value: WorkflowExecutionCanceledResponse) -> Self {
+        Self::WorkflowExecutionCanceledResponse(value)
+    }
+}
+impl From<WorkflowExecutionContinuedAsNewResponse>
+for ListWorkflowEventResponseEventsItemUnion {
+    fn from(value: WorkflowExecutionContinuedAsNewResponse) -> Self {
+        Self::WorkflowExecutionContinuedAsNewResponse(value)
+    }
+}
+impl From<WorkflowTaskTimedOutResponse> for ListWorkflowEventResponseEventsItemUnion {
+    fn from(value: WorkflowTaskTimedOutResponse) -> Self {
+        Self::WorkflowTaskTimedOutResponse(value)
+    }
+}
+impl From<WorkflowTaskFailedResponse> for ListWorkflowEventResponseEventsItemUnion {
+    fn from(value: WorkflowTaskFailedResponse) -> Self {
+        Self::WorkflowTaskFailedResponse(value)
+    }
+}
+impl From<CustomTaskStartedResponse> for ListWorkflowEventResponseEventsItemUnion {
+    fn from(value: CustomTaskStartedResponse) -> Self {
+        Self::CustomTaskStartedResponse(value)
+    }
+}
+impl From<CustomTaskInProgressResponse> for ListWorkflowEventResponseEventsItemUnion {
+    fn from(value: CustomTaskInProgressResponse) -> Self {
+        Self::CustomTaskInProgressResponse(value)
+    }
+}
+impl From<CustomTaskCompletedResponse> for ListWorkflowEventResponseEventsItemUnion {
+    fn from(value: CustomTaskCompletedResponse) -> Self {
+        Self::CustomTaskCompletedResponse(value)
+    }
+}
+impl From<CustomTaskFailedResponse> for ListWorkflowEventResponseEventsItemUnion {
+    fn from(value: CustomTaskFailedResponse) -> Self {
+        Self::CustomTaskFailedResponse(value)
+    }
+}
+impl From<CustomTaskTimedOutResponse> for ListWorkflowEventResponseEventsItemUnion {
+    fn from(value: CustomTaskTimedOutResponse) -> Self {
+        Self::CustomTaskTimedOutResponse(value)
+    }
+}
+impl From<CustomTaskCanceledResponse> for ListWorkflowEventResponseEventsItemUnion {
+    fn from(value: CustomTaskCanceledResponse) -> Self {
+        Self::CustomTaskCanceledResponse(value)
+    }
+}
+impl From<ActivityTaskStartedResponse> for ListWorkflowEventResponseEventsItemUnion {
+    fn from(value: ActivityTaskStartedResponse) -> Self {
+        Self::ActivityTaskStartedResponse(value)
+    }
+}
+impl From<ActivityTaskCompletedResponse> for ListWorkflowEventResponseEventsItemUnion {
+    fn from(value: ActivityTaskCompletedResponse) -> Self {
+        Self::ActivityTaskCompletedResponse(value)
+    }
+}
+impl From<ActivityTaskRetryingResponse> for ListWorkflowEventResponseEventsItemUnion {
+    fn from(value: ActivityTaskRetryingResponse) -> Self {
+        Self::ActivityTaskRetryingResponse(value)
+    }
+}
+impl From<ActivityTaskFailedResponse> for ListWorkflowEventResponseEventsItemUnion {
+    fn from(value: ActivityTaskFailedResponse) -> Self {
+        Self::ActivityTaskFailedResponse(value)
+    }
 }
 impl Serialize for ListWorkflowEventResponseEventsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -24264,6 +25188,41 @@ pub enum KeywordRetrieverFilterInline {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<Equal> for KeywordRetrieverFilterInline {
+    fn from(value: Equal) -> Self {
+        Self::Equal(value)
+    }
+}
+impl From<In> for KeywordRetrieverFilterInline {
+    fn from(value: In) -> Self {
+        Self::In(value)
+    }
+}
+impl From<Contains> for KeywordRetrieverFilterInline {
+    fn from(value: Contains) -> Self {
+        Self::Contains(value)
+    }
+}
+impl From<Range> for KeywordRetrieverFilterInline {
+    fn from(value: Range) -> Self {
+        Self::Range(value)
+    }
+}
+impl From<And> for KeywordRetrieverFilterInline {
+    fn from(value: And) -> Self {
+        Self::And(Box::new(value))
+    }
+}
+impl From<Or> for KeywordRetrieverFilterInline {
+    fn from(value: Or) -> Self {
+        Self::Or(Box::new(value))
+    }
+}
+impl From<Not> for KeywordRetrieverFilterInline {
+    fn from(value: Not) -> Self {
+        Self::Not(Box::new(value))
+    }
+}
 impl serde::Serialize for KeywordRetrieverFilterInline {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -24823,6 +25782,18 @@ pub enum JobsApiRoutesFineTuningUpdateFineTunedModelResponse {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<CompletionFineTunedModel>
+for JobsApiRoutesFineTuningUpdateFineTunedModelResponse {
+    fn from(value: CompletionFineTunedModel) -> Self {
+        Self::CompletionFineTunedModel(value)
+    }
+}
+impl From<ClassifierFineTunedModel>
+for JobsApiRoutesFineTuningUpdateFineTunedModelResponse {
+    fn from(value: ClassifierFineTunedModel) -> Self {
+        Self::ClassifierFineTunedModel(value)
+    }
+}
 impl serde::Serialize for JobsApiRoutesFineTuningUpdateFineTunedModelResponse {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -25029,6 +26000,16 @@ pub enum IngestDocumentsResponseResultsItemUnion {
     RejectedDocumentResponse(RejectedDocumentResponse),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<AcceptedDocumentResponse> for IngestDocumentsResponseResultsItemUnion {
+    fn from(value: AcceptedDocumentResponse) -> Self {
+        Self::AcceptedDocumentResponse(value)
+    }
+}
+impl From<RejectedDocumentResponse> for IngestDocumentsResponseResultsItemUnion {
+    fn from(value: RejectedDocumentResponse) -> Self {
+        Self::RejectedDocumentResponse(value)
+    }
 }
 impl serde::Serialize for IngestDocumentsResponseResultsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -25592,6 +26573,17 @@ pub enum GetPipelineResultFieldsFieldDefinitionsItemUnion {
     OtelFloatFieldDefinition(OtelFloatFieldDefinition),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<OtelEnumFieldDefinition> for GetPipelineResultFieldsFieldDefinitionsItemUnion {
+    fn from(value: OtelEnumFieldDefinition) -> Self {
+        Self::OtelEnumFieldDefinition(value)
+    }
+}
+impl From<OtelFloatFieldDefinition>
+for GetPipelineResultFieldsFieldDefinitionsItemUnion {
+    fn from(value: OtelFloatFieldDefinition) -> Self {
+        Self::OtelFloatFieldDefinition(value)
+    }
 }
 impl serde::Serialize for GetPipelineResultFieldsFieldDefinitionsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -27588,6 +28580,21 @@ pub enum FIMCompletionRequestStop {
     String(String),
     FIMCompletionRequestStopStringArray(FIMCompletionRequestStopStringArray),
 }
+impl From<String> for FIMCompletionRequestStop {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for FIMCompletionRequestStop {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<FIMCompletionRequestStopStringArray> for FIMCompletionRequestStop {
+    fn from(value: FIMCompletionRequestStopStringArray) -> Self {
+        Self::FIMCompletionRequestStopStringArray(value)
+    }
+}
 ///Array variant in union
 pub type FIMCompletionRequestStopStringArray = Vec<String>;
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
@@ -27658,6 +28665,16 @@ pub struct ExecutionLogRecordLogAttributes {
 pub enum ExecuteWorkflowResponse {
     WorkflowExecutionResponse(WorkflowExecutionResponse),
     WorkflowExecutionSyncResponse(WorkflowExecutionSyncResponse),
+}
+impl From<WorkflowExecutionResponse> for ExecuteWorkflowResponse {
+    fn from(value: WorkflowExecutionResponse) -> Self {
+        Self::WorkflowExecutionResponse(value)
+    }
+}
+impl From<WorkflowExecutionSyncResponse> for ExecuteWorkflowResponse {
+    fn from(value: WorkflowExecutionSyncResponse) -> Self {
+        Self::WorkflowExecutionSyncResponse(value)
+    }
 }
 impl Serialize for ExecuteWorkflowResponse {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -27809,6 +28826,16 @@ impl<'de> Deserialize<'de> for ExecuteWorkflowResponse {
 pub enum ExecuteWorkflowRegistrationResponse {
     WorkflowExecutionResponse(WorkflowExecutionResponse),
     WorkflowExecutionSyncResponse(WorkflowExecutionSyncResponse),
+}
+impl From<WorkflowExecutionResponse> for ExecuteWorkflowRegistrationResponse {
+    fn from(value: WorkflowExecutionResponse) -> Self {
+        Self::WorkflowExecutionResponse(value)
+    }
+}
+impl From<WorkflowExecutionSyncResponse> for ExecuteWorkflowRegistrationResponse {
+    fn from(value: WorkflowExecutionSyncResponse) -> Self {
+        Self::WorkflowExecutionSyncResponse(value)
+    }
 }
 impl Serialize for ExecuteWorkflowRegistrationResponse {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -28608,6 +29635,26 @@ pub enum EvaluatorV2StatisticsItemUnion {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<SimpleNumericStatisticSpec> for EvaluatorV2StatisticsItemUnion {
+    fn from(value: SimpleNumericStatisticSpec) -> Self {
+        Self::SimpleNumericStatisticSpec(value)
+    }
+}
+impl From<PercentileStatisticSpec> for EvaluatorV2StatisticsItemUnion {
+    fn from(value: PercentileStatisticSpec) -> Self {
+        Self::PercentileStatisticSpec(value)
+    }
+}
+impl From<ClassificationStatisticSpec> for EvaluatorV2StatisticsItemUnion {
+    fn from(value: ClassificationStatisticSpec) -> Self {
+        Self::ClassificationStatisticSpec(value)
+    }
+}
+impl From<PassStatisticSpec> for EvaluatorV2StatisticsItemUnion {
+    fn from(value: PassStatisticSpec) -> Self {
+        Self::PassStatisticSpec(value)
+    }
+}
 impl serde::Serialize for EvaluatorV2StatisticsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -29029,6 +30076,16 @@ pub enum PercentileStatisticSpecPercentile {
     Number(f64),
     Integer(i64),
 }
+impl From<f64> for PercentileStatisticSpecPercentile {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
+impl From<i64> for PercentileStatisticSpecPercentile {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Default)]
 pub enum PercentileStatisticSpecKind {
     #[default]
@@ -29089,6 +30146,16 @@ pub struct PassStatisticSpec {
 pub enum PassStatisticSpecThreshold {
     Number(f64),
     Integer(i64),
+}
+impl From<f64> for PassStatisticSpecThreshold {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
+impl From<i64> for PassStatisticSpecThreshold {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub enum PassStatisticSpecKind {
@@ -29225,6 +30292,16 @@ pub enum ScoreMetricValue {
     Integer(i64),
     Number(f64),
 }
+impl From<i64> for ScoreMetricValue {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
+impl From<f64> for ScoreMetricValue {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 pub struct EvaluationRunRunScoreV2Metadata {
     /// Additional properties matching the spec's
@@ -29291,6 +30368,16 @@ pub enum EvaluationRunRecordFilterInputSortInline {
     ScoreSortInput(ScoreSortInput),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<FieldSortInput> for EvaluationRunRecordFilterInputSortInline {
+    fn from(value: FieldSortInput) -> Self {
+        Self::FieldSortInput(value)
+    }
+}
+impl From<ScoreSortInput> for EvaluationRunRecordFilterInputSortInline {
+    fn from(value: ScoreSortInput) -> Self {
+        Self::ScoreSortInput(value)
+    }
 }
 impl serde::Serialize for EvaluationRunRecordFilterInputSortInline {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -29702,6 +30789,21 @@ pub enum EvaluatorStatistics {
     UnsupportedStatistics(UnsupportedStatistics),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<NumericStatistics> for EvaluatorStatistics {
+    fn from(value: NumericStatistics) -> Self {
+        Self::NumericStatistics(value)
+    }
+}
+impl From<CategoricalStatistics> for EvaluatorStatistics {
+    fn from(value: CategoricalStatistics) -> Self {
+        Self::CategoricalStatistics(value)
+    }
+}
+impl From<UnsupportedStatistics> for EvaluatorStatistics {
+    fn from(value: UnsupportedStatistics) -> Self {
+        Self::UnsupportedStatistics(value)
+    }
 }
 impl serde::Serialize for EvaluatorStatistics {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -30373,6 +31475,26 @@ pub enum SystemParamFilterValueItemUnion {
     String(String),
     Boolean(bool),
 }
+impl From<f64> for SystemParamFilterValueItemUnion {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
+impl From<String> for SystemParamFilterValueItemUnion {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for SystemParamFilterValueItemUnion {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<bool> for SystemParamFilterValueItemUnion {
+    fn from(value: bool) -> Self {
+        Self::Boolean(value)
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(untagged)]
 pub enum SystemParamFilterValue {
@@ -30380,6 +31502,31 @@ pub enum SystemParamFilterValue {
     String(String),
     Boolean(bool),
     SystemParamFilterValueArray(SystemParamFilterValueArray),
+}
+impl From<f64> for SystemParamFilterValue {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
+impl From<String> for SystemParamFilterValue {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for SystemParamFilterValue {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<bool> for SystemParamFilterValue {
+    fn from(value: bool) -> Self {
+        Self::Boolean(value)
+    }
+}
+impl From<SystemParamFilterValueArray> for SystemParamFilterValue {
+    fn from(value: SystemParamFilterValueArray) -> Self {
+        Self::SystemParamFilterValueArray(value)
+    }
 }
 ///Array variant in union
 pub type SystemParamFilterValueArray = Vec<SystemParamFilterValueItemUnion>;
@@ -30476,6 +31623,26 @@ pub enum ScoreFilterValue {
     Number(f64),
     String(String),
     ScoreFilterValueStringArray(ScoreFilterValueStringArray),
+}
+impl From<f64> for ScoreFilterValue {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
+impl From<String> for ScoreFilterValue {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ScoreFilterValue {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<ScoreFilterValueStringArray> for ScoreFilterValue {
+    fn from(value: ScoreFilterValueStringArray) -> Self {
+        Self::ScoreFilterValueStringArray(value)
+    }
 }
 ///Array variant in union
 pub type ScoreFilterValueStringArray = Vec<String>;
@@ -30584,6 +31751,26 @@ pub enum MetadataFilterValueItemUnion {
     String(String),
     Boolean(bool),
 }
+impl From<f64> for MetadataFilterValueItemUnion {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
+impl From<String> for MetadataFilterValueItemUnion {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for MetadataFilterValueItemUnion {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<bool> for MetadataFilterValueItemUnion {
+    fn from(value: bool) -> Self {
+        Self::Boolean(value)
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(untagged)]
 pub enum MetadataFilterValue {
@@ -30591,6 +31778,31 @@ pub enum MetadataFilterValue {
     String(String),
     Boolean(bool),
     MetadataFilterValueArray(MetadataFilterValueArray),
+}
+impl From<f64> for MetadataFilterValue {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
+impl From<String> for MetadataFilterValue {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for MetadataFilterValue {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<bool> for MetadataFilterValue {
+    fn from(value: bool) -> Self {
+        Self::Boolean(value)
+    }
+}
+impl From<MetadataFilterValueArray> for MetadataFilterValue {
+    fn from(value: MetadataFilterValueArray) -> Self {
+        Self::MetadataFilterValueArray(value)
+    }
 }
 ///Array variant in union
 pub type MetadataFilterValueArray = Vec<MetadataFilterValueItemUnion>;
@@ -30914,6 +32126,36 @@ pub enum EmbeddingRequestInput {
     EmbeddingRequestInputStringArray(EmbeddingRequestInputStringArray),
     EmbeddingInputArray(EmbeddingInputArray),
 }
+impl From<String> for EmbeddingRequestInput {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for EmbeddingRequestInput {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<ImageURLChunk> for EmbeddingRequestInput {
+    fn from(value: ImageURLChunk) -> Self {
+        Self::ImageURLChunk(value)
+    }
+}
+impl From<AudioChunk> for EmbeddingRequestInput {
+    fn from(value: AudioChunk) -> Self {
+        Self::AudioChunk(value)
+    }
+}
+impl From<EmbeddingRequestInputStringArray> for EmbeddingRequestInput {
+    fn from(value: EmbeddingRequestInputStringArray) -> Self {
+        Self::EmbeddingRequestInputStringArray(value)
+    }
+}
+impl From<EmbeddingInputArray> for EmbeddingRequestInput {
+    fn from(value: EmbeddingInputArray) -> Self {
+        Self::EmbeddingInputArray(value)
+    }
+}
 ///Array variant in union
 pub type EmbeddingRequestInputStringArray = Vec<String>;
 ///Array variant in union
@@ -31012,6 +32254,26 @@ pub enum EmbeddingInput {
     ImageURLChunk(ImageURLChunk),
     AudioChunk(AudioChunk),
 }
+impl From<String> for EmbeddingInput {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for EmbeddingInput {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<ImageURLChunk> for EmbeddingInput {
+    fn from(value: ImageURLChunk) -> Self {
+        Self::ImageURLChunk(value)
+    }
+}
+impl From<AudioChunk> for EmbeddingInput {
+    fn from(value: AudioChunk) -> Self {
+        Self::AudioChunk(value)
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 pub struct EditScorerRequest {
     #[serde(
@@ -31075,6 +32337,21 @@ pub struct DocumentFieldErrorResponse {
 pub enum DocumentFieldErrorResponseLocationItemUnion {
     String(String),
     Integer(i64),
+}
+impl From<String> for DocumentFieldErrorResponseLocationItemUnion {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for DocumentFieldErrorResponseLocationItemUnion {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<i64> for DocumentFieldErrorResponseLocationItemUnion {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct Document {
@@ -31785,6 +33062,17 @@ pub enum DeploymentWorkerSpecResponseBackendSpec {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<DeploymentMistralCloudBackendSpec>
+for DeploymentWorkerSpecResponseBackendSpec {
+    fn from(value: DeploymentMistralCloudBackendSpec) -> Self {
+        Self::DeploymentMistralCloudBackendSpec(value)
+    }
+}
+impl From<DeploymentK8sBackendSpec> for DeploymentWorkerSpecResponseBackendSpec {
+    fn from(value: DeploymentK8sBackendSpec) -> Self {
+        Self::DeploymentK8sBackendSpec(value)
+    }
+}
 impl serde::Serialize for DeploymentWorkerSpecResponseBackendSpec {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -32303,6 +33591,21 @@ pub enum DeleteDocumentsByFilterResponse400ItemUnion {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<MissingFieldResponse> for DeleteDocumentsByFilterResponse400ItemUnion {
+    fn from(value: MissingFieldResponse) -> Self {
+        Self::MissingFieldResponse(value)
+    }
+}
+impl From<IncorrectFieldTypeResponse> for DeleteDocumentsByFilterResponse400ItemUnion {
+    fn from(value: IncorrectFieldTypeResponse) -> Self {
+        Self::IncorrectFieldTypeResponse(value)
+    }
+}
+impl From<EmptyFilterGroupResponse> for DeleteDocumentsByFilterResponse400ItemUnion {
+    fn from(value: EmptyFilterGroupResponse) -> Self {
+        Self::EmptyFilterGroupResponse(value)
+    }
+}
 impl serde::Serialize for DeleteDocumentsByFilterResponse400ItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -32672,6 +33975,41 @@ pub enum DeleteDocumentsByFilterRequestFilter {
     Not(Box<Not>),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<Equal> for DeleteDocumentsByFilterRequestFilter {
+    fn from(value: Equal) -> Self {
+        Self::Equal(value)
+    }
+}
+impl From<In> for DeleteDocumentsByFilterRequestFilter {
+    fn from(value: In) -> Self {
+        Self::In(value)
+    }
+}
+impl From<Contains> for DeleteDocumentsByFilterRequestFilter {
+    fn from(value: Contains) -> Self {
+        Self::Contains(value)
+    }
+}
+impl From<Range> for DeleteDocumentsByFilterRequestFilter {
+    fn from(value: Range) -> Self {
+        Self::Range(value)
+    }
+}
+impl From<And> for DeleteDocumentsByFilterRequestFilter {
+    fn from(value: And) -> Self {
+        Self::And(Box::new(value))
+    }
+}
+impl From<Or> for DeleteDocumentsByFilterRequestFilter {
+    fn from(value: Or) -> Self {
+        Self::Or(Box::new(value))
+    }
+}
+impl From<Not> for DeleteDocumentsByFilterRequestFilter {
+    fn from(value: Not) -> Self {
+        Self::Not(Box::new(value))
+    }
 }
 impl serde::Serialize for DeleteDocumentsByFilterRequestFilter {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -33765,6 +35103,21 @@ pub enum JSONPatchPayloadValueResponse {
     JSONPatchArray(JSONPatchArray),
     String(String),
 }
+impl From<JSONPatchArray> for JSONPatchPayloadValueResponse {
+    fn from(value: JSONPatchArray) -> Self {
+        Self::JSONPatchArray(value)
+    }
+}
+impl From<String> for JSONPatchPayloadValueResponse {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for JSONPatchPayloadValueResponse {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
 ///Array variant in union
 pub type JSONPatchArray = Vec<JSONPatch>;
 #[derive(Debug, Clone)]
@@ -33775,6 +35128,26 @@ pub enum JSONPatch {
     JSONPatchRemove(JSONPatchRemove),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<JSONPatchAppend> for JSONPatch {
+    fn from(value: JSONPatchAppend) -> Self {
+        Self::JSONPatchAppend(value)
+    }
+}
+impl From<JSONPatchAdd> for JSONPatch {
+    fn from(value: JSONPatchAdd) -> Self {
+        Self::JSONPatchAdd(value)
+    }
+}
+impl From<JSONPatchReplace> for JSONPatch {
+    fn from(value: JSONPatchReplace) -> Self {
+        Self::JSONPatchReplace(value)
+    }
+}
+impl From<JSONPatchRemove> for JSONPatch {
+    fn from(value: JSONPatchRemove) -> Self {
+        Self::JSONPatchRemove(value)
+    }
 }
 impl serde::Serialize for JSONPatch {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -34110,6 +35483,21 @@ pub enum JSONPatchAppendValue {
     String(String),
     EncryptedPatchValue(EncryptedPatchValue),
 }
+impl From<String> for JSONPatchAppendValue {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for JSONPatchAppendValue {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<EncryptedPatchValue> for JSONPatchAppendValue {
+    fn from(value: EncryptedPatchValue) -> Self {
+        Self::EncryptedPatchValue(value)
+    }
+}
 ///'append' is an extension for efficient string concatenation in streaming scenarios.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Default)]
 pub enum JSONPatchAppendOp {
@@ -34232,6 +35620,16 @@ pub enum CustomTaskInProgressAttributesResponsePayload {
     JSONPatchPayloadResponse(JSONPatchPayloadResponse),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<JSONPayloadResponse> for CustomTaskInProgressAttributesResponsePayload {
+    fn from(value: JSONPayloadResponse) -> Self {
+        Self::JSONPayloadResponse(value)
+    }
+}
+impl From<JSONPatchPayloadResponse> for CustomTaskInProgressAttributesResponsePayload {
+    fn from(value: JSONPatchPayloadResponse) -> Self {
+        Self::JSONPatchPayloadResponse(value)
+    }
 }
 impl serde::Serialize for CustomTaskInProgressAttributesResponsePayload {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -36020,6 +37418,16 @@ pub enum SkillAssetContentVariant {
     RawContentBlock(RawContentBlock),
     TextContentBlock(TextContentBlock),
 }
+impl From<RawContentBlock> for SkillAssetContentVariant {
+    fn from(value: RawContentBlock) -> Self {
+        Self::RawContentBlock(value)
+    }
+}
+impl From<TextContentBlock> for SkillAssetContentVariant {
+    fn from(value: TextContentBlock) -> Self {
+        Self::TextContentBlock(value)
+    }
+}
 impl Serialize for SkillAssetContentVariant {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -36314,6 +37722,21 @@ pub enum EvaluationResultSpec {
     EvaluationNumericResultSpec(EvaluationNumericResultSpec),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<EvaluationBooleanResultSpec> for EvaluationResultSpec {
+    fn from(value: EvaluationBooleanResultSpec) -> Self {
+        Self::EvaluationBooleanResultSpec(value)
+    }
+}
+impl From<EvaluationCategoricalResultSpec> for EvaluationResultSpec {
+    fn from(value: EvaluationCategoricalResultSpec) -> Self {
+        Self::EvaluationCategoricalResultSpec(value)
+    }
+}
+impl From<EvaluationNumericResultSpec> for EvaluationResultSpec {
+    fn from(value: EvaluationNumericResultSpec) -> Self {
+        Self::EvaluationNumericResultSpec(value)
+    }
 }
 impl serde::Serialize for EvaluationResultSpec {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -36895,6 +38318,16 @@ pub enum CreateResponseResponseToolsItemUnion {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<ResponsesFunctionTool> for CreateResponseResponseToolsItemUnion {
+    fn from(value: ResponsesFunctionTool) -> Self {
+        Self::SFunctionTool(value)
+    }
+}
+impl From<ResponsesNamespaceTool> for CreateResponseResponseToolsItemUnion {
+    fn from(value: ResponsesNamespaceTool) -> Self {
+        Self::SNamespaceTool(value)
+    }
+}
 impl serde::Serialize for CreateResponseResponseToolsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -37049,6 +38482,21 @@ impl<'de> serde::Deserialize<'de> for CreateResponseResponseToolsItemUnion {
 pub enum CreateResponseResponseToolChoice {
     String(String),
     ResponsesToolChoiceFunction(ResponsesToolChoiceFunction),
+}
+impl From<String> for CreateResponseResponseToolChoice {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for CreateResponseResponseToolChoice {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<ResponsesToolChoiceFunction> for CreateResponseResponseToolChoice {
+    fn from(value: ResponsesToolChoiceFunction) -> Self {
+        Self::ResponsesToolChoiceFunction(value)
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub enum CreateResponseResponseStatus {
@@ -37228,6 +38676,21 @@ pub enum CreateResponseResponseOutputItemUnion {
     SReasoningItem(ResponsesReasoningItem),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<ResponsesOutputMessage> for CreateResponseResponseOutputItemUnion {
+    fn from(value: ResponsesOutputMessage) -> Self {
+        Self::SOutputMessage(value)
+    }
+}
+impl From<ResponsesFunctionToolCall> for CreateResponseResponseOutputItemUnion {
+    fn from(value: ResponsesFunctionToolCall) -> Self {
+        Self::SFunctionToolCall(value)
+    }
+}
+impl From<ResponsesReasoningItem> for CreateResponseResponseOutputItemUnion {
+    fn from(value: ResponsesReasoningItem) -> Self {
+        Self::SReasoningItem(value)
+    }
 }
 impl serde::Serialize for CreateResponseResponseOutputItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -38215,6 +39678,16 @@ pub enum CreateResponseRequestToolsItemUnion {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<ResponsesFunctionTool> for CreateResponseRequestToolsItemUnion {
+    fn from(value: ResponsesFunctionTool) -> Self {
+        Self::SFunctionTool(value)
+    }
+}
+impl From<ResponsesNamespaceTool> for CreateResponseRequestToolsItemUnion {
+    fn from(value: ResponsesNamespaceTool) -> Self {
+        Self::SNamespaceTool(value)
+    }
+}
 impl serde::Serialize for CreateResponseRequestToolsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -38370,6 +39843,21 @@ pub enum CreateResponseRequestToolChoice {
     String(String),
     ResponsesToolChoiceFunction(ResponsesToolChoiceFunction),
 }
+impl From<String> for CreateResponseRequestToolChoice {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for CreateResponseRequestToolChoice {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<ResponsesToolChoiceFunction> for CreateResponseRequestToolChoice {
+    fn from(value: ResponsesToolChoiceFunction) -> Self {
+        Self::ResponsesToolChoiceFunction(value)
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 pub struct CreateResponseRequestMetadata {
     /// Additional properties matching the spec's
@@ -38385,6 +39873,36 @@ pub enum CreateResponseRequestInputItemUnion {
     ResponsesFunctionToolCall(ResponsesFunctionToolCall),
     ResponsesFunctionCallOutput(ResponsesFunctionCallOutput),
     ResponsesReasoning(ResponsesReasoningItem),
+}
+impl From<ResponsesEasyInputMessage> for CreateResponseRequestInputItemUnion {
+    fn from(value: ResponsesEasyInputMessage) -> Self {
+        Self::ResponsesEasyInputMessage(value)
+    }
+}
+impl From<ResponsesMessage> for CreateResponseRequestInputItemUnion {
+    fn from(value: ResponsesMessage) -> Self {
+        Self::ResponsesMessage(value)
+    }
+}
+impl From<ResponsesOutputMessage> for CreateResponseRequestInputItemUnion {
+    fn from(value: ResponsesOutputMessage) -> Self {
+        Self::ResponsesOutputMessage(value)
+    }
+}
+impl From<ResponsesFunctionToolCall> for CreateResponseRequestInputItemUnion {
+    fn from(value: ResponsesFunctionToolCall) -> Self {
+        Self::ResponsesFunctionToolCall(value)
+    }
+}
+impl From<ResponsesFunctionCallOutput> for CreateResponseRequestInputItemUnion {
+    fn from(value: ResponsesFunctionCallOutput) -> Self {
+        Self::ResponsesFunctionCallOutput(value)
+    }
+}
+impl From<ResponsesReasoningItem> for CreateResponseRequestInputItemUnion {
+    fn from(value: ResponsesReasoningItem) -> Self {
+        Self::ResponsesReasoning(value)
+    }
 }
 impl Serialize for CreateResponseRequestInputItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -38622,6 +40140,21 @@ impl<'de> Deserialize<'de> for CreateResponseRequestInputItemUnion {
 pub enum CreateResponseRequestInput {
     String(String),
     CreateResponseRequestInputArray(CreateResponseRequestInputArray),
+}
+impl From<String> for CreateResponseRequestInput {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for CreateResponseRequestInput {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<CreateResponseRequestInputArray> for CreateResponseRequestInput {
+    fn from(value: CreateResponseRequestInputArray) -> Self {
+        Self::CreateResponseRequestInputArray(value)
+    }
 }
 ///Array variant in union
 pub type CreateResponseRequestInputArray = Vec<CreateResponseRequestInputItemUnion>;
@@ -39280,6 +40813,16 @@ pub enum PipelineConfigSampling {
     AttributeHashSampling(AttributeHashSampling),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<ProbabilisticSampling> for PipelineConfigSampling {
+    fn from(value: ProbabilisticSampling) -> Self {
+        Self::ProbabilisticSampling(value)
+    }
+}
+impl From<AttributeHashSampling> for PipelineConfigSampling {
+    fn from(value: AttributeHashSampling) -> Self {
+        Self::AttributeHashSampling(value)
+    }
 }
 impl serde::Serialize for PipelineConfigSampling {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -40179,6 +41722,16 @@ pub enum ManagedIndexConfigEmbedding {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<MistralEmbeddingModel> for ManagedIndexConfigEmbedding {
+    fn from(value: MistralEmbeddingModel) -> Self {
+        Self::MistralEmbeddingModel(value)
+    }
+}
+impl From<CustomEmbeddingModel> for ManagedIndexConfigEmbedding {
+    fn from(value: CustomEmbeddingModel) -> Self {
+        Self::CustomEmbeddingModel(value)
+    }
+}
 impl serde::Serialize for ManagedIndexConfigEmbedding {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -40747,6 +42300,16 @@ pub enum CreateIndexResponse422 {
     HTTPValidationError(HTTPValidationError),
     IndexRefusedResponse(IndexRefusedResponse),
 }
+impl From<HTTPValidationError> for CreateIndexResponse422 {
+    fn from(value: HTTPValidationError) -> Self {
+        Self::HTTPValidationError(value)
+    }
+}
+impl From<IndexRefusedResponse> for CreateIndexResponse422 {
+    fn from(value: IndexRefusedResponse) -> Self {
+        Self::IndexRefusedResponse(value)
+    }
+}
 impl Serialize for CreateIndexResponse422 {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -40918,6 +42481,21 @@ pub struct ValidationError {
 pub enum ValidationErrorLocItemUnion {
     String(String),
     Integer(i64),
+}
+impl From<String> for ValidationErrorLocItemUnion {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ValidationErrorLocItemUnion {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<i64> for ValidationErrorLocItemUnion {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct CreateFileResponse {
@@ -41763,10 +43341,10 @@ pub struct CreateBatchJobRequest {
     pub endpoint: ApiEndpoint,
     /**A list of `.jsonl` files for batch inference.
 Each line must be a JSON object with a `body` field containing the request payload:
-```ignorejson
+```json
 {"custom_id": "0", "body": {"max_tokens": 100, "messages": [{"role": "user", "content": "What is the best French cheese?"}]}}
 {"custom_id": "1", "body": {"max_tokens": 100, "messages": [{"role": "user", "content": "What is the best French wine?"}]}}
-```ignore*/
+```*/
     #[serde(
         skip_serializing_if = "Option::is_none",
         default,
@@ -42236,6 +43814,41 @@ pub enum CreateAgentRequestToolsItemUnion {
     CustomConnector(CustomConnector),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<FunctionTool> for CreateAgentRequestToolsItemUnion {
+    fn from(value: FunctionTool) -> Self {
+        Self::FunctionTool(value)
+    }
+}
+impl From<WebSearchTool> for CreateAgentRequestToolsItemUnion {
+    fn from(value: WebSearchTool) -> Self {
+        Self::WebSearchTool(value)
+    }
+}
+impl From<WebSearchPremiumTool> for CreateAgentRequestToolsItemUnion {
+    fn from(value: WebSearchPremiumTool) -> Self {
+        Self::WebSearchPremiumTool(value)
+    }
+}
+impl From<CodeInterpreterTool> for CreateAgentRequestToolsItemUnion {
+    fn from(value: CodeInterpreterTool) -> Self {
+        Self::CodeInterpreterTool(value)
+    }
+}
+impl From<ImageGenerationTool> for CreateAgentRequestToolsItemUnion {
+    fn from(value: ImageGenerationTool) -> Self {
+        Self::ImageGenerationTool(value)
+    }
+}
+impl From<DocumentLibraryTool> for CreateAgentRequestToolsItemUnion {
+    fn from(value: DocumentLibraryTool) -> Self {
+        Self::DocumentLibraryTool(value)
+    }
+}
+impl From<CustomConnector> for CreateAgentRequestToolsItemUnion {
+    fn from(value: CustomConnector) -> Self {
+        Self::CustomConnector(value)
+    }
 }
 impl serde::Serialize for CreateAgentRequestToolsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -43084,6 +44697,21 @@ pub enum ResponsesTextConfigFormat {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<ResponsesFormatText> for ResponsesTextConfigFormat {
+    fn from(value: ResponsesFormatText) -> Self {
+        Self::SFormatText(value)
+    }
+}
+impl From<ResponsesFormatTextJSONSchemaConfig> for ResponsesTextConfigFormat {
+    fn from(value: ResponsesFormatTextJSONSchemaConfig) -> Self {
+        Self::SFormatTextJSONSchemaConfig(value)
+    }
+}
+impl From<ResponsesFormatJSONObject> for ResponsesTextConfigFormat {
+    fn from(value: ResponsesFormatJSONObject) -> Self {
+        Self::SFormatJSONObject(value)
+    }
+}
 impl serde::Serialize for ResponsesTextConfigFormat {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -43501,6 +45129,16 @@ pub enum CountResponseInputTokensRequestToolsItemUnion {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<ResponsesFunctionTool> for CountResponseInputTokensRequestToolsItemUnion {
+    fn from(value: ResponsesFunctionTool) -> Self {
+        Self::SFunctionTool(value)
+    }
+}
+impl From<ResponsesNamespaceTool> for CountResponseInputTokensRequestToolsItemUnion {
+    fn from(value: ResponsesNamespaceTool) -> Self {
+        Self::SNamespaceTool(value)
+    }
+}
 impl serde::Serialize for CountResponseInputTokensRequestToolsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -43689,6 +45327,16 @@ pub enum ResponsesNamespaceToolToolsItemUnion {
     SCustomTool(ResponsesCustomTool),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<ResponsesToolFunction> for ResponsesNamespaceToolToolsItemUnion {
+    fn from(value: ResponsesToolFunction) -> Self {
+        Self::SToolFunction(value)
+    }
+}
+impl From<ResponsesCustomTool> for ResponsesNamespaceToolToolsItemUnion {
+    fn from(value: ResponsesCustomTool) -> Self {
+        Self::SCustomTool(value)
+    }
 }
 impl serde::Serialize for ResponsesNamespaceToolToolsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -44033,6 +45681,16 @@ pub enum ResponsesCustomToolFormat {
     SGrammar(ResponsesGrammar),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<ResponsesText> for ResponsesCustomToolFormat {
+    fn from(value: ResponsesText) -> Self {
+        Self::SText(value)
+    }
+}
+impl From<ResponsesGrammar> for ResponsesCustomToolFormat {
+    fn from(value: ResponsesGrammar) -> Self {
+        Self::SGrammar(value)
+    }
 }
 impl serde::Serialize for ResponsesCustomToolFormat {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -44480,6 +46138,21 @@ pub enum CountResponseInputTokensRequestToolChoice {
     String(String),
     ResponsesToolChoiceFunction(ResponsesToolChoiceFunction),
 }
+impl From<String> for CountResponseInputTokensRequestToolChoice {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for CountResponseInputTokensRequestToolChoice {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<ResponsesToolChoiceFunction> for CountResponseInputTokensRequestToolChoice {
+    fn from(value: ResponsesToolChoiceFunction) -> Self {
+        Self::ResponsesToolChoiceFunction(value)
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct ResponsesToolChoiceFunction {
     pub name: String,
@@ -44519,6 +46192,37 @@ pub enum CountResponseInputTokensRequestInputItemUnion {
     ResponsesFunctionToolCall(ResponsesFunctionToolCall),
     ResponsesFunctionCallOutput(ResponsesFunctionCallOutput),
     ResponsesReasoning(ResponsesReasoningItem),
+}
+impl From<ResponsesEasyInputMessage> for CountResponseInputTokensRequestInputItemUnion {
+    fn from(value: ResponsesEasyInputMessage) -> Self {
+        Self::ResponsesEasyInputMessage(value)
+    }
+}
+impl From<ResponsesMessage> for CountResponseInputTokensRequestInputItemUnion {
+    fn from(value: ResponsesMessage) -> Self {
+        Self::ResponsesMessage(value)
+    }
+}
+impl From<ResponsesOutputMessage> for CountResponseInputTokensRequestInputItemUnion {
+    fn from(value: ResponsesOutputMessage) -> Self {
+        Self::ResponsesOutputMessage(value)
+    }
+}
+impl From<ResponsesFunctionToolCall> for CountResponseInputTokensRequestInputItemUnion {
+    fn from(value: ResponsesFunctionToolCall) -> Self {
+        Self::ResponsesFunctionToolCall(value)
+    }
+}
+impl From<ResponsesFunctionCallOutput>
+for CountResponseInputTokensRequestInputItemUnion {
+    fn from(value: ResponsesFunctionCallOutput) -> Self {
+        Self::ResponsesFunctionCallOutput(value)
+    }
+}
+impl From<ResponsesReasoningItem> for CountResponseInputTokensRequestInputItemUnion {
+    fn from(value: ResponsesReasoningItem) -> Self {
+        Self::ResponsesReasoning(value)
+    }
 }
 impl Serialize for CountResponseInputTokensRequestInputItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -45083,6 +46787,16 @@ pub enum ResponsesOutputMessageContentItemUnion {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<ResponsesOutputText> for ResponsesOutputMessageContentItemUnion {
+    fn from(value: ResponsesOutputText) -> Self {
+        Self::SOutputText(value)
+    }
+}
+impl From<ResponsesOutputRefusal> for ResponsesOutputMessageContentItemUnion {
+    fn from(value: ResponsesOutputRefusal) -> Self {
+        Self::SOutputRefusal(value)
+    }
+}
 impl serde::Serialize for ResponsesOutputMessageContentItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -45297,6 +47011,27 @@ pub enum ResponsesOutputTextAnnotationsItemUnion {
     SAnnotationFilePath(ResponsesAnnotationFilePath),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<ResponsesAnnotationFileCitation> for ResponsesOutputTextAnnotationsItemUnion {
+    fn from(value: ResponsesAnnotationFileCitation) -> Self {
+        Self::SAnnotationFileCitation(value)
+    }
+}
+impl From<ResponsesAnnotationURLCitation> for ResponsesOutputTextAnnotationsItemUnion {
+    fn from(value: ResponsesAnnotationURLCitation) -> Self {
+        Self::SAnnotationURLCitation(value)
+    }
+}
+impl From<ResponsesAnnotationContainerFileCitation>
+for ResponsesOutputTextAnnotationsItemUnion {
+    fn from(value: ResponsesAnnotationContainerFileCitation) -> Self {
+        Self::SAnnotationContainerFileCitation(value)
+    }
+}
+impl From<ResponsesAnnotationFilePath> for ResponsesOutputTextAnnotationsItemUnion {
+    fn from(value: ResponsesAnnotationFilePath) -> Self {
+        Self::SAnnotationFilePath(value)
+    }
 }
 impl serde::Serialize for ResponsesOutputTextAnnotationsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -45877,6 +47612,21 @@ pub enum ResponsesMessageContentItemUnion {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<ResponsesInputText> for ResponsesMessageContentItemUnion {
+    fn from(value: ResponsesInputText) -> Self {
+        Self::SInputText(value)
+    }
+}
+impl From<ResponsesInputImage> for ResponsesMessageContentItemUnion {
+    fn from(value: ResponsesInputImage) -> Self {
+        Self::SInputImage(value)
+    }
+}
+impl From<ResponsesInputFile> for ResponsesMessageContentItemUnion {
+    fn from(value: ResponsesInputFile) -> Self {
+        Self::SInputFile(value)
+    }
+}
 impl serde::Serialize for ResponsesMessageContentItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -46198,6 +47948,16 @@ pub enum ResponsesFunctionToolCallCaller {
     SCallerProgram(ResponsesCallerProgram),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<ResponsesCallerDirect> for ResponsesFunctionToolCallCaller {
+    fn from(value: ResponsesCallerDirect) -> Self {
+        Self::SCallerDirect(value)
+    }
+}
+impl From<ResponsesCallerProgram> for ResponsesFunctionToolCallCaller {
+    fn from(value: ResponsesCallerProgram) -> Self {
+        Self::SCallerProgram(value)
+    }
 }
 impl serde::Serialize for ResponsesFunctionToolCallCaller {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -46530,6 +48290,21 @@ pub enum ResponsesFunctionCallOutputOutputItemUnion {
     SInputFileContent(ResponsesInputFileContent),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<ResponsesInputTextContent> for ResponsesFunctionCallOutputOutputItemUnion {
+    fn from(value: ResponsesInputTextContent) -> Self {
+        Self::SInputTextContent(value)
+    }
+}
+impl From<ResponsesInputImageContent> for ResponsesFunctionCallOutputOutputItemUnion {
+    fn from(value: ResponsesInputImageContent) -> Self {
+        Self::SInputImageContent(value)
+    }
+}
+impl From<ResponsesInputFileContent> for ResponsesFunctionCallOutputOutputItemUnion {
+    fn from(value: ResponsesInputFileContent) -> Self {
+        Self::SInputFileContent(value)
+    }
 }
 impl serde::Serialize for ResponsesFunctionCallOutputOutputItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -47003,6 +48778,21 @@ pub enum ResponsesFunctionCallOutputOutput {
     String(String),
     ResponsesFunctionCallOutputOutputArray(ResponsesFunctionCallOutputOutputArray),
 }
+impl From<String> for ResponsesFunctionCallOutputOutput {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ResponsesFunctionCallOutputOutput {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<ResponsesFunctionCallOutputOutputArray> for ResponsesFunctionCallOutputOutput {
+    fn from(value: ResponsesFunctionCallOutputOutputArray) -> Self {
+        Self::ResponsesFunctionCallOutputOutputArray(value)
+    }
+}
 ///Array variant in union
 pub type ResponsesFunctionCallOutputOutputArray = Vec<
     ResponsesFunctionCallOutputOutputItemUnion,
@@ -47013,6 +48803,18 @@ pub enum ResponsesFunctionCallOutputCaller {
     SFunctionCallOutputCallerProgram(ResponsesFunctionCallOutputCallerProgram),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<ResponsesFunctionCallOutputCallerDirect>
+for ResponsesFunctionCallOutputCaller {
+    fn from(value: ResponsesFunctionCallOutputCallerDirect) -> Self {
+        Self::SFunctionCallOutputCallerDirect(value)
+    }
+}
+impl From<ResponsesFunctionCallOutputCallerProgram>
+for ResponsesFunctionCallOutputCaller {
+    fn from(value: ResponsesFunctionCallOutputCallerProgram) -> Self {
+        Self::SFunctionCallOutputCallerProgram(value)
+    }
 }
 impl serde::Serialize for ResponsesFunctionCallOutputCaller {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -47382,6 +49184,21 @@ pub enum ResponsesEasyInputMessageContentItemUnion {
     SInputFile(ResponsesInputFile),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<ResponsesInputText> for ResponsesEasyInputMessageContentItemUnion {
+    fn from(value: ResponsesInputText) -> Self {
+        Self::SInputText(value)
+    }
+}
+impl From<ResponsesInputImage> for ResponsesEasyInputMessageContentItemUnion {
+    fn from(value: ResponsesInputImage) -> Self {
+        Self::SInputImage(value)
+    }
+}
+impl From<ResponsesInputFile> for ResponsesEasyInputMessageContentItemUnion {
+    fn from(value: ResponsesInputFile) -> Self {
+        Self::SInputFile(value)
+    }
 }
 impl serde::Serialize for ResponsesEasyInputMessageContentItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -47931,6 +49748,21 @@ pub enum ResponsesEasyInputMessageContent {
     String(String),
     ResponsesEasyInputMessageContentArray(ResponsesEasyInputMessageContentArray),
 }
+impl From<String> for ResponsesEasyInputMessageContent {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ResponsesEasyInputMessageContent {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<ResponsesEasyInputMessageContentArray> for ResponsesEasyInputMessageContent {
+    fn from(value: ResponsesEasyInputMessageContentArray) -> Self {
+        Self::ResponsesEasyInputMessageContentArray(value)
+    }
+}
 ///Array variant in union
 pub type ResponsesEasyInputMessageContentArray = Vec<
     ResponsesEasyInputMessageContentItemUnion,
@@ -47940,6 +49772,22 @@ pub type ResponsesEasyInputMessageContentArray = Vec<
 pub enum CountResponseInputTokensRequestInput {
     String(String),
     CountResponseInputTokensRequestInputArray(CountResponseInputTokensRequestInputArray),
+}
+impl From<String> for CountResponseInputTokensRequestInput {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for CountResponseInputTokensRequestInput {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<CountResponseInputTokensRequestInputArray>
+for CountResponseInputTokensRequestInput {
+    fn from(value: CountResponseInputTokensRequestInputArray) -> Self {
+        Self::CountResponseInputTokensRequestInputArray(value)
+    }
 }
 ///Array variant in union
 pub type CountResponseInputTokensRequestInputArray = Vec<
@@ -48724,6 +50572,21 @@ pub enum RestartConversationRequestAgentVersion {
     String(String),
     Integer(i64),
 }
+impl From<String> for RestartConversationRequestAgentVersion {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for RestartConversationRequestAgentVersion {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<i64> for RestartConversationRequestAgentVersion {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
 ///The response after appending new entries to the conversation.
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct ConversationResponse {
@@ -48747,6 +50610,26 @@ pub enum ConversationResponseOutputsItemUnion {
     AgentHandoffEntry(AgentHandoffEntry),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<MessageOutputEntry> for ConversationResponseOutputsItemUnion {
+    fn from(value: MessageOutputEntry) -> Self {
+        Self::MessageOutputEntry(value)
+    }
+}
+impl From<ToolExecutionEntry> for ConversationResponseOutputsItemUnion {
+    fn from(value: ToolExecutionEntry) -> Self {
+        Self::ToolExecutionEntry(value)
+    }
+}
+impl From<FunctionCallEntry> for ConversationResponseOutputsItemUnion {
+    fn from(value: FunctionCallEntry) -> Self {
+        Self::FunctionCallEntry(value)
+    }
+}
+impl From<AgentHandoffEntry> for ConversationResponseOutputsItemUnion {
+    fn from(value: AgentHandoffEntry) -> Self {
+        Self::AgentHandoffEntry(value)
+    }
 }
 impl serde::Serialize for ConversationResponseOutputsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -49516,6 +51399,41 @@ pub enum ConversationRequestBaseToolsItemUnion {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<FunctionTool> for ConversationRequestBaseToolsItemUnion {
+    fn from(value: FunctionTool) -> Self {
+        Self::FunctionTool(value)
+    }
+}
+impl From<WebSearchTool> for ConversationRequestBaseToolsItemUnion {
+    fn from(value: WebSearchTool) -> Self {
+        Self::WebSearchTool(value)
+    }
+}
+impl From<WebSearchPremiumTool> for ConversationRequestBaseToolsItemUnion {
+    fn from(value: WebSearchPremiumTool) -> Self {
+        Self::WebSearchPremiumTool(value)
+    }
+}
+impl From<CodeInterpreterTool> for ConversationRequestBaseToolsItemUnion {
+    fn from(value: CodeInterpreterTool) -> Self {
+        Self::CodeInterpreterTool(value)
+    }
+}
+impl From<ImageGenerationTool> for ConversationRequestBaseToolsItemUnion {
+    fn from(value: ImageGenerationTool) -> Self {
+        Self::ImageGenerationTool(value)
+    }
+}
+impl From<DocumentLibraryTool> for ConversationRequestBaseToolsItemUnion {
+    fn from(value: DocumentLibraryTool) -> Self {
+        Self::DocumentLibraryTool(value)
+    }
+}
+impl From<CustomConnector> for ConversationRequestBaseToolsItemUnion {
+    fn from(value: CustomConnector) -> Self {
+        Self::CustomConnector(value)
+    }
+}
 impl serde::Serialize for ConversationRequestBaseToolsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -50114,6 +52032,21 @@ pub enum ConversationRequestBaseAgentVersion {
     String(String),
     Integer(i64),
 }
+impl From<String> for ConversationRequestBaseAgentVersion {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ConversationRequestBaseAgentVersion {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<i64> for ConversationRequestBaseAgentVersion {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
 ///Similar to the conversation history but only keep the messages
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct ConversationMessages {
@@ -50129,6 +52062,16 @@ pub enum MessageEntriesItemUnion {
     MessageOutputEntry(MessageOutputEntry),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<MessageInputEntry> for MessageEntriesItemUnion {
+    fn from(value: MessageInputEntry) -> Self {
+        Self::MessageInputEntry(value)
+    }
+}
+impl From<MessageOutputEntry> for MessageEntriesItemUnion {
+    fn from(value: MessageOutputEntry) -> Self {
+        Self::MessageOutputEntry(value)
+    }
 }
 impl serde::Serialize for MessageEntriesItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -50358,6 +52301,36 @@ pub enum ConversationHistoryEntriesItemUnion {
     AgentHandoffEntry(AgentHandoffEntry),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<MessageInputEntry> for ConversationHistoryEntriesItemUnion {
+    fn from(value: MessageInputEntry) -> Self {
+        Self::MessageInputEntry(value)
+    }
+}
+impl From<MessageOutputEntry> for ConversationHistoryEntriesItemUnion {
+    fn from(value: MessageOutputEntry) -> Self {
+        Self::MessageOutputEntry(value)
+    }
+}
+impl From<FunctionResultEntry> for ConversationHistoryEntriesItemUnion {
+    fn from(value: FunctionResultEntry) -> Self {
+        Self::FunctionResultEntry(value)
+    }
+}
+impl From<FunctionCallEntry> for ConversationHistoryEntriesItemUnion {
+    fn from(value: FunctionCallEntry) -> Self {
+        Self::FunctionCallEntry(value)
+    }
+}
+impl From<ToolExecutionEntry> for ConversationHistoryEntriesItemUnion {
+    fn from(value: ToolExecutionEntry) -> Self {
+        Self::ToolExecutionEntry(value)
+    }
+}
+impl From<AgentHandoffEntry> for ConversationHistoryEntriesItemUnion {
+    fn from(value: AgentHandoffEntry) -> Self {
+        Self::AgentHandoffEntry(value)
+    }
 }
 impl serde::Serialize for ConversationHistoryEntriesItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -50813,6 +52786,21 @@ pub enum ToolExecutionStartedEventName {
     BuiltInConnectors(BuiltInConnectors),
     String(String),
 }
+impl From<BuiltInConnectors> for ToolExecutionStartedEventName {
+    fn from(value: BuiltInConnectors) -> Self {
+        Self::BuiltInConnectors(value)
+    }
+}
+impl From<String> for ToolExecutionStartedEventName {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ToolExecutionStartedEventName {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct ToolExecutionDoneEvent {
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -50855,6 +52843,21 @@ pub enum ToolExecutionDoneEventName {
     BuiltInConnectors(BuiltInConnectors),
     String(String),
 }
+impl From<BuiltInConnectors> for ToolExecutionDoneEventName {
+    fn from(value: BuiltInConnectors) -> Self {
+        Self::BuiltInConnectors(value)
+    }
+}
+impl From<String> for ToolExecutionDoneEventName {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ToolExecutionDoneEventName {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct ToolExecutionDeltaEvent {
     pub arguments: String,
@@ -50895,6 +52898,21 @@ impl AsRef<str> for ToolExecutionDeltaEventType {
 pub enum ToolExecutionDeltaEventName {
     BuiltInConnectors(BuiltInConnectors),
     String(String),
+}
+impl From<BuiltInConnectors> for ToolExecutionDeltaEventName {
+    fn from(value: BuiltInConnectors) -> Self {
+        Self::BuiltInConnectors(value)
+    }
+}
+impl From<String> for ToolExecutionDeltaEventName {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ToolExecutionDeltaEventName {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
 }
 ///Server side events sent when streaming a conversation response.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -51170,6 +53188,21 @@ pub enum MessageOutputEventContent {
     String(String),
     OutputContentChunks(OutputContentChunks),
 }
+impl From<String> for MessageOutputEventContent {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for MessageOutputEventContent {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<OutputContentChunks> for MessageOutputEventContent {
+    fn from(value: OutputContentChunks) -> Self {
+        Self::OutputContentChunks(value)
+    }
+}
 #[derive(Debug, Clone)]
 pub enum OutputContentChunks {
     TextChunk(TextChunk),
@@ -51180,6 +53213,36 @@ pub enum OutputContentChunks {
     ToolReferenceChunk(ToolReferenceChunk),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<TextChunk> for OutputContentChunks {
+    fn from(value: TextChunk) -> Self {
+        Self::TextChunk(value)
+    }
+}
+impl From<ImageURLChunk> for OutputContentChunks {
+    fn from(value: ImageURLChunk) -> Self {
+        Self::ImageURLChunk(value)
+    }
+}
+impl From<ToolFileChunk> for OutputContentChunks {
+    fn from(value: ToolFileChunk) -> Self {
+        Self::ToolFileChunk(value)
+    }
+}
+impl From<DocumentURLChunk> for OutputContentChunks {
+    fn from(value: DocumentURLChunk) -> Self {
+        Self::DocumentURLChunk(value)
+    }
+}
+impl From<ThinkChunk> for OutputContentChunks {
+    fn from(value: ThinkChunk) -> Self {
+        Self::ThinkChunk(value)
+    }
+}
+impl From<ToolReferenceChunk> for OutputContentChunks {
+    fn from(value: ToolReferenceChunk) -> Self {
+        Self::ToolReferenceChunk(value)
+    }
 }
 impl serde::Serialize for OutputContentChunks {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -51690,6 +53753,56 @@ pub enum ConversationEventsData {
     AgentHandoffDone(AgentHandoffDoneEvent),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<ResponseStartedEvent> for ConversationEventsData {
+    fn from(value: ResponseStartedEvent) -> Self {
+        Self::Started(value)
+    }
+}
+impl From<ResponseDoneEvent> for ConversationEventsData {
+    fn from(value: ResponseDoneEvent) -> Self {
+        Self::Done(value)
+    }
+}
+impl From<ResponseErrorEvent> for ConversationEventsData {
+    fn from(value: ResponseErrorEvent) -> Self {
+        Self::Error(value)
+    }
+}
+impl From<ToolExecutionStartedEvent> for ConversationEventsData {
+    fn from(value: ToolExecutionStartedEvent) -> Self {
+        Self::ToolExecutionStarted(value)
+    }
+}
+impl From<ToolExecutionDeltaEvent> for ConversationEventsData {
+    fn from(value: ToolExecutionDeltaEvent) -> Self {
+        Self::ToolExecutionDelta(value)
+    }
+}
+impl From<ToolExecutionDoneEvent> for ConversationEventsData {
+    fn from(value: ToolExecutionDoneEvent) -> Self {
+        Self::ToolExecutionDone(value)
+    }
+}
+impl From<MessageOutputEvent> for ConversationEventsData {
+    fn from(value: MessageOutputEvent) -> Self {
+        Self::MessageOutput(value)
+    }
+}
+impl From<FunctionCallEvent> for ConversationEventsData {
+    fn from(value: FunctionCallEvent) -> Self {
+        Self::FunctionCall(value)
+    }
+}
+impl From<AgentHandoffStartedEvent> for ConversationEventsData {
+    fn from(value: AgentHandoffStartedEvent) -> Self {
+        Self::AgentHandoffStarted(value)
+    }
+}
+impl From<AgentHandoffDoneEvent> for ConversationEventsData {
+    fn from(value: AgentHandoffDoneEvent) -> Self {
+        Self::AgentHandoffDone(value)
+    }
 }
 impl serde::Serialize for ConversationEventsData {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -52615,6 +54728,16 @@ pub enum ConnectorUpdateV1Request {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<ConnectorMCPPublicUpdate> for ConnectorUpdateV1Request {
+    fn from(value: ConnectorMCPPublicUpdate) -> Self {
+        Self::ConnectorMCPPublicUpdate(value)
+    }
+}
+impl From<UpdateHTTPConnectorRequest> for ConnectorUpdateV1Request {
+    fn from(value: UpdateHTTPConnectorRequest) -> Self {
+        Self::UpdateHTTPConnectorRequest(value)
+    }
+}
 impl serde::Serialize for ConnectorUpdateV1Request {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -52865,6 +54988,17 @@ pub enum UpdateHTTPConnectorRequestAuthMethodsItemUnion {
     ArrayItemInlineVariant(ArrayItemInlineVariant),
     AuthenticationMethodCreateOrUpdateRequest(AuthenticationMethodCreateOrUpdateRequest),
 }
+impl From<ArrayItemInlineVariant> for UpdateHTTPConnectorRequestAuthMethodsItemUnion {
+    fn from(value: ArrayItemInlineVariant) -> Self {
+        Self::ArrayItemInlineVariant(value)
+    }
+}
+impl From<AuthenticationMethodCreateOrUpdateRequest>
+for UpdateHTTPConnectorRequestAuthMethodsItemUnion {
+    fn from(value: AuthenticationMethodCreateOrUpdateRequest) -> Self {
+        Self::AuthenticationMethodCreateOrUpdateRequest(value)
+    }
+}
 impl Serialize for UpdateHTTPConnectorRequestAuthMethodsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -53045,6 +55179,31 @@ pub enum ConnectorToolCallResponseContentItemUnion {
     EmbeddedResource(EmbeddedResource),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<TextContent> for ConnectorToolCallResponseContentItemUnion {
+    fn from(value: TextContent) -> Self {
+        Self::TextContent(value)
+    }
+}
+impl From<ImageContent> for ConnectorToolCallResponseContentItemUnion {
+    fn from(value: ImageContent) -> Self {
+        Self::ImageContent(value)
+    }
+}
+impl From<AudioContent> for ConnectorToolCallResponseContentItemUnion {
+    fn from(value: AudioContent) -> Self {
+        Self::AudioContent(value)
+    }
+}
+impl From<ResourceLink> for ConnectorToolCallResponseContentItemUnion {
+    fn from(value: ResourceLink) -> Self {
+        Self::ResourceLink(value)
+    }
+}
+impl From<EmbeddedResource> for ConnectorToolCallResponseContentItemUnion {
+    fn from(value: EmbeddedResource) -> Self {
+        Self::EmbeddedResource(value)
+    }
 }
 impl serde::Serialize for ConnectorToolCallResponseContentItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -53680,6 +55839,16 @@ pub enum EmbeddedResourceResource {
     TextResourceContents(TextResourceContents),
     BlobResourceContents(BlobResourceContents),
 }
+impl From<TextResourceContents> for EmbeddedResourceResource {
+    fn from(value: TextResourceContents) -> Self {
+        Self::TextResourceContents(value)
+    }
+}
+impl From<BlobResourceContents> for EmbeddedResourceResource {
+    fn from(value: BlobResourceContents) -> Self {
+        Self::BlobResourceContents(value)
+    }
+}
 impl Serialize for EmbeddedResourceResource {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -53985,6 +56154,17 @@ pub enum ConnectorMCPPublicUpdateAuthMethodsItemUnion {
     ArrayItemInlineVariant(ArrayItemInlineVariant),
     AuthenticationMethodCreateOrUpdateRequest(AuthenticationMethodCreateOrUpdateRequest),
 }
+impl From<ArrayItemInlineVariant> for ConnectorMCPPublicUpdateAuthMethodsItemUnion {
+    fn from(value: ArrayItemInlineVariant) -> Self {
+        Self::ArrayItemInlineVariant(value)
+    }
+}
+impl From<AuthenticationMethodCreateOrUpdateRequest>
+for ConnectorMCPPublicUpdateAuthMethodsItemUnion {
+    fn from(value: AuthenticationMethodCreateOrUpdateRequest) -> Self {
+        Self::AuthenticationMethodCreateOrUpdateRequest(value)
+    }
+}
 impl Serialize for ConnectorMCPPublicUpdateAuthMethodsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -54141,6 +56321,16 @@ impl<'de> Deserialize<'de> for ConnectorMCPPublicUpdateAuthMethodsItemUnion {
 pub enum ConnectorListToolsV1Response {
     MCPToolArray(MCPToolArray),
     ConnectorListToolsV1ResponseItemArray(ConnectorListToolsV1ResponseItemArray),
+}
+impl From<MCPToolArray> for ConnectorListToolsV1Response {
+    fn from(value: MCPToolArray) -> Self {
+        Self::MCPToolArray(value)
+    }
+}
+impl From<ConnectorListToolsV1ResponseItemArray> for ConnectorListToolsV1Response {
+    fn from(value: ConnectorListToolsV1ResponseItemArray) -> Self {
+        Self::ConnectorListToolsV1ResponseItemArray(value)
+    }
 }
 ///Array variant in union
 pub type ConnectorListToolsV1ResponseItemArray = Vec<ConnectorListToolsV1ResponseItem>;
@@ -54322,6 +56512,16 @@ pub enum ConnectorCreateV1Request {
     CreateHTTPConnectorRequest(CreateHTTPConnectorRequest),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<CreateConnectorRequest> for ConnectorCreateV1Request {
+    fn from(value: CreateConnectorRequest) -> Self {
+        Self::CreateConnectorRequest(value)
+    }
+}
+impl From<CreateHTTPConnectorRequest> for ConnectorCreateV1Request {
+    fn from(value: CreateHTTPConnectorRequest) -> Self {
+        Self::CreateHTTPConnectorRequest(value)
+    }
 }
 impl serde::Serialize for ConnectorCreateV1Request {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -54605,6 +56805,21 @@ pub enum CreateHTTPConnectorRequestAuthMethodsItemUnion {
     OAuth2AuthMethod(OAuth2AuthMethod),
     BearerAuthMethod(BearerAuthMethod),
     NoneAuthMethod(NoneAuthMethod),
+}
+impl From<OAuth2AuthMethod> for CreateHTTPConnectorRequestAuthMethodsItemUnion {
+    fn from(value: OAuth2AuthMethod) -> Self {
+        Self::OAuth2AuthMethod(value)
+    }
+}
+impl From<BearerAuthMethod> for CreateHTTPConnectorRequestAuthMethodsItemUnion {
+    fn from(value: BearerAuthMethod) -> Self {
+        Self::BearerAuthMethod(value)
+    }
+}
+impl From<NoneAuthMethod> for CreateHTTPConnectorRequestAuthMethodsItemUnion {
+    fn from(value: NoneAuthMethod) -> Self {
+        Self::NoneAuthMethod(value)
+    }
 }
 impl Serialize for CreateHTTPConnectorRequestAuthMethodsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -55024,6 +57239,21 @@ pub enum CreateConnectorRequestAuthMethodsItemUnion {
     BearerAuthMethod(BearerAuthMethod),
     NoneAuthMethod(NoneAuthMethod),
 }
+impl From<OAuth2AuthMethod> for CreateConnectorRequestAuthMethodsItemUnion {
+    fn from(value: OAuth2AuthMethod) -> Self {
+        Self::OAuth2AuthMethod(value)
+    }
+}
+impl From<BearerAuthMethod> for CreateConnectorRequestAuthMethodsItemUnion {
+    fn from(value: BearerAuthMethod) -> Self {
+        Self::BearerAuthMethod(value)
+    }
+}
+impl From<NoneAuthMethod> for CreateConnectorRequestAuthMethodsItemUnion {
+    fn from(value: NoneAuthMethod) -> Self {
+        Self::NoneAuthMethod(value)
+    }
+}
 impl Serialize for CreateConnectorRequestAuthMethodsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -55297,6 +57527,16 @@ pub enum Connector {
     HTTPConnector(HTTPConnector),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<MCPConnector> for Connector {
+    fn from(value: MCPConnector) -> Self {
+        Self::MCPConnector(value)
+    }
+}
+impl From<HTTPConnector> for Connector {
+    fn from(value: HTTPConnector) -> Self {
+        Self::HTTPConnector(value)
+    }
 }
 impl serde::Serialize for Connector {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -56156,6 +58396,21 @@ pub enum MCPServerCardTools {
     String(String),
     MCPServerCardToolArray(MCPServerCardToolArray),
 }
+impl From<String> for MCPServerCardTools {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for MCPServerCardTools {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<MCPServerCardToolArray> for MCPServerCardTools {
+    fn from(value: MCPServerCardToolArray) -> Self {
+        Self::MCPServerCardToolArray(value)
+    }
+}
 ///Array variant in union
 pub type MCPServerCardToolArray = Vec<MCPServerCardTool>;
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -56575,11 +58830,41 @@ pub enum MCPServerCardResources {
     String(String),
     MCPResourceArray(MCPResourceArray),
 }
+impl From<String> for MCPServerCardResources {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for MCPServerCardResources {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<MCPResourceArray> for MCPServerCardResources {
+    fn from(value: MCPResourceArray) -> Self {
+        Self::MCPResourceArray(value)
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(untagged)]
 pub enum MCPServerCardPrompts {
     String(String),
     MCPPromptArray(MCPPromptArray),
+}
+impl From<String> for MCPServerCardPrompts {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for MCPServerCardPrompts {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<MCPPromptArray> for MCPServerCardPrompts {
+    fn from(value: MCPPromptArray) -> Self {
+        Self::MCPPromptArray(value)
+    }
 }
 /**Typed _meta for MCP server cards.
 
@@ -57047,6 +59332,16 @@ pub enum OpenApiSpecSource {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<OpenApiUrlSource> for OpenApiSpecSource {
+    fn from(value: OpenApiUrlSource) -> Self {
+        Self::OpenApiUrlSource(value)
+    }
+}
+impl From<OpenApiFileSource> for OpenApiSpecSource {
+    fn from(value: OpenApiFileSource) -> Self {
+        Self::OpenApiFileSource(value)
+    }
+}
 impl serde::Serialize for OpenApiSpecSource {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -57390,6 +59685,22 @@ pub enum ToolExecutionConfigurationSkipConfirmation {
     LogicalExpression(Box<LogicalExpression>),
     ToolProperties(ToolProperties),
 }
+impl From<ToolExecutionConfigurationSkipConfirmationStringArray>
+for ToolExecutionConfigurationSkipConfirmation {
+    fn from(value: ToolExecutionConfigurationSkipConfirmationStringArray) -> Self {
+        Self::ToolExecutionConfigurationSkipConfirmationStringArray(value)
+    }
+}
+impl From<LogicalExpression> for ToolExecutionConfigurationSkipConfirmation {
+    fn from(value: LogicalExpression) -> Self {
+        Self::LogicalExpression(Box::new(value))
+    }
+}
+impl From<ToolProperties> for ToolExecutionConfigurationSkipConfirmation {
+    fn from(value: ToolProperties) -> Self {
+        Self::ToolProperties(value)
+    }
+}
 ///Array variant in union
 pub type ToolExecutionConfigurationSkipConfirmationStringArray = Vec<String>;
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -57400,6 +59711,22 @@ pub enum ToolExecutionConfigurationRequiresConfirmation {
     ),
     LogicalExpression(Box<LogicalExpression>),
     ToolProperties(ToolProperties),
+}
+impl From<ToolExecutionConfigurationRequiresConfirmationStringArray>
+for ToolExecutionConfigurationRequiresConfirmation {
+    fn from(value: ToolExecutionConfigurationRequiresConfirmationStringArray) -> Self {
+        Self::ToolExecutionConfigurationRequiresConfirmationStringArray(value)
+    }
+}
+impl From<LogicalExpression> for ToolExecutionConfigurationRequiresConfirmation {
+    fn from(value: LogicalExpression) -> Self {
+        Self::LogicalExpression(Box::new(value))
+    }
+}
+impl From<ToolProperties> for ToolExecutionConfigurationRequiresConfirmation {
+    fn from(value: ToolProperties) -> Self {
+        Self::ToolProperties(value)
+    }
 }
 ///Array variant in union
 pub type ToolExecutionConfigurationRequiresConfirmationStringArray = Vec<String>;
@@ -57462,6 +59789,21 @@ pub enum LogicalExpressionExpressionsItemUnion {
     ArrayItemStringArray(ArrayItemStringArray),
     LogicalExpression(Box<LogicalExpression>),
     ToolProperties(ToolProperties),
+}
+impl From<ArrayItemStringArray> for LogicalExpressionExpressionsItemUnion {
+    fn from(value: ArrayItemStringArray) -> Self {
+        Self::ArrayItemStringArray(value)
+    }
+}
+impl From<LogicalExpression> for LogicalExpressionExpressionsItemUnion {
+    fn from(value: LogicalExpression) -> Self {
+        Self::LogicalExpression(Box::new(value))
+    }
+}
+impl From<ToolProperties> for LogicalExpressionExpressionsItemUnion {
+    fn from(value: ToolProperties) -> Self {
+        Self::ToolProperties(value)
+    }
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct ToolProperties {
@@ -58378,6 +60720,21 @@ pub enum ClassificationRequestInput {
     String(String),
     ClassificationRequestInputStringArray(ClassificationRequestInputStringArray),
 }
+impl From<String> for ClassificationRequestInput {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ClassificationRequestInput {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<ClassificationRequestInputStringArray> for ClassificationRequestInput {
+    fn from(value: ClassificationRequestInputStringArray) -> Self {
+        Self::ClassificationRequestInputStringArray(value)
+    }
+}
 ///Array variant in union
 pub type ClassificationRequestInputStringArray = Vec<String>;
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -58394,6 +60751,26 @@ pub enum ChatModerationRequestInputItemUnion {
     ToolMessage(ToolMessage),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<SystemMessage> for ChatModerationRequestInputItemUnion {
+    fn from(value: SystemMessage) -> Self {
+        Self::SystemMessage(value)
+    }
+}
+impl From<UserMessage> for ChatModerationRequestInputItemUnion {
+    fn from(value: UserMessage) -> Self {
+        Self::UserMessage(value)
+    }
+}
+impl From<AssistantMessage> for ChatModerationRequestInputItemUnion {
+    fn from(value: AssistantMessage) -> Self {
+        Self::AssistantMessage(value)
+    }
+}
+impl From<ToolMessage> for ChatModerationRequestInputItemUnion {
+    fn from(value: ToolMessage) -> Self {
+        Self::ToolMessage(value)
+    }
 }
 impl serde::Serialize for ChatModerationRequestInputItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -58731,6 +61108,16 @@ impl<'de> serde::Deserialize<'de> for ChatModerationRequestInputItemUnion {
 pub enum ChatModerationRequestInput {
     ChatModerationRequestInputArray(ChatModerationRequestInputArray),
     ChatModerationRequestInputArrayInline(ChatModerationRequestInputArrayInline),
+}
+impl From<ChatModerationRequestInputArray> for ChatModerationRequestInput {
+    fn from(value: ChatModerationRequestInputArray) -> Self {
+        Self::ChatModerationRequestInputArray(value)
+    }
+}
+impl From<ChatModerationRequestInputArrayInline> for ChatModerationRequestInput {
+    fn from(value: ChatModerationRequestInputArrayInline) -> Self {
+        Self::ChatModerationRequestInputArrayInline(value)
+    }
 }
 ///Array variant in union
 pub type ChatModerationRequestInputArrayInline = Vec<
@@ -59543,6 +61930,26 @@ pub enum ChatCompletionRequestToolsItemUnion {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<Tool> for ChatCompletionRequestToolsItemUnion {
+    fn from(value: Tool) -> Self {
+        Self::Tool(value)
+    }
+}
+impl From<ImageGenerationTool> for ChatCompletionRequestToolsItemUnion {
+    fn from(value: ImageGenerationTool) -> Self {
+        Self::ImageGenerationTool(value)
+    }
+}
+impl From<DocumentLibraryTool> for ChatCompletionRequestToolsItemUnion {
+    fn from(value: DocumentLibraryTool) -> Self {
+        Self::DocumentLibraryTool(value)
+    }
+}
+impl From<CustomConnector> for ChatCompletionRequestToolsItemUnion {
+    fn from(value: CustomConnector) -> Self {
+        Self::CustomConnector(value)
+    }
+}
 impl serde::Serialize for ChatCompletionRequestToolsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -59877,12 +62284,37 @@ pub enum ChatCompletionRequestToolChoice {
     ToolChoiceEnum(ToolChoiceEnum),
     NamedToolChoice(NamedToolChoice),
 }
+impl From<ToolChoiceEnum> for ChatCompletionRequestToolChoice {
+    fn from(value: ToolChoiceEnum) -> Self {
+        Self::ToolChoiceEnum(value)
+    }
+}
+impl From<NamedToolChoice> for ChatCompletionRequestToolChoice {
+    fn from(value: NamedToolChoice) -> Self {
+        Self::NamedToolChoice(value)
+    }
+}
 ///Stop generation if this token is detected. Or if one of these tokens is detected when providing an array
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(untagged)]
 pub enum ChatCompletionRequestStop {
     String(String),
     ChatCompletionRequestStopStringArray(ChatCompletionRequestStopStringArray),
+}
+impl From<String> for ChatCompletionRequestStop {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ChatCompletionRequestStop {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<ChatCompletionRequestStopStringArray> for ChatCompletionRequestStop {
+    fn from(value: ChatCompletionRequestStopStringArray) -> Self {
+        Self::ChatCompletionRequestStopStringArray(value)
+    }
 }
 ///Array variant in union
 pub type ChatCompletionRequestStopStringArray = Vec<String>;
@@ -59900,6 +62332,26 @@ pub enum ChatCompletionRequestMessagesItemUnion {
     ToolMessage(ToolMessage),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<SystemMessage> for ChatCompletionRequestMessagesItemUnion {
+    fn from(value: SystemMessage) -> Self {
+        Self::SystemMessage(value)
+    }
+}
+impl From<UserMessage> for ChatCompletionRequestMessagesItemUnion {
+    fn from(value: UserMessage) -> Self {
+        Self::UserMessage(value)
+    }
+}
+impl From<AssistantMessage> for ChatCompletionRequestMessagesItemUnion {
+    fn from(value: AssistantMessage) -> Self {
+        Self::AssistantMessage(value)
+    }
+}
+impl From<ToolMessage> for ChatCompletionRequestMessagesItemUnion {
+    fn from(value: ToolMessage) -> Self {
+        Self::ToolMessage(value)
+    }
 }
 impl serde::Serialize for ChatCompletionRequestMessagesItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -60304,6 +62756,21 @@ pub enum DeltaMessageContent {
     String(String),
     ContentChunkArrayInline(ContentChunkArrayInline),
 }
+impl From<String> for DeltaMessageContent {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for DeltaMessageContent {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<ContentChunkArrayInline> for DeltaMessageContent {
+    fn from(value: ContentChunkArrayInline) -> Self {
+        Self::ContentChunkArrayInline(value)
+    }
+}
 ///Array variant in union
 pub type ContentChunkArrayInline = Vec<ContentChunk>;
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -60399,6 +62866,16 @@ pub enum ChatClassificationRequestInputs {
     InstructRequest(InstructRequest),
     InstructRequestArray(InstructRequestArray),
 }
+impl From<InstructRequest> for ChatClassificationRequestInputs {
+    fn from(value: InstructRequest) -> Self {
+        Self::InstructRequest(value)
+    }
+}
+impl From<InstructRequestArray> for ChatClassificationRequestInputs {
+    fn from(value: InstructRequestArray) -> Self {
+        Self::InstructRequestArray(value)
+    }
+}
 ///Array variant in union
 pub type InstructRequestArray = Vec<InstructRequest>;
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -60414,6 +62891,26 @@ pub enum InstructRequestMessagesItemUnion {
     ToolMessage(ToolMessage),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<SystemMessage> for InstructRequestMessagesItemUnion {
+    fn from(value: SystemMessage) -> Self {
+        Self::SystemMessage(value)
+    }
+}
+impl From<UserMessage> for InstructRequestMessagesItemUnion {
+    fn from(value: UserMessage) -> Self {
+        Self::UserMessage(value)
+    }
+}
+impl From<AssistantMessage> for InstructRequestMessagesItemUnion {
+    fn from(value: AssistantMessage) -> Self {
+        Self::AssistantMessage(value)
+    }
+}
+impl From<ToolMessage> for InstructRequestMessagesItemUnion {
+    fn from(value: ToolMessage) -> Self {
+        Self::ToolMessage(value)
+    }
 }
 impl serde::Serialize for InstructRequestMessagesItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -61519,6 +64016,7 @@ pub struct CredentialsStatus {
 
 Status codes from the following RFCs are all observed:
 
+```text
     * RFC 7231: Hypertext Transfer Protocol (HTTP/1.1), obsoletes 2616
     * RFC 6585: Additional HTTP Status Codes
     * RFC 3229: Delta encoding in HTTP
@@ -61531,7 +64029,8 @@ Status codes from the following RFCs are all observed:
     * RFC 7540: Hypertext Transfer Protocol Version 2 (HTTP/2)
     * RFC 2324: Hyper Text Coffee Pot Control Protocol (HTCPCP/1.0)
     * RFC 8297: An HTTP Status Code for Indicating Hints
-    * RFC 8470: Using Early Data in HTTP*/
+    * RFC 8470: Using Early Data in HTTP
+```*/
 pub type HTTPStatus = i64;
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub enum CredentialsStatusErrorReason {
@@ -63858,13 +66357,13 @@ pub struct AudioTranscriptionRequestSpeakerReferences {
 }
 /**The File object (not file name) to be uploaded.
  To upload a file and specify a custom file name you should format your request as such:
- ```ignorebash
+ ```bash
  file=@path/to/your/file.jsonl;filename=custom_name.jsonl
- ```ignore
+ ```
  Otherwise, you can just keep the original file name:
- ```ignorebash
+ ```bash
  file=@path/to/your/file.jsonl
- ```ignore*/
+ ```*/
 pub type File = bytes::Bytes;
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 pub struct AudioTranscriptionCapabilities {
@@ -64003,6 +66502,36 @@ pub enum AudioSessionUpdateRequestToolsItemUnion {
     HangUpTool(HangUpTool),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<VoiceAgentWebSearchTool> for AudioSessionUpdateRequestToolsItemUnion {
+    fn from(value: VoiceAgentWebSearchTool) -> Self {
+        Self::VoiceAgentWebSearchTool(value)
+    }
+}
+impl From<VoiceAgentDocumentLibraryTool> for AudioSessionUpdateRequestToolsItemUnion {
+    fn from(value: VoiceAgentDocumentLibraryTool) -> Self {
+        Self::VoiceAgentDocumentLibraryTool(value)
+    }
+}
+impl From<VoiceAgentCustomConnector> for AudioSessionUpdateRequestToolsItemUnion {
+    fn from(value: VoiceAgentCustomConnector) -> Self {
+        Self::VoiceAgentCustomConnector(value)
+    }
+}
+impl From<VoiceAgentFunctionToolRequest> for AudioSessionUpdateRequestToolsItemUnion {
+    fn from(value: VoiceAgentFunctionToolRequest) -> Self {
+        Self::VoiceAgentFunctionToolRequest(value)
+    }
+}
+impl From<TransferCallTool> for AudioSessionUpdateRequestToolsItemUnion {
+    fn from(value: TransferCallTool) -> Self {
+        Self::TransferCallTool(value)
+    }
+}
+impl From<HangUpTool> for AudioSessionUpdateRequestToolsItemUnion {
+    fn from(value: HangUpTool) -> Self {
+        Self::HangUpTool(value)
+    }
 }
 impl serde::Serialize for AudioSessionUpdateRequestToolsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -64532,6 +67061,21 @@ pub enum AudioSessionResponseTranscriptsItemUnion {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<AudioUserTranscriptTurn> for AudioSessionResponseTranscriptsItemUnion {
+    fn from(value: AudioUserTranscriptTurn) -> Self {
+        Self::AudioUserTranscriptTurn(value)
+    }
+}
+impl From<AudioAssistantTranscriptTurn> for AudioSessionResponseTranscriptsItemUnion {
+    fn from(value: AudioAssistantTranscriptTurn) -> Self {
+        Self::AudioAssistantTranscriptTurn(value)
+    }
+}
+impl From<AudioToolTranscriptTurn> for AudioSessionResponseTranscriptsItemUnion {
+    fn from(value: AudioToolTranscriptTurn) -> Self {
+        Self::AudioToolTranscriptTurn(value)
+    }
+}
 impl serde::Serialize for AudioSessionResponseTranscriptsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -65030,6 +67574,36 @@ pub enum AudioSessionCreateRequestToolsItemUnion {
     HangUpTool(HangUpTool),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<VoiceAgentWebSearchTool> for AudioSessionCreateRequestToolsItemUnion {
+    fn from(value: VoiceAgentWebSearchTool) -> Self {
+        Self::VoiceAgentWebSearchTool(value)
+    }
+}
+impl From<VoiceAgentDocumentLibraryTool> for AudioSessionCreateRequestToolsItemUnion {
+    fn from(value: VoiceAgentDocumentLibraryTool) -> Self {
+        Self::VoiceAgentDocumentLibraryTool(value)
+    }
+}
+impl From<VoiceAgentCustomConnector> for AudioSessionCreateRequestToolsItemUnion {
+    fn from(value: VoiceAgentCustomConnector) -> Self {
+        Self::VoiceAgentCustomConnector(value)
+    }
+}
+impl From<VoiceAgentFunctionToolRequest> for AudioSessionCreateRequestToolsItemUnion {
+    fn from(value: VoiceAgentFunctionToolRequest) -> Self {
+        Self::VoiceAgentFunctionToolRequest(value)
+    }
+}
+impl From<TransferCallTool> for AudioSessionCreateRequestToolsItemUnion {
+    fn from(value: TransferCallTool) -> Self {
+        Self::TransferCallTool(value)
+    }
+}
+impl From<HangUpTool> for AudioSessionCreateRequestToolsItemUnion {
+    fn from(value: HangUpTool) -> Self {
+        Self::HangUpTool(value)
+    }
 }
 impl serde::Serialize for AudioSessionCreateRequestToolsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -65904,6 +68478,40 @@ pub enum AudioAgentConfigurationResponseConfigToolsItemUnion {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<VoiceAgentWebSearchTool>
+for AudioAgentConfigurationResponseConfigToolsItemUnion {
+    fn from(value: VoiceAgentWebSearchTool) -> Self {
+        Self::VoiceAgentWebSearchTool(value)
+    }
+}
+impl From<VoiceAgentDocumentLibraryTool>
+for AudioAgentConfigurationResponseConfigToolsItemUnion {
+    fn from(value: VoiceAgentDocumentLibraryTool) -> Self {
+        Self::VoiceAgentDocumentLibraryTool(value)
+    }
+}
+impl From<VoiceAgentCustomConnector>
+for AudioAgentConfigurationResponseConfigToolsItemUnion {
+    fn from(value: VoiceAgentCustomConnector) -> Self {
+        Self::VoiceAgentCustomConnector(value)
+    }
+}
+impl From<VoiceAgentFunctionTool>
+for AudioAgentConfigurationResponseConfigToolsItemUnion {
+    fn from(value: VoiceAgentFunctionTool) -> Self {
+        Self::VoiceAgentFunctionTool(value)
+    }
+}
+impl From<TransferCallTool> for AudioAgentConfigurationResponseConfigToolsItemUnion {
+    fn from(value: TransferCallTool) -> Self {
+        Self::TransferCallTool(value)
+    }
+}
+impl From<HangUpTool> for AudioAgentConfigurationResponseConfigToolsItemUnion {
+    fn from(value: HangUpTool) -> Self {
+        Self::HangUpTool(value)
+    }
+}
 impl serde::Serialize for AudioAgentConfigurationResponseConfigToolsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -66427,6 +69035,16 @@ pub enum VoiceAgentFunctionToolFillerInline {
     GeneratedToolFiller(GeneratedToolFiller),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<StaticToolFiller> for VoiceAgentFunctionToolFillerInline {
+    fn from(value: StaticToolFiller) -> Self {
+        Self::StaticToolFiller(value)
+    }
+}
+impl From<GeneratedToolFiller> for VoiceAgentFunctionToolFillerInline {
+    fn from(value: GeneratedToolFiller) -> Self {
+        Self::GeneratedToolFiller(value)
+    }
 }
 impl serde::Serialize for VoiceAgentFunctionToolFillerInline {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -67052,6 +69670,38 @@ pub enum AudioAgentConfigurationRequestToolsItemUnion {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<VoiceAgentWebSearchTool> for AudioAgentConfigurationRequestToolsItemUnion {
+    fn from(value: VoiceAgentWebSearchTool) -> Self {
+        Self::VoiceAgentWebSearchTool(value)
+    }
+}
+impl From<VoiceAgentDocumentLibraryTool>
+for AudioAgentConfigurationRequestToolsItemUnion {
+    fn from(value: VoiceAgentDocumentLibraryTool) -> Self {
+        Self::VoiceAgentDocumentLibraryTool(value)
+    }
+}
+impl From<VoiceAgentCustomConnector> for AudioAgentConfigurationRequestToolsItemUnion {
+    fn from(value: VoiceAgentCustomConnector) -> Self {
+        Self::VoiceAgentCustomConnector(value)
+    }
+}
+impl From<VoiceAgentFunctionToolRequest>
+for AudioAgentConfigurationRequestToolsItemUnion {
+    fn from(value: VoiceAgentFunctionToolRequest) -> Self {
+        Self::VoiceAgentFunctionToolRequest(value)
+    }
+}
+impl From<TransferCallTool> for AudioAgentConfigurationRequestToolsItemUnion {
+    fn from(value: TransferCallTool) -> Self {
+        Self::TransferCallTool(value)
+    }
+}
+impl From<HangUpTool> for AudioAgentConfigurationRequestToolsItemUnion {
+    fn from(value: HangUpTool) -> Self {
+        Self::HangUpTool(value)
+    }
+}
 impl serde::Serialize for AudioAgentConfigurationRequestToolsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -67575,6 +70225,16 @@ pub enum VoiceAgentWebSearchToolFillerInline {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<StaticToolFiller> for VoiceAgentWebSearchToolFillerInline {
+    fn from(value: StaticToolFiller) -> Self {
+        Self::StaticToolFiller(value)
+    }
+}
+impl From<GeneratedToolFiller> for VoiceAgentWebSearchToolFillerInline {
+    fn from(value: GeneratedToolFiller) -> Self {
+        Self::GeneratedToolFiller(value)
+    }
+}
 impl serde::Serialize for VoiceAgentWebSearchToolFillerInline {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -67813,6 +70473,16 @@ pub enum VoiceAgentFunctionToolRequestFillerInline {
     GeneratedToolFiller(GeneratedToolFiller),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<StaticToolFiller> for VoiceAgentFunctionToolRequestFillerInline {
+    fn from(value: StaticToolFiller) -> Self {
+        Self::StaticToolFiller(value)
+    }
+}
+impl From<GeneratedToolFiller> for VoiceAgentFunctionToolRequestFillerInline {
+    fn from(value: GeneratedToolFiller) -> Self {
+        Self::GeneratedToolFiller(value)
+    }
 }
 impl serde::Serialize for VoiceAgentFunctionToolRequestFillerInline {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -68072,6 +70742,16 @@ pub enum VoiceAgentDocumentLibraryToolFillerInline {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<StaticToolFiller> for VoiceAgentDocumentLibraryToolFillerInline {
+    fn from(value: StaticToolFiller) -> Self {
+        Self::StaticToolFiller(value)
+    }
+}
+impl From<GeneratedToolFiller> for VoiceAgentDocumentLibraryToolFillerInline {
+    fn from(value: GeneratedToolFiller) -> Self {
+        Self::GeneratedToolFiller(value)
+    }
+}
 impl serde::Serialize for VoiceAgentDocumentLibraryToolFillerInline {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -68318,6 +70998,16 @@ pub enum VoiceAgentCustomConnectorFillerInline {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<StaticToolFiller> for VoiceAgentCustomConnectorFillerInline {
+    fn from(value: StaticToolFiller) -> Self {
+        Self::StaticToolFiller(value)
+    }
+}
+impl From<GeneratedToolFiller> for VoiceAgentCustomConnectorFillerInline {
+    fn from(value: GeneratedToolFiller) -> Self {
+        Self::GeneratedToolFiller(value)
+    }
+}
 impl serde::Serialize for VoiceAgentCustomConnectorFillerInline {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -68515,6 +71205,16 @@ pub enum VoiceAgentCustomConnectorAuthorizationInline {
     APIKeyAuth(APIKeyAuth),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<OAuth2TokenAuth> for VoiceAgentCustomConnectorAuthorizationInline {
+    fn from(value: OAuth2TokenAuth) -> Self {
+        Self::OAuth2TokenAuth(value)
+    }
+}
+impl From<APIKeyAuth> for VoiceAgentCustomConnectorAuthorizationInline {
+    fn from(value: APIKeyAuth) -> Self {
+        Self::APIKeyAuth(value)
+    }
 }
 impl serde::Serialize for VoiceAgentCustomConnectorAuthorizationInline {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -68738,6 +71438,21 @@ pub enum TransferTargetDestination {
     AmazonConnectDestination(AmazonConnectDestination),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<PhoneDestination> for TransferTargetDestination {
+    fn from(value: PhoneDestination) -> Self {
+        Self::PhoneDestination(value)
+    }
+}
+impl From<SipDestination> for TransferTargetDestination {
+    fn from(value: SipDestination) -> Self {
+        Self::SipDestination(value)
+    }
+}
+impl From<AmazonConnectDestination> for TransferTargetDestination {
+    fn from(value: AmazonConnectDestination) -> Self {
+        Self::AmazonConnectDestination(value)
+    }
 }
 impl serde::Serialize for TransferTargetDestination {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -69090,6 +71805,16 @@ pub enum TransferCallToolFillerInline {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<StaticToolFiller> for TransferCallToolFillerInline {
+    fn from(value: StaticToolFiller) -> Self {
+        Self::StaticToolFiller(value)
+    }
+}
+impl From<GeneratedToolFiller> for TransferCallToolFillerInline {
+    fn from(value: GeneratedToolFiller) -> Self {
+        Self::GeneratedToolFiller(value)
+    }
+}
 impl serde::Serialize for TransferCallToolFillerInline {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -69321,6 +72046,16 @@ pub enum HangUpToolFillerInline {
     GeneratedToolFiller(GeneratedToolFiller),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<StaticToolFiller> for HangUpToolFillerInline {
+    fn from(value: StaticToolFiller) -> Self {
+        Self::StaticToolFiller(value)
+    }
+}
+impl From<GeneratedToolFiller> for HangUpToolFillerInline {
+    fn from(value: GeneratedToolFiller) -> Self {
+        Self::GeneratedToolFiller(value)
+    }
 }
 impl serde::Serialize for HangUpToolFillerInline {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -69625,6 +72360,21 @@ pub enum ArrayItemInlineVariant {
     BearerAuthMethod(BearerAuthMethod),
     NoneAuthMethod(NoneAuthMethod),
 }
+impl From<OAuth2AuthMethod> for ArrayItemInlineVariant {
+    fn from(value: OAuth2AuthMethod) -> Self {
+        Self::OAuth2AuthMethod(value)
+    }
+}
+impl From<BearerAuthMethod> for ArrayItemInlineVariant {
+    fn from(value: BearerAuthMethod) -> Self {
+        Self::BearerAuthMethod(value)
+    }
+}
+impl From<NoneAuthMethod> for ArrayItemInlineVariant {
+    fn from(value: NoneAuthMethod) -> Self {
+        Self::NoneAuthMethod(value)
+    }
+}
 impl Serialize for ArrayItemInlineVariant {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -69884,6 +72634,16 @@ pub enum OAuth2AuthMethod {
     OAuth2ClientCredentialsAuthMethod(OAuth2ClientCredentialsAuthMethod),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<OAuth2AuthorizationCodeAuthMethod> for OAuth2AuthMethod {
+    fn from(value: OAuth2AuthorizationCodeAuthMethod) -> Self {
+        Self::OAuth2AuthorizationCodeAuthMethod(value)
+    }
+}
+impl From<OAuth2ClientCredentialsAuthMethod> for OAuth2AuthMethod {
+    fn from(value: OAuth2ClientCredentialsAuthMethod) -> Self {
+        Self::OAuth2ClientCredentialsAuthMethod(value)
+    }
 }
 impl serde::Serialize for OAuth2AuthMethod {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -70741,6 +73501,21 @@ pub enum ConversationInputs {
     String(String),
     InputEntries(InputEntries),
 }
+impl From<String> for ConversationInputs {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ConversationInputs {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<InputEntries> for ConversationInputs {
+    fn from(value: InputEntries) -> Self {
+        Self::InputEntries(value)
+    }
+}
 pub type InputEntries = Vec<InputEntriesItemUnion>;
 #[derive(Debug, Clone)]
 pub enum InputEntriesItemUnion {
@@ -70752,6 +73527,36 @@ pub enum InputEntriesItemUnion {
     AgentHandoffEntry(AgentHandoffEntry),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<MessageInputEntry> for InputEntriesItemUnion {
+    fn from(value: MessageInputEntry) -> Self {
+        Self::MessageInputEntry(value)
+    }
+}
+impl From<MessageOutputEntry> for InputEntriesItemUnion {
+    fn from(value: MessageOutputEntry) -> Self {
+        Self::MessageOutputEntry(value)
+    }
+}
+impl From<FunctionResultEntry> for InputEntriesItemUnion {
+    fn from(value: FunctionResultEntry) -> Self {
+        Self::FunctionResultEntry(value)
+    }
+}
+impl From<FunctionCallEntry> for InputEntriesItemUnion {
+    fn from(value: FunctionCallEntry) -> Self {
+        Self::FunctionCallEntry(value)
+    }
+}
+impl From<ToolExecutionEntry> for InputEntriesItemUnion {
+    fn from(value: ToolExecutionEntry) -> Self {
+        Self::ToolExecutionEntry(value)
+    }
+}
+impl From<AgentHandoffEntry> for InputEntriesItemUnion {
+    fn from(value: AgentHandoffEntry) -> Self {
+        Self::AgentHandoffEntry(value)
+    }
 }
 impl serde::Serialize for InputEntriesItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -71240,6 +74045,21 @@ pub enum ToolExecutionEntryName {
     BuiltInConnectors(BuiltInConnectors),
     String(String),
 }
+impl From<BuiltInConnectors> for ToolExecutionEntryName {
+    fn from(value: BuiltInConnectors) -> Self {
+        Self::BuiltInConnectors(value)
+    }
+}
+impl From<String> for ToolExecutionEntryName {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ToolExecutionEntryName {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct MessageOutputEntry {
     #[serde(
@@ -71347,6 +74167,21 @@ pub enum MessageOutputEntryContent {
     String(String),
     MessageOutputContentChunks(MessageOutputContentChunks),
 }
+impl From<String> for MessageOutputEntryContent {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for MessageOutputEntryContent {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<MessageOutputContentChunks> for MessageOutputEntryContent {
+    fn from(value: MessageOutputContentChunks) -> Self {
+        Self::MessageOutputContentChunks(value)
+    }
+}
 pub type MessageOutputContentChunks = Vec<MessageOutputContentChunksItemUnion>;
 #[derive(Debug, Clone)]
 pub enum MessageOutputContentChunksItemUnion {
@@ -71358,6 +74193,36 @@ pub enum MessageOutputContentChunksItemUnion {
     ToolReferenceChunk(ToolReferenceChunk),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<TextChunk> for MessageOutputContentChunksItemUnion {
+    fn from(value: TextChunk) -> Self {
+        Self::TextChunk(value)
+    }
+}
+impl From<ImageURLChunk> for MessageOutputContentChunksItemUnion {
+    fn from(value: ImageURLChunk) -> Self {
+        Self::ImageURLChunk(value)
+    }
+}
+impl From<ToolFileChunk> for MessageOutputContentChunksItemUnion {
+    fn from(value: ToolFileChunk) -> Self {
+        Self::ToolFileChunk(value)
+    }
+}
+impl From<DocumentURLChunk> for MessageOutputContentChunksItemUnion {
+    fn from(value: DocumentURLChunk) -> Self {
+        Self::DocumentURLChunk(value)
+    }
+}
+impl From<ThinkChunk> for MessageOutputContentChunksItemUnion {
+    fn from(value: ThinkChunk) -> Self {
+        Self::ThinkChunk(value)
+    }
+}
+impl From<ToolReferenceChunk> for MessageOutputContentChunksItemUnion {
+    fn from(value: ToolReferenceChunk) -> Self {
+        Self::ToolReferenceChunk(value)
+    }
 }
 impl serde::Serialize for MessageOutputContentChunksItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -71871,6 +74736,21 @@ pub enum MessageInputEntryContent {
     String(String),
     MessageInputContentChunks(MessageInputContentChunks),
 }
+impl From<String> for MessageInputEntryContent {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for MessageInputEntryContent {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<MessageInputContentChunks> for MessageInputEntryContent {
+    fn from(value: MessageInputContentChunks) -> Self {
+        Self::MessageInputContentChunks(value)
+    }
+}
 pub type MessageInputContentChunks = Vec<MessageInputContentChunksItemUnion>;
 #[derive(Debug, Clone)]
 pub enum MessageInputContentChunksItemUnion {
@@ -71881,6 +74761,31 @@ pub enum MessageInputContentChunksItemUnion {
     ThinkChunk(ThinkChunk),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<TextChunk> for MessageInputContentChunksItemUnion {
+    fn from(value: TextChunk) -> Self {
+        Self::TextChunk(value)
+    }
+}
+impl From<ImageURLChunk> for MessageInputContentChunksItemUnion {
+    fn from(value: ImageURLChunk) -> Self {
+        Self::ImageURLChunk(value)
+    }
+}
+impl From<ToolFileChunk> for MessageInputContentChunksItemUnion {
+    fn from(value: ToolFileChunk) -> Self {
+        Self::ToolFileChunk(value)
+    }
+}
+impl From<DocumentURLChunk> for MessageInputContentChunksItemUnion {
+    fn from(value: DocumentURLChunk) -> Self {
+        Self::DocumentURLChunk(value)
+    }
+}
+impl From<ThinkChunk> for MessageInputContentChunksItemUnion {
+    fn from(value: ThinkChunk) -> Self {
+        Self::ThinkChunk(value)
+    }
 }
 impl serde::Serialize for MessageInputContentChunksItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -72262,6 +75167,21 @@ pub enum ToolFileChunkTool {
     BuiltInConnectors(BuiltInConnectors),
     String(String),
 }
+impl From<BuiltInConnectors> for ToolFileChunkTool {
+    fn from(value: BuiltInConnectors) -> Self {
+        Self::BuiltInConnectors(value)
+    }
+}
+impl From<String> for ToolFileChunkTool {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ToolFileChunkTool {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct FunctionResultEntry {
     #[serde(
@@ -72468,6 +75388,21 @@ pub enum FunctionCallEntryArguments {
     FunctionCallEntryArgumentsVariant(FunctionCallEntryArgumentsVariant),
     String(String),
 }
+impl From<FunctionCallEntryArgumentsVariant> for FunctionCallEntryArguments {
+    fn from(value: FunctionCallEntryArgumentsVariant) -> Self {
+        Self::FunctionCallEntryArgumentsVariant(value)
+    }
+}
+impl From<String> for FunctionCallEntryArguments {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for FunctionCallEntryArguments {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub enum AppendConversationRequestHandoffExecution {
     Client,
@@ -72628,6 +75563,41 @@ pub enum AndMatchesItemUnion {
     Not(Box<Not>),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<Equal> for AndMatchesItemUnion {
+    fn from(value: Equal) -> Self {
+        Self::Equal(value)
+    }
+}
+impl From<In> for AndMatchesItemUnion {
+    fn from(value: In) -> Self {
+        Self::In(value)
+    }
+}
+impl From<Contains> for AndMatchesItemUnion {
+    fn from(value: Contains) -> Self {
+        Self::Contains(value)
+    }
+}
+impl From<Range> for AndMatchesItemUnion {
+    fn from(value: Range) -> Self {
+        Self::Range(value)
+    }
+}
+impl From<And> for AndMatchesItemUnion {
+    fn from(value: And) -> Self {
+        Self::And(Box::new(value))
+    }
+}
+impl From<Or> for AndMatchesItemUnion {
+    fn from(value: Or) -> Self {
+        Self::Or(Box::new(value))
+    }
+}
+impl From<Not> for AndMatchesItemUnion {
+    fn from(value: Not) -> Self {
+        Self::Not(Box::new(value))
+    }
 }
 impl serde::Serialize for AndMatchesItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -73184,6 +76154,41 @@ pub enum OrMatchesItemUnion {
     Not(Box<Not>),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<Equal> for OrMatchesItemUnion {
+    fn from(value: Equal) -> Self {
+        Self::Equal(value)
+    }
+}
+impl From<In> for OrMatchesItemUnion {
+    fn from(value: In) -> Self {
+        Self::In(value)
+    }
+}
+impl From<Contains> for OrMatchesItemUnion {
+    fn from(value: Contains) -> Self {
+        Self::Contains(value)
+    }
+}
+impl From<Range> for OrMatchesItemUnion {
+    fn from(value: Range) -> Self {
+        Self::Range(value)
+    }
+}
+impl From<And> for OrMatchesItemUnion {
+    fn from(value: And) -> Self {
+        Self::And(Box::new(value))
+    }
+}
+impl From<Or> for OrMatchesItemUnion {
+    fn from(value: Or) -> Self {
+        Self::Or(Box::new(value))
+    }
+}
+impl From<Not> for OrMatchesItemUnion {
+    fn from(value: Not) -> Self {
+        Self::Not(Box::new(value))
+    }
 }
 impl serde::Serialize for OrMatchesItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -73755,12 +76760,42 @@ pub enum RangeLte {
     Number(f64),
     DateTime(jiff::Timestamp),
 }
+impl From<i64> for RangeLte {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
+impl From<f64> for RangeLte {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
+impl From<jiff::Timestamp> for RangeLte {
+    fn from(value: jiff::Timestamp) -> Self {
+        Self::DateTime(value)
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(untagged)]
 pub enum RangeLt {
     Integer(i64),
     Number(f64),
     DateTime(jiff::Timestamp),
+}
+impl From<i64> for RangeLt {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
+impl From<f64> for RangeLt {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
+impl From<jiff::Timestamp> for RangeLt {
+    fn from(value: jiff::Timestamp) -> Self {
+        Self::DateTime(value)
+    }
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(untagged)]
@@ -73769,12 +76804,42 @@ pub enum RangeGte {
     Number(f64),
     DateTime(jiff::Timestamp),
 }
+impl From<i64> for RangeGte {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
+impl From<f64> for RangeGte {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
+impl From<jiff::Timestamp> for RangeGte {
+    fn from(value: jiff::Timestamp) -> Self {
+        Self::DateTime(value)
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(untagged)]
 pub enum RangeGt {
     Integer(i64),
     Number(f64),
     DateTime(jiff::Timestamp),
+}
+impl From<i64> for RangeGt {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
+impl From<f64> for RangeGt {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
+impl From<jiff::Timestamp> for RangeGt {
+    fn from(value: jiff::Timestamp) -> Self {
+        Self::DateTime(value)
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Default)]
 pub enum NotType {
@@ -73810,6 +76875,41 @@ pub enum NotMatch {
     Not(Box<Not>),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<Equal> for NotMatch {
+    fn from(value: Equal) -> Self {
+        Self::Equal(value)
+    }
+}
+impl From<In> for NotMatch {
+    fn from(value: In) -> Self {
+        Self::In(value)
+    }
+}
+impl From<Contains> for NotMatch {
+    fn from(value: Contains) -> Self {
+        Self::Contains(value)
+    }
+}
+impl From<Range> for NotMatch {
+    fn from(value: Range) -> Self {
+        Self::Range(value)
+    }
+}
+impl From<And> for NotMatch {
+    fn from(value: And) -> Self {
+        Self::And(Box::new(value))
+    }
+}
+impl From<Or> for NotMatch {
+    fn from(value: Or) -> Self {
+        Self::Or(Box::new(value))
+    }
+}
+impl From<Not> for NotMatch {
+    fn from(value: Not) -> Self {
+        Self::Not(Box::new(value))
+    }
 }
 impl serde::Serialize for NotMatch {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -74335,6 +77435,36 @@ pub enum InValuesItemUnion {
     DateTime(jiff::Timestamp),
     String(String),
 }
+impl From<bool> for InValuesItemUnion {
+    fn from(value: bool) -> Self {
+        Self::Boolean(value)
+    }
+}
+impl From<i64> for InValuesItemUnion {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
+impl From<f64> for InValuesItemUnion {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
+impl From<jiff::Timestamp> for InValuesItemUnion {
+    fn from(value: jiff::Timestamp) -> Self {
+        Self::DateTime(value)
+    }
+}
+impl From<String> for InValuesItemUnion {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for InValuesItemUnion {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Default)]
 pub enum InType {
     #[default]
@@ -74374,6 +77504,36 @@ pub enum EqualValue {
     Number(f64),
     DateTime(jiff::Timestamp),
     String(String),
+}
+impl From<bool> for EqualValue {
+    fn from(value: bool) -> Self {
+        Self::Boolean(value)
+    }
+}
+impl From<i64> for EqualValue {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
+impl From<f64> for EqualValue {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
+impl From<jiff::Timestamp> for EqualValue {
+    fn from(value: jiff::Timestamp) -> Self {
+        Self::DateTime(value)
+    }
+}
+impl From<String> for EqualValue {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for EqualValue {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Default)]
 pub enum EqualType {
@@ -74415,6 +77575,31 @@ pub enum ContainsValuesItemUnion {
     Number(f64),
     DateTime(jiff::Timestamp),
     String(String),
+}
+impl From<i64> for ContainsValuesItemUnion {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
+impl From<f64> for ContainsValuesItemUnion {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
+impl From<jiff::Timestamp> for ContainsValuesItemUnion {
+    fn from(value: jiff::Timestamp) -> Self {
+        Self::DateTime(value)
+    }
+}
+impl From<String> for ContainsValuesItemUnion {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ContainsValuesItemUnion {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Default)]
 pub enum ContainsType {
@@ -74951,6 +78136,21 @@ pub enum AggregationRowMetricValue {
     Number(f64),
     Integer(i64),
     DateTime(jiff::Timestamp),
+}
+impl From<f64> for AggregationRowMetricValue {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
+    }
+}
+impl From<i64> for AggregationRowMetricValue {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
+impl From<jiff::Timestamp> for AggregationRowMetricValue {
+    fn from(value: jiff::Timestamp) -> Self {
+        Self::DateTime(value)
+    }
 }
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 pub struct AggregationRowDimensions {
@@ -75695,6 +78895,26 @@ pub enum AgentsCompletionRequestToolsItemUnion {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<Tool> for AgentsCompletionRequestToolsItemUnion {
+    fn from(value: Tool) -> Self {
+        Self::Tool(value)
+    }
+}
+impl From<ImageGenerationTool> for AgentsCompletionRequestToolsItemUnion {
+    fn from(value: ImageGenerationTool) -> Self {
+        Self::ImageGenerationTool(value)
+    }
+}
+impl From<DocumentLibraryTool> for AgentsCompletionRequestToolsItemUnion {
+    fn from(value: DocumentLibraryTool) -> Self {
+        Self::DocumentLibraryTool(value)
+    }
+}
+impl From<CustomConnector> for AgentsCompletionRequestToolsItemUnion {
+    fn from(value: CustomConnector) -> Self {
+        Self::CustomConnector(value)
+    }
+}
 impl serde::Serialize for AgentsCompletionRequestToolsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -76034,6 +79254,16 @@ pub enum AgentsCompletionRequestToolChoice {
     ToolChoiceEnum(ToolChoiceEnum),
     NamedToolChoice(NamedToolChoice),
 }
+impl From<ToolChoiceEnum> for AgentsCompletionRequestToolChoice {
+    fn from(value: ToolChoiceEnum) -> Self {
+        Self::ToolChoiceEnum(value)
+    }
+}
+impl From<NamedToolChoice> for AgentsCompletionRequestToolChoice {
+    fn from(value: NamedToolChoice) -> Self {
+        Self::NamedToolChoice(value)
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct NamedToolChoice {
@@ -76053,6 +79283,21 @@ pub enum AgentsCompletionRequestStop {
     String(String),
     AgentsCompletionRequestStopStringArray(AgentsCompletionRequestStopStringArray),
 }
+impl From<String> for AgentsCompletionRequestStop {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for AgentsCompletionRequestStop {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<AgentsCompletionRequestStopStringArray> for AgentsCompletionRequestStop {
+    fn from(value: AgentsCompletionRequestStopStringArray) -> Self {
+        Self::AgentsCompletionRequestStopStringArray(value)
+    }
+}
 ///Array variant in union
 pub type AgentsCompletionRequestStopStringArray = Vec<String>;
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
@@ -76069,6 +79314,26 @@ pub enum AgentsCompletionRequestMessagesItemUnion {
     ToolMessage(ToolMessage),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<SystemMessage> for AgentsCompletionRequestMessagesItemUnion {
+    fn from(value: SystemMessage) -> Self {
+        Self::SystemMessage(value)
+    }
+}
+impl From<UserMessage> for AgentsCompletionRequestMessagesItemUnion {
+    fn from(value: UserMessage) -> Self {
+        Self::UserMessage(value)
+    }
+}
+impl From<AssistantMessage> for AgentsCompletionRequestMessagesItemUnion {
+    fn from(value: AssistantMessage) -> Self {
+        Self::AssistantMessage(value)
+    }
+}
+impl From<ToolMessage> for AgentsCompletionRequestMessagesItemUnion {
+    fn from(value: ToolMessage) -> Self {
+        Self::ToolMessage(value)
+    }
 }
 impl serde::Serialize for AgentsCompletionRequestMessagesItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -76435,6 +79700,21 @@ pub enum UserMessageContent {
     String(String),
     ContentChunkArrayInline4AA6E9FB71A69E74(ContentChunkArrayInline4AA6E9FB71A69E74),
 }
+impl From<String> for UserMessageContent {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for UserMessageContent {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<ContentChunkArrayInline4AA6E9FB71A69E74> for UserMessageContent {
+    fn from(value: ContentChunkArrayInline4AA6E9FB71A69E74) -> Self {
+        Self::ContentChunkArrayInline4AA6E9FB71A69E74(value)
+    }
+}
 ///Array variant in union
 pub type ContentChunkArrayInline4AA6E9FB71A69E74 = Vec<ContentChunk>;
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -76484,6 +79764,21 @@ pub enum ToolMessageContent {
     String(String),
     ContentChunkArrayInline78EB73EA0A045B49(ContentChunkArrayInline78EB73EA0A045B49),
 }
+impl From<String> for ToolMessageContent {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ToolMessageContent {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<ContentChunkArrayInline78EB73EA0A045B49> for ToolMessageContent {
+    fn from(value: ContentChunkArrayInline78EB73EA0A045B49) -> Self {
+        Self::ContentChunkArrayInline78EB73EA0A045B49(value)
+    }
+}
 ///Array variant in union
 pub type ContentChunkArrayInline78EB73EA0A045B49 = Vec<ContentChunk>;
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -76521,6 +79816,16 @@ pub enum SystemMessageContentChunks {
     ThinkChunk(ThinkChunk),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<TextChunk> for SystemMessageContentChunks {
+    fn from(value: TextChunk) -> Self {
+        Self::TextChunk(value)
+    }
+}
+impl From<ThinkChunk> for SystemMessageContentChunks {
+    fn from(value: ThinkChunk) -> Self {
+        Self::ThinkChunk(value)
+    }
 }
 impl serde::Serialize for SystemMessageContentChunks {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -76715,6 +80020,21 @@ pub enum SystemMessageContent {
     String(String),
     SystemMessageContentChunksArray(SystemMessageContentChunksArray),
 }
+impl From<String> for SystemMessageContent {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for SystemMessageContent {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<SystemMessageContentChunksArray> for SystemMessageContent {
+    fn from(value: SystemMessageContentChunksArray) -> Self {
+        Self::SystemMessageContentChunksArray(value)
+    }
+}
 ///Array variant in union
 pub type SystemMessageContentChunksArray = Vec<SystemMessageContentChunks>;
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
@@ -76781,6 +80101,21 @@ pub enum FunctionCallArguments {
     FunctionCallVariant(FunctionCallVariant),
     String(String),
 }
+impl From<FunctionCallVariant> for FunctionCallArguments {
+    fn from(value: FunctionCallVariant) -> Self {
+        Self::FunctionCallVariant(value)
+    }
+}
+impl From<String> for FunctionCallArguments {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for FunctionCallArguments {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 pub struct FunctionCallVariant {
     /// Additional properties not explicitly defined in the schema
@@ -76800,6 +80135,51 @@ pub enum ContentChunk {
     ResourceLinkChunk(ResourceLinkChunk),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<TextChunk> for ContentChunk {
+    fn from(value: TextChunk) -> Self {
+        Self::TextChunk(value)
+    }
+}
+impl From<ImageURLChunk> for ContentChunk {
+    fn from(value: ImageURLChunk) -> Self {
+        Self::ImageURLChunk(value)
+    }
+}
+impl From<DocumentURLChunk> for ContentChunk {
+    fn from(value: DocumentURLChunk) -> Self {
+        Self::DocumentURLChunk(value)
+    }
+}
+impl From<ReferenceChunk> for ContentChunk {
+    fn from(value: ReferenceChunk) -> Self {
+        Self::ReferenceChunk(value)
+    }
+}
+impl From<FileChunk> for ContentChunk {
+    fn from(value: FileChunk) -> Self {
+        Self::FileChunk(value)
+    }
+}
+impl From<ThinkChunk> for ContentChunk {
+    fn from(value: ThinkChunk) -> Self {
+        Self::ThinkChunk(value)
+    }
+}
+impl From<AudioChunk> for ContentChunk {
+    fn from(value: AudioChunk) -> Self {
+        Self::AudioChunk(value)
+    }
+}
+impl From<ResourceChunk> for ContentChunk {
+    fn from(value: ResourceChunk) -> Self {
+        Self::ResourceChunk(value)
+    }
+}
+impl From<ResourceLinkChunk> for ContentChunk {
+    fn from(value: ResourceLinkChunk) -> Self {
+        Self::ResourceLinkChunk(value)
+    }
 }
 impl serde::Serialize for ContentChunk {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -77525,6 +80905,21 @@ pub enum ThinkChunkThinkingItemUnion {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<TextChunk> for ThinkChunkThinkingItemUnion {
+    fn from(value: TextChunk) -> Self {
+        Self::TextChunk(value)
+    }
+}
+impl From<ToolReferenceChunk> for ThinkChunkThinkingItemUnion {
+    fn from(value: ToolReferenceChunk) -> Self {
+        Self::ToolReferenceChunk(value)
+    }
+}
+impl From<ReferenceChunk> for ThinkChunkThinkingItemUnion {
+    fn from(value: ReferenceChunk) -> Self {
+        Self::ReferenceChunk(value)
+    }
+}
 impl serde::Serialize for ThinkChunkThinkingItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -77797,6 +81192,21 @@ pub enum ToolReferenceChunkTool {
     BuiltInConnectors(BuiltInConnectors),
     String(String),
 }
+impl From<BuiltInConnectors> for ToolReferenceChunkTool {
+    fn from(value: BuiltInConnectors) -> Self {
+        Self::BuiltInConnectors(value)
+    }
+}
+impl From<String> for ToolReferenceChunkTool {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ToolReferenceChunkTool {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub enum BuiltInConnectors {
     #[default]
@@ -77964,6 +81374,16 @@ pub enum ResourceChunkContent {
     ImageURLChunk(ImageURLChunk),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<TextChunk> for ResourceChunkContent {
+    fn from(value: TextChunk) -> Self {
+        Self::TextChunk(value)
+    }
+}
+impl From<ImageURLChunk> for ResourceChunkContent {
+    fn from(value: ImageURLChunk) -> Self {
+        Self::ImageURLChunk(value)
+    }
 }
 impl serde::Serialize for ResourceChunkContent {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -78187,6 +81607,21 @@ pub enum ReferenceChunkReferenceIdsItemUnion {
     Integer(i64),
     String(String),
 }
+impl From<i64> for ReferenceChunkReferenceIdsItemUnion {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
+impl From<String> for ReferenceChunkReferenceIdsItemUnion {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ReferenceChunkReferenceIdsItemUnion {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
 ///{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"}
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -78223,6 +81658,21 @@ impl AsRef<str> for ImageURLChunkType {
 pub enum ImageURLChunkImageUrl {
     ImageURL(ImageURL),
     String(String),
+}
+impl From<ImageURL> for ImageURLChunkImageUrl {
+    fn from(value: ImageURL) -> Self {
+        Self::ImageURL(value)
+    }
+}
+impl From<String> for ImageURLChunkImageUrl {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for ImageURLChunkImageUrl {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -78411,6 +81861,21 @@ pub enum AssistantMessageContent {
     String(String),
     ContentChunkArray(ContentChunkArray),
 }
+impl From<String> for AssistantMessageContent {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for AssistantMessageContent {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<ContentChunkArray> for AssistantMessageContent {
+    fn from(value: ContentChunkArray) -> Self {
+        Self::ContentChunkArray(value)
+    }
+}
 ///Array variant in union
 pub type ContentChunkArray = Vec<ContentChunk>;
 pub type AgentsApiV1ConversationsListResponse = Vec<
@@ -78420,6 +81885,16 @@ pub type AgentsApiV1ConversationsListResponse = Vec<
 pub enum AgentsApiV1ConversationsListResponseItemUnion {
     ModelConversation(ModelConversation),
     AgentConversation(AgentConversation),
+}
+impl From<ModelConversation> for AgentsApiV1ConversationsListResponseItemUnion {
+    fn from(value: ModelConversation) -> Self {
+        Self::ModelConversation(value)
+    }
+}
+impl From<AgentConversation> for AgentsApiV1ConversationsListResponseItemUnion {
+    fn from(value: AgentConversation) -> Self {
+        Self::AgentConversation(value)
+    }
 }
 impl Serialize for AgentsApiV1ConversationsListResponseItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -78572,6 +82047,16 @@ impl<'de> Deserialize<'de> for AgentsApiV1ConversationsListResponseItemUnion {
 pub enum AgentsApiV1ConversationsGetResponse {
     ModelConversation(ModelConversation),
     AgentConversation(AgentConversation),
+}
+impl From<ModelConversation> for AgentsApiV1ConversationsGetResponse {
+    fn from(value: ModelConversation) -> Self {
+        Self::ModelConversation(value)
+    }
+}
+impl From<AgentConversation> for AgentsApiV1ConversationsGetResponse {
+    fn from(value: AgentConversation) -> Self {
+        Self::AgentConversation(value)
+    }
 }
 impl Serialize for AgentsApiV1ConversationsGetResponse {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -78780,6 +82265,41 @@ pub enum ModelConversationToolsItemUnion {
     CustomConnector(CustomConnector),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<FunctionTool> for ModelConversationToolsItemUnion {
+    fn from(value: FunctionTool) -> Self {
+        Self::FunctionTool(value)
+    }
+}
+impl From<WebSearchTool> for ModelConversationToolsItemUnion {
+    fn from(value: WebSearchTool) -> Self {
+        Self::WebSearchTool(value)
+    }
+}
+impl From<WebSearchPremiumTool> for ModelConversationToolsItemUnion {
+    fn from(value: WebSearchPremiumTool) -> Self {
+        Self::WebSearchPremiumTool(value)
+    }
+}
+impl From<CodeInterpreterTool> for ModelConversationToolsItemUnion {
+    fn from(value: CodeInterpreterTool) -> Self {
+        Self::CodeInterpreterTool(value)
+    }
+}
+impl From<ImageGenerationTool> for ModelConversationToolsItemUnion {
+    fn from(value: ImageGenerationTool) -> Self {
+        Self::ImageGenerationTool(value)
+    }
+}
+impl From<DocumentLibraryTool> for ModelConversationToolsItemUnion {
+    fn from(value: DocumentLibraryTool) -> Self {
+        Self::DocumentLibraryTool(value)
+    }
+}
+impl From<CustomConnector> for ModelConversationToolsItemUnion {
+    fn from(value: CustomConnector) -> Self {
+        Self::CustomConnector(value)
+    }
 }
 impl serde::Serialize for ModelConversationToolsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -79596,6 +83116,21 @@ pub enum AgentConversationAgentVersion {
     String(String),
     Integer(i64),
 }
+impl From<String> for AgentConversationAgentVersion {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for AgentConversationAgentVersion {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<i64> for AgentConversationAgentVersion {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct Agent {
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -80193,6 +83728,21 @@ pub enum CompletionArgsStop {
     String(String),
     CompletionArgsStopStringArray(CompletionArgsStopStringArray),
 }
+impl From<String> for CompletionArgsStop {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for CompletionArgsStop {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<CompletionArgsStopStringArray> for CompletionArgsStop {
+    fn from(value: CompletionArgsStopStringArray) -> Self {
+        Self::CompletionArgsStopStringArray(value)
+    }
+}
 ///Array variant in union
 pub type CompletionArgsStopStringArray = Vec<String>;
 #[derive(Debug, Clone)]
@@ -80206,6 +83756,41 @@ pub enum AgentToolsItemUnion {
     CustomConnector(CustomConnector),
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
+}
+impl From<FunctionTool> for AgentToolsItemUnion {
+    fn from(value: FunctionTool) -> Self {
+        Self::FunctionTool(value)
+    }
+}
+impl From<WebSearchTool> for AgentToolsItemUnion {
+    fn from(value: WebSearchTool) -> Self {
+        Self::WebSearchTool(value)
+    }
+}
+impl From<WebSearchPremiumTool> for AgentToolsItemUnion {
+    fn from(value: WebSearchPremiumTool) -> Self {
+        Self::WebSearchPremiumTool(value)
+    }
+}
+impl From<CodeInterpreterTool> for AgentToolsItemUnion {
+    fn from(value: CodeInterpreterTool) -> Self {
+        Self::CodeInterpreterTool(value)
+    }
+}
+impl From<ImageGenerationTool> for AgentToolsItemUnion {
+    fn from(value: ImageGenerationTool) -> Self {
+        Self::ImageGenerationTool(value)
+    }
+}
+impl From<DocumentLibraryTool> for AgentToolsItemUnion {
+    fn from(value: DocumentLibraryTool) -> Self {
+        Self::DocumentLibraryTool(value)
+    }
+}
+impl From<CustomConnector> for AgentToolsItemUnion {
+    fn from(value: CustomConnector) -> Self {
+        Self::CustomConnector(value)
+    }
 }
 impl serde::Serialize for AgentToolsItemUnion {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
@@ -80983,6 +84568,16 @@ pub enum CustomConnectorAuthorizationInline {
     /// An unrecognized discriminator tag and its complete JSON payload.
     Unknown(serde_json::Value),
 }
+impl From<OAuth2TokenAuth> for CustomConnectorAuthorizationInline {
+    fn from(value: OAuth2TokenAuth) -> Self {
+        Self::OAuth2TokenAuth(value)
+    }
+}
+impl From<APIKeyAuth> for CustomConnectorAuthorizationInline {
+    fn from(value: APIKeyAuth) -> Self {
+        Self::APIKeyAuth(value)
+    }
+}
 impl serde::Serialize for CustomConnectorAuthorizationInline {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -81374,6 +84969,16 @@ pub enum AdminWorkspaceMemberUpsertSingleINRoles {
     WorkspaceRoleArrayInline(WorkspaceRoleArrayInline),
     StaticWorkspaceRolesArrayInline(StaticWorkspaceRolesArrayInline),
 }
+impl From<WorkspaceRoleArrayInline> for AdminWorkspaceMemberUpsertSingleINRoles {
+    fn from(value: WorkspaceRoleArrayInline) -> Self {
+        Self::WorkspaceRoleArrayInline(value)
+    }
+}
+impl From<StaticWorkspaceRolesArrayInline> for AdminWorkspaceMemberUpsertSingleINRoles {
+    fn from(value: StaticWorkspaceRolesArrayInline) -> Self {
+        Self::StaticWorkspaceRolesArrayInline(value)
+    }
+}
 ///Array variant in union
 pub type WorkspaceRoleArrayInline = Vec<WorkspaceRole>;
 ///Array variant in union
@@ -81530,6 +85135,16 @@ impl AsRef<str> for AdminWorkspaceMemberUpsertSingleINRoleName {
 pub enum AdminWorkspaceMemberUpsertSingleINRole {
     WorkspaceRole(WorkspaceRole),
     StaticWorkspaceRoles(StaticWorkspaceRoles),
+}
+impl From<WorkspaceRole> for AdminWorkspaceMemberUpsertSingleINRole {
+    fn from(value: WorkspaceRole) -> Self {
+        Self::WorkspaceRole(value)
+    }
+}
+impl From<StaticWorkspaceRoles> for AdminWorkspaceMemberUpsertSingleINRole {
+    fn from(value: StaticWorkspaceRoles) -> Self {
+        Self::StaticWorkspaceRoles(value)
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub enum AdminWorkspaceMemberUpsertSingleINRemoveRoleNamesItem {
@@ -81823,6 +85438,16 @@ pub enum AdminWorkspaceMemberSingleINRoles {
     WorkspaceRoleArray(WorkspaceRoleArray),
     StaticWorkspaceRolesArray(StaticWorkspaceRolesArray),
 }
+impl From<WorkspaceRoleArray> for AdminWorkspaceMemberSingleINRoles {
+    fn from(value: WorkspaceRoleArray) -> Self {
+        Self::WorkspaceRoleArray(value)
+    }
+}
+impl From<StaticWorkspaceRolesArray> for AdminWorkspaceMemberSingleINRoles {
+    fn from(value: StaticWorkspaceRolesArray) -> Self {
+        Self::StaticWorkspaceRolesArray(value)
+    }
+}
 ///Array variant in union
 pub type WorkspaceRoleArray = Vec<WorkspaceRole>;
 ///Array variant in union
@@ -81972,6 +85597,16 @@ pub enum AdminWorkspaceMemberSingleINRole {
     WorkspaceRole(WorkspaceRole),
     StaticWorkspaceRoles(StaticWorkspaceRoles),
 }
+impl From<WorkspaceRole> for AdminWorkspaceMemberSingleINRole {
+    fn from(value: WorkspaceRole) -> Self {
+        Self::WorkspaceRole(value)
+    }
+}
+impl From<StaticWorkspaceRoles> for AdminWorkspaceMemberSingleINRole {
+    fn from(value: StaticWorkspaceRoles) -> Self {
+        Self::StaticWorkspaceRoles(value)
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct AdminWorkspaceGroupGrantOUT {
     ///ID of the group assigned to the Workspace.
@@ -82104,12 +85739,32 @@ pub enum AdminWorkspaceEnrichedOUTRawRolesItemUnion {
     StaticWorkspaceRoles(StaticWorkspaceRoles),
     StaticOrganizationRoles(StaticOrganizationRoles),
 }
+impl From<StaticWorkspaceRoles> for AdminWorkspaceEnrichedOUTRawRolesItemUnion {
+    fn from(value: StaticWorkspaceRoles) -> Self {
+        Self::StaticWorkspaceRoles(value)
+    }
+}
+impl From<StaticOrganizationRoles> for AdminWorkspaceEnrichedOUTRawRolesItemUnion {
+    fn from(value: StaticOrganizationRoles) -> Self {
+        Self::StaticOrganizationRoles(value)
+    }
+}
 ///Deprecated first role of 'raw_roles'. Use 'raw_roles' instead.
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(untagged)]
 pub enum AdminWorkspaceEnrichedOUTRawRole {
     StaticWorkspaceRoles(StaticWorkspaceRoles),
     StaticOrganizationRoles(StaticOrganizationRoles),
+}
+impl From<StaticWorkspaceRoles> for AdminWorkspaceEnrichedOUTRawRole {
+    fn from(value: StaticWorkspaceRoles) -> Self {
+        Self::StaticWorkspaceRoles(value)
+    }
+}
+impl From<StaticOrganizationRoles> for AdminWorkspaceEnrichedOUTRawRole {
+    fn from(value: StaticOrganizationRoles) -> Self {
+        Self::StaticOrganizationRoles(value)
+    }
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct AdminUsersUsageOut {
@@ -82566,6 +86221,16 @@ pub enum AdminUserCreateINRoles {
     UserRoleArrayInline(UserRoleArrayInline),
     StaticOrganizationRolesArrayInline(StaticOrganizationRolesArrayInline),
 }
+impl From<UserRoleArrayInline> for AdminUserCreateINRoles {
+    fn from(value: UserRoleArrayInline) -> Self {
+        Self::UserRoleArrayInline(value)
+    }
+}
+impl From<StaticOrganizationRolesArrayInline> for AdminUserCreateINRoles {
+    fn from(value: StaticOrganizationRolesArrayInline) -> Self {
+        Self::StaticOrganizationRolesArrayInline(value)
+    }
+}
 ///Array variant in union
 pub type UserRoleArrayInline = Vec<UserRole>;
 ///Array variant in union
@@ -82678,6 +86343,16 @@ impl AsRef<str> for AdminUserCreateINRoleName {
 pub enum AdminUserCreateINRole {
     UserRole(UserRole),
     StaticOrganizationRoles(StaticOrganizationRoles),
+}
+impl From<UserRole> for AdminUserCreateINRole {
+    fn from(value: UserRole) -> Self {
+        Self::UserRole(value)
+    }
+}
+impl From<StaticOrganizationRoles> for AdminUserCreateINRole {
+    fn from(value: StaticOrganizationRoles) -> Self {
+        Self::StaticOrganizationRoles(value)
+    }
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct AdminUsageQueryFilter {
@@ -82845,6 +86520,27 @@ pub enum AdminUpdateUserGroupOrganizationRoleInOrganizationRole {
     UserRole(UserRole),
     StaticOrganizationRoles(StaticOrganizationRoles),
 }
+impl From<String> for AdminUpdateUserGroupOrganizationRoleInOrganizationRole {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+impl From<&str> for AdminUpdateUserGroupOrganizationRoleInOrganizationRole {
+    fn from(value: &str) -> Self {
+        Self::String(value.to_owned())
+    }
+}
+impl From<UserRole> for AdminUpdateUserGroupOrganizationRoleInOrganizationRole {
+    fn from(value: UserRole) -> Self {
+        Self::UserRole(value)
+    }
+}
+impl From<StaticOrganizationRoles>
+for AdminUpdateUserGroupOrganizationRoleInOrganizationRole {
+    fn from(value: StaticOrganizationRoles) -> Self {
+        Self::StaticOrganizationRoles(value)
+    }
+}
 ///Either set the group's roles on the Workspace, or add and remove some of them.
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 pub struct AdminUpdateGroupWorkspaceAssignmentIn {
@@ -82909,6 +86605,16 @@ pub struct AdminUpdateGroupWorkspaceAssignmentIn {
 pub enum AdminUpdateGroupWorkspaceAssignmentInRolesItemUnion {
     WorkspaceRole(WorkspaceRole),
     StaticWorkspaceRoles(StaticWorkspaceRoles),
+}
+impl From<WorkspaceRole> for AdminUpdateGroupWorkspaceAssignmentInRolesItemUnion {
+    fn from(value: WorkspaceRole) -> Self {
+        Self::WorkspaceRole(value)
+    }
+}
+impl From<StaticWorkspaceRoles> for AdminUpdateGroupWorkspaceAssignmentInRolesItemUnion {
+    fn from(value: StaticWorkspaceRoles) -> Self {
+        Self::StaticWorkspaceRoles(value)
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub enum AdminUpdateGroupWorkspaceAssignmentInRoleNamesItem {
@@ -82993,6 +86699,16 @@ impl AsRef<str> for AdminUpdateGroupWorkspaceAssignmentInRoleNamesItem {
 pub enum AdminUpdateGroupWorkspaceAssignmentInRole {
     WorkspaceRole(WorkspaceRole),
     StaticWorkspaceRoles(StaticWorkspaceRoles),
+}
+impl From<WorkspaceRole> for AdminUpdateGroupWorkspaceAssignmentInRole {
+    fn from(value: WorkspaceRole) -> Self {
+        Self::WorkspaceRole(value)
+    }
+}
+impl From<StaticWorkspaceRoles> for AdminUpdateGroupWorkspaceAssignmentInRole {
+    fn from(value: StaticWorkspaceRoles) -> Self {
+        Self::StaticWorkspaceRoles(value)
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub enum AdminUpdateGroupWorkspaceAssignmentInRemoveRoleNamesItem {
@@ -83576,6 +87292,16 @@ pub enum AdminProvisionGroupToWorkspaceInWorkspaceRole {
     WorkspaceRole(WorkspaceRole),
     StaticWorkspaceRoles(StaticWorkspaceRoles),
 }
+impl From<WorkspaceRole> for AdminProvisionGroupToWorkspaceInWorkspaceRole {
+    fn from(value: WorkspaceRole) -> Self {
+        Self::WorkspaceRole(value)
+    }
+}
+impl From<StaticWorkspaceRoles> for AdminProvisionGroupToWorkspaceInWorkspaceRole {
+    fn from(value: StaticWorkspaceRoles) -> Self {
+        Self::StaticWorkspaceRoles(value)
+    }
+}
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]
 pub struct AdminOrganizationMemberUpdate {
     ///Deprecated legacy single role value, kept for backward compatibility. Mutually exclusive with 'role_name'.
@@ -83675,6 +87401,16 @@ impl AsRef<str> for AdminOrganizationMemberUpdateSubscriptionTypesItem {
 pub enum AdminOrganizationMemberUpdateRoles {
     UserRoleArray(UserRoleArray),
     StaticOrganizationRolesArray(StaticOrganizationRolesArray),
+}
+impl From<UserRoleArray> for AdminOrganizationMemberUpdateRoles {
+    fn from(value: UserRoleArray) -> Self {
+        Self::UserRoleArray(value)
+    }
+}
+impl From<StaticOrganizationRolesArray> for AdminOrganizationMemberUpdateRoles {
+    fn from(value: StaticOrganizationRolesArray) -> Self {
+        Self::StaticOrganizationRolesArray(value)
+    }
 }
 ///Array variant in union
 pub type UserRoleArray = Vec<UserRole>;
@@ -83802,6 +87538,16 @@ impl AsRef<str> for AdminOrganizationMemberUpdateRoleName {
 pub enum AdminOrganizationMemberUpdateRole {
     UserRole(UserRole),
     StaticOrganizationRoles(StaticOrganizationRoles),
+}
+impl From<UserRole> for AdminOrganizationMemberUpdateRole {
+    fn from(value: UserRole) -> Self {
+        Self::UserRole(value)
+    }
+}
+impl From<StaticOrganizationRoles> for AdminOrganizationMemberUpdateRole {
+    fn from(value: StaticOrganizationRoles) -> Self {
+        Self::StaticOrganizationRoles(value)
+    }
 }
 ///Deprecated role code. Use the role names that `GET /v1/admin/roles` returns.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -84093,6 +87839,21 @@ pub enum MemberSubscriptionOUTPlan {
     APIPlan(APIPlan),
     ChatPlan(ChatPlan),
     CodePlan(CodePlan),
+}
+impl From<APIPlan> for MemberSubscriptionOUTPlan {
+    fn from(value: APIPlan) -> Self {
+        Self::APIPlan(value)
+    }
+}
+impl From<ChatPlan> for MemberSubscriptionOUTPlan {
+    fn from(value: ChatPlan) -> Self {
+        Self::ChatPlan(value)
+    }
+}
+impl From<CodePlan> for MemberSubscriptionOUTPlan {
+    fn from(value: CodePlan) -> Self {
+        Self::CodePlan(value)
+    }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Default)]
 pub enum CodePlan {
@@ -84914,6 +88675,16 @@ pub enum AdminAssignGroupToWorkspaceInRolesItemUnion {
     WorkspaceRole(WorkspaceRole),
     StaticWorkspaceRoles(StaticWorkspaceRoles),
 }
+impl From<WorkspaceRole> for AdminAssignGroupToWorkspaceInRolesItemUnion {
+    fn from(value: WorkspaceRole) -> Self {
+        Self::WorkspaceRole(value)
+    }
+}
+impl From<StaticWorkspaceRoles> for AdminAssignGroupToWorkspaceInRolesItemUnion {
+    fn from(value: StaticWorkspaceRoles) -> Self {
+        Self::StaticWorkspaceRoles(value)
+    }
+}
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub enum AdminAssignGroupToWorkspaceInRoleNamesItem {
     #[default]
@@ -84992,6 +88763,16 @@ impl AsRef<str> for AdminAssignGroupToWorkspaceInRoleNamesItem {
 pub enum AdminAssignGroupToWorkspaceInRole {
     WorkspaceRole(WorkspaceRole),
     StaticWorkspaceRoles(StaticWorkspaceRoles),
+}
+impl From<WorkspaceRole> for AdminAssignGroupToWorkspaceInRole {
+    fn from(value: WorkspaceRole) -> Self {
+        Self::WorkspaceRole(value)
+    }
+}
+impl From<StaticWorkspaceRoles> for AdminAssignGroupToWorkspaceInRole {
+    fn from(value: StaticWorkspaceRoles) -> Self {
+        Self::StaticWorkspaceRoles(value)
+    }
 }
 ///Deprecated role code. Use the role names that `GET /v1/admin/roles` returns.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]

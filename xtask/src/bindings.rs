@@ -25,20 +25,9 @@ pub struct Symbol {
     pub rust_type: Option<String>,
     #[serde(default)]
     pub fields: Vec<Field>,
-    /// The variants of an enum.
-    #[serde(default)]
-    pub variants: Vec<Variant>,
     pub signature: Option<Signature>,
     /// The operation of the spec a client method sends.
     pub operation: Option<Operation>,
-}
-
-#[derive(Deserialize)]
-pub struct Variant {
-    pub name: String,
-    /// Empty for a variant without a value.
-    #[serde(default)]
-    pub fields: Vec<Field>,
 }
 
 #[derive(Deserialize)]

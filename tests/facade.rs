@@ -5,7 +5,7 @@ use std::net::TcpListener;
 
 use mistral_rs::{
     ChatCompletionRequestMessagesItemUnion, Client, FilesApiRoutesUploadFileRequest, MultipartFile,
-    UserMessage, UserMessageContent,
+    RetryConfig, UserMessage, UserMessageContent,
 };
 
 /// Answers one HTTP request with `body` and returns the request head.
@@ -88,12 +88,21 @@ fn builders_and_groups_outlive_the_accessor_call() {
     let _builder = builder.max_tokens(10);
 }
 
-/// The default client must not retry: the retry middleware rejects multipart
-/// bodies, which it cannot replay.
 #[tokio::test]
 async fn default_client_uploads_a_file() {
+    uploads_a_file(Client::new()).await;
+}
+
+/// The retry middleware rejects a multipart body, which it cannot replay: the
+/// upload must not go through it.
+#[tokio::test]
+async fn client_with_retries_uploads_a_file() {
+    uploads_a_file(Client::with_config(Some(RetryConfig::default()), false)).await;
+}
+
+async fn uploads_a_file(client: Client) {
     let (base_url, server) = serve_once("{}");
-    let client = Client::new().with_base_url(base_url);
+    let client = client.with_base_url(base_url);
 
     let file = MultipartFile {
         content: "hello".into(),

@@ -14,11 +14,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # The sources of the generator, built below. An input, so that
-    # `nix flake update` moves it with the others.
+    # The generator. Its main branch, as flake.lock pins it.
     openapi-to-rust = {
       url = "github:gpu-cli/openapi-to-rust";
-      flake = false;
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -51,37 +50,8 @@
           };
 
           packages = {
-            # https://github.com/gpu-cli/openapi-to-rust — not packaged in nixpkgs.
-            openapi-to-rust = pkgs.rustPlatform.buildRustPackage {
-              pname = "openapi-to-rust";
-              # The main branch, as flake.lock pins it.
-              version = "0-unstable-${inputs.openapi-to-rust.lastModifiedDate}";
-
-              src = inputs.openapi-to-rust;
-
-              # No hash to keep in step with the sources.
-              cargoLock.lockFile = "${inputs.openapi-to-rust}/Cargo.lock";
-
-              # Adds a `jiff` strategy for `format: date-time` / `date`
-              # ([generator.types] in openapi-to-rust.toml); upstream only
-              # offers chrono, time and string.
-              patches = [ ./nix/openapi-to-rust-jiff.patch ];
-
-              # nixpkgs' cargo hook sets AWS_LC_SYS_USE_SYSTEM=1, so rustls' crypto
-              # backend (aws-lc-rs) links against the nixpkgs AWS-LC.
-              nativeBuildInputs = [ pkgs.pkg-config ];
-              buildInputs = [ pkgs.aws-lc ];
-
-              # The test suite needs a git submodule and network access.
-              doCheck = false;
-
-              meta = {
-                description = "OpenAPI generator for Rust: typed models, async reqwest/SSE clients, Axum server scaffolding";
-                homepage = "https://github.com/gpu-cli/openapi-to-rust";
-                license = pkgs.lib.licenses.mit;
-                mainProgram = "openapi-to-rust";
-              };
-            };
+            # The generator, as its own flake builds it.
+            openapi-to-rust = inputs.openapi-to-rust.packages.${system}.default;
 
             # Regenerate src/generated from openapi.yaml. Run from the repo root.
             #   generate-sdk           regenerate from the vendored spec
@@ -93,10 +63,8 @@
             # shortens FastAPI operationIds, openapi-to-rust writes the flat
             # client and the types, then `cargo xtask facade` groups the client
             # methods by tag (facade.rs), with the method names of facade.toml.
-            # `cargo xtask conversions` adds the `From` conversions into the
-            # unions (conversions.rs), and `cargo xtask example-tests` the tests
-            # of the examples of the spec (spec_examples.rs). The xtask crate
-            # is built on first use.
+            # `cargo xtask example-tests` adds the tests of the examples of the
+            # spec (spec_examples.rs). The xtask crate is built on first use.
             generate-sdk = pkgs.writeShellApplication {
               name = "generate-sdk";
               runtimeInputs = [
@@ -146,10 +114,8 @@
                 out="$work/src/generated"
                 cargo xtask facade \
                   --spec "$out/effective-spec.json" --bindings "$out/bindings.json" \
-                  --names facade.toml --config openapi-to-rust.toml \
+                  --names facade.toml \
                   --out "$out/facade.rs" --methods "$out/FACADE_METHODS.md"
-                cargo xtask conversions \
-                  --bindings "$out/bindings.json" --out "$out/conversions.rs"
                 cargo xtask example-tests \
                   --spec "$out/effective-spec.json" --bindings "$out/bindings.json" \
                   --names facade.toml --out "$out/spec_examples.rs"

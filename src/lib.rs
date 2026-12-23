@@ -15,11 +15,6 @@ pub mod generated;
 #[path = "generated/facade.rs"]
 mod facade;
 
-// Only trait implementations, so nothing to export.
-#[rustfmt::skip]
-#[path = "generated/conversions.rs"]
-mod conversions;
-
 pub use facade::*;
 pub use generated::sse;
 pub use generated::types::*;

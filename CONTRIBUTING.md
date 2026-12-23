@@ -28,10 +28,9 @@ and `generate-sdk`.
 | `facade.toml` | Method names of the grouped client, where the derived name reads badly, and the spec examples left out of the tests |
 | `xtask/` | The generators and checks, a crate of the workspace that is not published. `cargo xtask --help` lists them |
 | `src/generated/` | Generated code. Do not edit |
-| `nix/openapi-to-rust-jiff.patch` | Adds the `jiff` date strategy to the generator |
 | `release-plz.toml` | Configuration of release-plz, which makes the releases |
 | `deny.toml` | Configuration of cargo-deny: the `Audit` workflow checks the dependencies for advisories and licenses every day |
-| `flake.nix` | Packages the generator and defines the dev shell |
+| `flake.nix` | Takes the generator from its flake, defines `generate-sdk` and the dev shell |
 
 `Cargo.toml` dependencies mirror `src/generated/REQUIRED_DEPS.toml`, which the
 generator rewrites; update `Cargo.toml` when that file changes.
@@ -117,7 +116,7 @@ approval.
 - **Spec**: the `Update OpenAPI spec` workflow runs daily and opens a pull
   request when the upstream spec changes. Locally: `generate-sdk --fetch`.
 - **Generator**: `nix flake update openapi-to-rust` takes the latest commit of
-  its main branch, then `generate-sdk`. The jiff patch must still apply. The
+  its main branch, then `generate-sdk`. The
   weekly pull request of Renovate updates it with the other inputs, without
   regenerating: its CI fails when the new generator writes other code.
 - **Toolchain**: bump `channel` in `rust-toolchain.toml`, then
